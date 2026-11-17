@@ -97,6 +97,8 @@ func _run() -> void:
 
 func _capture_states(page: Control, data: Dictionary, prefix: String) -> Array[Dictionary]:
 	var captures: Array[Dictionary] = []
+	var cells: PackedFloat32Array = data.progress
+	var progress_hash: String = cells.to_byte_array().hex_encode().sha256_text()
 	for viewport_size: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080),
 			Vector2i(1672, 941)]:
 		root.size = viewport_size
@@ -118,5 +120,6 @@ func _capture_states(page: Control, data: Dictionary, prefix: String) -> Array[D
 				var node: Control = page.get_node("%" + node_name) as Control
 				bounds[node_name] = {"rect": str(node.get_global_rect()), "visible": node.visible}
 			captures.append({"file": filename, "state": state,
-				"viewport": [root.size.x, root.size.y], "bounds": bounds})
+				"viewport": [root.size.x, root.size.y], "bounds": bounds,
+				"progress_sha256": progress_hash, "progress_cells": cells.size()})
 	return captures

@@ -58,7 +58,7 @@ PNG 的透明区 RGB 仍有棕色，但 alpha 为 0；不得丢掉 alpha。此�
 
 证据在 `build/result_landscape/`：
 
-- `tests.log`：7 专项、90 断言；状态、完整/错误快照、满/空八槽、五级/觉醒/灯芯、数据不变异、
+- `tests.log`：7 专项、95 断言；状态、完整/错误快照、满/空八槽、五级/觉醒/灯芯、数据不变异、
   鼠标悬停、方向键、手柄 D-pad、Esc/B 不隐式结算、长错误主体不位移。
 - `validate.log`：全项目加载实例化，0 error / 0 warning；`run.log`：独立场景运行0诊断。
 - `smoke.log`：本工作线两个场景各 2 秒输入与鼠标模糊测试，2/2，0 error/warning/finding。
@@ -178,3 +178,21 @@ alpha>16只用于描述主内容/微弱光晕的尺寸差别，绝不用于改�
 绝对目录创建成功，相对目录按预期退出1。该路径检查运行生产初始化代码后直接退出，未
 启动世界/截图；日志见 `build/result_landscape/clean_output_contract/`。全项目validate另为
 0错误0警告。此次只改辅助捕获输出契约，没有改生产界面或重拍视觉证据。
+
+## 结果地图边界暗化隔离
+
+总控在共享living_meadow shader新增 `boundary_fade=1.0`，默认保留战斗边界暗化。
+本页 `result_flower_map.gd` 只对两层独立local ShaderMaterial设置0；没有改全局BloomField，
+没有改2048世界尺寸、64×64格、32单元尺寸、位置/缩放、240灯圈或真实progress。
+此轮未加入Scenery，也未补画地图外的花。
+
+`build/result_landscape/boundary/{before,after}/` 为同冻结源、仅两处fade参数1→0的A/B。
+每组9张：短时真实进度、3400格受控进度、全零4096格 × 三个尺寸；胜利标志均为受控注入。
+`ab_integrity.json` 记录9对progress哈希全部相同、数组4096格、布局全部相同，唯一源码差异
+为result_flower_map.gd，两轮源码stable且0引擎错误0警告。捕获辅助现在记录每张图的
+`progress_sha256`（float32字节的hex字符串SHA256）和`progress_cells`。
+
+全零图确认左右压暗和中央方块明暗断层消失；有花图底色连续，花格边界仍如实保留。测试
+另核对结果两材质彼此独立、与战斗材质不共享，战斗材质未被改为0。严格原阈值比较仍FAIL：
+修订后满装备胜利页MAE36.1346、SSIM0.38612、覆盖率100%；没有排除、配准、调色或阈值变更。
+场景树石与参考植被、花型密度、真实进度形状仍属于独立未达标项，不由本轮边界修复替代。

@@ -54,6 +54,21 @@ func test_complete_snapshot_slots_and_source_immutability() -> void:
 	view.call("fill", data)
 	assert_false((view.get_node("%Photo") as Button).disabled)
 	assert_eq((view.get_node("%FlowerMap") as NightFlowerMap).field.progress, cells)
+	var map_view: NightFlowerMap = view.get_node("%FlowerMap") as NightFlowerMap
+	var map_ground: Polygon2D = map_view.get_node("SubViewport/BloomField/Ground") as Polygon2D
+	var context_ground: Polygon2D = map_view.get_node("SubViewport/TerrainContext/Ground") as Polygon2D
+	var map_material: ShaderMaterial = map_ground.material as ShaderMaterial
+	var context_material: ShaderMaterial = context_ground.material as ShaderMaterial
+	assert_false(map_material == context_material)
+	assert_eq(map_material.get_shader_parameter("boundary_fade"), 0.0)
+	assert_eq(context_material.get_shader_parameter("boundary_fade"), 0.0)
+	var gameplay: BloomField = add_scene("res://game/bloom/bloom_field.tscn") as BloomField
+	var gameplay_ground: Polygon2D = gameplay.get_node("Ground") as Polygon2D
+	var gameplay_material: ShaderMaterial = gameplay_ground.material as ShaderMaterial
+	# Headless may report null for an unset uniform; rendered mode uses the 1.0 default.
+	var default_fade: Variant = gameplay_material.get_shader_parameter("boundary_fade")
+	assert_true(default_fade == null or default_fade == 1.0)
+	assert_false(gameplay_material == map_material)
 	assert_eq(view.get_node("%ArtOne").call("get_item_data")["rank"], 5)
 	assert_eq(view.get_node("%WickOne").call("get_item_data")["id"], "bottle")
 	assert_eq(view.get_node("%ArtTwo").call("get_item_data")["id"], "")
