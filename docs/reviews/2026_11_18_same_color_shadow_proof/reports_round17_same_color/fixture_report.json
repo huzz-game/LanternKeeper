@@ -1,0 +1,1674 @@
+{
+	"cases": [
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "four_types",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "four_types",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "four_types_shadow_only",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "four_types_shadow_only",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "twenty_overlap",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "twenty_overlap",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "twenty_overlap_shadow_only",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "twenty_overlap_shadow_only",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "subpixel_overlap",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "subpixel_overlap",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_y_hero_trail",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_y_hero_trail",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "cross_hero_after_trail",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "cross_hero_after_trail",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "cross_hero_before_trail",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "cross_hero_before_trail",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "colored_order_probe",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "colored_order_probe",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 19,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "hidden_and_released",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 19,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "hidden_and_released",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_frame_pool_reuse",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_frame_pool_reuse",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 0,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "all_released",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 0,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "all_released",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "restart_four_types",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "restart_four_types",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "game_zoom_1_15",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "game_zoom_1_15",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "reference_zoom_1_5028",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "reference_zoom_1_5028",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "zoom_with_subpixel_pan",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "zoom_with_subpixel_pan",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_3",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_3",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_4",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "moving_step_4",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "second_world_resource_isolation",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "second_world_resource_isolation",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "other_world_freed",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "other_world_freed",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 180,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "one_eighty_overlap",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 180,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "one_eighty_overlap",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 0,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "one_eighty_released",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 0,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "one_eighty_released",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "contract_fallback",
+			"contract_reason": "Unexpected Y-sort boundary",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "contract"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "contract_fallback",
+			"contract_reason": "Unexpected Y-sort boundary",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "contract"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "contract_recovered",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "contract_recovered",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_-100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_-100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_anchor"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_-100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_-100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_anchor"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_-100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_-100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_anchor"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_0.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_0.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_0.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_0.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_0.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_0.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_anchor"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_anchor"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_equal_y_100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_anchor"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_zero_epsilon_triplet",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "near_zero_epsilon_triplet",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_anchor"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_-100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_-100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_-100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_-100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_-100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_-100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_0.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_0.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_0.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_0.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_0.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_0.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_100.0_order_0",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_100.0_order_1",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_near_y_100.0_order_2",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 180,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_180_near_chain",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 180,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_180_near_chain",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_color",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_color",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_enemy"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_alpha",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_alpha",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_enemy"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_shadow_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_shadow_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_enemy"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_self_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_self_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_enemy"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_actor_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_actor_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_enemy"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_equal_product_different_factors",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "different_factors_equal_product_different_factors",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": "near_enemy"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_common_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "reference",
+			"pool_first_index": 0,
+			"runtime_reason": "inactive"
+		},
+		{
+			"active_enemies": 3,
+			"batch_counts": [
+				0,
+				0,
+				0
+			],
+			"case": "same_color_common_modulate",
+			"contract_reason": "",
+			"image_format": 5,
+			"mode": "candidate",
+			"pool_first_index": 0,
+			"runtime_reason": ""
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_enabled_false",
+			"mode": "reference",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_enabled_false",
+			"mode": "candidate",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_process_disabled",
+			"mode": "reference",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_process_disabled",
+			"mode": "candidate",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_hidden",
+			"mode": "reference",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_hidden",
+			"mode": "candidate",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_detached",
+			"mode": "reference",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_detached",
+			"mode": "candidate",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_freed",
+			"mode": "reference",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		},
+		{
+			"active_enemies": 4,
+			"case": "lifecycle_freed",
+			"mode": "candidate",
+			"original_layers": [
+				1,
+				1,
+				1,
+				1
+			],
+			"pool_first_index": 0
+		}
+	],
+	"driver": "opengl3_angle",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"feature_flags": {
+		"debug": true,
+		"editor": true,
+		"forward_plus": false,
+		"gl_compatibility": false,
+		"linux": false,
+		"mobile": false,
+		"release": false,
+		"template": false,
+		"web": false,
+		"windows": true
+	},
+	"measurement": "Fixed-state RGBA equivalence only, not performance",
+	"project_features": [
+		"4.7"
+	],
+	"renderer": "gl_compatibility",
+	"viewport": {
+		"msaa_2d": 0,
+		"size": [
+			1280,
+			720
+		],
+		"transparent_bg": true,
+		"use_hdr_2d": false
+	}
+}

@@ -1,0 +1,23 @@
+--- measured/components/enemy_shadow_batches/batches.gd
++++ unmeasured/components/enemy_shadow_batches/batches.gd
+@@ -180,7 +180,8 @@
+ 			runtime_reason = "near_anchor"
+ 			_restore_originals()
+ 			return
+-		if index > 0 and _ambiguous(y, _sort_y[ordered[index - 1].get_instance_id()]):
++		if (index > 0 and _ambiguous(y, _sort_y[ordered[index - 1].get_instance_id()])
++				and not _same_shadow_factors(ordered[index], ordered[index - 1])):
+ 			runtime_reason = "near_enemy"
+ 			_restore_originals()
+ 			return
+@@ -237,3 +238,10 @@
+ 	# Exact byte-valued payload survives Compatibility's half-precision instance data.
+ 	return Color(floorf(value.r * 255.0), floorf(value.g * 255.0),
+ 		floorf(value.b * 255.0), floorf(value.a * 255.0))
++
++
++func _same_shadow_factors(a: ShadowEnemy, b: ShadowEnemy) -> bool:
++	return (a.shadow.color == b.shadow.color
++		and a.shadow.modulate == b.shadow.modulate
++		and a.shadow.self_modulate == b.shadow.self_modulate
++		and a.modulate == b.modulate)

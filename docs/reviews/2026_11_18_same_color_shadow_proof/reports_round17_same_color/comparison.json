@@ -1,0 +1,733 @@
+{
+  "ok": true,
+  "scope": "fixed-state pixel equivalence; no performance samples",
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shadow_batch_equivalence_20261118\\source",
+    "--resolution",
+    "1280x720",
+    "--rendering-method",
+    "gl_compatibility",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--debug",
+    "--ignore-error-breaks",
+    "--verbose",
+    "res://tools/shadow_batch_probe/fixture.tscn"
+  ],
+  "cases": [
+    {
+      "case": "all_released",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2144,
+      "bbox": null
+    },
+    {
+      "case": "colored_order_probe",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2507,
+      "bbox": null
+    },
+    {
+      "case": "contract_fallback",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 3279,
+      "bbox": null
+    },
+    {
+      "case": "contract_recovered",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 3279,
+      "bbox": null
+    },
+    {
+      "case": "cross_hero_after_trail",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2507,
+      "bbox": null
+    },
+    {
+      "case": "cross_hero_before_trail",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2507,
+      "bbox": null
+    },
+    {
+      "case": "different_factors_actor_modulate",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "different_factors_alpha",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "different_factors_color",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "different_factors_equal_product_different_factors",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "different_factors_self_modulate",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "different_factors_shadow_modulate",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "four_types",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 17155,
+      "bbox": null
+    },
+    {
+      "case": "four_types_shadow_only",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2004,
+      "bbox": null
+    },
+    {
+      "case": "game_zoom_1_15",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 3446,
+      "bbox": null
+    },
+    {
+      "case": "hidden_and_released",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2486,
+      "bbox": null
+    },
+    {
+      "case": "lifecycle_detached",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2004,
+      "bbox": null
+    },
+    {
+      "case": "lifecycle_enabled_false",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2004,
+      "bbox": null
+    },
+    {
+      "case": "lifecycle_freed",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2004,
+      "bbox": null
+    },
+    {
+      "case": "lifecycle_hidden",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2004,
+      "bbox": null
+    },
+    {
+      "case": "lifecycle_process_disabled",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2004,
+      "bbox": null
+    },
+    {
+      "case": "moving_step_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 5916,
+      "bbox": null
+    },
+    {
+      "case": "moving_step_1",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 5970,
+      "bbox": null
+    },
+    {
+      "case": "moving_step_2",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 6065,
+      "bbox": null
+    },
+    {
+      "case": "moving_step_3",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 6187,
+      "bbox": null
+    },
+    {
+      "case": "moving_step_4",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 6343,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_-100.0_order_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_-100.0_order_1",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_-100.0_order_2",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_0.0_order_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_0.0_order_1",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_0.0_order_2",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_100.0_order_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_100.0_order_1",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_equal_y_100.0_order_2",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "near_zero_epsilon_triplet",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2132,
+      "bbox": null
+    },
+    {
+      "case": "one_eighty_overlap",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 17908,
+      "bbox": null
+    },
+    {
+      "case": "one_eighty_released",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 870,
+      "bbox": null
+    },
+    {
+      "case": "other_world_freed",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 6343,
+      "bbox": null
+    },
+    {
+      "case": "reference_zoom_1_5028",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 5873,
+      "bbox": null
+    },
+    {
+      "case": "restart_four_types",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 17155,
+      "bbox": null
+    },
+    {
+      "case": "same_color_180_near_chain",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 1105,
+      "bbox": null
+    },
+    {
+      "case": "same_color_common_modulate",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_-100.0_order_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_-100.0_order_1",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_-100.0_order_2",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_0.0_order_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_0.0_order_1",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_0.0_order_2",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_100.0_order_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_100.0_order_1",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_color_near_y_100.0_order_2",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 764,
+      "bbox": null
+    },
+    {
+      "case": "same_frame_pool_reuse",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2486,
+      "bbox": null
+    },
+    {
+      "case": "same_y_hero_trail",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2222,
+      "bbox": null
+    },
+    {
+      "case": "second_world_resource_isolation",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 6343,
+      "bbox": null
+    },
+    {
+      "case": "subpixel_overlap",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 1462,
+      "bbox": null
+    },
+    {
+      "case": "twenty_overlap",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 10310,
+      "bbox": null
+    },
+    {
+      "case": "twenty_overlap_shadow_only",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 1455,
+      "bbox": null
+    },
+    {
+      "case": "zoom_with_subpixel_pan",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 5881,
+      "bbox": null
+    }
+  ]
+}
