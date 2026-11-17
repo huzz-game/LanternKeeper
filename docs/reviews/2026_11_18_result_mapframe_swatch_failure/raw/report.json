@@ -1,0 +1,111 @@
+{
+  "status": "failed_stop_no_result_capture",
+  "freeze": "8cb77392990709ceeda585b773dd2b895ce1f8a1",
+  "source": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\runtime_5309fa68\\source",
+  "steps": [
+    {
+      "name": "lint",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\runtime_5309fa68\\lint.log"
+    },
+    {
+      "name": "import",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\runtime_5309fa68\\import.log"
+    },
+    {
+      "name": "inspect",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\runtime_5309fa68\\inspect.log"
+    },
+    {
+      "name": "swatch",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\runtime_5309fa68\\swatch.log"
+    }
+  ],
+  "thresholds": {
+    "opaque_rgb_max_delta": 0,
+    "rgba_max_delta": 1,
+    "filter_max_delta": 1
+  },
+  "scope": "Swatch only; no production edits, full-screen comparisons or natural play",
+  "swatch_audit": {
+    "parts": [
+      {
+        "part": "top_left",
+        "rgba_max_delta": 7,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": false
+      },
+      {
+        "part": "top_right",
+        "rgba_max_delta": 3,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": false
+      },
+      {
+        "part": "bottom_left",
+        "rgba_max_delta": 4,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": false
+      },
+      {
+        "part": "bottom_right",
+        "rgba_max_delta": 7,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": false
+      },
+      {
+        "part": "top",
+        "rgba_max_delta": 0,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": true
+      },
+      {
+        "part": "bottom",
+        "rgba_max_delta": 0,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": true
+      },
+      {
+        "part": "left",
+        "rgba_max_delta": 0,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": true
+      },
+      {
+        "part": "right",
+        "rgba_max_delta": 0,
+        "alpha_max_delta": 0,
+        "opaque_rgb_max_delta": 0,
+        "passed": true
+      }
+    ],
+    "filter_max_delta": 0,
+    "passed": false,
+    "reference": "Independent direct RGBA cutouts at 1:1; analytic white-alpha-on-black filtering fixture",
+    "threshold_scope": "Swatch quantization only; full-image visual gate is unchanged"
+  },
+  "failure": "Swatch pixel gate failed; do not capture result phases",
+  "production_owned_unchanged": true,
+  "source_hashes": {
+    "ui/run_end/reference_result/reference_result.tscn": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+    "ui/run_end/reference_result/result_flower_map.tscn": "4521424cdd4ec6c083d22f73bf79b5917afe9813adfb491b54d60b9ed9260fbc",
+    "ui/run_end/reference_result/map_display_clip.gdshader": "ae9be7d19066e81177b6901717f19ea1b58e18ca98847105ea110ec1a3c4843f",
+    "ui/run_end/reference_result/map_display_clip.tres": "6e5ab3e5236eb47638842f9ad9337ff5b717caa25f1969190daaf2ff98fb0b44",
+    "ui/run_end/reference_result/test_result_view.gd": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d",
+    "ui/run_end/reference_result/map_display_clip.gdshader.uid": "d11f4a7d05603252248210da61bb022fa9d3eeb7fc4bcd7ad424ba3b5a1ddb68"
+  }
+}

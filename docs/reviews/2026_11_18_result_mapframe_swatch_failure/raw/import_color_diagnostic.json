@@ -1,0 +1,106 @@
+[
+  {
+    "part": "top_left",
+    "shader_vs_raw_premult_max": 0,
+    "reference_vs_raw_premult_max": 7,
+    "import_fix_alpha_border": true,
+    "cache": ".godot/imported/top_left_cutout.png-1ae86260d2fad64f0d72907112687b5e.ctex",
+    "cache_header": "47535432010000003c0000003c0000000000000dffffffff0000000000000000",
+    "embedded_png_offset": -1,
+    "cache_sha256": "e079741d7df417ba80a0886269a886eea323a8ee900d0305fe7d7fb7f7b4c34c",
+    "embedded_webp_offset": 56,
+    "lossless_webp_chunk": "VP8L",
+    "decoded_size": [
+      60,
+      60
+    ],
+    "imported_alpha_equals_raw": true,
+    "imported_rgb_changed_pixels": 742,
+    "changed_nonzero_alpha_pixels": 6,
+    "changed_nonzero_alpha_values": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "reference_vs_imported_premult_max": 0
+  },
+  {
+    "part": "top_right",
+    "shader_vs_raw_premult_max": 1,
+    "reference_vs_raw_premult_max": 3,
+    "import_fix_alpha_border": true,
+    "cache": ".godot/imported/top_right_cutout.png-e4828d9dfd4c24dcdb192a6992325798.ctex",
+    "cache_header": "47535432010000003c0000003c0000000000000dffffffff0000000000000000",
+    "embedded_png_offset": -1,
+    "cache_sha256": "3df9203a24c1a9d363c211c4f628b209de25cea997b863cf23a13526ea783791",
+    "embedded_webp_offset": 56,
+    "lossless_webp_chunk": "VP8L",
+    "decoded_size": [
+      60,
+      60
+    ],
+    "imported_alpha_equals_raw": true,
+    "imported_rgb_changed_pixels": 763,
+    "changed_nonzero_alpha_pixels": 13,
+    "changed_nonzero_alpha_values": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "reference_vs_imported_premult_max": 1
+  },
+  {
+    "part": "bottom_left",
+    "shader_vs_raw_premult_max": 1,
+    "reference_vs_raw_premult_max": 4,
+    "import_fix_alpha_border": true,
+    "cache": ".godot/imported/bottom_left_cutout.png-ea88413dfe1f3fa19459acb503681915.ctex",
+    "cache_header": "47535432010000003c0000003c0000000000000dffffffff0000000000000000",
+    "embedded_png_offset": -1,
+    "cache_sha256": "0dc99b74188a77c4ef89f07e768ca9c1a16b0ebeb001064c58db006bb13c8b1a",
+    "embedded_webp_offset": 56,
+    "lossless_webp_chunk": "VP8L",
+    "decoded_size": [
+      60,
+      60
+    ],
+    "imported_alpha_equals_raw": true,
+    "imported_rgb_changed_pixels": 742,
+    "changed_nonzero_alpha_pixels": 12,
+    "changed_nonzero_alpha_values": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "reference_vs_imported_premult_max": 1
+  },
+  {
+    "part": "bottom_right",
+    "shader_vs_raw_premult_max": 1,
+    "reference_vs_raw_premult_max": 7,
+    "import_fix_alpha_border": true,
+    "cache": ".godot/imported/bottom_right_cutout.png-b54e7ae14cd1e30aa88e965a47dc7833.ctex",
+    "cache_header": "47535432010000003c0000003c0000000000000dffffffff0000000000000000",
+    "embedded_png_offset": -1,
+    "cache_sha256": "99e83ab420f0f328fb8f66275ca515163535e3084424ed165b2c156f29a22d05",
+    "embedded_webp_offset": 56,
+    "lossless_webp_chunk": "VP8L",
+    "decoded_size": [
+      60,
+      60
+    ],
+    "imported_alpha_equals_raw": true,
+    "imported_rgb_changed_pixels": 732,
+    "changed_nonzero_alpha_pixels": 14,
+    "changed_nonzero_alpha_values": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "reference_vs_imported_premult_max": 1
+  }
+]

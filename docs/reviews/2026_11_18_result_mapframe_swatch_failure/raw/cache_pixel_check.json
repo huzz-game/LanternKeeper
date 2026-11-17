@@ -1,0 +1,102 @@
+{
+  "parts": [
+    {
+      "part": "top_left",
+      "cache": ".godot/imported/top_left_cutout.png-1ae86260d2fad64f0d72907112687b5e.ctex",
+      "cache_sha256": "e079741d7df417ba80a0886269a886eea323a8ee900d0305fe7d7fb7f7b4c34c",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": false,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 6,
+      "rgb_changed_zero_alpha_pixels": 736,
+      "passed": false
+    },
+    {
+      "part": "top_right",
+      "cache": ".godot/imported/top_right_cutout.png-e4828d9dfd4c24dcdb192a6992325798.ctex",
+      "cache_sha256": "3df9203a24c1a9d363c211c4f628b209de25cea997b863cf23a13526ea783791",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": false,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 13,
+      "rgb_changed_zero_alpha_pixels": 750,
+      "passed": false
+    },
+    {
+      "part": "bottom_left",
+      "cache": ".godot/imported/bottom_left_cutout.png-ea88413dfe1f3fa19459acb503681915.ctex",
+      "cache_sha256": "0dc99b74188a77c4ef89f07e768ca9c1a16b0ebeb001064c58db006bb13c8b1a",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": false,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 12,
+      "rgb_changed_zero_alpha_pixels": 730,
+      "passed": false
+    },
+    {
+      "part": "bottom_right",
+      "cache": ".godot/imported/bottom_right_cutout.png-b54e7ae14cd1e30aa88e965a47dc7833.ctex",
+      "cache_sha256": "99e83ab420f0f328fb8f66275ca515163535e3084424ed165b2c156f29a22d05",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": false,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 14,
+      "rgb_changed_zero_alpha_pixels": 718,
+      "passed": false
+    },
+    {
+      "part": "top",
+      "cache": ".godot/imported/top_cutout.png-dc639685a7246b5dd637cc0fe86c8211.ctex",
+      "cache_sha256": "6aeb3b14066f803a376bed49b4e0cf849e649495c2481d34f3fcd8e2e80b4022",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": true,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 0,
+      "rgb_changed_zero_alpha_pixels": 660,
+      "passed": false
+    },
+    {
+      "part": "bottom",
+      "cache": ".godot/imported/bottom_cutout.png-8c708c9c0e72020ff086e3926b06458d.ctex",
+      "cache_sha256": "832cce9296feb161d72f6a418effe8701c1ff02ad8a34dcf38b6f0233ae87471",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": true,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 0,
+      "rgb_changed_zero_alpha_pixels": 840,
+      "passed": false
+    },
+    {
+      "part": "left",
+      "cache": ".godot/imported/left_cutout.png-83307c9509b3ee6d242781d7455e6545.ctex",
+      "cache_sha256": "4ed9abf730f5492baf1085a5c4c981f4b9552de5087652edec688d6158b17e32",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": true,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 0,
+      "rgb_changed_zero_alpha_pixels": 1440,
+      "passed": false
+    },
+    {
+      "part": "right",
+      "cache": ".godot/imported/right_cutout.png-beb8d987cec77af493f3c3113262a1a5.ctex",
+      "cache_sha256": "49c23baae372a903d02fc9da9990cdef6c16a31dbb371fc27841b5bf2dc3da4e",
+      "fix_alpha_border": true,
+      "alpha_exact": true,
+      "nonzero_alpha_rgb_exact": true,
+      "full_rgba_exact": false,
+      "rgb_changed_nonzero_alpha_pixels": 0,
+      "rgb_changed_zero_alpha_pixels": 1440,
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "gate": "All alpha bytes exact; RGB exact wherever source alpha is nonzero. Zero-alpha hidden RGB differences are separately reported, never described as full-file identity."
+}
