@@ -1,0 +1,54 @@
+--- committed/tools/profile_rendered_night.gd
++++ both/tools/profile_rendered_night.gd
+@@ -6,6 +6,7 @@
+ 	&"move_left", &"move_right", &"move_up", &"move_down"]
+ 
+ var _app: Node
++var _shadow_batch: Node
+ var _world: Node
+ var _options: Dictionary = {}
+ var _frames: PackedFloat64Array = PackedFloat64Array()
+@@ -47,6 +48,7 @@
+ 	_app.pause_on_focus_loss = false
+ 	_app.start_run(int(_options.get("seed", 1117)))
+ 	_world = _app.world
++	_shadow_batch = _world.get_node_or_null("ShadowBatches")
+ 	var stress: bool = str(_options.get("case", "normal_new_game")) == "stress_180_fixture"
+ 	if stress:
+ 		_setup_stress()
+@@ -103,6 +105,9 @@
+ 		"sample_actual_seconds": (ended - sample_started) / 1000000.0,
+ 		"sample_frames": _frames.size(), "resolution": [root.size.x, root.size.y],
+ 		"engine": Engine.get_version_info(), "debug_build": OS.is_debug_build(),
++		"feature_flags": _feature_flags(),
++		"viewport": {"transparent_bg": root.transparent_bg, "use_hdr_2d": root.use_hdr_2d,
++			"msaa_2d": root.msaa_2d},
+ 		"build_context": "Standalone run using Godot editor executable; not an exported release",
+ 		"gpu": RenderingServer.get_video_adapter_name(),
+ 		"gpu_vendor": RenderingServer.get_video_adapter_vendor(),
+@@ -210,6 +215,13 @@
+ 			visible_enemies += 1
+ 	_population.append({"seconds": seconds, "active_enemies": _world.enemies.size(),
+ 		"visible_enemies": visible_enemies,
++		"instantiated_enemies": _world._enemy_pool.get_child_count(),
++		"first_enemy_index": _world._enemy_pool.get_child(0).get_index(),
++		"shadow_batch_present": _shadow_batch != null,
++		"shadow_batch_enabled": _shadow_batch.enabled if _shadow_batch != null else false,
++		"shadow_contract": _shadow_batch.contract_reason if _shadow_batch != null else "",
++		"shadow_instances": int(_shadow_batch.counts[0] + _shadow_batch.counts[1]
++			+ _shadow_batch.counts[2]) if _shadow_batch != null else -1,
+ 		"nodes": Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+ 		"orphan_nodes": Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT),
+ 		"process_rolling_max_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+@@ -253,3 +265,11 @@
+ 	result["available"] = float(result.get("max", 0.0)) > 0.0
+ 	result["note"] = "Zero-only samples mean unsupported or unavailable; not zero render cost"
+ 	return result
++
++
++func _feature_flags() -> Dictionary:
++	var result: Dictionary = {}
++	for feature: String in ["editor", "template", "debug", "release", "windows",
++		"linux", "web", "gl_compatibility", "forward_plus", "mobile"]:
++		result[feature] = OS.has_feature(feature)
++	return result

@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "mean_frame_ms": 19.956244596131768,
+    "mean_run_p95_ms": 33.59766666666667,
+    "mean_draw_calls": 445.2183546894743,
+    "mean_render_cpu_ms": 8.473868562326354
+  },
+  "candidate": {
+    "mean_frame_ms": 17.990707495289733,
+    "mean_run_p95_ms": 30.748333333333335,
+    "mean_draw_calls": 160.417500583017,
+    "mean_render_cpu_ms": 5.919427552660556
+  },
+  "reductions_percent": {
+    "mean_frame_ms": 9.849233363390553,
+    "mean_run_p95_ms": 8.480747670969214,
+    "mean_draw_calls": 63.96880342121045,
+    "mean_render_cpu_ms": 30.144921305747985
+  }
+}

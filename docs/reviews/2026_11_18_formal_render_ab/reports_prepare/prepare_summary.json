@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "status": "prepared_only_no_samples",
+  "source_commit": "f3b83ee568df7e30b5b9ad25d6a2671709f067b5",
+  "started": 1794933921.880017,
+  "import_metadata": {
+    "baseline": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "candidate": {
+      "added": [
+        "components/enemy_shadow_batches/batches.gd.uid",
+        "components/enemy_shadow_batches/shadow_color.gdshader.uid",
+        "entities/enemies/shadows/enemy_instance_flash.gdshader.uid"
+      ],
+      "changed": [],
+      "removed": []
+    }
+  },
+  "changed_files": [
+    "components/enemy_shadow_batches/batches.gd",
+    "components/enemy_shadow_batches/batches.gd.uid",
+    "components/enemy_shadow_batches/batches.tscn",
+    "components/enemy_shadow_batches/shadow_color.gdshader",
+    "components/enemy_shadow_batches/shadow_color.gdshader.uid",
+    "components/enemy_shadow_batches/shadow_color.tres",
+    "entities/enemies/shadows/enemy_instance_flash.gdshader",
+    "entities/enemies/shadows/enemy_instance_flash.gdshader.uid",
+    "entities/enemies/shadows/enemy_instance_flash.tres",
+    "entities/enemies/shadows/shadow_enemy.gd",
+    "entities/enemies/shadows/shadow_enemy.tscn",
+    "game/night/night_world.tscn"
+  ],
+  "ai_unchanged_except_four_render_parameter_calls": true,
+  "ended": 1794934062.718289
+}

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/shadow_batch_probe/batches.gd" id="1"]
+[ext_resource type="Material" path="res://tools/shadow_batch_probe/shadow_color.tres" id="2_a0li2"]
+
+[sub_resource type="ArrayMesh" id="Mesh"]
+resource_local_to_scene = true
+
+[sub_resource type="MultiMesh" id="M0"]
+resource_local_to_scene = true
+use_colors = true
+mesh = SubResource("Mesh")
+
+[sub_resource type="MultiMesh" id="M1"]
+resource_local_to_scene = true
+use_colors = true
+mesh = SubResource("Mesh")
+
+[sub_resource type="MultiMesh" id="M2"]
+resource_local_to_scene = true
+use_colors = true
+mesh = SubResource("Mesh")
+
+[node name="ShadowBatches" type="Node2D" unique_id=867171557]
+process_priority = 100
+y_sort_enabled = true
+script = ExtResource("1")
+points = PackedVector2Array(-17, 0, -12, -4, 0, -6, 12, -4, 17, 0, 12, 4, 0, 6, -12, 4)
+
+[node name="Batch0" type="MultiMeshInstance2D" parent="." unique_id=612020227]
+z_index = -1
+z_as_relative = false
+material = ExtResource("2_a0li2")
+multimesh = SubResource("M0")
+
+[node name="Batch1" type="MultiMeshInstance2D" parent="." unique_id=1251339976]
+z_index = -1
+z_as_relative = false
+material = ExtResource("2_a0li2")
+multimesh = SubResource("M1")
+
+[node name="Batch2" type="MultiMeshInstance2D" parent="." unique_id=1395026149]
+z_index = -1
+z_as_relative = false
+material = ExtResource("2_a0li2")
+multimesh = SubResource("M2")

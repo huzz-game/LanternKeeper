@@ -1,0 +1,158 @@
+--- measured/components/enemy_shadow_batches/batches.gd
++++ unmeasured/components/enemy_shadow_batches/batches.gd
+@@ -1,7 +1,11 @@
+ extends Node2D
+ ## Experimental batches for the current NightWorld ground-order contract.
+ 
+-@export var enabled: bool = false
++@export var enabled: bool = false:
++	set(value):
++		enabled = value
++		if not enabled:
++			_restore_originals()
+ @export var points: PackedVector2Array = PackedVector2Array()
+ @export_node_path("Node2D") var pool_path: NodePath
+ @export_node_path("Node2D") var hero_path: NodePath
+@@ -16,6 +20,7 @@
+ var counts: PackedInt32Array = PackedInt32Array([0, 0, 0])
+ var original_layers: Dictionary[int, int] = {}
+ var contract_reason: String = "unbound"
++var runtime_reason: String = ""
+ var _sort_y: Dictionary[int, float] = {}
+ var _sort_callable: Callable
+ var _audit_pending: bool = false
+@@ -75,25 +80,29 @@
+ 
+ func _contract_failure() -> String:
+ 	var world: Node2D = get_parent() as Node2D
+-	if world == null or pool.get_parent() != world or hero.get_parent() != world or trail.get_parent() != world:
++	if world == null or pool.get_parent() != world or hero.get_parent() != world 			or trail.get_parent() != world:
+ 		return "Expected sibling world anchors"
+-	if not world.y_sort_enabled or not pool.y_sort_enabled or not y_sort_enabled or hero.y_sort_enabled or trail.y_sort_enabled:
++	if not world.y_sort_enabled or not pool.y_sort_enabled or not y_sort_enabled 			or hero.y_sort_enabled or trail.y_sort_enabled:
+ 		return "Unexpected Y-sort boundary"
+ 	if not (trail.get_index() < get_index() and get_index() < pool.get_index()
+ 			and pool.get_index() < hero.get_index()):
+ 		return "Expected Trail, batches, EnemyPool, Hero scene order"
+ 	if pool.get_child_count() != actors.size():
+ 		return "Pool grew or contains an unregistered child"
++	if pool.transform != Transform2D.IDENTITY or transform != Transform2D.IDENTITY:
++		return "Expected identity pool and batch transforms"
++	if pool.modulate != Color.WHITE:
++		return "Unsupported pool modulation"
+ 	for actor: ShadowEnemy in actors:
+ 		var shadow: Polygon2D = actor.shadow
+-		if actor.y_sort_enabled or shadow.polygon != points or shadow.offset != Vector2.ZERO or shadow.texture != null or shadow.material != null or shadow.antialiased or shadow.z_index != -1 or shadow.z_as_relative:
++		if actor.y_sort_enabled or shadow.polygon != points or shadow.offset != Vector2.ZERO 				or shadow.texture != null or shadow.material != null or shadow.antialiased 				or shadow.z_index != -1 or shadow.z_as_relative:
+ 			return "Unsupported original shadow geometry or canvas state"
+ 	# Audit only on binding/structural changes, never traverse the tree per frame.
+ 	for node: Node in world.find_children("*", "CanvasItem", true, false):
+ 		var item: CanvasItem = node as CanvasItem
+ 		if _absolute_z(item) != -1:
+ 			continue
+-		if item == trail or trail.is_ancestor_of(item) or hero.is_ancestor_of(item) or pool.is_ancestor_of(item) or is_ancestor_of(item):
++		if item == trail or trail.is_ancestor_of(item) or hero.is_ancestor_of(item) 				or pool.is_ancestor_of(item) or is_ancestor_of(item):
+ 			continue
+ 		return "Unregistered z=-1 canvas item: " + str(world.get_path_to(item))
+ 	return ""
+@@ -115,32 +124,42 @@
+ 
+ func sync() -> void:
+ 	counts.fill(0)
++	runtime_reason = ""
++	var supported: bool = enabled and contract_reason.is_empty() and is_inside_tree()
++	supported = supported and is_visible_in_tree() and process_mode != Node.PROCESS_MODE_DISABLED
++	if not supported or pool.get_child_count() != actors.size():
++		_restore_originals()
++		return
+ 	var active_count: int = 0
+-	var supported: bool = enabled and contract_reason.is_empty()
+-	if pool.get_child_count() != actors.size():
+-		supported = false
+-	var hero_y: float = to_local(hero.global_position).y
+-	var trail_y: float = to_local(trail.global_position).y
+-	for actor: ShadowEnemy in actors:
+-		var id: int = actor.get_instance_id()
+-		var shadow: Polygon2D = actor.shadow
+-		shadow.visibility_layer = 0 if supported else original_layers[id]
+-		if supported and actor.alive and actor.is_visible_in_tree() and shadow.visible:
+-			_sort_y[id] = to_local(actor.global_position).y
++	var hero_y: float = hero.position.y
++	var trail_y: float = trail.position.y
++	for actor: ShadowEnemy in actors:
++		if actor.alive and actor.is_visible_in_tree() and actor.shadow.visible:
++			_sort_y[actor.get_instance_id()] = actor.position.y
+ 			ordered[active_count] = actor
+ 			active_count += 1
+ 	for index: int in range(active_count, ordered.size()):
+ 		ordered[index] = null
+ 	ordered.sort_custom(_sort_callable)
+ 	for index: int in range(active_count):
++		var y: float = _sort_y[ordered[index].get_instance_id()]
++		if _ambiguous(y, hero_y) or _ambiguous(y, trail_y):
++			runtime_reason = "Near-equal Y crosses an original anchor"
++			_restore_originals()
++			return
++		if index > 0 and _ambiguous(y, _sort_y[ordered[index - 1].get_instance_id()]):
++			runtime_reason = "Near-equal enemy Y ordering"
++			_restore_originals()
++			return
++	for actor: ShadowEnemy in actors:
++		actor.shadow.visibility_layer = 0
++	for index: int in range(active_count):
+ 		var actor: ShadowEnemy = ordered[index]
+ 		var y: float = _sort_y[actor.get_instance_id()]
+-		var after_trail: bool = y > trail_y or is_equal_approx(y, trail_y)
+-		var after_hero: bool = y > hero_y and not is_equal_approx(y, hero_y)
+-		var group: int = int(after_trail) + int(after_hero)
++		var group: int = int(y >= trail_y) + int(y > hero_y)
+ 		var batch: MultiMeshInstance2D = batches[group]
+ 		if counts[group] == 0:
+-			batch.position = to_local(actor.global_position)
++			batch.position = actor.position
+ 		var shadow: Polygon2D = actor.shadow
+ 		var relative: Transform2D = batch.global_transform.affine_inverse() * shadow.global_transform
+ 		batch.multimesh.set_instance_transform_2d(counts[group], relative)
+@@ -152,6 +171,33 @@
+ 		batches[index].multimesh.visible_instance_count = counts[index]
+ 
+ 
++func _ambiguous(a: float, b: float) -> bool:
++	# Conservative guard around the engine's approximate-Y comparison.
++	# Exact ties preserve original sibling order; unequal near ties use original polygons.
++	return a != b and absf(a - b) <= maxf(maxf(absf(a), absf(b)), 1.0) * 0.00002
++
++
++func _restore_originals() -> void:
++	counts.fill(0)
++	for actor: ShadowEnemy in actors:
++		if is_instance_valid(actor) and is_instance_valid(actor.shadow):
++			actor.shadow.visibility_layer = original_layers[actor.get_instance_id()]
++	for batch: MultiMeshInstance2D in batches:
++		if is_instance_valid(batch):
++			batch.multimesh.visible_instance_count = 0
++
++
++func _exit_tree() -> void:
++	_restore_originals()
++
++
++func _notification(what: int) -> void:
++	if what == NOTIFICATION_DISABLED:
++		_restore_originals()
++	elif what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
++		_restore_originals()
++
++
+ func _before(a: ShadowEnemy, b: ShadowEnemy) -> bool:
+ 	if a == null:
+ 		return false
+@@ -159,7 +205,7 @@
+ 		return true
+ 	var ay: float = _sort_y[a.get_instance_id()]
+ 	var by: float = _sort_y[b.get_instance_id()]
+-	if is_equal_approx(ay, by):
++	if ay == by:
+ 		return a.get_index() < b.get_index()
+ 	return ay < by
+ 

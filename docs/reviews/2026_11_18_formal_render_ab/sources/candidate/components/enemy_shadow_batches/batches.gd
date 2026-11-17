@@ -1,0 +1,170 @@
+extends Node2D
+## Experimental batches for the current NightWorld ground-order contract.
+
+@export var enabled: bool = false
+@export var points: PackedVector2Array = PackedVector2Array()
+@export_node_path("Node2D") var pool_path: NodePath
+@export_node_path("Node2D") var hero_path: NodePath
+@export_node_path("Node2D") var trail_path: NodePath
+
+var pool: Node2D
+var hero: Node2D
+var trail: Node2D
+var actors: Array[ShadowEnemy] = []
+var ordered: Array[ShadowEnemy] = []
+var batches: Array[MultiMeshInstance2D] = []
+var counts: PackedInt32Array = PackedInt32Array([0, 0, 0])
+var original_layers: Dictionary[int, int] = {}
+var contract_reason: String = "unbound"
+var _sort_y: Dictionary[int, float] = {}
+var _sort_callable: Callable
+var _audit_pending: bool = false
+
+
+func _ready() -> void:
+	if not pool_path.is_empty():
+		call_deferred("_bind_paths")
+
+
+func _bind_paths() -> void:
+	if pool == null:
+		bind(get_node(pool_path) as Node2D, get_node(hero_path) as Node2D,
+			get_node(trail_path) as Node2D)
+
+
+func bind(actor_pool: Node2D, hero_anchor: Node2D, trail_anchor: Node2D) -> void:
+	assert(pool == null, "Shadow batch binding is once per scene instance")
+	pool = actor_pool
+	hero = hero_anchor
+	trail = trail_anchor
+	for child: Node in pool.get_children():
+		if child is ShadowEnemy:
+			var actor: ShadowEnemy = child as ShadowEnemy
+			actors.append(actor)
+			original_layers[actor.get_instance_id()] = actor.shadow.visibility_layer
+			_sort_y[actor.get_instance_id()] = 0.0
+	ordered.resize(actors.size())
+	_sort_callable = _before
+	for child: Node in get_children():
+		batches.append(child as MultiMeshInstance2D)
+	var mesh: ArrayMesh = batches[0].multimesh.mesh as ArrayMesh
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_INDEX] = Geometry2D.triangulate_polygon(points)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	for batch: MultiMeshInstance2D in batches:
+		batch.multimesh.use_custom_data = true
+		batch.multimesh.instance_count = actors.size()
+		batch.multimesh.visible_instance_count = 0
+	get_tree().tree_changed.connect(_tree_changed)
+	audit_contract()
+	sync()
+
+
+func _tree_changed() -> void:
+	if not _audit_pending:
+		_audit_pending = true
+		call_deferred("audit_contract")
+
+
+func audit_contract() -> void:
+	_audit_pending = false
+	contract_reason = _contract_failure()
+
+
+func _contract_failure() -> String:
+	var world: Node2D = get_parent() as Node2D
+	if world == null or pool.get_parent() != world or hero.get_parent() != world or trail.get_parent() != world:
+		return "Expected sibling world anchors"
+	if not world.y_sort_enabled or not pool.y_sort_enabled or not y_sort_enabled or hero.y_sort_enabled or trail.y_sort_enabled:
+		return "Unexpected Y-sort boundary"
+	if not (trail.get_index() < get_index() and get_index() < pool.get_index()
+			and pool.get_index() < hero.get_index()):
+		return "Expected Trail, batches, EnemyPool, Hero scene order"
+	if pool.get_child_count() != actors.size():
+		return "Pool grew or contains an unregistered child"
+	for actor: ShadowEnemy in actors:
+		var shadow: Polygon2D = actor.shadow
+		if actor.y_sort_enabled or shadow.polygon != points or shadow.offset != Vector2.ZERO or shadow.texture != null or shadow.material != null or shadow.antialiased or shadow.z_index != -1 or shadow.z_as_relative:
+			return "Unsupported original shadow geometry or canvas state"
+	# Audit only on binding/structural changes, never traverse the tree per frame.
+	for node: Node in world.find_children("*", "CanvasItem", true, false):
+		var item: CanvasItem = node as CanvasItem
+		if _absolute_z(item) != -1:
+			continue
+		if item == trail or trail.is_ancestor_of(item) or hero.is_ancestor_of(item) or pool.is_ancestor_of(item) or is_ancestor_of(item):
+			continue
+		return "Unregistered z=-1 canvas item: " + str(world.get_path_to(item))
+	return ""
+
+
+func _absolute_z(item: CanvasItem) -> int:
+	var result: int = item.z_index
+	var current: CanvasItem = item
+	while current.z_as_relative and current.get_parent() is CanvasItem:
+		current = current.get_parent() as CanvasItem
+		result = clampi(result + current.z_index, -4096, 4096)
+	return result
+
+
+func _process(_delta: float) -> void:
+	if pool != null:
+		sync()
+
+
+func sync() -> void:
+	counts.fill(0)
+	var active_count: int = 0
+	var supported: bool = enabled and contract_reason.is_empty()
+	if pool.get_child_count() != actors.size():
+		supported = false
+	var hero_y: float = to_local(hero.global_position).y
+	var trail_y: float = to_local(trail.global_position).y
+	for actor: ShadowEnemy in actors:
+		var id: int = actor.get_instance_id()
+		var shadow: Polygon2D = actor.shadow
+		shadow.visibility_layer = 0 if supported else original_layers[id]
+		if supported and actor.alive and actor.is_visible_in_tree() and shadow.visible:
+			_sort_y[id] = to_local(actor.global_position).y
+			ordered[active_count] = actor
+			active_count += 1
+	for index: int in range(active_count, ordered.size()):
+		ordered[index] = null
+	ordered.sort_custom(_sort_callable)
+	for index: int in range(active_count):
+		var actor: ShadowEnemy = ordered[index]
+		var y: float = _sort_y[actor.get_instance_id()]
+		var after_trail: bool = y > trail_y or is_equal_approx(y, trail_y)
+		var after_hero: bool = y > hero_y and not is_equal_approx(y, hero_y)
+		var group: int = int(after_trail) + int(after_hero)
+		var batch: MultiMeshInstance2D = batches[group]
+		if counts[group] == 0:
+			batch.position = to_local(actor.global_position)
+		var shadow: Polygon2D = actor.shadow
+		var relative: Transform2D = batch.global_transform.affine_inverse() * shadow.global_transform
+		batch.multimesh.set_instance_transform_2d(counts[group], relative)
+		batch.multimesh.set_instance_color(counts[group],
+			shadow.modulate * shadow.self_modulate * actor.modulate)
+		batch.multimesh.set_instance_custom_data(counts[group], _polygon_color(shadow.color))
+		counts[group] += 1
+	for index: int in range(batches.size()):
+		batches[index].multimesh.visible_instance_count = counts[index]
+
+
+func _before(a: ShadowEnemy, b: ShadowEnemy) -> bool:
+	if a == null:
+		return false
+	if b == null:
+		return true
+	var ay: float = _sort_y[a.get_instance_id()]
+	var by: float = _sort_y[b.get_instance_id()]
+	if is_equal_approx(ay, by):
+		return a.get_index() < b.get_index()
+	return ay < by
+
+
+func _polygon_color(value: Color) -> Color:
+	# Exact byte-valued payload survives Compatibility's half-precision instance data.
+	return Color(floorf(value.r * 255.0), floorf(value.g * 255.0),
+		floorf(value.b * 255.0), floorf(value.a * 255.0))
