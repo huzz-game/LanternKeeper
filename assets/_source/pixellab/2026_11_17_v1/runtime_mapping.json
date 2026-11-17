@@ -1,6 +1,7 @@
 [
   {
     "actor": "ah_ying",
+    "content_id": "ah_ying",
     "animation": "walk",
     "source_job": "ah_ying_walk",
     "source_frame_indices": [
@@ -34,11 +35,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "ah_ying"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "hua_ling",
+    "content_id": "hua_ling",
     "animation": "idle",
     "source_job": "hua_ling_idle",
     "source_frame_indices": [
@@ -64,11 +65,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "hua_ling"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "hua_ling",
+    "content_id": "hua_ling",
     "animation": "walk",
     "source_job": "hua_ling_walk",
     "source_frame_indices": [
@@ -102,11 +103,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "hua_ling"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "hua_ling",
+    "content_id": "hua_ling",
     "animation": "cast",
     "source_job": "hua_ling_cast",
     "source_frame_indices": [
@@ -132,11 +133,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": false,
-    "reverse_facing": "flip_h",
-    "content_id": "hua_ling"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "xing_chuan",
+    "content_id": "xing_chuan",
     "animation": "idle",
     "source_job": "xing_chuan_idle",
     "source_frame_indices": [
@@ -162,11 +163,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "xing_chuan"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "xing_chuan",
+    "content_id": "xing_chuan",
     "animation": "walk",
     "source_job": "xing_chuan_walk",
     "source_frame_indices": [
@@ -200,11 +201,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "xing_chuan"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "xing_chuan",
+    "content_id": "xing_chuan",
     "animation": "cast",
     "source_job": "xing_chuan_cast",
     "source_frame_indices": [
@@ -230,11 +231,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": false,
-    "reverse_facing": "flip_h",
-    "content_id": "xing_chuan"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "tong_hu",
+    "content_id": "tong_hu",
     "animation": "idle",
     "source_job": "tong_hu_idle",
     "source_frame_indices": [
@@ -260,11 +261,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "tong_hu"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "tong_hu",
+    "content_id": "tong_hu",
     "animation": "walk",
     "source_job": "tong_hu_walk",
     "source_frame_indices": [
@@ -298,11 +299,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "tong_hu"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "tong_hu",
+    "content_id": "tong_hu",
     "animation": "cast",
     "source_job": "tong_hu_cast",
     "source_frame_indices": [
@@ -328,11 +329,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": false,
-    "reverse_facing": "flip_h",
-    "content_id": "tong_hu"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "shadow",
+    "content_id": "round",
     "animation": "move",
     "source_job": "shadow_move",
     "source_frame_indices": [
@@ -366,11 +367,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "round"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "bat",
+    "content_id": "bat",
     "animation": "move",
     "source_job": "bat_move",
     "source_frame_indices": [
@@ -404,11 +405,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "bat"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "worm",
+    "content_id": "worm",
     "animation": "move",
     "source_job": "worm_move",
     "source_frame_indices": [
@@ -442,11 +443,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "worm"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "mist",
+    "content_id": "mist",
     "animation": "move",
     "source_job": "mist_move",
     "source_frame_indices": [
@@ -480,11 +481,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "mist"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "shield",
+    "content_id": "shield",
     "animation": "move",
     "source_job": "shield_move",
     "source_frame_indices": [
@@ -518,11 +519,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "shield"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "witch",
+    "content_id": "witch",
     "animation": "move",
     "source_job": "witch_move",
     "source_frame_indices": [
@@ -556,11 +557,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "witch"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "eye",
+    "content_id": "eye",
     "animation": "blink",
     "source_job": "eye_blink",
     "source_frame_indices": [
@@ -594,11 +595,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": false,
-    "reverse_facing": "flip_h",
-    "content_id": "eye"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "street_lamp",
+    "content_id": "street_lamp",
     "animation": "flicker",
     "source_job": "street_lamp_flicker",
     "source_frame_indices": [
@@ -624,11 +625,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "street_lamp"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "crystal",
+    "content_id": "crystal",
     "animation": "shimmer",
     "source_job": "crystal_shimmer",
     "source_frame_indices": [
@@ -654,11 +655,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "crystal"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "chest",
+    "content_id": "chest",
     "animation": "open",
     "source_job": "chest_open",
     "source_frame_indices": [
@@ -692,11 +693,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": false,
-    "reverse_facing": "flip_h",
-    "content_id": "chest"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "firefly",
+    "content_id": "firefly",
     "animation": "flutter",
     "source_job": "firefly_flutter",
     "source_frame_indices": [
@@ -722,11 +723,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "firefly"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "dandelion",
+    "content_id": "dandelion",
     "animation": "float",
     "source_job": "dandelion_float",
     "source_frame_indices": [
@@ -752,11 +753,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "dandelion"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "elite",
+    "content_id": "elite",
     "animation": "move",
     "source_job": "elite_move",
     "source_frame_indices": [
@@ -790,11 +791,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "elite"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "scissors",
+    "content_id": "scissors",
     "animation": "move",
     "source_job": "scissors_move",
     "source_frame_indices": [
@@ -828,11 +829,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "scissors"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "ah_ying",
+    "content_id": "ah_ying",
     "animation": "cast",
     "source_job": "ah_ying_cast_fixed",
     "source_frame_indices": [
@@ -858,11 +859,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": false,
-    "reverse_facing": "flip_h",
-    "content_id": "ah_ying"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "moth",
+    "content_id": "moth",
     "animation": "move",
     "source_job": "moth_move_fixed",
     "source_frame_indices": [
@@ -888,11 +889,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "moth"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "eye",
+    "content_id": "eye",
     "animation": "move",
     "source_job": "eye_move_fixed",
     "source_frame_indices": [
@@ -918,11 +919,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "eye"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "witch",
+    "content_id": "witch",
     "animation": "cast",
     "source_job": "witch_cast_fixed",
     "source_frame_indices": [
@@ -948,11 +949,11 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": false,
-    "reverse_facing": "flip_h",
-    "content_id": "witch"
+    "reverse_facing": "flip_h"
   },
   {
     "actor": "ah_ying",
+    "content_id": "ah_ying",
     "animation": "idle",
     "source_job": "ah_ying_idle_reused",
     "source_frame_indices": [
@@ -986,7 +987,6 @@
     "pixel_transform": "none",
     "fps": 12,
     "loop": true,
-    "reverse_facing": "flip_h",
-    "content_id": "ah_ying"
+    "reverse_facing": "flip_h"
   }
 ]
