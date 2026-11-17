@@ -1,0 +1,72 @@
+{
+  "baseline": {
+    "frame_mean_ms": 20.199912665341067,
+    "run_p95_mean_ms": 33.736666666666665,
+    "draw_calls_mean": 446.7248835428817,
+    "render_cpu_mean_ms": 8.52441012570013
+  },
+  "candidate": {
+    "frame_mean_ms": 19.109884342962168,
+    "run_p95_mean_ms": 32.002,
+    "draw_calls_mean": 250.237137873858,
+    "render_cpu_mean_ms": 6.845414674242017
+  },
+  "reduction_percent": {
+    "frame_mean_ms": 5.396203144230249,
+    "run_p95_mean_ms": 5.141784408655258,
+    "draw_calls_mean": 43.98406108715513,
+    "render_cpu_mean_ms": 19.69632416436807
+  },
+  "fallback": [
+    {
+      "start_seconds": 0.01992,
+      "end_seconds": 19.847845,
+      "note": "Cumulative per-process-frame counters differenced between first and last 4Hz observations; excludes edge fractions",
+      "processed_frames": 1045,
+      "batched_frames": 528,
+      "fallback_frames": 517,
+      "reasons": {
+        "contract": 0,
+        "near_anchor": 0,
+        "near_enemy": 517,
+        "pool": 0
+      },
+      "fraction": 0.49473684210526314
+    },
+    {
+      "start_seconds": 0.020843,
+      "end_seconds": 19.875774,
+      "note": "Cumulative per-process-frame counters differenced between first and last 4Hz observations; excludes edge fractions",
+      "processed_frames": 1039,
+      "batched_frames": 569,
+      "fallback_frames": 470,
+      "reasons": {
+        "contract": 0,
+        "near_anchor": 1,
+        "near_enemy": 469,
+        "pool": 0
+      },
+      "fraction": 0.4523580365736285
+    },
+    {
+      "start_seconds": 0.018117,
+      "end_seconds": 19.833445,
+      "note": "Cumulative per-process-frame counters differenced between first and last 4Hz observations; excludes edge fractions",
+      "processed_frames": 1026,
+      "batched_frames": 403,
+      "fallback_frames": 623,
+      "reasons": {
+        "contract": 0,
+        "near_anchor": 0,
+        "near_enemy": 623,
+        "pool": 0
+      },
+      "fraction": 0.6072124756335283
+    }
+  ],
+  "fallback_total": {
+    "frames": 1610,
+    "processed": 3110,
+    "fraction": 0.5176848874598071
+  }
+}
