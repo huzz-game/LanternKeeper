@@ -1,0 +1,14 @@
+{
+  "spec_sha256": "808401248e1fb965fb10b4a4371a9dbf42f21dedc061977202b15b275c2c5be5",
+  "status": "fail_stopped",
+  "preflight_done": 0,
+  "measurement_done": 0,
+  "completed": [],
+  "current_stage": {
+    "kind": "import",
+    "variant": "baseline",
+    "timeout": 180
+  },
+  "current_directory": "r01",
+  "error": "Unexpected imported file: ui/run_end/reference_result/map_frame/art/left_coverage.png.import"
+}

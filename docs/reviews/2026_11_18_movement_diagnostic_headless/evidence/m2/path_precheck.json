@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "limit_exclusive": 240,
+  "paths": [
+    {
+      "file": "E:\\m2\\r99\\a\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\ffffffffffffffffffffffffffffffffffffffff.cache",
+      "file_chars": 188,
+      "directory_chars": 141
+    },
+    {
+      "file": "E:\\m2\\r99\\a\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\ffffffffffffffffffffffffffffffffffffffff.cache",
+      "file_chars": 219,
+      "directory_chars": 172
+    },
+    {
+      "file": "E:\\m2\\r99\\l\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\ffffffffffffffffffffffffffffffffffffffff.cache",
+      "file_chars": 188,
+      "directory_chars": 141
+    },
+    {
+      "file": "E:\\m2\\r99\\l\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\ffffffffffffffffffffffffffffffffffffffff.cache",
+      "file_chars": 219,
+      "directory_chars": 172
+    },
+    {
+      "file": "E:\\m2\\p\\t\\.godot\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\ffffffffffffffffffffffffffffffffffffffff.cache",
+      "file_chars": 193,
+      "directory_chars": 146
+    },
+    {
+      "file": "E:\\m2\\p\\t\\.godot\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\ffffffffffffffffffffffffffffffffffffffff.cache",
+      "file_chars": 224,
+      "directory_chars": 177
+    }
+  ],
+  "basis": "Observed CanvasShaderGLES3 / 64-hex directory / 40-hex.cache; also test 48-character shader class envelope; no long-path assumption"
+}

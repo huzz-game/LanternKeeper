@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\m3\\p\\b",
+    "--debug",
+    "--ignore-error-breaks",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "E:\\m3\\r01\\engine.log",
+    "--headless",
+    "--editor",
+    "--import"
+  ],
+  "stage": {
+    "kind": "import",
+    "variant": "baseline",
+    "timeout": 180
+  },
+  "options": {
+    "nonce": "3f397feddbc044f482b77ba71b209c6a",
+    "source_commit": "a8857ac897db20b95ee9377b074e51b1d50cb4ab",
+    "diagnostic_variant": "baseline",
+    "mode": "import",
+    "seed": 1117,
+    "exe_sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+    "report_path": "E:\\m3\\r01\\report.json",
+    "image_dir": "E:\\m3\\r01",
+    "screenshot_path": "E:\\m3\\r01\\sample.png",
+    "case": "stress_180_fixture",
+    "warmup_seconds": 10,
+    "sample_seconds": 20,
+    "runtime_resource_sha256": {
+      "res://diagnostic/behavior_driver.gd": "c6a9f22d4311527df1699863fc124e9ebf1d37f18afc7a3e56f3355d1acac156",
+      "res://diagnostic/bootstrap.gd": "497b2ddfa1d44279d74272d2fb81a1405815d03d2031ec88cc08d06876b7ceda",
+      "res://diagnostic/diagnostic_profile.gd": "76ee734234f4f9962d96aa57aaa75d556d703c66dfd49b346b411ef97150762d",
+      "res://components/world_mover/world_mover.gd": "f2d3919deaeb2d5e862eaf605b9ce61f27c377edf4332826ece0e2e0c162d48b",
+      "res://core/utils/movement_diagnostics.gd": "b039f4880c865fe91a6cb946938a6cb436d43fd4e9f2f31859c9959708502cda",
+      "res://entities/enemies/shadows/shadow_enemy.gd": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+      "res://entities/player/ah_ying/lantern_hero.gd": "35c94abd74ee8cdb72a353a9a18d7b073b14086ff7cb34f072b3a6366c108fa1",
+      "res://game/night/night_world.gd": "eb11906436b387aeb41c1830155229f2ebe6d9058971f56e9b4690bda906c4de"
+    }
+  },
+  "user_root": "E:\\m3\\r01\\a",
+  "isolated_env": {
+    "APPDATA": "E:\\m3\\r01\\a",
+    "LOCALAPPDATA": "E:\\m3\\r01\\l",
+    "TEMP": "E:\\m3\\r01\\t",
+    "TMP": "E:\\m3\\r01\\t"
+  }
+}

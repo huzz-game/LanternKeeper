@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "engine_started": false,
+  "frozen_formal_bundle_unchanged": true,
+  "prepared_runtime_and_observer_hashes_verified": true,
+  "projects": {
+    "baseline": 865,
+    "count_only": 865,
+    "timed": 865
+  },
+  "schedule": [
+    "baseline",
+    "count_only",
+    "timed",
+    "count_only",
+    "timed",
+    "baseline",
+    "timed",
+    "baseline",
+    "count_only"
+  ],
+  "preflight_stages": 15,
+  "spec_sha256": "808401248e1fb965fb10b4a4371a9dbf42f21dedc061977202b15b275c2c5be5",
+  "python": "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+  "numpy": "2.5.5",
+  "pillow": "12.3.0",
+  "pending": "engine parse, scene inspection, audio drain, behavior and pixels, 9 measurements",
+  "short_root": "E:\\m2",
+  "final_static_lint": "3 variants, 0 error 0 warning"
+}

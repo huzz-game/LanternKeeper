@@ -1,0 +1,578 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 正在注册全局类…… (124 steps)
+[   0% ] update_scripts_classes | BloomBurst
+[   0% ] update_scripts_classes | HitSpark
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | Health
+[   8% ] update_scripts_classes | Hitbox
+[   8% ] update_scripts_classes | Hurtbox
+[   9% ] update_scripts_classes | LightRadius
+[  10% ] update_scripts_classes | PickupMagnet
+[  11% ] update_scripts_classes | SpriteFrameAnimator
+[  12% ] update_scripts_classes | WorldMover
+[  12% ] update_scripts_classes | CharacterData
+[  13% ] update_scripts_classes | EnemyData
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | MetaTalentData
+[  16% ] update_scripts_classes | NightContent
+[  16% ] update_scripts_classes | NightSession
+[  17% ] update_scripts_classes | NightUpgradePreview
+[  18% ] update_scripts_classes | StageData
+[  19% ] update_scripts_classes | UpgradeData
+[  20% ] update_scripts_classes | WeaponData
+[  20% ] update_scripts_classes | ObjectPool
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | NightIcons
+[  23% ] update_scripts_classes | SeededRng
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | ShadowEnemy
+[  27% ] update_scripts_classes | EnemyBase
+[  28% ] update_scripts_classes | SanctuaryBrazier
+[  28% ] update_scripts_classes | RelicChestPickup
+[  29% ] update_scripts_classes | EmberPickup
+[  30% ] update_scripts_classes | Glimmer
+[  31% ] update_scripts_classes | StreetLamp
+[  32% ] update_scripts_classes | LanternHero
+[  32% ] update_scripts_classes | Player
+[  33% ] update_scripts_classes | GlimmerShot
+[  34% ] update_scripts_classes | LanternBolt
+[  35% ] update_scripts_classes | SolarCrossProjectile
+[  36% ] update_scripts_classes | BloomField
+[  36% ] update_scripts_classes | TrailRecorder
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | NightWorld
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | RunCamera
+[  40% ] update_scripts_classes | WaveSpawner
+[  41% ] update_scripts_classes | MeadowScenery
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | DamageNumber
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | ReferenceUpgradeRank
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | ReferenceUpgradeEffect
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | OptionsMenu
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | ReferenceHeroPortrait
+[  82% ] update_scripts_classes | ReferencePrepare
+[  83% ] update_scripts_classes | NightAbilitySlot
+[  84% ] update_scripts_classes | NightFlowerMap
+[  84% ] update_scripts_classes | NightCard
+[  85% ] update_scripts_classes | NightShell
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | ResultMeadowScenery
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | VirtualJoystickUI
+[  96% ] update_scripts_classes | CinderOrbitWeapon
+[  96% ] update_scripts_classes | LanternBoltWeapon
+[  97% ] update_scripts_classes | SanctuaryNovaWeapon
+[  98% ] update_scripts_classes | SolarCrossWeapon
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started 正在扫描动作…… (151 steps)
+[   0% ] _update_scan_actions | abyss_battle_theme.wav
+[   0% ] _update_scan_actions | flowers_at_dawn.wav
+[   1% ] _update_scan_actions | sanctuary_theme.wav
+[   1% ] _update_scan_actions | boss_alert.wav
+[   2% ] _update_scan_actions | flare.wav
+[   3% ] _update_scan_actions | hit.wav
+[   3% ] _update_scan_actions | level_up.wav
+[   4% ] _update_scan_actions | pickup.wav
+[   5% ] _update_scan_actions | shoot.wav
+[   5% ] _update_scan_actions | noto_sans_sc.ttf
+[   6% ] _update_scan_actions | ability_icons.png
+[   7% ] _update_scan_actions | wick_icons.png
+[   7% ] _update_scan_actions | lantern_glow.png
+[   8% ] _update_scan_actions | abyss_herald_sheet.png
+[   9% ] _update_scan_actions | abyss_herald_sprite.png
+[   9% ] _update_scan_actions | move.png
+[  10% ] _update_scan_actions | dusk_colossus_sheet.png
+[  11% ] _update_scan_actions | dusk_colossus_sprite.png
+[  11% ] _update_scan_actions | move.png
+[  12% ] _update_scan_actions | blink.png
+[  13% ] _update_scan_actions | move.png
+[  13% ] _update_scan_actions | gloom_wisp_sheet.png
+[  14% ] _update_scan_actions | gloom_wisp_sprite.png
+[  15% ] _update_scan_actions | move.png
+[  15% ] _update_scan_actions | move.png
+[  16% ] _update_scan_actions | night_archbishop_sheet.png
+[  17% ] _update_scan_actions | night_archbishop_sprite.png
+[  17% ] _update_scan_actions | move.png
+[  18% ] _update_scan_actions | move.png
+[  19% ] _update_scan_actions | shadows.png
+[  19% ] _update_scan_actions | shadows_clean.png
+[  20% ] _update_scan_actions | shadow_bat_sheet.png
+[  21% ] _update_scan_actions | shadow_bat_sprite.png
+[  21% ] _update_scan_actions | move.png
+[  22% ] _update_scan_actions | slime_sheet.png
+[  23% ] _update_scan_actions | slime_sprite.png
+[  23% ] _update_scan_actions | cast.png
+[  24% ] _update_scan_actions | move.png
+[  25% ] _update_scan_actions | move.png
+[  25% ] _update_scan_actions | brazier_sprite.png
+[  26% ] _update_scan_actions | open.png
+[  26% ] _update_scan_actions | relic_chest_sprite.png
+[  27% ] _update_scan_actions | shimmer.png
+[  28% ] _update_scan_actions | ember_sheet.png
+[  28% ] _update_scan_actions | ember_sprite.png
+[  29% ] _update_scan_actions | flicker.png
+[  30% ] _update_scan_actions | cast.png
+[  30% ] _update_scan_actions | idle.png
+[  31% ] _update_scan_actions | walk.png
+[  32% ] _update_scan_actions | ah_ying.png
+[  32% ] _update_scan_actions | lantern_friends.png
+[  33% ] _update_scan_actions | cast.png
+[  34% ] _update_scan_actions | idle.png
+[  34% ] _update_scan_actions | walk.png
+[  35% ] _update_scan_actions | cast.png
+[  36% ] _update_scan_actions | idle.png
+[  36% ] _update_scan_actions | walk.png
+[  37% ] _update_scan_actions | cast.png
+[  38% ] _update_scan_actions | idle.png
+[  38% ] _update_scan_actions | walk.png
+[  39% ] _update_scan_actions | keeper_sheet.png
+[  40% ] _update_scan_actions | keeper_sprite.png
+[  40% ] _update_scan_actions | player_sprite.png
+[  41% ] _update_scan_actions | pyromancer_sheet.png
+[  42% ] _update_scan_actions | pyromancer_sprite.png
+[  42% ] _update_scan_actions | templar_sheet.png
+[  43% ] _update_scan_actions | templar_sprite.png
+[  44% ] _update_scan_actions | float.png
+[  44% ] _update_scan_actions | flutter.png
+[  45% ] _update_scan_actions | lantern_bolt_sprite.png
+[  46% ] _update_scan_actions | solar_cross_sprite.png
+[  46% ] _update_scan_actions | abyssal_ground_tile.png
+[  47% ] _update_scan_actions | abyssal_tile.png
+[  48% ] _update_scan_actions | obelisk_prop.png
+[  48% ] _update_scan_actions | obsidian_pillar_prop.png
+[  49% ] _update_scan_actions | graveyard_ground_tile.png
+[  50% ] _update_scan_actions | graveyard_tile.png
+[  50% ] _update_scan_actions | tombstone_prop.png
+[  51% ] _update_scan_actions | low_leaves_a.png
+[  51% ] _update_scan_actions | low_leaves_atlas.png
+[  52% ] _update_scan_actions | low_leaves_b.png
+[  53% ] _update_scan_actions | blue_shrub.png
+[  53% ] _update_scan_actions | flat_stone.png
+[  54% ] _update_scan_actions | flat_stone_0.png
+[  55% ] _update_scan_actions | flat_stone_1.png
+[  55% ] _update_scan_actions | flat_stone_2.png
+[  56% ] _update_scan_actions | flat_stone_3.png
+[  57% ] _update_scan_actions | flat_stone_4.png
+[  57% ] _update_scan_actions | flat_stone_5.png
+[  58% ] _update_scan_actions | low_rock.png
+[  59% ] _update_scan_actions | pixellab_rock.png
+[  59% ] _update_scan_actions | pixellab_soil.png
+[  60% ] _update_scan_actions | purple_tree.png
+[  61% ] _update_scan_actions | rock_cluster.png
+[  61% ] _update_scan_actions | small_flowers.png
+[  62% ] _update_scan_actions | flower_clumps.png
+[  63% ] _update_scan_actions | flower_clumps_broad.png
+[  63% ] _update_scan_actions | ground_atlas.png
+[  64% ] _update_scan_actions | world_props.png
+[  65% ] _update_scan_actions | window_close.svg
+[  65% ] _update_scan_actions | counter_medallion.png
+[  66% ] _update_scan_actions | rank_pips.png
+[  67% ] _update_scan_actions | upgrade_parts.png
+[  67% ] _update_scan_actions | background.png
+[  68% ] _update_scan_actions | menu_elements.png
+[  69% ] _update_scan_actions | settings_components.png
+[  69% ] _update_scan_actions | settings_parts.png
+[  70% ] _update_scan_actions | settings_parts_revision.png
+[  71% ] _update_scan_actions | settings_wood_button.png
+[  71% ] _update_scan_actions | back.svg
+[  72% ] _update_scan_actions | effects.svg
+[  73% ] _update_scan_actions | flash.svg
+[  73% ] _update_scan_actions | fullscreen.svg
+[  74% ] _update_scan_actions | grabber.svg
+[  75% ] _update_scan_actions | guidance.svg
+[  75% ] _update_scan_actions | keyboard.svg
+[  76% ] _update_scan_actions | music.svg
+[  76% ] _update_scan_actions | shake.svg
+[  77% ] _update_scan_actions | toggle_glow.svg
+[  78% ] _update_scan_actions | toggle_off.svg
+[  78% ] _update_scan_actions | toggle_on.svg
+[  79% ] _update_scan_actions | volume.svg
+[  80% ] _update_scan_actions | background.png
+[  80% ] _update_scan_actions | prepare_elements.png
+[  81% ] _update_scan_actions | portrait_lock.svg
+[  82% ] _update_scan_actions | village.png
+[  82% ] _update_scan_actions | reference_hud.png
+[  83% ] _update_scan_actions | footer_icons.png
+[  84% ] _update_scan_actions | map_title_plaque.png
+[  84% ] _update_scan_actions | result_parts.png
+[  85% ] _update_scan_actions | slot_outline.png
+[  86% ] _update_scan_actions | stat_icons.png
+[  86% ] _update_scan_actions | title_plates_v2.png
+[  87% ] _update_scan_actions | result_title_serif.ttf
+[  88% ] _update_scan_actions | bottom_coverage.png
+[  88% ] _update_scan_actions | bottom_left_coverage.png
+[  89% ] _update_scan_actions | bottom_left_rgb.png
+[  90% ] _update_scan_actions | bottom_rgb.png
+[  90% ] _update_scan_actions | bottom_right_coverage.png
+[  91% ] _update_scan_actions | bottom_right_rgb.png
+[  92% ] _update_scan_actions | left_coverage.png
+[  92% ] _update_scan_actions | left_rgb.png
+[  93% ] _update_scan_actions | right_coverage.png
+[  94% ] _update_scan_actions | right_rgb.png
+[  94% ] _update_scan_actions | top_coverage.png
+[  95% ] _update_scan_actions | top_left_coverage.png
+[  96% ] _update_scan_actions | top_left_rgb.png
+[  96% ] _update_scan_actions | top_rgb.png
+[  97% ] _update_scan_actions | top_right_coverage.png
+[  98% ] _update_scan_actions | top_right_rgb.png
+[  98% ] _update_scan_actions | cinder_blade_sprite.png
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (136 steps)
+[   0% ] reimport | 正在准备重新导入文件……
+[   0% ] reimport | 正在准备重新导入文件……
+[   1% ] reimport | 正在准备重新导入文件……
+[   2% ] reimport | 正在准备重新导入文件……
+[   2% ] reimport | 正在准备重新导入文件……
+[   3% ] reimport | 正在准备重新导入文件……
+[   4% ] reimport | 正在准备重新导入文件……
+[   5% ] reimport | 正在准备重新导入文件……
+[   5% ] reimport | 正在准备重新导入文件……
+[   6% ] reimport | 正在准备重新导入文件……
+[   7% ] reimport | 正在准备重新导入文件……
+[   8% ] reimport | 正在准备重新导入文件……
+[   8% ] reimport | 正在准备重新导入文件……
+[   9% ] reimport | 正在准备重新导入文件……
+[  10% ] reimport | 正在准备重新导入文件……
+[  10% ] reimport | 正在准备重新导入文件……
+[  11% ] reimport | 正在准备重新导入文件……
+[  12% ] reimport | 正在准备重新导入文件……
+[  13% ] reimport | 正在准备重新导入文件……
+[  13% ] reimport | 正在准备重新导入文件……
+[  14% ] reimport | 正在准备重新导入文件……
+[  15% ] reimport | 正在准备重新导入文件……
+[  16% ] reimport | 正在准备重新导入文件……
+[  16% ] reimport | 正在准备重新导入文件……
+[  17% ] reimport | 正在准备重新导入文件……
+[  18% ] reimport | 正在准备重新导入文件……
+[  18% ] reimport | 正在准备重新导入文件……
+[  19% ] reimport | 正在准备重新导入文件……
+[  20% ] reimport | 正在准备重新导入文件……
+[  21% ] reimport | 正在准备重新导入文件……
+[  21% ] reimport | 正在准备重新导入文件……
+[  22% ] reimport | 正在准备重新导入文件……
+[  23% ] reimport | 正在准备重新导入文件……
+[  24% ] reimport | 正在准备重新导入文件……
+[  24% ] reimport | 正在准备重新导入文件……
+[  25% ] reimport | 正在准备重新导入文件……
+[  26% ] reimport | 正在准备重新导入文件……
+[  27% ] reimport | 正在准备重新导入文件……
+[  27% ] reimport | 正在准备重新导入文件……
+[  28% ] reimport | 正在准备重新导入文件……
+[  29% ] reimport | 正在准备重新导入文件……
+[  29% ] reimport | 正在准备重新导入文件……
+[  30% ] reimport | 正在准备重新导入文件……
+[  31% ] reimport | 正在准备重新导入文件……
+[  32% ] reimport | 正在准备重新导入文件……
+[  32% ] reimport | 正在准备重新导入文件……
+[  33% ] reimport | 正在准备重新导入文件……
+[  34% ] reimport | 正在准备重新导入文件……
+[  35% ] reimport | 正在准备重新导入文件……
+[  35% ] reimport | 正在准备重新导入文件……
+[  36% ] reimport | 正在准备重新导入文件……
+[  37% ] reimport | 正在准备重新导入文件……
+[  37% ] reimport | 正在准备重新导入文件……
+[  38% ] reimport | 正在准备重新导入文件……
+[  39% ] reimport | 正在准备重新导入文件……
+[  40% ] reimport | 正在准备重新导入文件……
+[  40% ] reimport | 正在准备重新导入文件……
+[  41% ] reimport | 正在准备重新导入文件……
+[  42% ] reimport | 正在准备重新导入文件……
+[  43% ] reimport | 正在准备重新导入文件……
+[  43% ] reimport | 正在准备重新导入文件……
+[  44% ] reimport | 正在准备重新导入文件……
+[  45% ] reimport | 正在准备重新导入文件……
+[  45% ] reimport | 正在准备重新导入文件……
+[  46% ] reimport | 正在准备重新导入文件……
+[  47% ] reimport | 正在准备重新导入文件……
+[  48% ] reimport | 正在准备重新导入文件……
+[  48% ] reimport | 正在准备重新导入文件……
+[  49% ] reimport | 正在准备重新导入文件……
+[  50% ] reimport | 正在准备重新导入文件……
+[  51% ] reimport | 正在准备重新导入文件……
+[  51% ] reimport | 正在准备重新导入文件……
+[  52% ] reimport | 正在准备重新导入文件……
+[  53% ] reimport | 正在准备重新导入文件……
+[  54% ] reimport | 正在准备重新导入文件……
+[  54% ] reimport | 正在准备重新导入文件……
+[  55% ] reimport | 正在准备重新导入文件……
+[  56% ] reimport | 正在准备重新导入文件……
+[  56% ] reimport | 正在准备重新导入文件……
+[  57% ] reimport | 正在准备重新导入文件……
+[  58% ] reimport | 正在准备重新导入文件……
+[  59% ] reimport | 正在准备重新导入文件……
+[  59% ] reimport | 正在准备重新导入文件……
+[  60% ] reimport | 正在准备重新导入文件……
+[  61% ] reimport | 正在准备重新导入文件……
+[  62% ] reimport | 正在准备重新导入文件……
+[  62% ] reimport | 正在准备重新导入文件……
+[  63% ] reimport | 正在准备重新导入文件……
+[  64% ] reimport | 正在准备重新导入文件……
+[  64% ] reimport | 正在准备重新导入文件……
+[  65% ] reimport | 正在准备重新导入文件……
+[  66% ] reimport | 正在准备重新导入文件……
+[  67% ] reimport | 正在准备重新导入文件……
+[  67% ] reimport | 正在准备重新导入文件……
+[  68% ] reimport | 正在准备重新导入文件……
+[  69% ] reimport | 正在准备重新导入文件……
+[  70% ] reimport | 正在准备重新导入文件……
+[  70% ] reimport | 正在准备重新导入文件……
+[  71% ] reimport | 正在准备重新导入文件……
+[  72% ] reimport | 正在准备重新导入文件……
+[  72% ] reimport | 正在准备重新导入文件……
+[  73% ] reimport | 正在准备重新导入文件……
+[  74% ] reimport | 正在准备重新导入文件……
+[  75% ] reimport | 正在准备重新导入文件……
+[  75% ] reimport | 正在准备重新导入文件……
+[  76% ] reimport | 正在准备重新导入文件……
+[  77% ] reimport | 正在准备重新导入文件……
+[  78% ] reimport | 正在准备重新导入文件……
+[  78% ] reimport | 正在准备重新导入文件……
+[  79% ] reimport | 正在准备重新导入文件……
+[  80% ] reimport | 正在准备重新导入文件……
+[  81% ] reimport | 正在准备重新导入文件……
+[  81% ] reimport | 正在准备重新导入文件……
+[  82% ] reimport | 正在准备重新导入文件……
+[  83% ] reimport | 正在准备重新导入文件……
+[  83% ] reimport | 正在准备重新导入文件……
+[  84% ] reimport | 正在准备重新导入文件……
+[  85% ] reimport | 正在准备重新导入文件……
+[  86% ] reimport | 正在准备重新导入文件……
+[  86% ] reimport | 正在准备重新导入文件……
+[  87% ] reimport | 正在准备重新导入文件……
+[  88% ] reimport | 正在准备重新导入文件……
+[  89% ] reimport | 正在准备重新导入文件……
+[  89% ] reimport | 正在准备重新导入文件……
+[  90% ] reimport | 正在准备重新导入文件……
+[  91% ] reimport | 正在准备重新导入文件……
+[  91% ] reimport | 正在准备重新导入文件……
+[  92% ] reimport | 正在准备重新导入文件……
+[  93% ] reimport | 正在准备重新导入文件……
+[  94% ] reimport | 正在准备重新导入文件……
+[  94% ] reimport | 正在准备重新导入文件……
+[  95% ] reimport | 正在准备重新导入文件……
+[  96% ] reimport | 正在准备重新导入文件……
+[  97% ] reimport | 正在准备重新导入文件……
+[  97% ] reimport | 正在准备重新导入文件……
+[  98% ] reimport | 正在准备重新导入文件……
+[   0% ] reimport | 正在执行重新导入的前置操作……
+[   0% ] reimport | result_title_serif.ttf
+[   0% ] reimport | noto_sans_sc.ttf
+[   1% ] reimport | result_title_serif.ttf
+[   2% ] reimport | noto_sans_sc.ttf
+[   2% ] reimport | rank_pips.png
+[   3% ] reimport | upgrade_parts.png
+[   4% ] reimport | background.png
+[   5% ] reimport | menu_elements.png
+[   5% ] reimport | settings_components.png
+[   6% ] reimport | settings_parts.png
+[   7% ] reimport | settings_parts_revision.png
+[   8% ] reimport | settings_wood_button.png
+[   8% ] reimport | back.svg
+[   9% ] reimport | effects.svg
+[  10% ] reimport | flash.svg
+[  10% ] reimport | fullscreen.svg
+[  11% ] reimport | grabber.svg
+[  12% ] reimport | guidance.svg
+[  13% ] reimport | keyboard.svg
+[  13% ] reimport | music.svg
+[  14% ] reimport | flat_stone_1.png
+[  15% ] reimport | flat_stone_2.png
+[  16% ] reimport | flat_stone_3.png
+[  16% ] reimport | flat_stone_4.png
+[  17% ] reimport | flat_stone_5.png
+[  18% ] reimport | low_rock.png
+[  18% ] reimport | pixellab_rock.png
+[  19% ] reimport | pixellab_soil.png
+[  20% ] reimport | purple_tree.png
+[  21% ] reimport | rock_cluster.png
+[  21% ] reimport | small_flowers.png
+[  22% ] reimport | flower_clumps.png
+[  23% ] reimport | flower_clumps_broad.png
+[  24% ] reimport | ground_atlas.png
+[  24% ] reimport | world_props.png
+[  25% ] reimport | window_close.svg
+[  26% ] reimport | counter_medallion.png
+[  27% ] reimport | cinder_blade_sprite.png
+[  27% ] reimport | top_right_rgb.png
+[  28% ] reimport | top_right_coverage.png
+[  29% ] reimport | top_rgb.png
+[  29% ] reimport | top_left_rgb.png
+[  30% ] reimport | top_left_coverage.png
+[  31% ] reimport | top_coverage.png
+[  32% ] reimport | right_rgb.png
+[  32% ] reimport | right_coverage.png
+[  33% ] reimport | left_rgb.png
+[  34% ] reimport | left_coverage.png
+[  35% ] reimport | bottom_right_rgb.png
+[  35% ] reimport | bottom_right_coverage.png
+[  36% ] reimport | bottom_rgb.png
+[  37% ] reimport | bottom_left_rgb.png
+[  37% ] reimport | bottom_left_coverage.png
+[  38% ] reimport | shake.svg
+[  39% ] reimport | toggle_glow.svg
+[  40% ] reimport | toggle_off.svg
+[  40% ] reimport | toggle_on.svg
+[  41% ] reimport | volume.svg
+[  42% ] reimport | background.png
+[  43% ] reimport | prepare_elements.png
+[  43% ] reimport | portrait_lock.svg
+[  44% ] reimport | village.png
+[  45% ] reimport | reference_hud.png
+[  45% ] reimport | footer_icons.png
+[  46% ] reimport | map_title_plaque.png
+[  47% ] reimport | result_parts.png
+[  48% ] reimport | slot_outline.png
+[  48% ] reimport | stat_icons.png
+[  49% ] reimport | title_plates_v2.png
+[  50% ] reimport | bottom_coverage.png
+[  51% ] reimport | move.png
+[  51% ] reimport | move.png
+[  52% ] reimport | shadows.png
+[  53% ] reimport | shadows_clean.png
+[  54% ] reimport | shadow_bat_sheet.png
+[  54% ] reimport | shadow_bat_sprite.png
+[  55% ] reimport | move.png
+[  56% ] reimport | slime_sheet.png
+[  56% ] reimport | slime_sprite.png
+[  57% ] reimport | cast.png
+[  58% ] reimport | move.png
+[  59% ] reimport | move.png
+[  59% ] reimport | brazier_sprite.png
+[  60% ] reimport | open.png
+[  61% ] reimport | relic_chest_sprite.png
+[  62% ] reimport | shimmer.png
+[  62% ] reimport | ember_sheet.png
+[  63% ] reimport | ability_icons.png
+[  64% ] reimport | wick_icons.png
+[  64% ] reimport | lantern_glow.png
+[  65% ] reimport | abyss_herald_sheet.png
+[  66% ] reimport | abyss_herald_sprite.png
+[  67% ] reimport | move.png
+[  67% ] reimport | dusk_colossus_sheet.png
+[  68% ] reimport | dusk_colossus_sprite.png
+[  69% ] reimport | move.png
+[  70% ] reimport | blink.png
+[  70% ] reimport | move.png
+[  71% ] reimport | gloom_wisp_sheet.png
+[  72% ] reimport | gloom_wisp_sprite.png
+[  72% ] reimport | move.png
+[  73% ] reimport | move.png
+[  74% ] reimport | night_archbishop_sheet.png
+[  75% ] reimport | night_archbishop_sprite.png
+[  75% ] reimport | float.png
+[  76% ] reimport | flutter.png
+[  77% ] reimport | lantern_bolt_sprite.png
+[  78% ] reimport | solar_cross_sprite.png
+[  78% ] reimport | abyssal_ground_tile.png
+[  79% ] reimport | abyssal_tile.png
+[  80% ] reimport | obelisk_prop.png
+[  81% ] reimport | obsidian_pillar_prop.png
+[  81% ] reimport | graveyard_ground_tile.png
+[  82% ] reimport | graveyard_tile.png
+[  83% ] reimport | tombstone_prop.png
+[  83% ] reimport | low_leaves_a.png
+[  84% ] reimport | low_leaves_atlas.png
+[  85% ] reimport | low_leaves_b.png
+[  86% ] reimport | blue_shrub.png
+[  86% ] reimport | flat_stone.png
+[  87% ] reimport | flat_stone_0.png
+[  88% ] reimport | ember_sprite.png
+[  89% ] reimport | flicker.png
+[  89% ] reimport | cast.png
+[  90% ] reimport | idle.png
+[  91% ] reimport | walk.png
+[  91% ] reimport | ah_ying.png
+[  92% ] reimport | lantern_friends.png
+[  93% ] reimport | cast.png
+[  94% ] reimport | idle.png
+[  94% ] reimport | walk.png
+[  95% ] reimport | cast.png
+[  96% ] reimport | idle.png
+[  97% ] reimport | walk.png
+[  97% ] reimport | cast.png
+[  98% ] reimport | idle.png
+[  99% ] reimport | 正在结束资产导入……
+[ DONE ] reimport
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (136 steps)
+[   0% ] reimport | 正在执行重新导入的后置操作……
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)
+[   0% ] loading_editor_layout | 正在加载编辑器布局……
+[  16% ] loading_editor_layout | 正在加载停靠面板……
+[ DONE ] loading_editor_layout
+

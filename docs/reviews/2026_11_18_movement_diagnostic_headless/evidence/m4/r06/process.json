@@ -1,0 +1,22 @@
+{
+  "name": "process",
+  "seconds": 2.25,
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\m4\\p\\t",
+    "--debug",
+    "--ignore-error-breaks",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "E:\\m4\\r06\\engine.log",
+    "--headless",
+    "--",
+    "{\"nonce\": \"589aeeee1bdb43fc9ab2a3fb679a0229\", \"source_commit\": \"a8857ac897db20b95ee9377b074e51b1d50cb4ab\", \"diagnostic_variant\": \"timed\", \"mode\": \"parse\", \"seed\": 1117, \"exe_sha256\": \"ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424\", \"report_path\": \"E:\\\\m4\\\\r06\\\\report.json\", \"image_dir\": \"E:\\\\m4\\\\r06\", \"screenshot_path\": \"E:\\\\m4\\\\r06\\\\sample.png\", \"case\": \"stress_180_fixture\", \"warmup_seconds\": 10, \"sample_seconds\": 20, \"runtime_resource_sha256\": {\"res://diagnostic/behavior_driver.gd\": \"c6a9f22d4311527df1699863fc124e9ebf1d37f18afc7a3e56f3355d1acac156\", \"res://diagnostic/bootstrap.gd\": \"1d68020a16afe6f9b75d53cb3011b7231167bc54f76dc4988ec0e752fe8d323a\", \"res://diagnostic/diagnostic_profile.gd\": \"76ee734234f4f9962d96aa57aaa75d556d703c66dfd49b346b411ef97150762d\", \"res://components/world_mover/world_mover.gd\": \"5d007129f3d8a10663e6b61839b008b0edf93be36b923491ba6a4357b380bea1\", \"res://core/utils/movement_diagnostics.gd\": \"d4638fd5e9959508199b22bd82a887c8e692d6a45d91bbd5410dd14a08a22d03\", \"res://entities/enemies/shadows/shadow_enemy.gd\": \"1789e5f76598544b3110873e1f679dd35c0449bdb343a32fd93a89e322900aa3\", \"res://entities/player/ah_ying/lantern_hero.gd\": \"3728dc5137ea2b2b4717daf09cdc5146f5eb2a19d72a87ae44c4a614c8f73874\", \"res://game/night/night_world.gd\": \"80ee0972d17021821f83efc9eb2ab1b8f100eaa651c9d9ca1b0e4f0ec464a36b\"}}"
+  ],
+  "cwd": "E:\\m4\\p\\t",
+  "report": {
+    "ok": true
+  }
+}

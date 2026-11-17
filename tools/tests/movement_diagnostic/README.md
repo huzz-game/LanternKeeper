@@ -11,6 +11,9 @@ The production source and completed six-run release experiment are unchanged.
 The prepared source is `a8857ac897db20b95ee9377b074e51b1d50cb4ab` from
 `build/movement_diagnostic_a8857ac`. The existing counter/timestamp hooks and common
 observer are copied byte-for-byte. The new driver only exists in isolated projects.
+This frozen diagnostic source does not cover later Boss/timer behavior or current
+production HEAD. Entry failures and the six successful headless stages are archived
+under `docs/reviews/2026_11_18_movement_diagnostic_headless`, with byte-level manifests.
 
 ## Offline use
 

@@ -1,0 +1,22 @@
+{
+  "name": "process",
+  "seconds": 21.39,
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\m3\\p\\t",
+    "--debug",
+    "--ignore-error-breaks",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "E:\\m3\\r03\\engine.log",
+    "--headless",
+    "--editor",
+    "--import"
+  ],
+  "cwd": "E:\\m3\\p\\t",
+  "report": {
+    "ok": true
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "status": "headless_preflight_passed_rendered_preflight_pending",
+  "tool_commit": "025a1d7449c396a56d19bf08a83c22a6853f08c8",
+  "source_commit": "a8857ac897db20b95ee9377b074e51b1d50cb4ab",
+  "workspace": "E:\\m4",
+  "spec_sha256": "1b1fe5b32317def538c2a7ca89cba041d7d121287c418529eedae61c761b4284",
+  "preflight_done": 6,
+  "preflight_total": 15,
+  "measurement_done": 0,
+  "measurement_total": 9,
+  "offline_tests_passed": 18,
+  "rows": [
+    {
+      "stage": {
+        "kind": "import",
+        "variant": "baseline",
+        "timeout": 180
+      },
+      "directory": "E:\\m4\\r01",
+      "process_seconds": 8.422,
+      "log_sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+    },
+    {
+      "stage": {
+        "kind": "import",
+        "variant": "count_only",
+        "timeout": 180
+      },
+      "directory": "E:\\m4\\r02",
+      "process_seconds": 8.328,
+      "log_sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+    },
+    {
+      "stage": {
+        "kind": "import",
+        "variant": "timed",
+        "timeout": 180
+      },
+      "directory": "E:\\m4\\r03",
+      "process_seconds": 8.047,
+      "log_sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+    },
+    {
+      "stage": {
+        "kind": "parse",
+        "variant": "baseline",
+        "timeout": 60
+      },
+      "directory": "E:\\m4\\r04",
+      "process_seconds": 2.14,
+      "log_sha256": "a863bc4db81648b1409637169062e2c4b21694c34578322c4da23609386b28b7",
+      "exe_path": "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64.exe",
+      "exe_sha256": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+      "autoloads": {
+        "AudioManager": true,
+        "EventBus": true,
+        "GameState": true,
+        "NightProfile": true,
+        "PlatformServices": true,
+        "SaveService": true,
+        "Settings": true
+      },
+      "audio_drained": true,
+      "scene_trees": {
+        "res://diagnostic/bootstrap.tscn": {
+          "children": 0,
+          "root": "MovementPreflight"
+        },
+        "res://diagnostic/diagnostic_profile.tscn": {
+          "children": 0,
+          "root": "ReleaseProfile"
+        }
+      }
+    },
+    {
+      "stage": {
+        "kind": "parse",
+        "variant": "count_only",
+        "timeout": 60
+      },
+      "directory": "E:\\m4\\r05",
+      "process_seconds": 2.156,
+      "log_sha256": "4c6787d7861214893b853a53e73abeefb5e7a03acf05b846ff791c49d5fc5a45",
+      "exe_path": "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64.exe",
+      "exe_sha256": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+      "autoloads": {
+        "AudioManager": true,
+        "EventBus": true,
+        "GameState": true,
+        "NightProfile": true,
+        "PlatformServices": true,
+        "SaveService": true,
+        "Settings": true
+      },
+      "audio_drained": true,
+      "scene_trees": {
+        "res://diagnostic/bootstrap.tscn": {
+          "children": 0,
+          "root": "MovementPreflight"
+        },
+        "res://diagnostic/diagnostic_profile.tscn": {
+          "children": 0,
+          "root": "ReleaseProfile"
+        }
+      }
+    },
+    {
+      "stage": {
+        "kind": "parse",
+        "variant": "timed",
+        "timeout": 60
+      },
+      "directory": "E:\\m4\\r06",
+      "process_seconds": 2.25,
+      "log_sha256": "383721e516425d07f159d4e7399247363ac781f6318aa938070369aab1358c77",
+      "exe_path": "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64.exe",
+      "exe_sha256": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+      "autoloads": {
+        "AudioManager": true,
+        "EventBus": true,
+        "GameState": true,
+        "NightProfile": true,
+        "PlatformServices": true,
+        "SaveService": true,
+        "Settings": true
+      },
+      "audio_drained": true,
+      "scene_trees": {
+        "res://diagnostic/bootstrap.tscn": {
+          "children": 0,
+          "root": "MovementPreflight"
+        },
+        "res://diagnostic/diagnostic_profile.tscn": {
+          "children": 0,
+          "root": "ReleaseProfile"
+        }
+      }
+    }
+  ],
+  "cache_source": "E:\\m3",
+  "failed_workspaces_preserved": [
+    "E:/m2",
+    "E:/m3"
+  ],
+  "next_stage": {
+    "kind": "behavior",
+    "variant": "baseline",
+    "size": [
+      1280,
+      720
+    ],
+    "timeout": 90
+  },
+  "pending": [
+    "deterministic behavior",
+    "two-resolution exact RGBA",
+    "nine diagnostic samples"
+  ],
+  "production_visual_approval": false,
+  "production_optimization": false
+}
