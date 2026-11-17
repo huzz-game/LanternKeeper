@@ -1,0 +1,116 @@
+{
+  "ok": true,
+  "source_commit": "7b86c137652904895803f31a74ef1be00d916472",
+  "labels": {
+    "baseline": {
+      "manifest_unchanged": true,
+      "cycles": 10,
+      "same_world_and_pool_ids": true,
+      "instantiated": 184,
+      "images": [
+        {
+          "file": "world_cycle_0_candidate.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_0_reference.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_9_candidate.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_9_reference.png",
+          "size": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    "shared": {
+      "manifest_unchanged": true,
+      "cycles": 10,
+      "same_world_and_pool_ids": true,
+      "instantiated": 184,
+      "images": [
+        {
+          "file": "world_cycle_0_candidate.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_0_reference.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_9_candidate.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_9_reference.png",
+          "size": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    "batched": {
+      "manifest_unchanged": true,
+      "cycles": 10,
+      "same_world_and_pool_ids": true,
+      "instantiated": 184,
+      "images": [
+        {
+          "file": "world_cycle_0_candidate.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_0_reference.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_9_candidate.png",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "world_cycle_9_reference.png",
+          "size": [
+            1280,
+            720
+          ]
+        }
+      ]
+    }
+  },
+  "visual_pairs": 10,
+  "samples_started": false
+}

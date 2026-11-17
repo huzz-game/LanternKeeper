@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "status": "prepared_only_no_samples",
+  "source_commit": "7b86c137652904895803f31a74ef1be00d916472",
+  "started": 1794936690.1456363,
+  "import_metadata": {
+    "baseline": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "shared": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "batched": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    }
+  },
+  "tests": {
+    "baseline": {
+      "scripts": 17,
+      "tests": 98,
+      "passed": 98,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pending": 0,
+      "risky": 0,
+      "timed_out": 0,
+      "non_test_failures": 0
+    },
+    "shared": {
+      "scripts": 17,
+      "tests": 98,
+      "passed": 98,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pending": 0,
+      "risky": 0,
+      "timed_out": 0,
+      "non_test_failures": 0
+    },
+    "batched": {
+      "scripts": 17,
+      "tests": 98,
+      "passed": 98,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pending": 0,
+      "risky": 0,
+      "timed_out": 0,
+      "non_test_failures": 0
+    }
+  },
+  "changed_files": {
+    "shared": [
+      "entities/enemies/shadows/enemy_instance_flash.gdshader",
+      "entities/enemies/shadows/enemy_instance_flash.gdshader.uid",
+      "entities/enemies/shadows/enemy_instance_flash.tres",
+      "entities/enemies/shadows/shadow_enemy.gd",
+      "entities/enemies/shadows/shadow_enemy.tscn"
+    ],
+    "batched": [
+      "components/enemy_shadow_batches/batches.gd",
+      "components/enemy_shadow_batches/batches.gd.uid",
+      "components/enemy_shadow_batches/batches.tscn",
+      "components/enemy_shadow_batches/shadow_color.gdshader",
+      "components/enemy_shadow_batches/shadow_color.gdshader.uid",
+      "components/enemy_shadow_batches/shadow_color.tres",
+      "entities/enemies/shadows/enemy_instance_flash.gdshader",
+      "entities/enemies/shadows/enemy_instance_flash.gdshader.uid",
+      "entities/enemies/shadows/enemy_instance_flash.tres",
+      "entities/enemies/shadows/shadow_enemy.gd",
+      "entities/enemies/shadows/shadow_enemy.tscn",
+      "game/night/night_world.tscn"
+    ]
+  },
+  "ai_unchanged_except_four_render_calls": true,
+  "max_component_line_width": 97,
+  "ended": 1794937050.7667043
+}
