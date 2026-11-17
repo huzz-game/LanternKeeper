@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-17",
+  "purpose": "MiniMax hand-painted idle animation evaluation; not integrated into runtime",
+  "provider": "PixelLab",
+  "tool": "animate_image_pixminimax",
+  "model_as_reported_by_tool": "MiniMax H3",
+  "job_id": "96bedaef-0460-49a1-b7a0-cc558d4302fd",
+  "gallery_asset_id": "e9472d27-321e-5352-9a59-814d52c0dbe4",
+  "source": "entities/player/ah_ying/ah_ying.png",
+  "source_provenance": "docs/v0_5_asset_generation.md",
+  "input_preparation": "Original RGBA image proportionally downsampled within 232x232, centered on transparent 256x256 canvas; original unchanged",
+  "requested_generated_frames": 16,
+  "expected_frames_including_input": 17,
+  "generation_cost": 2,
+  "preview_fps": 12,
+  "preview_timing_note": "12 fps is a local review playback choice, not a provider video duration",
+  "license_status": "Source and generation provenance recorded. Current provider commercial terms not reverified in this experiment.",
+  "downloaded_frames": 17,
+  "preview_format": "APNG",
+  "preview_duration_seconds": 1.4166666666666667,
+  "validation": {
+    "png_frames": "17 PNG files validated for signature, chunk CRC and consistent 256x256 RGBA8 layout",
+    "apng": "17 animation frames, full-frame source replacement, 12 fps, infinite loop",
+    "visual_review": "Contact sheet inspected across all 17 frames. Identity and palette retained; generated frames show pixel-like edges and redrawn face/lantern details. Lantern and body positions change. Seamless loop and in-engine appearance not validated.",
+    "runtime_changes": "None; review assets are under docs/.gdignore",
+    "frame_0_file_bytes_identical": false,
+    "frame_0_pixels_identical": true,
+    "frame_0_comparison": "All 65536 RGBA pixels compared using System.Drawing; 0 differences. PNG encoding differs."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 96bedaef-0460-49a1-b7a0-cc558d4302fd\njob_id: 96bedaef-0460-49a1-b7a0-cc558d4302fd\ndescription: Gentle idle breathing in place. Both feet stay planted. The lantern swings slightly from the hand, its flame flickers softly, the antenna tips sway with a small delayed bounce, and the cloak hem gently settles. Preserve the exact character design, painted shading, face and proportions. Fixed camera, no turning, no walking, no new objects. Return toward the initial pose for a subtle idle loop.\nframes: 16\nsize: 256x256px\ntransparent: True\nseed: 1117\ncost: 2 generations\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"96bedaef-0460-49a1-b7a0-cc558d4302fd\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/96bedaef-0460-49a1-b7a0-cc558d4302fd/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: e9472d27-321e-5352-9a59-814d52c0dbe4\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}
