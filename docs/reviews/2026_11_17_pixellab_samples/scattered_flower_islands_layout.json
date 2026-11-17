@@ -1,0 +1,89 @@
+{
+  "map_id": "5c6ae420-ed42-462d-a81f-6e5d762eb2d8",
+  "ops": [
+    {
+      "op": "rect",
+      "terrain": "Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects",
+      "x": 0,
+      "y": 0,
+      "width": 18,
+      "height": 12
+    },
+    {
+      "op": "path",
+      "terrain": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "op": "path",
+      "terrain": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+      "points": [
+        [
+          10,
+          2
+        ],
+        [
+          12,
+          2
+        ]
+      ],
+      "width": 2
+    },
+    {
+      "op": "path",
+      "terrain": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+      "points": [
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "op": "path",
+      "terrain": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+      "points": [
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "width": 2
+    },
+    {
+      "op": "path",
+      "terrain": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+      "points": [
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "width": 1
+    }
+  ],
+  "show": true
+}

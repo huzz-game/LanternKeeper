@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "map: Lantern Keeper sample - winding_flower_trail  (5e187356-67e3-4a8b-91f0-7177f0f364ba)\ndownload: https://api.pixellab.ai/maps/5e187356-67e3-4a8b-91f0-7177f0f364ba/export?engine=generic\ncontents: the PixelLab ZIP: map.json (terrains, tilesets, objects), map-composite.png, tileset and object images — for custom engines\nBuilt when fetched, from the map as saved now.\nIts terrain is map-composite.png, Map Workshop's picture from its last save (a 1x1 placeholder on a map never saved there): terrain painted through these tools since then is NOT in it until the map is opened and saved in Map Workshop. Objects and tileset images are current.\nA 409 response means the map cannot go to that engine yet; its body says why."
+      }
+    ],
+    "isError": false
+  }
+}

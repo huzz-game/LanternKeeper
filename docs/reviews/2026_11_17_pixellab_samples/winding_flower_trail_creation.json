@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "created 'Lantern Keeper sample - winding_flower_trail' (5e187356-67e3-4a8b-91f0-7177f0f364ba)\n64px tiles · 0 cells · 1 tilesets · 2 terrains\nseeded from \"Quiet indigo night meadow, deep blue purple…\"\nterrains: Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects, Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid\nno project — pass project_id if a game must load this map\n\nhint: edit_map(map_id=\"5e187356-67e3-4a8b-91f0-7177f0f364ba\", ops=[{\"op\":\"rect\",\"terrain\":\"Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects\",\"x\":0,\"y\":0,\"width\":8,\"height\":8}])"
+      }
+    ],
+    "isError": false
+  }
+}

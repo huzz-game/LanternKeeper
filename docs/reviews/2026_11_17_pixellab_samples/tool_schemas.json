@@ -1,0 +1,1043 @@
+{
+  "tools": [
+    {
+      "name": "create_map",
+      "description": "Create an empty map seeded with a tileset and everything connected to it,\nor with a tile group.\n\nThe map starts with no painted cells — paint it with edit_map, which grows\nthe bounds as you go. Tile size comes from the seed tileset. A map started\nfrom a tile group is a tile map instead: its tiles go on tile layers with\nplace_map_tiles, which can stack them. A map started from a sidescroller\ntileset is a sidescroller map: paint the solid ground with edit_map, and it\ngets a background preset as in Map Workshop.\n\nBeing in the same family makes a terrain AVAILABLE, not blendable: only a\npair with its own tileset renders a border. Check with view_map, which names\nevery unpaired pair and the create_topdown_tileset call that joins it.\n\nCost: free, and so is every other map operation — edit_map, place_map_tiles,\nplace_map_object, edit_map_object, view_map, get_map — except inpaint_map,\nwhich generates new pixels and charges for them. The rest only arrange art\nyou already own, so none of them touch generations or credits. What costs is\nmaking that art first: create_topdown_tileset or create_tiles_pro for the\nterrain, create_map_object for a prop.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Name for the new map",
+            "type": "string"
+          },
+          "tileset_id": {
+            "default": null,
+            "description": "Tileset to seed the map from (from list_topdown_tilesets). Every tileset connected to it — same tile size, sharing a base tile id — is attached too, so their terrains are available to paint. A pair still needs its OWN tileset to blend: two terrains from the family with none between them meet with a hard edge (a straight seam), and view_map names any such pair with the call that blends it. A sidescroller tileset (list_sidescroller_tilesets) makes a sidescroller map instead: each platform top is a terrain, empty cells are open air.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "background": {
+            "default": null,
+            "description": "Sidescroller maps only: the sky behind the level, one of Map Workshop's presets. Default green_hills, the one Map Workshop gives a sidescroller map. It repeats sideways and covers the rows from y=0 down; change it in Map Workshop.",
+            "enum": [
+              "green_hills",
+              "green_hills_night",
+              "sand_dunes",
+              "dark_cave"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tile_group_id": {
+            "default": null,
+            "description": "Instead of tileset_id: a tile group (from list_tiles_pro — isometric, hex, oblique or square tiles, or a building kit) to start a tile map from. Place and stack its tiles with place_map_tiles; add more groups there with add_group.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "default": null,
+            "description": "Attach the map to this game project. Without it the map exists but never syncs into a project workspace, so a game cannot load it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_map",
+      "description": "Show a map as an ASCII grid, one character per terrain cell.\n\nWith no crop you get the whole map downsampled to fit; pass x/y/width/height\nfor a 1:1 view of one area. Coordinates are terrain cells and can be\nnegative — the rulers show the real numbers, so read them off the view and\npass them straight to edit_map.\n\nMaps built from tile groups (isometric, hex, oblique and similar tiles) show\ntheir tile layers: for every cell the tile on top and the stack level it\nsits on, plus each stacked column spelled out. Change those with\nplace_map_tiles.\n\nexport=\"godot\" / \"unity\" / \"pixellab\" returns a download link for the map\nas a game-engine project or the PixelLab ZIP instead of the view.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "map_id": {
+            "description": "Map UUID from list_maps",
+            "type": "string"
+          },
+          "x": {
+            "default": null,
+            "description": "Crop: left edge, in terrain cells (q on tile layers)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "y": {
+            "default": null,
+            "description": "Crop: top edge, in terrain cells (r on tile layers)",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "width": {
+            "default": null,
+            "description": "Crop width in cells",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "default": null,
+            "description": "Crop height in cells",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "export": {
+            "default": null,
+            "description": "Instead of the view, get a download link for the map as Map Workshop's Export makes it: godot (Godot 4 project ZIP), unity (Unity 6 .unitypackage) or pixellab (PixelLab ZIP: map.json plus images, for custom engines). Free; the link needs no auth.",
+            "enum": [
+              "godot",
+              "unity",
+              "pixellab"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "map_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "edit_map",
+      "description": "Paint terrain on a map: rivers and roads with `path`, areas with `rect`.\n\nYou choose regions, not tiles — the tileset picks the actual tile art for\nevery corner, and shoreline rows between terrains are inserted for you. Name\na terrain the map doesn't have yet and the tileset providing it is attached\nautomatically, along with any tileset connected to it. A tileset not\nconnected to this map attaches only when you name its terrain exactly; it\nmeets the map with hard edges (straight seams) until a tileset joins them.\n\nOn a sidescroller map each terrain is a platform top (\"grass\", \"snow\") over\nits body, and empty cells are air: paint the solid ground. Naming a top the\nmap lacks attaches the sidescroller tileset that has it.\n\nCost: free. Painting spends no generations however much you repaint — the\ntileset it draws with was paid for when it was generated.\n\nReturns what changed, an ASCII view of the affected area, and — when the edit\nused new art or went wrong — a rendered image of it. Pass show=true to see\nthe image any time; use view_map to look at somewhere you did not just paint.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "map_id": {
+            "description": "Map UUID from list_maps",
+            "type": "string"
+          },
+          "ops": {
+            "description": "Paint operations, applied in order. Two shapes:\n  {\"op\":\"path\",\"terrain\":\"water\",\"points\":[[x,y],...],\"width\":3}\n  {\"op\":\"rect\",\"terrain\":\"grass\",\"x\":10,\"y\":4,\"width\":8,\"height\":6}\nUse terrain \"none\" to erase. Coordinates are terrain cells, as shown by get_map, and may be negative. An empty list paints nothing and only attaches library tilesets that blend two of this map's terrains, painted or not.",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "A stroke through waypoints — rivers, roads, coastlines.",
+                  "properties": {
+                    "op": {
+                      "const": "path",
+                      "type": "string"
+                    },
+                    "terrain": {
+                      "description": "Terrain name, or \"none\" to erase",
+                      "type": "string"
+                    },
+                    "points": {
+                      "items": {
+                        "items": {
+                          "type": "integer"
+                        },
+                        "maxItems": 2,
+                        "minItems": 2,
+                        "type": "array"
+                      },
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "width": {
+                      "default": 3,
+                      "maximum": 64,
+                      "minimum": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "terrain",
+                    "points"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "An axis-aligned area — fields, plazas, blocks of ground.",
+                  "properties": {
+                    "op": {
+                      "const": "rect",
+                      "type": "string"
+                    },
+                    "terrain": {
+                      "description": "Terrain name, or \"none\" to erase",
+                      "type": "string"
+                    },
+                    "x": {
+                      "type": "integer"
+                    },
+                    "y": {
+                      "type": "integer"
+                    },
+                    "width": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "height": {
+                      "minimum": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "terrain",
+                    "x",
+                    "y",
+                    "width",
+                    "height"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "Preview the result and warnings without saving",
+            "type": "boolean"
+          },
+          "show": {
+            "default": false,
+            "description": "Also return a rendered IMAGE of the edited area. On by default whenever the edit brings in a terrain you have not seen rendered, or leaves tiles no tileset can draw.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "map_id",
+          "ops"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "create_topdown_tileset",
+      "description": "Generate a Wang tileset (corner-based autotiling) joining two terrains for a\ntop-down map. Returns a tileset id at once; poll get_topdown_tileset (standard\n~30 s, pro a few minutes).\n\nModes: standard (default) is the website's standard tileset, cheap and fast,\n16/24/32 px tiles. mode=\"pro\" paints the richest tiles (textured ground, raised\nbanks, more shape controls), 16/32/64 px, Tier 1+: use it when the look\nmatters. transition_size sets the bank/wall height; a tall set has 25 tiles.\n\nOne tileset holds exactly two terrains; three or more need a chain: pass the\nshared terrain's base tile id from get_topdown_tileset as the next set's\nlower_base_tile_id/upper_base_tile_id. Standard redraws that terrain close, not\nbyte-identical; pro pastes it exactly. mode=\"pro\" takes palette (plus\npalette_name) or max_colors; standard takes neither.\n\nStandard sometimes swaps the two terrains, far more often with grass as lower:\non a flat set put grass upper, and check each sheet's all-lower tile.\n\nCost: standard is 1 generation; mode=\"pro\" costs 15 generations for tiles up\nto 32 px, 25 above. Failed jobs are not charged.\n\nFull reference (tile counts, shape controls, chaining, terrain order):\nsearch_help(tool=\"create_topdown_tileset\").",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lower_description": {
+            "description": "Lower terrain type (e.g., 'ocean water', 'dirt path')",
+            "type": "string"
+          },
+          "upper_description": {
+            "description": "Upper/elevated terrain type (e.g., 'sandy beach', 'grass')",
+            "type": "string"
+          },
+          "transition_size": {
+            "default": 0.0,
+            "description": "Upper terrain height: 0 flat to 1.0 full-tile walls. Above 0.5 (pro: 0.5 and up) gives 25 tiles. Pro snaps to 0, 0.25, 0.5 or 1.0.",
+            "type": "number"
+          },
+          "transition_description": {
+            "default": null,
+            "description": "The strip between the terrains, e.g. 'wet sand with foam'; used only when transition_size > 0.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tile_size": {
+            "additionalProperties": false,
+            "default": {
+              "width": 16,
+              "height": 16
+            },
+            "description": "Square: {\"width\": N, \"height\": N} or a bare int N. 16, 24 or 32 for standard; 16, 32 or 64 for mode='pro'.",
+            "properties": {
+              "width": {
+                "examples": [
+                  16
+                ],
+                "type": "integer"
+              },
+              "height": {
+                "examples": [
+                  16
+                ],
+                "type": "integer"
+              }
+            },
+            "required": [
+              "width",
+              "height"
+            ],
+            "type": "object"
+          },
+          "mode": {
+            "default": "standard",
+            "description": "\"standard\": cheap and fast. \"pro\": the richest painted tiles, needs a Tier 1+ plan (not a trial). See the tool description.",
+            "enum": [
+              "standard",
+              "pro"
+            ],
+            "type": "string"
+          },
+          "shape_style": {
+            "default": null,
+            "description": "Standard only (refused with pro): 'round' (the default) or 'square' border corners.",
+            "enum": [
+              "square",
+              "round"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "enhance": {
+            "default": true,
+            "description": "Standard only: AI-enhances the terrain descriptions before drawing; your own prompts are kept in metadata.",
+            "type": "boolean"
+          },
+          "spread_x": {
+            "default": 0.5,
+            "description": "No effect; kept so existing calls work.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "slope_size": {
+            "default": 0.0,
+            "description": "No effect; kept so existing calls work.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "raggedness": {
+            "default": null,
+            "description": "Terrain boundary wobble, 0 = clean lines to 1 = rough. Both modes; tall pro sets (transition_size above 0.4) are half as rough. Omit for the generator's default: 0 on pro, 0.45 on standard (the website's Standard tab starts at 0).",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "side_wall_thickness": {
+            "default": null,
+            "description": "mode='standard', transition_size above 0. How thick the wall reads on the top rim and down both sides of the front face, 0-1 (transition_size sets the face depth). Omit for the default width (the website starts at 0.1).",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "side_wall_placement": {
+            "default": null,
+            "description": "mode='standard', transition_size above 0. Which side of the border the wall sits on: 0 = it sticks out past the terrain (the default when omitted), 1 = it is carved into the terrain so the shape stays put (the website starts at 0.5).",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "shape_seed": {
+            "default": 0,
+            "description": "mode='standard'. Which wobble raggedness draws (0-99, the website's Reshuffle): another number gives a different boundary at the same raggedness.",
+            "maximum": 99,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "lower_walkable": {
+            "default": null,
+            "description": "Whether the lower terrain can be walked on: true / false, or omit to leave it unstated (engine exports then guess from the terrain's name). Feeds the map and engine-export collision. Only for a terrain this tileset makes: a terrain reused through lower_base_tile_id keeps its own tileset's answer.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "upper_walkable": {
+            "default": null,
+            "description": "Whether the upper terrain can be walked on: true / false, or omit to leave it unstated (engine exports then guess from the terrain's name). Feeds the map and engine-export collision. Only for a terrain this tileset makes: a terrain reused through upper_base_tile_id keeps its own tileset's answer.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "roundness": {
+            "default": null,
+            "description": "Border corners: 0 square, 1 round, 2 cut at 45 degrees. Above 1 needs mode='pro'. Omit for the default.",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "boundary_amplitude": {
+            "default": 0.0,
+            "description": "How far the border meanders (0 = straight). Pro, or standard with transition_size up to 0.5.",
+            "maximum": 0.3,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "boundary_seed": {
+            "default": 0,
+            "description": "Which meander boundary_amplitude draws; another number, another shape.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "step_slope": {
+            "default": 0.0,
+            "description": "Pro with transition_size 0.25 only: the bank from a cliff (0) to a gentle slope.",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "connect_diagonals": {
+            "default": false,
+            "description": "Pro only: true joins the two diagonal tiles' upper corners into one area.",
+            "type": "boolean"
+          },
+          "outline": {
+            "default": null,
+            "description": "No effect; kept so existing calls work.",
+            "enum": [
+              "single color outline",
+              "selective outline",
+              "lineless"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shading": {
+            "default": null,
+            "description": "Shading style",
+            "enum": [
+              "flat shading",
+              "basic shading",
+              "medium shading",
+              "detailed shading",
+              "highly detailed shading"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "default": null,
+            "description": "Detail level",
+            "enum": [
+              "low detail",
+              "medium detail",
+              "highly detailed"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "view": {
+            "default": "high top-down",
+            "description": "Pro only: match your characters' view (create_character defaults to low top-down). Standard always draws high top-down.",
+            "enum": [
+              "low top-down",
+              "high top-down"
+            ],
+            "type": "string"
+          },
+          "tile_strength": {
+            "default": 1.0,
+            "description": "No effect; kept so existing calls work.",
+            "maximum": 2.0,
+            "minimum": 0.1,
+            "type": "number"
+          },
+          "lower_base_tile_id": {
+            "default": null,
+            "description": "Chain: a base tile id from get_topdown_tileset (same tile size) reused as the lower terrain.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "upper_base_tile_id": {
+            "default": null,
+            "description": "Chain: a base tile id from get_topdown_tileset (same tile size) reused as the upper terrain.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tileset_adherence": {
+            "default": 100.0,
+            "description": "No effect; kept so existing calls work.",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "tileset_adherence_freedom": {
+            "default": 500.0,
+            "description": "No effect; kept so existing calls work.",
+            "maximum": 900.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "text_guidance_scale": {
+            "default": 8.0,
+            "description": "No effect; kept so existing calls work.",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "type": "number"
+          },
+          "palette": {
+            "default": null,
+            "description": "Target palette, 2 to 256 hex colours as a JSON array, e.g. [\"#081820\", \"#346856\", \"#88c070\", \"#e0f8d0\"] for Game Boy or [\"#000000\", \"#ffffff\"] for 1-bit. Every pixel the tool draws is one of them; pixels you supplied (a direction you drew) stay as they are.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "palette_name": {
+            "default": null,
+            "description": "Optional name of the palette (e.g. 'Game Boy', 'PICO-8'); naming it helps the look. It only LABELS the colours you pass in palette rather than looking any up, so it cannot be sent on its own.",
+            "maxLength": 100,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_colors": {
+            "default": null,
+            "description": "At most this many colours (2-64). With a palette, they are picked from it. On the three tools that have a standard mode — create_character, create_topdown_tileset, animate_object — ANY palette setting needs mode='pro': standard refuses palette and max_colors, alone or together. Every other tool taking them has no standard mode and accepts them always.",
+            "maximum": 64,
+            "minimum": 2,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "lower_description",
+          "upper_description"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_topdown_tileset",
+      "description": "Get a topdown Wang tileset by ID. Returns status, download links, base tile IDs for chaining, and an example map image.\n\nDownload: no auth, the UUID is the key. GET /mcp/tilesets/{id}/image for the sheet PNG (add ?inline=true to be served the bytes instead of a CDN redirect, which Python stdlib clients need; ?layout=wang or ?layout=godot for the website download's Wang or Godot 3x3 arrangement), GET /mcp/tilesets/{id}/metadata for per-tile bounding_box (x/y/width/height, use as atlas regions), corners (NW/NE/SW/SE, each lower/upper/transition, use for Wang autotiling) and pattern_4x4. Both answer 423 + Retry-After while generating. Godot walkthrough: the MCP resource pixellab://docs/godot/wang-tilesets.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "tileset_id": {
+            "description": "The UUID of the topdown tileset to retrieve",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tileset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "create_tiles_pro",
+      "description": "Create pixel art tiles (pro): up to 16 independent tiles of one shape per\ncall. Returns a tile id at once; poll get_tiles_pro(tile_id) (~1-2 min).\nNeeds a tier 1 subscription or higher.\n\n- Shape mode (default): tile_type, tile_size, tile_view; number each tile.\n- Style mode: style_images sets style and size; shape controls are ignored.\n- tile_feature=\"tileset\": a connectable terrain transition (\"grass to water\"),\n  16 corner tiles or a 32-tile hex coastline; oblique exists only as this.\n- palette + palette_name: every pixel is one of your hex colours.\n\nOther tools: square top-down terrain transitions -> create_topdown_tileset\n(transition width, per-terrain references, style matching); paths ->\ncreate_path_tiles; walls, floors and oblique buildings -> create_building_kit.\n\nCost: priced by the sheet, 16 cells of the tile AS DRAWN, so tile_view,\ntile_view_angle, tile_depth_ratio and tile_height move it as well as tile_size.\nIndependent tiles: 10 generations while that sheet stays small, else 15; they\nnever reach 25 (for every type but oblique: 16-48px 10, 64px 10 or 15 by view,\nlarger mostly 15; oblique extrudes side faces, 15 from 64px). Tilesets reach\n15 or 25 at 96px and above. The sheet holds 16 tiles up to 64px for every type\nbut oblique; above that take get_tiles_pro's count rather than planning on 16.\n\nFull reference (cost by size and view, map rules, every parameter):\nsearch_help(tool=\"create_tiles_pro\").",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "description": "Number each tile: '1). grass tile 2). stone tile 3). lava tile'. At most 16 independent tiles per call: split a longer list. A tileset: the transition, e.g. 'grass to water'.",
+            "type": "string"
+          },
+          "tile_type": {
+            "default": "isometric",
+            "description": "hex flat-top, hex_pointy pointy-top, isometric diamond, octagon, square_topdown square at an angle. oblique (square top, depth extruded down-right) needs tile_feature='tileset'.",
+            "enum": [
+              "hex",
+              "hex_pointy",
+              "isometric",
+              "oblique",
+              "octagon",
+              "square_topdown"
+            ],
+            "type": "string"
+          },
+          "tile_size": {
+            "default": 32,
+            "description": "Tile size in px; 32 is recommended.",
+            "maximum": 128,
+            "minimum": 16,
+            "type": "integer"
+          },
+          "tile_height": {
+            "default": null,
+            "description": "Non-square tiles, e.g. 128 for 64x128. Maps take groups made without tile_height (or with tile_size or 2x it): for a flat 2:1 iso floor omit it and set tile_view_angle=30 and tile_depth_ratio=0.",
+            "maximum": 256,
+            "minimum": 16,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tile_view": {
+            "default": "low top-down",
+            "description": "Depth: top-down none, high ~15%, low ~30%, side ~50%. Map rows step tile_size x sin(angle) (64px tiles at low top-down -> 22px rows), so flat orthographic ground drawn this way overlaps: use top-down.",
+            "enum": [
+              "top-down",
+              "high top-down",
+              "low top-down",
+              "side"
+            ],
+            "type": "string"
+          },
+          "tile_view_angle": {
+            "default": null,
+            "description": "Degrees, overrides tile_view: 0 side, 90 top-down; isometric 30 is 2:1.",
+            "maximum": 90,
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tile_depth_ratio": {
+            "default": null,
+            "description": "Tile thickness; overrides tile_view's default.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tile_flat_top_px": {
+            "default": null,
+            "description": "Isometric only: top/bottom cap width, 2 classic or 4 modern.",
+            "maximum": 8,
+            "minimum": 2,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "seed": {
+            "default": null,
+            "description": "Seed for reproducible generation",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "style_images": {
+            "default": null,
+            "description": "Tiles to copy style and size from; shape controls are then ignored. Each {\"image\": \"<reference>\"} (URL, upload:, gallery:, job: or pixel tool id) or inline {\"base64\", \"width\", \"height\"}.",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "style_options": {
+            "default": null,
+            "description": "What to copy from style_images, as JSON: {\"color_palette\": true, \"outline\": true, \"detail\": true, \"shading\": true}",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outline_mode": {
+            "default": "outline",
+            "description": "\"outline\": grey shading with outlines. \"segmentation\": red/blue zones, no outlines, cleaner tiles.",
+            "enum": [
+              "outline",
+              "segmentation"
+            ],
+            "type": "string"
+          },
+          "tile_feature": {
+            "anyOf": [
+              {
+                "const": "tileset",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "\"tileset\": a connectable terrain transition instead of independent tiles (the first terrain is the main one), with placement rules. Not with style_images."
+          },
+          "oblique_lean": {
+            "default": null,
+            "description": "Oblique tilesets: shear per pixel of depth, 0.5 cabinet, 1 = 45 degrees (default).",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "boundary_amplitude": {
+            "default": 0.0,
+            "description": "tile_feature='tileset' only (square_topdown, isometric, oblique, hex, hex_pointy). Uneven boundary: how far the terrain border meanders instead of a straight edge, 0 = straight (default) to 0.3. Tiles still connect seamlessly.",
+            "maximum": 0.3,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "boundary_seed": {
+            "default": 0,
+            "description": "Boundary shape for boundary_amplitude (the website's Reshuffle): another number gives a different coastline at the same amount.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "elevation": {
+            "default": 0,
+            "description": "tile_feature='tileset' on square_topdown, isometric or oblique only. Terrain height in pixels: raises the first terrain into a plateau with a cliff face down to the second. 0 = flat (default), at most 12; the cap is what fits the tile's top face and wall at this size and view, and a larger value is refused with it.",
+            "maximum": 12,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "step_slope": {
+            "default": 0.0,
+            "description": "Edge steepness, with elevation above 0: how far the drop spreads sideways. 0 = a cliff straight down (default), up to 2 = a gentle slope over more ground (the website steps it by 0.25).",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "palette": {
+            "default": null,
+            "description": "Target palette, 2 to 256 hex colours as a JSON array, e.g. [\"#081820\", \"#346856\", \"#88c070\", \"#e0f8d0\"] for Game Boy or [\"#000000\", \"#ffffff\"] for 1-bit. Every pixel the tool draws is one of them; pixels you supplied (a direction you drew) stay as they are.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "palette_name": {
+            "default": null,
+            "description": "Optional name of the palette (e.g. 'Game Boy', 'PICO-8'); naming it helps the look. It only LABELS the colours you pass in palette rather than looking any up, so it cannot be sent on its own.",
+            "maxLength": 100,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_colors": {
+            "default": null,
+            "description": "At most this many colours (2-64). With a palette, they are picked from it. On the three tools that have a standard mode — create_character, create_topdown_tileset, animate_object — ANY palette setting needs mode='pro': standard refuses palette and max_colors, alone or together. Every other tool taking them has no standard mode and accepts them always.",
+            "maximum": 64,
+            "minimum": 2,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_tiles_pro",
+      "description": "Get tiles pro by ID. Returns tile data and storage URLs if completed, or progress if processing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "tile_id": {
+            "description": "The UUID of the tiles pro to retrieve. Each returned tile carries the placement rule its sheet uses; the bit meanings are edge/4: bit0=N bit1=E bit2=S bit3=W; a set bit means the painted feature continues across that edge; edge/6: 6 hex edges CCW from vertex 0; a set bit means the OTHER terrain (water) lies beyond that edge; corner/4: NW<<3 | NE<<2 | SW<<1 | SE; a set bit means the first terrain occupies that corner.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tile_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_image",
+      "description": "Get a raw-image result by job id, or a gallery image by `gallery:<id>`.\n\nReturns the image(s) inline plus no-auth download URLs when completed, or\nprogress/error otherwise. A completed job also reports its gallery save:\nthe Creator ``asset_id`` once saved, or a failure note (the image is still\ndelivered) while the save is being retried. A written motion\n(animate_with_skeleton_v3 write_motion_frames) adds the skeletons it drew.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "description": "The job id returned by any raw-image tool (create_image_pixflux, create_image_pixen, create_image_pro, create_image_pro_from_style, edit_image, edit_image_pixen, transfer_outfit, inpaint_image, animate_image, animate_image_pixminimax, animate_with_skeleton_v3, image_to_pixelart, unzoom_image, correct_pixelart, reduce_colors, create_normal_map), or a gallery:<id> from list_images — images made on the website have no job id.",
+            "type": "string"
+          },
+          "index": {
+            "default": null,
+            "description": "Return only this frame, inline. Use it to reach frames past the first few of a long animation without fetching a URL.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "animate_image_pixminimax",
+      "description": "Animate with text (PixMiniMax): animate any image from a motion description.\n\nWorks on a loose sprite — unlike animate_character / animate_object, which\nneed an id of something PixelLab generated. Same inputs as animate_image;\nframe counts are multiples of four, capped by the frame's longer side (see Limits).\n\nget_image returns frame_count + 1 images: index 0 is your input frame\nunchanged, then the generated ones. Play them in order.\n\nExamples:\n- animate_image_pixminimax(first_frame_url=<png>, description=\"walking forward\", frame_count=8)\n- pin the ending: animate_image_pixminimax(first_frame_base64=<open>,\n    last_frame_base64=<closed>, description=\"chest lid closing\", frame_count=4)\n- short prompt, expanded for you: animate_image_pixminimax(first_frame_url=<png>,\n    description=\"shooting a bow\", direction=\"south\", enhance_prompt=True)\n\nCaption fields (subject_description, initial_pose, view, direction) left out\nare read off the image by an AI model, which can decline some requests; the\njob then fails asking you to send them yourself.\n\nBeta, every plan.\nLimits: frame max 256x256; 4 to 40 frames in multiples of 4 at any size.\n\nCost: priced by generation time, which follows the UPSCALED canvas the model\nworks on — x4 up to 64px, x2 up to 128px, x1 above (longer side). So 64, 128\nand 256 all price identically, and each is the MOST expensive size in its\nneighbourhood. At 64/128/256: 4-8 frames = 1 generation, 12-16 = 2, 20-24 = 3,\n28 = 4, 32-36 = 5, 40 = 6.\nFour pixels over the step is ~3x cheaper on a long clip: 40 frames costs 6 at\n128x128 and 2 at 132x132 (likewise 64x64 -> 68x68). Splitting helps too — four\n8-frame calls cost 4 where one 32-frame call costs 5.\nGeneration time: ~1-6 minutes (async). Poll with get_image(job_id).\n\nPowered by MiniMax H3.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "description": "The motion (e.g. 'walking forward', 'flame flickering', 'chest opening'). Describe movement, not appearance.",
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "frame_count": {
+            "default": 8,
+            "description": "Frames to generate, a multiple of 4 from 4 to 40 at any size up to 256x256. 4 for idle loops, 8 for walk/run, 16+ for complex actions.",
+            "type": "integer"
+          },
+          "first_frame_base64": {
+            "default": null,
+            "description": "Base64 PNG to animate — the first frame. Max 256x256. PREFER first_frame_url; MCP clients routinely truncate large inline base64.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first_frame_url": {
+            "default": null,
+            "description": "Alternative to first_frame_base64: an https, data: or `upload:<id>` URL to the first frame PNG. PREFER THIS. Give one, not both.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_frame_base64": {
+            "default": null,
+            "description": "Optional final frame, same size as the first, to pin where the motion ends.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_frame_url": {
+            "default": null,
+            "description": "Alternative to last_frame_base64: an https, data: or `upload:<id>` URL to the final frame PNG. Give one, not both.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "no_background": {
+            "default": true,
+            "description": "True (default) returns the frames on transparency; an opaque input is cut out of its first frame before animating. False keeps an opaque backdrop.",
+            "type": "boolean"
+          },
+          "seed": {
+            "default": null,
+            "description": "Seed for reproducible generation.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "enhance_prompt": {
+            "default": false,
+            "description": "True rewrites a short description ('shooting a bow') as PixMiniMax's action caption before generating (+0.05 generations); the rewritten text is returned.",
+            "type": "boolean"
+          },
+          "direction": {
+            "default": null,
+            "description": "Facing of the sprite (south = towards the camera), the model's facing caption field. Omit to have it read from the image.",
+            "enum": [
+              "south",
+              "north",
+              "east",
+              "west",
+              "south-east",
+              "south-west",
+              "north-east",
+              "north-west"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "view": {
+            "default": null,
+            "description": "Camera view of the sprite, the model's view caption field. Omit to have it read from the image.",
+            "enum": [
+              "low top-down",
+              "high top-down",
+              "side"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subject_description": {
+            "default": null,
+            "description": "What the first frame shows, one noun phrase (e.g. 'a knight in silver plate armour'). Omit to have it read from the image.",
+            "maxLength": 300,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "initial_pose": {
+            "default": null,
+            "description": "The pose the first frame is in (e.g. 'standing upright with the sword lowered'). Omit to have it read from the image.",
+            "maxLength": 300,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "default": null,
+            "description": "Internal Game Builder project context; the finished image is linked after generation.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 8a4da151-aab3-4879-999b-e2b6150277f9\nterrain: Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects → Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid\ntiles: 16 (generating ~100s)\n\nbase_tile_ids:\n  lower (Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects): 837eaefd-34cd-44ba-b09a-f7959e8f1cbc\n  upper (Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid): e705ad41-1e33-4843-8961-e929be27c1fb\n\nhint: get_topdown_tileset(\"8a4da151-aab3-4879-999b-e2b6150277f9\")\nresource: pixellab://docs/godot/wang-tilesets"
+      }
+    ],
+    "isError": false
+  }
+}

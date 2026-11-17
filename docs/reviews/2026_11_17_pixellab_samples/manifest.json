@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-17",
+  "status": "review_only_not_integrated",
+  "source": "PixelLab MCP via tools/pixellab_mcp.py",
+  "animation": {
+    "tool": "animate_image_pixminimax",
+    "model_reported_by_tool": "MiniMax H3",
+    "job_id": "1c54b3c0-f3bb-4906-a2ff-5e5371ebc24c",
+    "source": "entities/player/ah_ying/ah_ying.png",
+    "generated_frames": 16,
+    "input_frames": 1,
+    "size": [
+      256,
+      256
+    ],
+    "preview_fps": 10,
+    "preview_note": "Playback rate chosen for review, not an API-specified duration. Dark GIF background is preview only; original PNG frames preserve alpha.",
+    "review": "Identity and lantern motion retained; generated frames have harder pixel-like edges, minor facial/detail changes, and an imperfect loop seam."
+  },
+  "tilesets": [
+    {
+      "name": "night_to_bloom",
+      "id": "8a4da151-aab3-4879-999b-e2b6150277f9",
+      "tiles": 16
+    },
+    {
+      "name": "night_to_stone",
+      "id": "36e4602a-2063-4491-9f7f-03cf42ee691e",
+      "tiles": 16
+    }
+  ],
+  "independent_tiles": [
+    {
+      "name": "night_variations",
+      "id": "133fb483-c174-4018-b249-ad697a93443e",
+      "count": 16
+    },
+    {
+      "name": "bloom_variations",
+      "id": "ce8d47ea-85e7-4f6e-bbc5-61823c775a49",
+      "count": 16
+    }
+  ],
+  "maps": [
+    "winding_flower_trail",
+    "scattered_flower_islands",
+    "asymmetric_flower_bay"
+  ],
+  "review_notes": [
+    "Independent tile motifs vary, but their base colors differ and edges are not verified seamless. Do not directly random-fill production maps.",
+    "Map layouts differ; each map still repeats the two terrain tilesets. The 32 independent variants are a separate candidate library, not installed into these maps.",
+    "All terrain outputs are visibly pixel art, not verified matches for current high-resolution hand-painted runtime art.",
+    "Map exports include a stale or placeholder map-composite.png until saved in Map Workshop. Use *_preview_0.png for current render and *_layout.json for reproducible painting instructions.",
+    "No runtime scene, collision, gameplay data, or official art direction was changed.",
+    "Downloaded map ZIPs were inspected: all three map-composite.png files are 1x1 placeholders. Current previews and painting instructions are stored separately."
+  ],
+  "account_balance_before": 4240.11,
+  "account_balance_after": 4156.11,
+  "account_net_generation_decrease": 84.0,
+  "license_note": "Generated using the user account. Current commercial terms were not re-verified; this is a review-only asset set.",
+  "account_balance_note": "Account-wide change is 84, not the exclusive cost of this batch: another concurrent MiniMax job (96bedaef-0460-49a1-b7a0-cc558d4302fd) is recorded separately with cost 2 in ../2026_11_17_pixminimax/manifest.json."
+}

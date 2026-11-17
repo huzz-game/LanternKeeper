@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "error: lower_walkable sets the walkability of a terrain this tileset makes, and lower_base_tile_id reuses a terrain whose own tileset already decided it - leave lower_walkable out"
+      }
+    ],
+    "isError": true
+  }
+}

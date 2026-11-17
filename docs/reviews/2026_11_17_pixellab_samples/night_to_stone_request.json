@@ -1,0 +1,22 @@
+{
+  "tool": "create_topdown_tileset",
+  "arguments": {
+    "lower_description": "Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects",
+    "upper_description": "Ancient worn flat lavender slate footpath at night, irregular rounded stone slabs with muted moss in hairline cracks, restrained warm gray lavender against indigo meadow, cozy hand-painted storybook shading, no walls no buildings",
+    "mode": "pro",
+    "tile_size": {
+      "width": 64,
+      "height": 64
+    },
+    "transition_size": 0.0,
+    "raggedness": 0.35,
+    "roundness": 1.0,
+    "boundary_amplitude": 0.12,
+    "boundary_seed": 3117,
+    "view": "high top-down",
+    "shading": "highly detailed shading",
+    "detail": "highly detailed",
+    "upper_walkable": true,
+    "lower_base_tile_id": "837eaefd-34cd-44ba-b09a-f7959e8f1cbc"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "tool": "create_topdown_tileset",
+  "arguments": {
+    "lower_description": "Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects",
+    "upper_description": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+    "mode": "pro",
+    "tile_size": {
+      "width": 64,
+      "height": 64
+    },
+    "transition_size": 0.0,
+    "raggedness": 0.6,
+    "roundness": 1.0,
+    "boundary_amplitude": 0.18,
+    "boundary_seed": 1117,
+    "view": "high top-down",
+    "shading": "highly detailed shading",
+    "detail": "highly detailed",
+    "lower_walkable": true,
+    "upper_walkable": true
+  }
+}

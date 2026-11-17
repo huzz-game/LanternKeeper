@@ -1,0 +1,15 @@
+{
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "first_frame_base64": "local:input_256.png",
+    "description": "Gentle idle breathing in place. Both feet stay planted. The lantern swings slightly from the hand, its flame flickers softly, the antenna tips sway with a small delayed bounce, and the cloak hem gently settles. Preserve the exact character design, painted shading, face and proportions. Fixed camera, no turning, no walking, no new objects. Return toward the initial pose for a subtle idle loop.",
+    "frame_count": 16,
+    "no_background": true,
+    "seed": 1117,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a hand-painted chibi girl in an indigo hooded cloak with glowing antennae holding a golden flame lantern",
+    "initial_pose": "standing on both feet facing slightly toward the viewer right, holding the lantern at her side"
+  }
+}

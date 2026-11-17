@@ -1,0 +1,60 @@
+{
+  "map_id": "5e187356-67e3-4a8b-91f0-7177f0f364ba",
+  "ops": [
+    {
+      "op": "rect",
+      "terrain": "Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects",
+      "x": 0,
+      "y": 0,
+      "width": 18,
+      "height": 12
+    },
+    {
+      "op": "path",
+      "terrain": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+      "points": [
+        [
+          2,
+          9
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "width": 2
+    },
+    {
+      "op": "path",
+      "terrain": "Living flower meadow at night, scattered small mint leaves and blush pink flowers with cream centers over the same indigo soil, natural uneven flower clumps separated by breathing spaces, soft hand-painted shading, not a dense carpet, no grid",
+      "points": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "width": 2
+    }
+  ],
+  "show": true
+}

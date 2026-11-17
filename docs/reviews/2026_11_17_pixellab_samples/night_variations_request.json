@@ -1,0 +1,13 @@
+{
+  "tool": "create_tiles_pro",
+  "arguments": {
+    "description": "Sixteen distinct flat square night meadow ground tiles, same seamless-compatible muted indigo soil at all four edges, cozy painterly shading, subdued detail so characters remain readable. No borders, no raised blocks, no text, no perspective side walls. Each tile has a genuinely different off-center sparse detail arrangement. 1). nearly bare quiet ground. 2). sparse curved grass blades in upper left. 3). short grass tuft lower right. 4). two tiny flat pebbles offset left. 5). thin diagonal fallen twig. 6). scattered three small leaves. 7). subtle moss patch along lower edge. 8). faint curved soil impression. 9). one low fern silhouette near corner. 10). small irregular smooth stone flush with ground. 11). several short bent blades pointing right. 12). tiny crescent of moss near upper edge. 13). few muted fallen petals offset right. 14). short grass arranged in uneven arc. 15). low patch of broad leaves off center. 16). quiet ground with subtle scattered dew.",
+    "tile_type": "square_topdown",
+    "tile_size": 64,
+    "tile_view": "top-down",
+    "tile_view_angle": 90,
+    "tile_depth_ratio": 0.0,
+    "seed": 2117,
+    "outline_mode": "segmentation"
+  }
+}

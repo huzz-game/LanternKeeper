@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: ce8d47ea-85e7-4f6e-bbc5-61823c775a49\ndescription: Sixteen distinct flat square flower meadow floor tiles, SAME muted indigo night soil on all four edges, cozy softly painted storybook texture, mint leaves blush pink flowers cream highlights. Sparse low plants, lots of dark breathing space, no borders no walls no text. Every tile must have a different plant silhouette and uneven off-center distribution. 1). three tiny pink buds with open ground around them. 2). a low mint clover patch off center. 3). one cream daisy and two short leaves. 4). a diagonal scattering of five small pink petals. 5). a crescent of tiny mint seedlings. 6). one low fern with a pale flower. 7). two small pink flowers separated widely. 8). a thin winding stem with three leaves. 9). tiny cream blossoms on the left only. 10). small heart-shaped leaves lower right. 11). one closed blush bud beside a rounded leaf. 12). an asymmetrical loose cluster of tiny flowers. 13). sparse petals with a little moss. 14). two tiny pale mushrooms offset toward upper edge. 15). short mint blades with scattered dew. 16). a small open patch encircled loosely by four flowers.\ntype: square_topdown\nsize: 64×64px\nview: top-down\nview_angle: 90\ndepth_ratio: 0.0\nseed: 4117\ncost: 10-25 generations by canvas size (1K 10, 2K 15, 4K 25); the canvas is picked from tile size and count\nstatus: processing (~1-2 min)\n\nhint: get_tiles_pro(tile_id=\"ce8d47ea-85e7-4f6e-bbc5-61823c775a49\")"
+      }
+    ],
+    "isError": false
+  }
+}

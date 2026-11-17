@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 36e4602a-2063-4491-9f7f-03cf42ee691e\nterrain: Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects → Ancient worn flat lavender slate footpath at night, irregular rounded stone slabs with muted moss in hairline cracks, restrained warm gray lavender against indigo meadow, cozy hand-painted storybook shading, no walls no buildings\ntiles: 16 (generating ~100s)\n\nbase_tile_ids:\n  lower (Quiet indigo night meadow, deep blue purple short grass, subtle painterly textured soil, low contrast, sparse irregular grass blades, cozy hand-painted storybook game ground, no grids no large objects): 837eaefd-34cd-44ba-b09a-f7959e8f1cbc\n  upper (Ancient worn flat lavender slate footpath at night, irregular rounded stone slabs with muted moss in hairline cracks, restrained warm gray lavender against indigo meadow, cozy hand-painted storybook shading, no walls no buildings): 475212e6-7320-41cc-a9b7-73637c547eb6\n\nhint: get_topdown_tileset(\"36e4602a-2063-4491-9f7f-03cf42ee691e\")\nresource: pixellab://docs/godot/wang-tilesets"
+      }
+    ],
+    "isError": false
+  }
+}

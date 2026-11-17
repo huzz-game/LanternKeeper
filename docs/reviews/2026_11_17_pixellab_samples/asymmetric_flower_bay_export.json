@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "map: Lantern Keeper sample - asymmetric_flower_bay  (b7653c96-17b0-4989-b95d-05590a49ac27)\ndownload: https://api.pixellab.ai/maps/b7653c96-17b0-4989-b95d-05590a49ac27/export?engine=generic\ncontents: the PixelLab ZIP: map.json (terrains, tilesets, objects), map-composite.png, tileset and object images — for custom engines\nBuilt when fetched, from the map as saved now.\nIts terrain is map-composite.png, Map Workshop's picture from its last save (a 1x1 placeholder on a map never saved there): terrain painted through these tools since then is NOT in it until the map is opened and saved in Map Workshop. Objects and tileset images are current.\nA 409 response means the map cannot go to that engine yet; its body says why."
+      }
+    ],
+    "isError": false
+  }
+}
