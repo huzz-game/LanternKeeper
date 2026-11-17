@@ -1,0 +1,78 @@
+{
+  "variants": {
+    "baseline": {
+      "frame_mean_ms": 20.559399806847267,
+      "per_run_p95_mean_ms": 34.29866666666667,
+      "draw_calls_mean": 445.2863431510187,
+      "render_cpu_mean_ms": 8.75769639655198,
+      "frame_run_means": [
+        20.311930964467,
+        21.2128515376458,
+        20.153416918429
+      ],
+      "frame_run_mean_stdev_ms": 0.5714289536421256,
+      "frame_run_mean_range_ms": [
+        20.153416918429,
+        21.2128515376458
+      ]
+    },
+    "shared": {
+      "frame_mean_ms": 18.628094854407966,
+      "per_run_p95_mean_ms": 32.30466666666666,
+      "draw_calls_mean": 332.60677739709,
+      "render_cpu_mean_ms": 7.787394532079677,
+      "frame_run_means": [
+        19.1457569377991,
+        19.0284258555133,
+        17.7101017699115
+      ],
+      "frame_run_mean_stdev_ms": 0.797166935531757,
+      "frame_run_mean_range_ms": [
+        17.7101017699115,
+        19.1457569377991
+      ]
+    },
+    "batched": {
+      "frame_mean_ms": 18.744323198027466,
+      "per_run_p95_mean_ms": 31.657,
+      "draw_calls_mean": 160.10491981422265,
+      "render_cpu_mean_ms": 6.087819064248514,
+      "frame_run_means": [
+        18.9964539411206,
+        18.7644971857411,
+        18.4720184672207
+      ],
+      "frame_run_mean_stdev_ms": 0.26279913224049156,
+      "frame_run_mean_range_ms": [
+        18.4720184672207,
+        18.9964539411206
+      ]
+    }
+  },
+  "reductions_vs_baseline_percent": {
+    "shared": {
+      "frame_mean_ms": 9.39378080383496,
+      "per_run_p95_mean_ms": 5.81363707044008,
+      "draw_calls_mean": 25.30496780039657,
+      "render_cpu_mean_ms": 11.07941883957434
+    },
+    "batched": {
+      "frame_mean_ms": 8.828451345234766,
+      "per_run_p95_mean_ms": 7.701951484994563,
+      "draw_calls_mean": 64.04450253711842,
+      "render_cpu_mean_ms": 30.486068612228124
+    }
+  },
+  "fallback": {
+    "observed_processed_frames": 3162,
+    "fallback_frames": 2,
+    "fraction": 0.0006325110689437065,
+    "reasons": {
+      "contract": 0,
+      "near_anchor": 2,
+      "near_enemy": 0,
+      "pool": 0
+    }
+  },
+  "batched_vs_shared_frame_mean_delta_ms": 0.11622834361950041
+}
