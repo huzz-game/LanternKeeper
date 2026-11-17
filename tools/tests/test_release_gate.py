@@ -36,6 +36,28 @@ class ReleaseGateTests(unittest.TestCase):
         path.write_text(data, encoding="utf-8")
         return path
 
+    def test_font_notices_are_readable_outside_the_pck_and_byte_identical(self):
+        self.write("assets/fonts/noto_sans_sc/noto_sans_sc.ttf")
+        sans = self.write("assets/fonts/noto_sans_sc/ofl.txt", "Original Sans OFL\n")
+        prefix = "ui/run_end/reference_result/fonts/"
+        self.write(prefix + "result_title_serif.ttf")
+        serif = self.write(prefix + "ofl.txt", "Original Serif OFL\n")
+        self.write(prefix + "sources.json", '{"modified_family":"Lantern Result Serif"}\n')
+        self.write(prefix + "README.md", "Modified subset attribution\n")
+        binary = self.root / "binary"
+        copied = gate.copy_font_licenses(self.source, binary)
+        self.assertEqual(len(copied), 4)
+        self.assertEqual((binary / "licenses/noto_sans_sc_ofl.txt").read_bytes(), sans.read_bytes())
+        self.assertEqual((binary / "licenses/lantern_result_serif_ofl.txt").read_bytes(),
+                         serif.read_bytes())
+        for name, digest in copied.items():
+            self.assertEqual(gate.fingerprint(binary / "licenses" / name), digest)
+
+    def test_a_present_font_without_its_license_blocks_packaging(self):
+        self.write("ui/run_end/reference_result/fonts/result_title_serif.ttf")
+        with self.assertRaisesRegex(RuntimeError, "Missing font notice"):
+            gate.copy_font_licenses(self.source, self.root / "binary")
+
     def test_source_filter_retains_runtime_files_and_rejects_secrets(self):
         keep = ["hero.png", "start.gd", "start.gd.uid", "start.tscn", "balance.tres",
                 "icon.svg.import", "assets/sound.wav", "addons/plugin/native.dll",

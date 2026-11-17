@@ -446,6 +446,33 @@ def copy_windows_templates(godot: Path, version_output: str, env: dict) -> list[
     return copied
 
 
+def copy_font_licenses(snapshot: Path, binary: Path) -> dict:
+    """Ship readable font notices beside the EXE, including modified subsets."""
+    entries = (
+        ("assets/fonts/noto_sans_sc/noto_sans_sc.ttf", (
+            ("assets/fonts/noto_sans_sc/ofl.txt", "noto_sans_sc_ofl.txt"),)),
+        ("ui/run_end/reference_result/fonts/result_title_serif.ttf", (
+            ("ui/run_end/reference_result/fonts/ofl.txt", "lantern_result_serif_ofl.txt"),
+            ("ui/run_end/reference_result/fonts/sources.json", "lantern_result_serif_sources.json"),
+            ("ui/run_end/reference_result/fonts/README.md", "lantern_result_serif_readme.md"))),
+    )
+    destination = binary / "licenses"
+    destination.mkdir(parents=True, exist_ok=True)
+    copied = {}
+    for font, notices in entries:
+        if not (snapshot / font).is_file():
+            continue
+        for source, name in notices:
+            if not (snapshot / source).is_file():
+                raise RuntimeError(f"Missing font notice for {font}: {source}")
+            target = destination / name
+            shutil.copyfile(snapshot / source, target)
+            copied[name] = fingerprint(target)
+            if copied[name] != fingerprint(snapshot / source):
+                raise RuntimeError(f"Font notice changed during copying: {name}")
+    return copied
+
+
 def standalone_workdir(workspace: Path) -> Path:
     directory = workspace / "standalone_cwd"
     directory.mkdir()
@@ -529,8 +556,7 @@ def main() -> None:
                     raise RuntimeError("Export did not produce a nonempty Windows executable")
                 shutil.copyfile(snapshot / "docs/asset_licenses.md", binary / "ASSET_SOURCES.md")
                 shutil.copytree(snapshot / "docs/licenses", binary / "licenses")
-                font_license = snapshot / "assets/fonts/noto_sans_sc/ofl.txt"
-                shutil.copyfile(font_license, binary / "licenses/noto_sans_sc_ofl.txt")
+                summary["font_licenses"] = copy_font_licenses(snapshot, binary)
                 (binary / "README.txt").write_text(
                     f"Lantern Keeper {version}\nExtract the complete folder, then run LanternKeeper.exe.\n"
                     "No Godot installation is required.\nTechnical verification does not imply art approval.\n",

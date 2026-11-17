@@ -9,7 +9,8 @@
     "ui/menus/reference_options/art/settings_wood_button_source.json",
     "ui/run_end/reference_result/art/manifest.json",
     "ui/run_end/reference_result/art/transparency_revision.json",
-    "ui/run_end/reference_result/art/footer_icons_manifest.json"
+    "ui/run_end/reference_result/art/footer_icons_manifest.json",
+    "ui/run_end/reference_result/art/title_plates_v2_manifest.json"
   ],
   "assets": [
     {
@@ -63,6 +64,10 @@
     {
       "path": "ui/run_end/reference_result/art/footer_icons.png",
       "sha256": "6b7eab415d7bef46f23cd8be1197b393f5a2f8bf656e155bd6a99d2de421b500"
+    },
+    {
+      "path": "ui/run_end/reference_result/art/title_plates_v2.png",
+      "sha256": "cd57c0b2fc7b84a429c6ab455b5e4ca2d2cca883b501d5813f5d56ee13f9464f"
     }
   ]
 }
