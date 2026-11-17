@@ -1,9 +1,10 @@
 # Movement diagnostic scheduler
 
-Status: tools implemented; v1 import correctly stopped on missing PNG metadata;
-v2 imported all three variants but first parse stopped on a bootstrap shadow warning.
-The warning and launcher/runtime identity checks are corrected in the next revision.
-No behavior or performance result.
+Status: tools implemented and 18 offline tests passed. In `E:/m4`, all three imports
+and all three normal-entry headless parse/scene checks passed strict error/warning
+gates, real autoload checks, actual-engine identity and audio shutdown. Preflight is
+6/15; fixed-state behavior/pixel checks and all nine performance diagnostics remain
+unexecuted. Earlier failed workspaces remain available as described below.
 This is a separate editor-executable diagnostic, not a release benchmark or art approval.
 The production source and completed six-run release experiment are unchanged.
 
@@ -98,6 +99,7 @@ B/C describes total observed counter perturbation; C/T describes additional time
 perturbation. No overhead subtraction, production performance conclusion, or automatic
 optimization decision is made. After sample nine, status is `complete_pending_review`.
 
-Pending assigned-window validation: engine parsing, actual scene-tree inspection,
-import sidecar behavior, audio drain, deterministic state/pixel comparisons, then
-the nine diagnostics. Offline lint/tests do not establish these runtime properties.
+Pending assigned-window validation: deterministic behavior and full RGBA comparisons,
+then the nine diagnostics. Headless script loading and single-node scene inspections
+do not establish gameplay or visual correctness. No production release acceptance
+or full-project gameplay QA is claimed by these tools.
