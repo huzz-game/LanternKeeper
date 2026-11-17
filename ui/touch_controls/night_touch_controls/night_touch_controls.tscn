@@ -7,5 +7,3 @@
 process_mode = 3
 mouse_filter = 2
 script = ExtResource("2")
-
-[connection signal="direction_changed" from="." to="." method="_on_direction_changed"]

@@ -109,7 +109,6 @@ func set_gameplay_enabled(enabled: bool) -> void:
 func cancel_touch() -> void:
 	_pointer = NO_POINTER
 	_reset_stick()
-	_release_injected()
 
 
 func touch_direction() -> Vector2:
@@ -165,7 +164,18 @@ func _register_device() -> void:
 		InputMap.action_add_event(ACTIONS[index], binding)
 
 
-func _on_direction_changed(vector: Vector2) -> void:
+func _update_from_local(local_pos: Vector2) -> void:
+	super._update_from_local(local_pos)
+	var offset: Vector2 = (local_pos - _center).limit_length(max_drag_radius)
+	_apply_direction(offset / maxf(max_drag_radius, 1.0))
+
+
+func _reset_stick() -> void:
+	super._reset_stick()
+	_release_injected()
+
+
+func _apply_direction(vector: Vector2) -> void:
 	_direction = vector.limit_length(1.0) if _can_capture() else Vector2.ZERO
 	if _direction.is_zero_approx():
 		_release_injected()
