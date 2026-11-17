@@ -57,7 +57,10 @@ def source_files(root: Path) -> list[Path]:
     for current, directories, names in os.walk(root):
         base = Path(current)
         rel = base.relative_to(root)
-        directories[:] = sorted(d for d in directories if d.casefold() not in DENIED_PARTS
+        directories[:] = sorted(d for d in directories if (
+                                    d.casefold() not in DENIED_PARTS
+                                    or (rel.as_posix() == ".agents/skills/godot/scripts"
+                                        and d == "export"))
                                 and not (base / d).is_symlink()
                                 and (rel.parts or d in SOURCE_DIRS))
         for name in sorted(names):

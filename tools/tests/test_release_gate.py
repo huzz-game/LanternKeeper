@@ -39,11 +39,13 @@ class ReleaseGateTests(unittest.TestCase):
     def test_source_filter_retains_runtime_files_and_rejects_secrets(self):
         keep = ["hero.png", "start.gd", "start.gd.uid", "start.tscn", "balance.tres",
                 "icon.svg.import", "assets/sound.wav", "addons/plugin/native.dll",
-                "docs/licenses/font.txt", "tools/release_gate.py"]
+                "docs/licenses/font.txt", "tools/release_gate.py",
+                ".agents/skills/godot/scripts/export/export_project.py"]
         deny = [".pixellab", "assets/.PiXeLlAb", "tools/.ENV.production",
                 "tools/credentials.json", "tools/api_key.json", "assets/secret.pem",
                 "assets/Secret.KEY", "assets/export_credentials.cfg", "assets/_source/raw.png",
                 "docs/reviews/private.json", "assets/BUILD/old.png", "build/old.exe",
+                "assets/export/raw.png", "tools/export/generated.txt",
                 ".godot/imported/a.png", "tools/__pycache__/a.pyc", "tools/id_rsa"]
         for name in keep + deny:
             self.write(name)
