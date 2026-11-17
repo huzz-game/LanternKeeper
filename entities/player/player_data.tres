@@ -5,7 +5,9 @@
 [resource]
 script = ExtResource("1_char")
 id = &"keeper"
-display_name = "守夜人"
+display_name = "提灯守夜人 · 亚伦"
+description = "均衡型守夜人，提灯续航稳定，初始携带【提灯光弹】。"
+unlock_cost = 0
 max_health = 100
 move_speed = 185.0
 pickup_radius = 85.0
@@ -13,3 +15,6 @@ base_light_radius = 220.0
 min_light_radius = 90.0
 max_fuel = 100.0
 fuel_decay_per_sec = 1.8
+starting_weapon_id = &"lantern_bolt"
+secondary_weapon_id = &""
+body_color = Color(0.28, 0.44, 0.72, 1)

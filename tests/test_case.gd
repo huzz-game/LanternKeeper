@@ -201,6 +201,9 @@ func watch_signals(object: Object) -> bool:
 	if object == null or not is_instance_valid(object):
 		return _mini_fail("watch_signals: object is null or already freed", "")
 	if _mini_watched.has(object.get_instance_id()):
+		for entry in object.get_signal_list():
+			var sig_key := _mini_signal_key(object, str(entry["name"]))
+			_mini_signal_log[sig_key] = []
 		return true
 	_mini_watched[object.get_instance_id()] = true
 	for entry in object.get_signal_list():
@@ -214,6 +217,8 @@ func watch_signals(object: Object) -> bool:
 		# on 4.7): Godot only rejects a callable that needs *more* arguments
 		# than the signal supplies, never one that needs fewer.
 		var recorder := func(a0 = null, a1 = null, a2 = null, a3 = null, a4 = null, a5 = null, a6 = null, a7 = null) -> void:
+			if not _mini_signal_log.has(key):
+				return
 			var all: Array = [a0, a1, a2, a3, a4, a5, a6, a7]
 			(_mini_signal_log[key] as Array).append(all.slice(0, arity))
 		var error: int = (object.get(signal_name) as Signal).connect(recorder)

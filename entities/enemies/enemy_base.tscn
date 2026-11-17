@@ -40,3 +40,4 @@ one_shot = false
 
 [connection signal="died" from="Health" to="." method="_on_health_died"]
 [connection signal="hurt" from="Hurtbox" to="." method="_on_hurtbox_hurt"]
+[connection signal="hit_landed" from="Hitbox" to="." method="_on_hitbox_hit_landed"]

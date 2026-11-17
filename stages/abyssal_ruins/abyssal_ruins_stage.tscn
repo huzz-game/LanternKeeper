@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(2280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(40, 2280)
+
+[node name="AbyssalRuinsStage" type="Node2D"]
+
+[node name="GroundPolygon" type="Polygon2D" parent="."]
+color = Color(0.12, 0.11, 0.19, 1)
+polygon = PackedVector2Array(-1100, -1100, 1100, -1100, 1100, 1100, -1100, 1100)
+
+[node name="GridLines" type="Node2D" parent="."]
+
+[node name="BoundaryRing" type="Line2D" parent="GridLines"]
+points = PackedVector2Array(-1100, -1100, 1100, -1100, 1100, 1100, -1100, 1100, -1100, -1100)
+width = 8.0
+default_color = Color(0.56, 0.32, 0.68, 0.85)
+
+[node name="Pillar1" type="Polygon2D" parent="GridLines"]
+position = Vector2(-300, -220)
+color = Color(0.22, 0.18, 0.34, 1)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="Pillar2" type="Polygon2D" parent="GridLines"]
+position = Vector2(300, -220)
+color = Color(0.22, 0.18, 0.34, 1)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="Pillar3" type="Polygon2D" parent="GridLines"]
+position = Vector2(-300, 220)
+color = Color(0.22, 0.18, 0.34, 1)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="Pillar4" type="Polygon2D" parent="GridLines"]
+position = Vector2(300, 220)
+color = Color(0.22, 0.18, 0.34, 1)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="Pillar5" type="Polygon2D" parent="GridLines"]
+position = Vector2(0, -520)
+color = Color(0.26, 0.2, 0.4, 1)
+polygon = PackedVector2Array(0, -32, 32, 0, 0, 32, -32, 0)
+
+[node name="Pillar6" type="Polygon2D" parent="GridLines"]
+position = Vector2(0, 520)
+color = Color(0.26, 0.2, 0.4, 1)
+polygon = PackedVector2Array(0, -32, 32, 0, 0, 32, -32, 0)
+
+[node name="ArenaBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="NorthWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(0, -1120)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(0, 1120)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(-1120, 0)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(1120, 0)
+shape = SubResource("RectangleShape2D_v")

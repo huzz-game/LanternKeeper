@@ -6,6 +6,8 @@ const SFX_STREAMS: Dictionary[StringName, AudioStream] = {
 	&"hit": preload("res://assets/audio/sfx/hit.wav"),
 	&"pickup": preload("res://assets/audio/sfx/pickup.wav"),
 	&"level_up": preload("res://assets/audio/sfx/level_up.wav"),
+	&"flare": preload("res://assets/audio/sfx/flare.wav"),
+	&"boss_alert": preload("res://assets/audio/sfx/boss_alert.wav"),
 }
 
 var _players: Array[AudioStreamPlayer] = []

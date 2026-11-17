@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://core/data/stage_data.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+id = &"abyssal_ruins"
+display_name = "深渊回廊"
+description = "暗影肆虐的远古遗迹，蚀光幽火与巨像更早现身（灵魂火种 1.5x）。"
+stage_scene_path = "res://stages/abyssal_ruins/abyssal_ruins_stage.tscn"
+victory_time = 180.0
+arena_half_size = Vector2(1100, 1100)
+base_spawn_interval = 1.05
+min_spawn_interval = 0.3
+bat_unlock_time = 15.0
+wisp_unlock_time = 35.0
+boss_spawn_times = PackedFloat32Array(60, 130)
+ember_reward_multiplier = 1.5

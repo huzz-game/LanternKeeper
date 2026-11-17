@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_wpn"]
+
+[resource]
+script = ExtResource("1_wpn")
+id = &"sanctuary_nova"
+display_name = "净火圣环"
+evolved_name = "破晓极光"
+evolution_catalyst_id = &"oil_flask"
+base_damage = 15
+cooldown = 2.2
+projectile_speed = 0.0
+projectile_lifetime = 0.35
+pierce_count = 99

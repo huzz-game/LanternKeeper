@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"cinder_orbit"
+title = "余烬环刃"
+description = "解锁/强化环绕飞刃（满级且拥有【灯芯扩燃】时进化为【日冕火轮】）"
+weight = 1.15
+stat_key = &"cinder_orbit_rank"
+stat_delta = 1.0
+instant_fuel = 0.0
+instant_heal = 0
+weapon_unlock_id = &"cinder_orbit"
+max_rank = 4

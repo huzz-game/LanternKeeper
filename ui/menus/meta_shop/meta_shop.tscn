@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/meta_shop/meta_shop.gd" id="1_shop"]
+
+[node name="MetaShop" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop")
+
+[node name="BgRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.08, 0.13, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(640, 520)
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_type_variation = &"TitleLabel"
+text = "圣所祭坛 — 永久赐福"
+horizontal_alignment = 1
+
+[node name="EmbersLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"HeaderLabel"
+text = "当前可用灵魂火种: 0"
+horizontal_alignment = 1
+
+[node name="TalentButton1" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+text = "【不灭灯芯 Lv.0/5】 每级永久提升初始光照与索敌半径 +8%  [消耗 10 火种]"
+
+[node name="TalentButton2" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+text = "【圣所祝福 Lv.0/5】 每级永久提升守夜人最大生命 +15  [消耗 10 火种]"
+
+[node name="TalentButton3" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+text = "【精炼火药 Lv.0/5】 每级永久提升所有武器基础伤害 +3  [消耗 12 火种]"
+
+[node name="TalentButton4" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+text = "【灵魂贪婪 Lv.0/5】 每级永久提升局末灵魂火种与局内火种收益 +15%  [消耗 12 火种]"
+
+[node name="RemoveAdsButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"AccentButton"
+custom_minimum_size = Vector2(0, 44)
+text = "守夜赞助包：永久免除激励广告并获赠 +50 灵魂火种"
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+text = "返回主菜单"
+
+[connection signal="pressed" from="Center/Panel/Margin/VBox/TalentButton1" to="." method="_on_talent_1_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/TalentButton2" to="." method="_on_talent_2_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/TalentButton3" to="." method="_on_talent_3_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/TalentButton4" to="." method="_on_talent_4_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/RemoveAdsButton" to="." method="_on_remove_ads_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/BackButton" to="." method="_on_back_button_pressed"]

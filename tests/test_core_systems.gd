@@ -1,7 +1,12 @@
 extends "res://tests/test_case.gd"
-## 核心玩法与基础系统单元测试。
+## 核心玩法与 M1/M2 系统单元测试。
 
 const EMBER_SCENE: PackedScene = preload("res://entities/pickups/ember/ember.tscn")
+const BOLT_MASTERY_UPG: UpgradeData = preload("res://upgrades/upgrade_bolt_mastery.tres")
+const SEARING_BOLT_UPG: UpgradeData = preload("res://upgrades/upgrade_searing_bolt.tres")
+const IRON_WARD_UPG: UpgradeData = preload("res://upgrades/upgrade_iron_ward.tres")
+const META_RADIANCE: MetaTalentData = preload("res://upgrades/meta/meta_radiance.tres")
+const CHAR_PYRO: CharacterData = preload("res://entities/player/char_pyromancer.tres")
 
 
 func test_seeded_rng_determinism_and_xp_curve() -> void:
@@ -17,7 +22,7 @@ func test_seeded_rng_determinism_and_xp_curve() -> void:
 	assert_almost_eq(SeededRng.compute_effective_radius(0.0, 100.0, 90.0, 220.0, 1.0), 90.0)
 
 
-func test_health_and_hurtbox_lit_vs_dark_damage() -> void:
+func test_health_and_hurtbox_lit_vs_dark_and_armor() -> void:
 	var holder := Node2D.new()
 	add_child_autofree(holder)
 
@@ -42,12 +47,17 @@ func test_health_and_hurtbox_lit_vs_dark_damage() -> void:
 	assert_eq(lit_dmg, 13)
 	assert_eq(health.current_health, 82)
 
+	hurtbox.damage_multiplier = 1.0
+	hurtbox.armor = 4
+	var armored_dmg: int = hurtbox.take_hit(10)
+	assert_eq(armored_dmg, 6)
+
 	hurtbox.take_hit(200)
 	assert_eq(health.current_health, 0)
 	assert_signal_emitted(health, "died")
 
 
-func test_light_radius_fuel_decay_and_refill() -> void:
+func test_light_radius_fuel_decay_refill_and_overdrive() -> void:
 	var light: LightRadius = add_scene("res://components/light_radius/light_radius.tscn") as LightRadius
 	if not assert_not_null(light):
 		return
@@ -55,14 +65,18 @@ func test_light_radius_fuel_decay_and_refill() -> void:
 	light.configure(220.0, 90.0, 100.0, 2.0)
 	assert_almost_eq(light.get_effective_radius(), 220.0)
 
-	light.step_decay(25.0)
-	assert_almost_eq(light.current_fuel, 50.0)
-	assert_almost_eq(light.get_effective_radius(), 155.0)
+	assert_true(light.trigger_overdrive(25.0, 3.0))
+	assert_true(light.is_overdrive_active())
+	assert_almost_eq(light.current_fuel, 75.0)
+	assert_almost_eq(light.get_lit_damage_multiplier(), 1.60)
+	assert_gt(light.get_effective_radius(), 220.0)
 
-	var overflow: float = light.add_fuel(70.0)
+	light.step_decay(25.0)
+	assert_almost_eq(light.current_fuel, 25.0)
+
+	var overflow: float = light.add_fuel(95.0)
 	assert_almost_eq(light.current_fuel, 100.0)
 	assert_almost_eq(overflow, 20.0)
-	assert_almost_eq(light.get_effective_radius(), 220.0)
 
 
 func test_game_state_level_up_and_meta_separation() -> void:
@@ -70,12 +84,12 @@ func test_game_state_level_up_and_meta_separation() -> void:
 	var saved_meta: Dictionary = GameState.to_meta_dict()
 	var prev_embers: int = GameState.total_soul_embers
 	var prev_runs: int = GameState.runs_played
+	watch_signals(EventBus)
 
 	GameState.start_run(777, 180.0)
 	assert_true(GameState.is_run_active)
 	assert_eq(GameState.level, 1)
 
-	watch_signals(EventBus)
 	GameState.add_xp(15)
 	assert_eq(GameState.level, 2)
 	assert_signal_emitted(EventBus, "player_leveled_up")
@@ -96,13 +110,41 @@ func test_game_state_level_up_and_meta_separation() -> void:
 
 	GameState.apply_meta_dict(saved_meta)
 	GameState.is_run_active = false
-	if had_save:
-		SaveService.save_game()
-	else:
-		for suffix in ["", ".bak", ".tmp"]:
-			var p: String = SaveService.DEFAULT_SAVE_PATH + suffix
-			if FileAccess.file_exists(p):
-				DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	_restore_save_file(had_save)
+
+
+func test_weapon_evolution_and_meta_progression() -> void:
+	var had_save: bool = FileAccess.file_exists(SaveService.DEFAULT_SAVE_PATH)
+	var saved_meta: Dictionary = GameState.to_meta_dict()
+	watch_signals(EventBus)
+
+	GameState.total_soul_embers = 100
+	GameState.meta_talent_ranks.clear()
+	assert_true(GameState.buy_meta_talent(META_RADIANCE))
+	assert_eq(GameState.get_meta_talent_rank(&"meta_radiance"), 1)
+	assert_eq(GameState.total_soul_embers, 90)
+
+	assert_true(GameState.unlock_character(CHAR_PYRO))
+	assert_true(GameState.is_character_unlocked(&"pyromancer"))
+	GameState.selected_character_id = &"pyromancer"
+
+	GameState.start_run(900, 180.0)
+	assert_almost_eq(GameState.get_stat(&"radius_multiplier", 1.0), 1.08)
+	assert_almost_eq(GameState.get_stat(&"cinder_orbit_rank", 0.0), 1.0)
+
+	GameState.apply_upgrade(SEARING_BOLT_UPG)
+	GameState.apply_upgrade(BOLT_MASTERY_UPG)
+	GameState.apply_upgrade(BOLT_MASTERY_UPG)
+	GameState.apply_upgrade(BOLT_MASTERY_UPG)
+	assert_true(GameState.is_weapon_evolved(&"lantern_bolt"))
+	assert_signal_emitted(EventBus, "weapon_evolved")
+
+	GameState.apply_upgrade(IRON_WARD_UPG)
+	assert_almost_eq(GameState.get_stat(&"armor_bonus", 0.0), 2.0)
+
+	GameState.is_run_active = false
+	GameState.apply_meta_dict(saved_meta)
+	_restore_save_file(had_save)
 
 
 func test_save_service_atomic_roundtrip_and_version_guard() -> void:
@@ -113,17 +155,29 @@ func test_save_service_atomic_roundtrip_and_version_guard() -> void:
 	GameState.runs_played = 3
 	GameState.best_survival_time = 123.5
 	GameState.ads_removed = true
+	GameState.meta_talent_ranks = {&"meta_might": 2}
+	GameState.unlocked_characters = [&"keeper", &"templar"]
+	GameState.selected_character_id = &"templar"
+	GameState.selected_stage_id = &"abyssal_ruins"
 	assert_true(SaveService.save_to_path(test_path))
 
 	GameState.total_soul_embers = 0
 	GameState.runs_played = 0
 	GameState.best_survival_time = 0.0
 	GameState.ads_removed = false
+	GameState.meta_talent_ranks.clear()
+	GameState.unlocked_characters = [&"keeper"]
+	GameState.selected_character_id = &"keeper"
+	GameState.selected_stage_id = &"graveyard"
 	assert_true(SaveService.load_from_path(test_path))
 	assert_eq(GameState.total_soul_embers, 42)
 	assert_eq(GameState.runs_played, 3)
 	assert_almost_eq(GameState.best_survival_time, 123.5)
 	assert_true(GameState.ads_removed)
+	assert_eq(GameState.get_meta_talent_rank(&"meta_might"), 2)
+	assert_true(GameState.is_character_unlocked(&"templar"))
+	assert_eq(GameState.selected_character_id, &"templar")
+	assert_eq(GameState.selected_stage_id, &"abyssal_ruins")
 
 	var f: FileAccess = FileAccess.open(test_path, FileAccess.WRITE)
 	f.store_string("{\"version\": 999, \"total_soul_embers\": 9999}")
@@ -162,3 +216,13 @@ func test_object_pool_acquire_and_release() -> void:
 	assert_false(item.visible)
 	assert_eq(item.process_mode, Node.PROCESS_MODE_DISABLED)
 	assert_eq(item.get_parent(), pool)
+
+
+func _restore_save_file(had_save: bool) -> void:
+	if had_save:
+		SaveService.save_game()
+	else:
+		for suffix in ["", ".bak", ".tmp"]:
+			var p: String = SaveService.DEFAULT_SAVE_PATH + suffix
+			if FileAccess.file_exists(p):
+				DirAccess.remove_absolute(ProjectSettings.globalize_path(p))

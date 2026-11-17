@@ -1,5 +1,5 @@
 extends Node
-## 全局跨系统生命周期信号总线（Autoload 单例，禁止声明 class_name）。
+## 全局跨系统生命周期信号总线（Autoload 单例，禁止声明 class_name，信号总数 <= 14）。
 
 @warning_ignore("unused_signal")
 signal run_started(seed_value: int)
@@ -21,3 +21,11 @@ signal upgrade_chosen(upgrade: UpgradeData)
 signal kill_recorded(total_kills: int, world_pos: Vector2, xp_value: int, fuel_value: float)
 @warning_ignore("unused_signal")
 signal pause_toggled(is_paused: bool)
+@warning_ignore("unused_signal")
+signal boss_spawned(boss_name: String, max_hp: int)
+@warning_ignore("unused_signal")
+signal boss_health_changed(current_hp: int, max_hp: int)
+@warning_ignore("unused_signal")
+signal weapon_evolved(weapon_id: StringName, evolved_name: String)
+@warning_ignore("unused_signal")
+signal player_revived

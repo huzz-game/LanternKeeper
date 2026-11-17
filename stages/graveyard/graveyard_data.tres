@@ -6,8 +6,13 @@
 script = ExtResource("1_stage")
 id = &"graveyard"
 display_name = "静默墓园"
+description = "荒芜墓园，适合熟悉提灯视野与明暗机制（灵魂火种 1.0x）。"
+stage_scene_path = "res://stages/graveyard/graveyard_stage.tscn"
 victory_time = 180.0
 arena_half_size = Vector2(1100, 1100)
 base_spawn_interval = 1.35
 min_spawn_interval = 0.4
-bat_unlock_time = 30.0
+bat_unlock_time = 25.0
+wisp_unlock_time = 55.0
+boss_spawn_times = PackedFloat32Array(75, 150)
+ember_reward_multiplier = 1.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"bolt_mastery"
+title = "提灯连珠"
+description = "光弹齐射数量与穿透提升（满级且拥有【炽焰弹】时进化为【曜阳圣裁】）"
+weight = 1.15
+stat_key = &"lantern_bolt_rank"
+stat_delta = 1.0
+instant_fuel = 0.0
+instant_heal = 0
+weapon_unlock_id = &"lantern_bolt"
+max_rank = 4

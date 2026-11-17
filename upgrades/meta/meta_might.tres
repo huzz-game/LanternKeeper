@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaTalentData" format=3]
+
+[ext_resource type="Script" path="res://core/data/meta_talent_data.gd" id="1_meta"]
+
+[resource]
+script = ExtResource("1_meta")
+id = &"meta_might"
+title = "精炼火药"
+description = "每级永久提升所有武器基础伤害 +3"
+base_cost = 12
+cost_step = 10
+max_rank = 5
+stat_key = &"damage_bonus"
+stat_delta_per_rank = 3.0

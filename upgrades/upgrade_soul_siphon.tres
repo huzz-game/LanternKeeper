@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"soul_siphon"
+title = "灵魂虹吸"
+description = "火种经验获取 +25%，火种灯油恢复 +25%"
+weight = 0.95
+stat_key = &"ember_gain_multiplier"
+stat_delta = 0.25
+instant_fuel = 15.0
+instant_heal = 0
+weapon_unlock_id = &""
+max_rank = 4

@@ -29,7 +29,7 @@ text = "生命 100/100"
 
 [node name="HpBar" type="ProgressBar" parent="RootMargin/MainVBox/TopBar/HpBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 18)
+custom_minimum_size = Vector2(180, 18)
 mouse_filter = 2
 value = 100.0
 show_percentage = false
@@ -43,7 +43,7 @@ text = "灯油 100% (220m)"
 
 [node name="FuelBar" type="ProgressBar" parent="RootMargin/MainVBox/TopBar/FuelBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 18)
+custom_minimum_size = Vector2(200, 18)
 mouse_filter = 2
 value = 100.0
 show_percentage = false
@@ -62,6 +62,18 @@ unique_name_in_owner = true
 text = "Lv.1  击杀: 0"
 horizontal_alignment = 1
 
+[node name="ArsenalLabel" type="Label" parent="RootMargin/MainVBox/TopBar/CenterInfo"]
+unique_name_in_owner = true
+theme_type_variation = &"CaptionLabel"
+text = "武装: 提灯光弹Lv.1"
+horizontal_alignment = 1
+
+[node name="FlareButton" type="Button" parent="RootMargin/MainVBox/TopBar"]
+unique_name_in_owner = true
+theme_type_variation = &"AccentButton"
+size_flags_vertical = 4
+text = "燃灯过载 [Space]"
+
 [node name="PauseButton" type="Button" parent="RootMargin/MainVBox/TopBar"]
 size_flags_vertical = 4
 text = "暂停 [Esc]"
@@ -72,4 +84,24 @@ custom_minimum_size = Vector2(0, 10)
 mouse_filter = 2
 show_percentage = false
 
+[node name="BossBox" type="VBoxContainer" parent="RootMargin/MainVBox"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+
+[node name="BossLabel" type="Label" parent="RootMargin/MainVBox/BossBox"]
+unique_name_in_owner = true
+theme_type_variation = &"HeaderLabel"
+text = "【首领降临】永夜巨像  280/280"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="RootMargin/MainVBox/BossBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+mouse_filter = 2
+max_value = 280.0
+value = 280.0
+show_percentage = false
+
+[connection signal="pressed" from="RootMargin/MainVBox/TopBar/FlareButton" to="." method="_on_flare_button_pressed"]
 [connection signal="pressed" from="RootMargin/MainVBox/TopBar/PauseButton" to="." method="_on_pause_button_pressed"]

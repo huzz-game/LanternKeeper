@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/pickups/chest/relic_chest.gd" id="1_chest"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_chest"]
+radius = 14.0
+
+[node name="RelicChest" type="Area2D" groups=["pickup"]]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_chest")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_chest")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="ChestPolygon" type="Polygon2D" parent="Visuals"]
+color = Color(0.95, 0.72, 0.18, 1)
+polygon = PackedVector2Array(-12, -9, 12, -9, 14, 0, 12, 10, -12, 10, -14, 0)
+
+[node name="CorePolygon" type="Polygon2D" parent="Visuals"]
+color = Color(1, 0.96, 0.75, 1)
+polygon = PackedVector2Array(0, -6, 6, 0, 0, 6, -6, 0)

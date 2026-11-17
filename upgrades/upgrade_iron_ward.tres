@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"iron_ward"
+title = "守夜坚甲"
+description = "最大生命 +25，立即恢复 25 生命，受击减伤 +2"
+weight = 0.95
+stat_key = &"armor_bonus"
+stat_delta = 2.0
+instant_fuel = 0.0
+instant_heal = 25
+weapon_unlock_id = &""
+max_rank = 4

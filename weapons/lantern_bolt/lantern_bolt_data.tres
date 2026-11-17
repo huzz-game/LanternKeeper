@@ -6,6 +6,8 @@
 script = ExtResource("1_wpn")
 id = &"lantern_bolt"
 display_name = "提灯光弹"
+evolved_name = "曜阳圣裁"
+evolution_catalyst_id = &"searing_bolt"
 base_damage = 12
 cooldown = 0.55
 projectile_speed = 440.0

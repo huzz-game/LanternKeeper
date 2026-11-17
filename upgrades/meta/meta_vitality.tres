@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaTalentData" format=3]
+
+[ext_resource type="Script" path="res://core/data/meta_talent_data.gd" id="1_meta"]
+
+[resource]
+script = ExtResource("1_meta")
+id = &"meta_vitality"
+title = "圣所祝福"
+description = "每级永久提升守夜人最大生命 +15"
+base_cost = 10
+cost_step = 8
+max_rank = 5
+stat_key = &"bonus_max_health"
+stat_delta_per_rank = 15.0

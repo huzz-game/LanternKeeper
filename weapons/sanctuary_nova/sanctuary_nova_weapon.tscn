@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/sanctuary_nova/sanctuary_nova_weapon.gd" id="1_nova"]
+[ext_resource type="Resource" path="res://weapons/sanctuary_nova/sanctuary_nova_data.tres" id="2_data"]
+
+[node name="SanctuaryNovaWeapon" type="Node2D"]
+script = ExtResource("1_nova")
+weapon_data = ExtResource("2_data")
+
+[node name="PulseTimer" type="Timer" parent="."]
+wait_time = 2.2
+autostart = true
+
+[node name="WaveLine" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(200, 0, 141.42, 141.42, 0, 200, -141.42, 141.42, -200, 0, -141.42, -141.42, 0, -200, 141.42, -141.42, 200, 0)
+width = 4.0
+default_color = Color(1, 0.86, 0.42, 0.85)
+
+[connection signal="timeout" from="PulseTimer" to="." method="_on_pulse_timer_timeout"]

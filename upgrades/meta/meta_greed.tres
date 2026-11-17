@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MetaTalentData" format=3]
+
+[ext_resource type="Script" path="res://core/data/meta_talent_data.gd" id="1_meta"]
+
+[resource]
+script = ExtResource("1_meta")
+id = &"meta_greed"
+title = "灵魂贪婪"
+description = "每级永久提升局末灵魂火种与局内火种收益 +15%"
+base_cost = 12
+cost_step = 10
+max_rank = 5
+stat_key = &"ember_gain_multiplier"
+stat_delta_per_rank = 0.15

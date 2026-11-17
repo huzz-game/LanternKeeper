@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://components/light_radius/light_radius.tscn" id="5_light"]
 [ext_resource type="PackedScene" path="res://components/pickup_magnet/pickup_magnet.tscn" id="6_magnet"]
 [ext_resource type="PackedScene" path="res://weapons/lantern_bolt/lantern_bolt_weapon.tscn" id="7_weapon"]
+[ext_resource type="PackedScene" path="res://weapons/cinder_orbit/cinder_orbit_weapon.tscn" id="8_orbit"]
+[ext_resource type="PackedScene" path="res://weapons/sanctuary_nova/sanctuary_nova_weapon.tscn" id="9_nova"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 11.0
@@ -50,8 +52,15 @@ unique_name_in_owner = true
 [node name="LanternBoltWeapon" parent="WeaponMount" instance=ExtResource("7_weapon")]
 unique_name_in_owner = true
 
+[node name="CinderOrbitWeapon" parent="WeaponMount" instance=ExtResource("8_orbit")]
+unique_name_in_owner = true
+
+[node name="SanctuaryNovaWeapon" parent="WeaponMount" instance=ExtResource("9_nova")]
+unique_name_in_owner = true
+
 [connection signal="died" from="Health" to="." method="_on_health_died"]
 [connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
 [connection signal="health_changed" from="Health" to="." method="_on_health_changed"]
 [connection signal="fuel_changed" from="LightRadius" to="." method="_on_fuel_changed"]
 [connection signal="radius_changed" from="LightRadius" to="." method="_on_light_radius_changed"]
+[connection signal="nova_pulsed" from="WeaponMount/SanctuaryNovaWeapon" to="." method="_on_sanctuary_nova_pulsed"]

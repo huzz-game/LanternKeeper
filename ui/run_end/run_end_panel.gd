@@ -1,5 +1,5 @@
 extends CanvasLayer
-## 局末结算叠加面板：展示胜负、本局战绩、激励视频翻倍火种接口与重开/主菜单入口。
+## 局末结算叠加面板：展示胜负、本局战绩、满灯油复活、激励翻倍火种与重开/主菜单入口。
 
 const MAIN_MENU_SCENE: String = "res://ui/menus/main_menu/main_menu.tscn"
 const RUN_SCENE: String = "res://game/run.tscn"
@@ -10,6 +10,7 @@ var _paused_by_self: bool = false
 
 @onready var _title_label: Label = %TitleLabel
 @onready var _summary_label: Label = %SummaryLabel
+@onready var _revive_button: Button = %ReviveButton
 @onready var _double_embers_button: Button = %DoubleEmbersButton
 @onready var _retry_button: Button = %RetryButton
 
@@ -31,12 +32,17 @@ func _on_run_ended(victory: bool, embers_earned: int) -> void:
 	_doubled = false
 	_title_label.text = "黎明降临 — 守夜成功" if victory else "灯火熄灭 — 守夜失败"
 	_refresh_summary()
+	_revive_button.visible = (not victory and GameState.can_revive_run())
+	_revive_button.disabled = false
 	_double_embers_button.disabled = false
 	_double_embers_button.text = "激励赐福：灵魂火种翻倍 (+%d)" % _last_embers_earned
 	visible = true
 	get_tree().paused = true
 	_paused_by_self = true
-	_retry_button.grab_focus()
+	if _revive_button.visible:
+		_revive_button.grab_focus()
+	else:
+		_retry_button.grab_focus()
 
 
 func _refresh_summary() -> void:
@@ -58,6 +64,13 @@ func _refresh_summary() -> void:
 	]
 
 
+func _on_revive_button_pressed() -> void:
+	if not GameState.can_revive_run():
+		return
+	_revive_button.disabled = true
+	PlatformServices.request_rewarded_ad("revive_full_fuel")
+
+
 func _on_double_embers_button_pressed() -> void:
 	if _doubled or _last_embers_earned <= 0:
 		return
@@ -66,12 +79,17 @@ func _on_double_embers_button_pressed() -> void:
 
 
 func _on_rewarded_ad_completed(placement: String, rewarded: bool) -> void:
-	if not visible or placement != "double_run_embers" or not rewarded or _doubled:
+	if not visible or not rewarded:
 		return
-	_doubled = true
-	GameState.grant_bonus_meta_embers(_last_embers_earned)
-	_double_embers_button.text = "已领取双倍灵魂火种"
-	_refresh_summary()
+	if placement == "revive_full_fuel":
+		_unpause_self()
+		GameState.revive_current_run()
+		return
+	if placement == "double_run_embers" and not _doubled:
+		_doubled = true
+		GameState.grant_bonus_meta_embers(_last_embers_earned)
+		_double_embers_button.text = "已领取双倍灵魂火种"
+		_refresh_summary()
 
 
 func _unpause_self() -> void:

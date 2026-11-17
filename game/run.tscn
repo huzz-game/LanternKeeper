@@ -16,6 +16,10 @@
 [ext_resource type="PackedScene" path="res://ui/level_up/level_up_panel.tscn" id="14_lvl"]
 [ext_resource type="PackedScene" path="res://ui/pause/pause_menu.tscn" id="15_pause"]
 [ext_resource type="PackedScene" path="res://ui/run_end/run_end_panel.tscn" id="16_end"]
+[ext_resource type="PackedScene" path="res://stages/abyssal_ruins/abyssal_ruins_stage.tscn" id="17_ruins"]
+[ext_resource type="PackedScene" path="res://entities/enemies/gloom_wisp/gloom_wisp.tscn" id="18_wisp"]
+[ext_resource type="PackedScene" path="res://entities/enemies/dusk_colossus/dusk_colossus.tscn" id="19_boss"]
+[ext_resource type="PackedScene" path="res://entities/pickups/chest/relic_chest.tscn" id="20_chest"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
@@ -27,6 +31,11 @@ color = Color(0.1, 0.11, 0.17, 1)
 [node name="World" type="Node2D" parent="."]
 
 [node name="GraveyardStage" parent="World" instance=ExtResource("3_stage")]
+unique_name_in_owner = true
+
+[node name="AbyssalRuinsStage" parent="World" instance=ExtResource("17_ruins")]
+unique_name_in_owner = true
+visible = false
 
 [node name="Pickups" type="Node2D" parent="World"]
 unique_name_in_owner = true
@@ -60,6 +69,20 @@ scene = ExtResource("8_bat")
 initial_size = 15
 container_path = NodePath("../../World/Enemies")
 
+[node name="WispPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("18_wisp")
+initial_size = 12
+container_path = NodePath("../../World/Enemies")
+
+[node name="BossPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("19_boss")
+initial_size = 2
+container_path = NodePath("../../World/Enemies")
+
 [node name="ProjectilePool" type="Node" parent="Pools"]
 unique_name_in_owner = true
 script = ExtResource("6_pool")
@@ -72,6 +95,13 @@ unique_name_in_owner = true
 script = ExtResource("6_pool")
 scene = ExtResource("10_ember")
 initial_size = 35
+container_path = NodePath("../../World/Pickups")
+
+[node name="ChestPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("20_chest")
+initial_size = 2
 container_path = NodePath("../../World/Pickups")
 
 [node name="WaveSpawner" type="Node2D" parent="."]
@@ -97,7 +127,9 @@ unique_name_in_owner = true
 [node name="RunEndPanel" parent="." instance=ExtResource("16_end")]
 unique_name_in_owner = true
 
+[connection signal="flare_cooldown_changed" from="World/Player" to="." method="_on_player_flare_cooldown_changed"]
 [connection signal="player_damaged" from="World/Player" to="." method="_on_player_damaged"]
 [connection signal="player_died" from="World/Player" to="." method="_on_player_died"]
 [connection signal="direction_changed" from="TouchLayer/VirtualJoystick" to="." method="_on_virtual_joystick_direction_changed"]
+[connection signal="flare_requested" from="HUD" to="." method="_on_hud_flare_requested"]
 [connection signal="pause_requested" from="HUD" to="." method="_on_hud_pause_requested"]

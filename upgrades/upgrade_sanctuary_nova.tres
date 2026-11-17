@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"sanctuary_nova"
+title = "净火圣环"
+description = "解锁/强化光圈脉冲新星（满级且拥有【秘制灯油】时进化为【破晓极光】）"
+weight = 1.15
+stat_key = &"sanctuary_nova_rank"
+stat_delta = 1.0
+instant_fuel = 0.0
+instant_heal = 0
+weapon_unlock_id = &"sanctuary_nova"
+max_rank = 4

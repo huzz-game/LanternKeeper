@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"pyromancer"
+display_name = "余烬修士 · 赫斯"
+description = "高机动火修，光圈广阔，初始同时携带【提灯光弹】与【余烬环刃】。"
+unlock_cost = 25
+max_health = 85
+move_speed = 200.0
+pickup_radius = 95.0
+base_light_radius = 245.0
+min_light_radius = 95.0
+max_fuel = 110.0
+fuel_decay_per_sec = 2.0
+starting_weapon_id = &"lantern_bolt"
+secondary_weapon_id = &"cinder_orbit"
+body_color = Color(0.86, 0.36, 0.22, 1)

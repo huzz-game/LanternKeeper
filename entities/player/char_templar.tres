@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"templar"
+display_name = "圣所卫士 · 薇拉"
+description = "重装守夜卫士，油耗极低，初始同时携带【提灯光弹】与【净火圣环】。"
+unlock_cost = 40
+max_health = 135
+move_speed = 175.0
+pickup_radius = 90.0
+base_light_radius = 210.0
+min_light_radius = 95.0
+max_fuel = 120.0
+fuel_decay_per_sec = 1.4
+starting_weapon_id = &"lantern_bolt"
+secondary_weapon_id = &"sanctuary_nova"
+body_color = Color(0.75, 0.66, 0.32, 1)
