@@ -39,6 +39,15 @@ MiniMax H3 阿萤待机动画（16 张生成帧与 1 张输入帧）、两套地
 
 ## 1. 背景音乐（BGM）
 
+2026-11-18 补充公开条款核验：Google 官方帮助页的
+[AI Plus / Flow Music Starter](https://support.google.com/googleone/answer/16882689?hl=en)、
+[AI Pro / Flow Music Plus](https://support.google.com/googleone/answer/14534406?hl=en) 与
+[AI Ultra / Flow Music Member](https://support.google.com/googleone/answer/16286513?hl=en)
+权益均列出“Commercial use rights”。[Flow Music 条款入口](https://flowmusic.app/terms)
+当前重定向到 Google 通用服务条款。这里核验的是公开产品权益；下表两首母带生成时的
+账号套餐、生成日期与适用条款仍未从账号凭据独立核验，因此不把“账号自有项目生成”
+等同于已经完成逐曲商用授权核验。本次不改变音频文件或原始来源记录。
+
 | 工程内路径 | 原始母带存档（`.gdignore`） | 来源与生成模型 | 风格与参数 | 授权与披露说明 |
 |---|---|---|---|---|
 | `res://assets/audio/music/sanctuary_theme.wav` | `assets/_source/flowmusic/lantern_in_the_abyss_take1_90bpm.m4a` | Google Flow Music (`https://www.flowmusic.app`, Lyria 3.5) — 项目 `DemoGame` (`Lantern in the Abyss - Take 1`) | 90 BPM 哥特暗黑大提琴与模拟合成器低音，截取 16 小节（42.67s）等功率交叉淡化无缝循环 WAV（`LOOP_FORWARD`） | 账号自有项目生成；Steam 上架时在 AI 披露问卷勾选“预生成音频资产” |
