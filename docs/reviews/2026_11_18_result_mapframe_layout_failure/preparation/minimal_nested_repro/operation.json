@@ -1,0 +1,4 @@
+{
+  "scene_path": "res://host.tscn",
+  "actions": [{"type": "configure_node", "node_path": "Overlay/Shadow", "properties": {"visible": true}}]
+}

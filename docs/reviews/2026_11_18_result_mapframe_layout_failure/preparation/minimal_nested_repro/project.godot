@@ -1,0 +1,8 @@
+config_version=5
+
+[application]
+config/name="Nested Control Offset Repro"
+run/main_scene="res://host.tscn"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
