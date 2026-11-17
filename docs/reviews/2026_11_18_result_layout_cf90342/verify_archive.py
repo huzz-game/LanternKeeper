@@ -2,17 +2,35 @@
 from pathlib import Path
 import hashlib
 import json
+import subprocess
+import sys
 
 base = Path(__file__).resolve().parent
 index = json.loads((base / 'archive_index.json').read_text(encoding='utf-8'))
 verified = 0
+git_ref = sys.argv[1] if len(sys.argv) > 1 else None
+git = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE) if git_ref else None
 for entry in index['raw_records'] + index['committed_source']:
     path = (base / entry['archive']).resolve()
     assert path.is_relative_to(base.resolve()), path
     data = path.read_bytes()
     assert len(data) == entry['bytes'], path
     assert hashlib.sha256(data).hexdigest() == entry['sha256'], path
+    if git:
+        repo_path = path.relative_to(base.parents[2]).as_posix()
+        prefix = '' if git_ref == 'INDEX' else git_ref
+        git.stdin.write(f'{prefix}:{repo_path}\n'.encode())
+        git.stdin.flush()
+        header = git.stdout.readline().decode().strip().split()
+        assert len(header) == 3 and header[1] == 'blob', header
+        committed = git.stdout.read(int(header[2]))
+        assert git.stdout.read(1) == b'\n'
+        assert hashlib.sha256(committed).hexdigest() == entry['sha256'], repo_path
     verified += 1
+if git:
+    git.stdin.close()
+    assert git.wait() == 0
 assert index['baseline_pairs_total'] == sum(index['baseline_pair_counts'].values()) == 36
 assert index['adjacent_separation_pairs'] == 24
 assert len(json.loads((base/'raw/phase_separation.json').read_text())) == 24

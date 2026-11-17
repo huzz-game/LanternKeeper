@@ -1,0 +1,4 @@
+# Raw evidence must survive clone/checkout byte-for-byte, including CRLF logs.
+raw/** -text
+committed_source/** -text
+product_commit.patch -text

@@ -90,7 +90,10 @@ differences remain disclosed, not hidden by tolerances.
 Full-reference comparisons use native images, zero exclusions, no registration or
 recoloring, and unchanged thresholds. Final MAE: victory 29.70660, save-failed 30.60894,
 revive 30.59016. Every strict gate remains **FAIL**; these numbers are not completion
-percentages. Run `python verify_archive.py` in this directory for integrity checks.
+percentages. Run `python verify_archive.py` in this directory for working-file
+integrity checks, or `python verify_archive.py HEAD` to also verify Git blob bytes.
+The local `.gitattributes` disables newline normalization for raw evidence, committed
+source snapshots and the original patch so that future checkouts retain exact bytes.
 
 No rejected statistics art, disconnected frame sample resources, shader caches or
 editor settings are included. Candidate source is evidence under `docs/.gdignore`,
