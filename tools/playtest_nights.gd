@@ -14,6 +14,13 @@ var _world: Variant
 var _model: Variant
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _seed: int = 1117
+var _character_id: String = "ah_ying"
+var _map_id: String = "meadow"
+var _unlock_fixture: bool = false
+var _configuration_probe: bool = false
+var _isolated_user_root: String = ""
+var _profile_changes: Dictionary = {}
+var _initial_state: Dictionary = {}
 var _radius: float = 105.0
 var _center: Vector2 = Vector2.ZERO
 var _clockwise: float = 1.0
@@ -53,19 +60,37 @@ func _start() -> void:
 		_seed = int(options.get("seed", 1117))
 		_radius = clampf(float(options.get("radius", 105.0)), 90.0, 120.0)
 		_wall_limit = clampf(float(options.get("wall_limit", 130.0)), 5.0, 140.0)
+		_character_id = str(options.get("character", "ah_ying"))
+		_map_id = str(options.get("map", "meadow"))
+		_unlock_fixture = bool(options.get("unlock_fixture", false))
+		_configuration_probe = bool(options.get("configuration_probe", false))
+		_isolated_user_root = str(options.get("isolated_user_root", ""))
+	if not ["ah_ying", "hua_ling", "xing_chuan", "tong_hu"].has(_character_id) \
+			or not ["meadow", "crystal"].has(_map_id):
+		_reject_configuration("unknown_character_or_map")
+		return
+	if (_character_id != "ah_ying" or _map_id != "meadow") and not _unlock_fixture:
+		_reject_configuration("explicit_unlock_fixture_required")
+		return
+	if not _prepare_profile():
+		return
 	_rng.seed = _seed + 73001
 	_clockwise = 1.0 if _rng.randf() >= 0.5 else -1.0
 	_roam_angle = _rng.randf_range(0.0, TAU)
 	var app_scene: PackedScene = load(APP_SCENE_PATH) as PackedScene
 	_app = app_scene.instantiate()
 	root.add_child(_app)
+	if _character_id != "ah_ying":
+		_app.call("_on_command_requested", "hero", _character_id)
+	if _map_id != "meadow":
+		_app.call("_on_command_requested", "map", _map_id)
 	_app.call("start_run", _seed)
 	_world = _app.get_node("NightWorld")
 	_model = _app.get("session")
 	_center = _world.hero.position - Vector2(_radius, 0.0)
 	_started_usec = Time.get_ticks_usec()
 	_previous_usec = _started_usec
-	if str(_model.character.id) != "ah_ying" or _model.map_id != "meadow" \
+	if str(_model.character.id) != _character_id or _model.map_id != _map_id \
 		or _model.depth != 1 or _model.long_night:
 		_finish("unexpected_run_configuration", false)
 		return
@@ -73,9 +98,78 @@ func _start() -> void:
 		if int(rank) != 0:
 			_finish("profile_not_fresh", false)
 			return
+	_initial_state = {"health": _model.health, "max_health": _model.max_health(),
+		"fuel": _model.fuel, "max_fuel": _model.max_fuel(), "level": _model.level,
+		"xp": _model.xp, "elapsed": _model.elapsed, "arts": _model.arts.duplicate(),
+		"wicks": _model.wicks.duplicate(), "buildings": _model.buildings.duplicate()}
 	_event("started", {"seed": _seed, "radius": _radius, "clockwise": _clockwise,
-		"hero": str(_model.character.id), "map": _model.map_id, "depth": _model.depth})
+		"hero": str(_model.character.id), "map": _model.map_id, "depth": _model.depth,
+		"unlock_fixture": _unlock_fixture, "profile_changes": _profile_changes,
+		"fixture_is_earned_progress": false, "initial_state": _initial_state,
+		"user_data_dir": OS.get_user_data_dir()})
+	if _configuration_probe:
+		# Short integration test only; this never reports a completed natural run.
+		print("NIGHT_PLAYTEST_CONFIG_RESULT " + JSON.stringify({"ok": true,
+			"seed": _seed,
+			"hero": str(_model.character.id), "map": _model.map_id, "depth": _model.depth,
+			"unlock_fixture": _unlock_fixture, "profile_changes": _profile_changes,
+			"initial_state": _initial_state, "user_data_dir": OS.get_user_data_dir()}))
+		await _app.call("_request_quit")
+		return
 	process_frame.connect(_drive)
+
+
+func _prepare_profile() -> bool:
+	if _unlock_fixture:
+		var expected: String = _isolated_user_root.replace("\\", "/").simplify_path()
+		var actual: String = OS.get_user_data_dir().replace("\\", "/").simplify_path()
+		if expected.is_empty() or not expected.is_absolute_path() \
+				or not actual.to_lower().begins_with(expected.to_lower().trim_suffix("/") + "/"):
+			_reject_configuration("isolated_user_root_required_for_fixture")
+			return false
+	var profile: Node = root.get_node("NightProfile")
+	var before: Dictionary = profile.call("payload").duplicate(true)
+	if int(before.runs) != 0 or int(before.wins) != 0 or int(before.stardust) != 0 \
+			or int(before.shards) != 0 or bool(profile.get("read_only")) \
+			or int(before.total_loops) != 0 or float(before.best_bloom) != 0.0 \
+			or not before.discoveries.is_empty() or before.unlocked != ["ah_ying"]:
+		_reject_configuration("profile_not_fresh")
+		return false
+	for unlocked_depth: Variant in before.depths.values():
+		if int(unlocked_depth) != 1:
+			_reject_configuration("profile_not_fresh")
+			return false
+	for rank: Variant in before.buildings.values():
+		if int(rank) != 0:
+			_reject_configuration("profile_not_fresh")
+			return false
+	if not _unlock_fixture:
+		return true
+	var unlocked: Array[String] = []
+	unlocked.assign(before.unlocked)
+	if not unlocked.has(_character_id):
+		unlocked.append(_character_id)
+		profile.set("unlocked", unlocked)
+	if _map_id == "crystal":
+		# These counters unlock the map only; the report identifies synthetic history.
+		profile.set("wins", 1)
+		profile.set("runs", 1)
+	var after: Dictionary = profile.call("payload")
+	for key: Variant in after:
+		if before[key] != after[key]:
+			_profile_changes[str(key)] = {"before": before[key], "after": after[key]}
+			if not ["unlocked", "wins", "runs"].has(str(key)):
+				_reject_configuration("fixture_changed_disallowed_profile_field")
+				return false
+	if not bool(profile.call("save_profile")):
+		_reject_configuration("fixture_save_failed")
+		return false
+	return true
+
+
+func _reject_configuration(reason: String) -> void:
+	print("NIGHT_PLAYTEST_RESULT " + JSON.stringify({"completed": false, "reason": reason}))
+	quit(2)
 
 
 func _drive() -> void:
@@ -252,6 +346,8 @@ func _finish(reason: String, completed: bool) -> void:
 		process_frame.disconnect(_drive)
 	var report: Dictionary = {"completed": completed, "reason": reason, "seed": _seed,
 		"hero": str(_model.character.id), "map": _model.map_id, "depth": _model.depth,
+		"unlock_fixture": _unlock_fixture, "profile_changes": _profile_changes,
+		"fixture_is_earned_progress": false, "initial_state": _initial_state,
 		"victory": reason == "victory", "time": snappedf(_model.elapsed, 0.01),
 		"health": _model.health, "fuel": _model.fuel, "dawn": _model.dawn,
 		"kills": _model.kills, "loops": _model.loops, "level": _model.level,

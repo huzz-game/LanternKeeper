@@ -1,7 +1,8 @@
 """Bounded natural first-night QA, not a benchmark or a difficulty adjustment tool.
 
-Every seed runs the real application with a fresh profile. The driver only supplies
-movement and menu/skill intents; a defeat remains a defeat, with no automatic revive.
+Every seed runs the real application with a fresh isolated profile. Optional,
+explicit unlock fixtures only open a requested character/map before the run.
+The driver supplies movement and menu/skill intents; defeats remain defeats.
 Run only after the current asset/scene writers have reached a stable checkpoint.
 """
 from __future__ import annotations
@@ -101,11 +102,18 @@ def run_night(command: list[str], environment: dict, snapshot: Path,
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="+", default=[1117, 1118, 1119])
+    parser.add_argument("--character", choices=("ah_ying", "hua_ling", "xing_chuan", "tong_hu"),
+                        default="ah_ying")
+    parser.add_argument("--map", dest="map_id", choices=("meadow", "crystal"), default="meadow")
+    parser.add_argument("--unlock-fixture", action="store_true",
+                        help="Explicit isolated-profile unlock fixture; not earned player progress")
     parser.add_argument("--radius", type=float, default=105.0,
                         help="AI movement circle radius, not a game-stat change (90–120 px)")
     parser.add_argument("--timeout", type=float, default=150.0,
                         help="Wall seconds per seed; maximum 150")
     args = parser.parse_args(argv)
+    if (args.character != "ah_ying" or args.map_id != "meadow") and not args.unlock_fixture:
+        parser.error("Non-default character/map requires explicit --unlock-fixture")
     if not 1 <= len(args.seeds) <= 3 or len(set(args.seeds)) != len(args.seeds):
         parser.error("Use one to three distinct seeds")
     if any(seed <= 0 or seed > 2147483647 for seed in args.seeds):
@@ -131,6 +139,9 @@ def main(argv: list[str] | None = None) -> int:
     report = {
         "ok": False, "visual_approval": "not_evaluated", "runs": [],
         "requested_seeds": args.seeds, "fresh_profile_per_seed": True,
+        "requested_character": args.character, "requested_map": args.map_id,
+        "profile_mode": "unlock_fixture" if args.unlock_fixture else "fresh",
+        "profile_fixture_is_earned_progress": False,
         "automatic_revives": 0, "max_batch_wall_seconds": MAX_BATCH_SECONDS,
         "performance_caveat": "Headless fixed-60 simulation; timings do not certify rendered FPS.",
         "method": "Real application, real movement actions, offered upgrade choices and skill intents",
@@ -164,7 +175,10 @@ def main(argv: list[str] | None = None) -> int:
                                            "error": "Batch deadline left insufficient time"})
                     break
                 environment = isolated_environment(workspace / f"seed_{seed}", godot)
-                options = {"seed": seed, "radius": args.radius, "wall_limit": available - 10.0}
+                options = {"seed": seed, "radius": args.radius, "wall_limit": available - 10.0,
+                           "character": args.character, "map": args.map_id,
+                           "unlock_fixture": args.unlock_fixture,
+                           "isolated_user_root": environment["APPDATA"]}
                 command = [str(godot), "--headless", "--fixed-fps", "60", "--debug", "--verbose",
                            "--ignore-error-breaks", "--path", str(snapshot),
                            "--script", str(snapshot / "tools/playtest_nights.gd"),
@@ -184,7 +198,11 @@ def main(argv: list[str] | None = None) -> int:
                                 and result.get("completed") is True
                                 and result.get("settled") is True
                                 and result.get("returned_to_menu") is True
-                                and result.get("revives") == 0)
+                                and result.get("revives") == 0
+                                and result.get("hero") == args.character
+                                and result.get("map") == args.map_id
+                                and result.get("depth") == 1
+                                and result.get("unlock_fixture") is args.unlock_fixture)
                 entry = {"seed": seed, "technical_ok": technical_ok, "result": result,
                          "error": error, "diagnostics": diagnostics, "log": str(log_path),
                          "event_count": len(events), "last_event": events[-1] if events else None}
