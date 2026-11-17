@@ -14,7 +14,11 @@ func is_taptap_cn_playtest() -> bool:
 
 
 func is_rewarded_placement_available() -> bool:
-	return not is_taptap_cn_playtest()
+	if is_taptap_cn_playtest():
+		return false
+	# An SDK completion callback is required for mobile ad rewards.
+	# No mobile ad provider is connected in this project yet.
+	return not OS.has_feature("mobile") or GameState.ads_removed
 
 
 func uses_ad_for_blessing() -> bool:
@@ -22,21 +26,15 @@ func uses_ad_for_blessing() -> bool:
 
 
 func request_rewarded_ad(placement: String) -> void:
-	if is_taptap_cn_playtest():
-		rewarded_ad_completed.emit(placement, false)
-		return
-	# PC Steam 买断制或已购买去广告内购的玩家直接获得圣所赐福；海外移动端免费玩家触发激励广告回调。
-	rewarded_ad_completed.emit(placement, true)
+	# PC and existing no-ad entitlements retain their free blessing.
+	rewarded_ad_completed.emit(placement, is_rewarded_placement_available())
 
 
 func purchase_remove_ads() -> bool:
-	if is_taptap_cn_playtest():
-		iap_completed.emit(&"remove_ads", false)
-		return false
-	GameState.ads_removed = true
-	SaveService.save_game()
-	iap_completed.emit(&"remove_ads", true)
-	return true
+	# No store provider or verified receipt is available. Never fabricate a
+	# successful purchase or persist an entitlement from a button press.
+	iap_completed.emit(&"remove_ads", false)
+	return false
 
 
 func unlock_achievement(achievement_id: String) -> void:

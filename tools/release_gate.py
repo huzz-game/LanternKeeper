@@ -328,7 +328,10 @@ def archive_tree(source: Path, archive: Path, expected: dict | None = None) -> d
 def isolated_environment(workspace: Path, godot: Path) -> dict:
     userdata = workspace / "userdata"
     userdata.mkdir(parents=True, exist_ok=True)
+    temporary = workspace / "tmp"
+    temporary.mkdir(parents=True, exist_ok=True)
     return dict(os.environ, GODOT_BIN=str(godot.resolve()), PYTHONUTF8="1",
+                TEMP=str(temporary), TMP=str(temporary), TMPDIR=str(temporary),
                 APPDATA=str(userdata), LOCALAPPDATA=str(userdata / "local"),
                 XDG_DATA_HOME=str(userdata), XDG_CONFIG_HOME=str(userdata / "config"),
                 XDG_CACHE_HOME=str(userdata / "cache"))

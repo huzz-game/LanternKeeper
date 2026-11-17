@@ -256,8 +256,14 @@ func test_m3_settings_damage_numbers_and_platform_channels() -> void:
 	assert_true(spark.visible)
 	spark_pool.release(spark)
 
-	assert_true(PlatformServices.purchase_remove_ads())
-	assert_true(GameState.ads_removed)
+	var prior_ads_removed: bool = GameState.ads_removed
+	watch_signals(PlatformServices)
+	assert_false(PlatformServices.purchase_remove_ads())
+	assert_eq(GameState.ads_removed, prior_ads_removed)
+	assert_signal_emitted_with(PlatformServices, "iap_completed", [&"remove_ads", false])
+	PlatformServices.request_rewarded_ad("revive_full_fuel")
+	assert_signal_emitted_with(PlatformServices, "rewarded_ad_completed",
+		["revive_full_fuel", PlatformServices.is_rewarded_placement_available()])
 	assert_false(PlatformServices.uses_ad_for_blessing())
 
 	Settings.set_screen_shake_scale(prev_shake)

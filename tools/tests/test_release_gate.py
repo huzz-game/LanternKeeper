@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import time
@@ -166,8 +167,12 @@ class ReleaseGateTests(unittest.TestCase):
         previous = dict(os.environ)
         env = gate.isolated_environment(self.root, Path(sys.executable))
         self.assertEqual(dict(os.environ), previous)
-        for name in ["APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"]:
+        for name in ["APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME",
+                     "XDG_CACHE_HOME", "TEMP", "TMP", "TMPDIR"]:
             self.assertTrue(Path(env[name]).is_relative_to(self.root))
+        probe = subprocess.run([sys.executable, "-c", "import tempfile; print(tempfile.gettempdir())"],
+                               env=env, capture_output=True, text=True, check=True, timeout=10)
+        self.assertEqual(Path(probe.stdout.strip()).resolve(), Path(env["TEMP"]).resolve())
 
     def test_standalone_cwd_cannot_discover_source_project(self):
         workspace = self.root / "workspace"
