@@ -2,7 +2,7 @@ class_name SpriteFrameAnimator
 extends Node
 ## Advances a SpriteFrames library on an existing Sprite2D; the parent supplies delta.
 
-@export var target: Sprite2D
+@export_node_path("Sprite2D") var target_path: NodePath
 @export var library: SpriteFrames
 @export var fallback_animation: StringName = &"idle"
 
@@ -10,6 +10,8 @@ var _animation: StringName = &""
 var _frame_index: int = 0
 var _elapsed: float = 0.0
 var _locked: bool = false
+
+@onready var target: Sprite2D = get_node_or_null(target_path) as Sprite2D
 
 
 func _ready() -> void:
@@ -25,6 +27,7 @@ func set_library(value: SpriteFrames, fallback: StringName = &"idle") -> void:
 	_elapsed = 0.0
 	_locked = false
 	if target != null:
+		target.frame = 0
 		target.hframes = 1
 		target.vframes = 1
 	_play(fallback_animation)

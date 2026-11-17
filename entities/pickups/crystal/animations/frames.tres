@@ -2,35 +2,35 @@
 
 [ext_resource type="Texture2D" path="res://entities/pickups/crystal/animations/shimmer.png" id="1_vfw32"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_77ed3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfw32"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_irxx7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_77ed3"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(256, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rcbl0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_irxx7"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(512, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2wvad"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcbl0"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(768, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p1drg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wvad"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(0, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5mjyd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1drg"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_52xbh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mjyd"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(512, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ke3w2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_52xbh"]
 atlas = ExtResource("1_vfw32")
 region = Rect2(768, 256, 256, 256)
 
@@ -42,6 +42,9 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfw32")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_77ed3")
 }, {
@@ -62,11 +65,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_52xbh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ke3w2")
 }],
 "loop": 1,
 "name": &"shimmer",
 "speed": 12.0
 }]
+metadata/visual_bounds = Rect2(31, 24, 193, 216)
+metadata/content_id = "crystal"
+metadata/legacy_height_ratio = 1.0

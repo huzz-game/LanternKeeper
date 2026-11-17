@@ -2,67 +2,67 @@
 
 [ext_resource type="Texture2D" path="res://entities/enemies/worm/animations/move.png" id="1_jnai4"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_odu4e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnai4"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4kug7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_odu4e"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(256, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dvqw3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kug7"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(512, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j4pjq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvqw3"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(768, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kgu5b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4pjq"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(0, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mlopb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgu5b"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5t300"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlopb"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(512, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_holv4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5t300"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(768, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jia4s"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_holv4"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(0, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2gax7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jia4s"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(256, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_aq7wd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gax7"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(512, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_byysj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq7wd"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(768, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tw36n"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_byysj"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(0, 768, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7gkxn"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tw36n"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(256, 768, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_77ycx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gkxn"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(512, 768, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bgm5c"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_77ycx"]
 atlas = ExtResource("1_jnai4")
 region = Rect2(768, 768, 256, 256)
 
@@ -74,6 +74,9 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnai4")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_odu4e")
 }, {
@@ -118,11 +121,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_77ycx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bgm5c")
 }],
 "loop": 1,
 "name": &"move",
 "speed": 12.0
 }]
+metadata/visual_bounds = Rect2(20, 71, 216, 169)
+metadata/content_id = "worm"
+metadata/legacy_height_ratio = 0.9405568096313016

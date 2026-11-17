@@ -1,0 +1,169 @@
+[
+  {
+    "scene": "entities/player/ah_ying/lantern_hero.tscn",
+    "paths": [
+      ".",
+      "./Aura",
+      "./Shadow",
+      "./Visuals",
+      "./Visuals/Sprite2D",
+      "./Camera2D",
+      "./FrameAnimator"
+    ],
+    "animator": {
+      "groups": [],
+      "index": 6,
+      "instance": {
+        "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.tscn",
+        "resource_type": "PackedScene"
+      },
+      "instance_placeholder": "",
+      "name": "FrameAnimator",
+      "owner_path": ".",
+      "path": "./FrameAnimator",
+      "properties": {
+        "library": {
+          "__resource": "res://entities/player/ah_ying/animations/frames.tres",
+          "resource_type": "SpriteFrames"
+        },
+        "script": {
+          "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.gd",
+          "resource_type": "GDScript"
+        },
+        "target_path": {
+          "__type": "NodePath",
+          "value": "../Visuals/Sprite2D"
+        }
+      },
+      "sibling_index": -1,
+      "type": "Node"
+    }
+  },
+  {
+    "scene": "entities/enemies/shadows/shadow_enemy.tscn",
+    "paths": [
+      ".",
+      "./Sprite2D",
+      "./FrameAnimator"
+    ],
+    "animator": {
+      "groups": [],
+      "index": 2,
+      "instance": {
+        "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.tscn",
+        "resource_type": "PackedScene"
+      },
+      "instance_placeholder": "",
+      "name": "FrameAnimator",
+      "owner_path": ".",
+      "path": "./FrameAnimator",
+      "properties": {
+        "fallback_animation": {
+          "__type": "StringName",
+          "value": "move"
+        },
+        "library": {
+          "__resource": "res://entities/enemies/shadow/animations/frames.tres",
+          "resource_type": "SpriteFrames"
+        },
+        "script": {
+          "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.gd",
+          "resource_type": "GDScript"
+        },
+        "target_path": {
+          "__type": "NodePath",
+          "value": "../Sprite2D"
+        }
+      },
+      "sibling_index": -1,
+      "type": "Node"
+    }
+  },
+  {
+    "scene": "entities/pickups/street_lamp/street_lamp.tscn",
+    "paths": [
+      ".",
+      "./Glow",
+      "./Post",
+      "./Roof",
+      "./Glass",
+      "./Foot",
+      "./Artwork",
+      "./FrameAnimator"
+    ],
+    "animator": {
+      "groups": [],
+      "index": 7,
+      "instance": {
+        "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.tscn",
+        "resource_type": "PackedScene"
+      },
+      "instance_placeholder": "",
+      "name": "FrameAnimator",
+      "owner_path": ".",
+      "path": "./FrameAnimator",
+      "properties": {
+        "fallback_animation": {
+          "__type": "StringName",
+          "value": "flicker"
+        },
+        "library": {
+          "__resource": "res://entities/pickups/street_lamp/animations/frames.tres",
+          "resource_type": "SpriteFrames"
+        },
+        "script": {
+          "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.gd",
+          "resource_type": "GDScript"
+        },
+        "target_path": {
+          "__type": "NodePath",
+          "value": "../Artwork"
+        }
+      },
+      "sibling_index": -1,
+      "type": "Node"
+    }
+  },
+  {
+    "scene": "entities/projectiles/glimmer_shot/glimmer_shot.tscn",
+    "paths": [
+      ".",
+      "./Trail",
+      "./Sprite",
+      "./Art",
+      "./FrameAnimator"
+    ],
+    "animator": {
+      "groups": [],
+      "index": 4,
+      "instance": {
+        "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.tscn",
+        "resource_type": "PackedScene"
+      },
+      "instance_placeholder": "",
+      "name": "FrameAnimator",
+      "owner_path": ".",
+      "path": "./FrameAnimator",
+      "properties": {
+        "fallback_animation": {
+          "__type": "StringName",
+          "value": "flutter"
+        },
+        "library": {
+          "__resource": "res://entities/projectiles/firefly/animations/frames.tres",
+          "resource_type": "SpriteFrames"
+        },
+        "script": {
+          "__resource": "res://components/sprite_frame_animator/sprite_frame_animator.gd",
+          "resource_type": "GDScript"
+        },
+        "target_path": {
+          "__type": "NodePath",
+          "value": "../Art"
+        }
+      },
+      "sibling_index": -1,
+      "type": "Node"
+    }
+  }
+]

@@ -4,137 +4,146 @@
 [ext_resource type="Texture2D" path="res://entities/player/xing_chuan/animations/idle.png" id="2_m5gqp"]
 [ext_resource type="Texture2D" path="res://entities/player/xing_chuan/animations/walk.png" id="3_thxk0"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kf83e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tw6or"]
 atlas = ExtResource("1_tw6or")
 region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5gqp"]
+atlas = ExtResource("1_tw6or")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thxk0"]
+atlas = ExtResource("1_tw6or")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf83e"]
+atlas = ExtResource("1_tw6or")
+region = Rect2(768, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ecr23"]
 atlas = ExtResource("1_tw6or")
-region = Rect2(256, 0, 256, 256)
+region = Rect2(0, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rb4fi"]
 atlas = ExtResource("1_tw6or")
-region = Rect2(512, 0, 256, 256)
+region = Rect2(256, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aixxd"]
 atlas = ExtResource("1_tw6or")
-region = Rect2(768, 0, 256, 256)
+region = Rect2(512, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lkr7d"]
 atlas = ExtResource("1_tw6or")
-region = Rect2(0, 256, 256, 256)
+region = Rect2(768, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_86qyl"]
-atlas = ExtResource("1_tw6or")
-region = Rect2(256, 256, 256, 256)
+atlas = ExtResource("2_m5gqp")
+region = Rect2(0, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ibv70"]
-atlas = ExtResource("1_tw6or")
-region = Rect2(512, 256, 256, 256)
+atlas = ExtResource("2_m5gqp")
+region = Rect2(256, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tm147"]
-atlas = ExtResource("1_tw6or")
-region = Rect2(768, 256, 256, 256)
+atlas = ExtResource("2_m5gqp")
+region = Rect2(512, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aggjb"]
 atlas = ExtResource("2_m5gqp")
-region = Rect2(0, 0, 256, 256)
+region = Rect2(768, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kdowl"]
 atlas = ExtResource("2_m5gqp")
-region = Rect2(256, 0, 256, 256)
+region = Rect2(0, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iubq5"]
 atlas = ExtResource("2_m5gqp")
-region = Rect2(512, 0, 256, 256)
+region = Rect2(256, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hph5"]
 atlas = ExtResource("2_m5gqp")
-region = Rect2(768, 0, 256, 256)
+region = Rect2(512, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pqvwo"]
 atlas = ExtResource("2_m5gqp")
-region = Rect2(0, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4atr7"]
-atlas = ExtResource("2_m5gqp")
-region = Rect2(256, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tv8t1"]
-atlas = ExtResource("2_m5gqp")
-region = Rect2(512, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kit2w"]
-atlas = ExtResource("2_m5gqp")
 region = Rect2(768, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_34efj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4atr7"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_erfxc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv8t1"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(256, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4ipj1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kit2w"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(512, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fn6ai"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_34efj"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(768, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6n7gv"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_erfxc"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(0, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_feae5"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ipj1"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_55nov"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn6ai"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(512, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_btot4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n7gv"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(768, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jtwhj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_feae5"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(0, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4mnmh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_55nov"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(256, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hhmna"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_btot4"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(512, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_plwou"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtwhj"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(768, 512, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bug04"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mnmh"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(0, 768, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ahdli"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhmna"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(256, 768, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g64la"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_plwou"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(512, 768, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rqmc7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bug04"]
 atlas = ExtResource("3_thxk0")
 region = Rect2(768, 768, 256, 256)
 
 [resource]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tw6or")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5gqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thxk0")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kf83e")
 }, {
@@ -149,15 +158,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lkr7d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_86qyl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ibv70")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tm147")
 }],
 "loop": 0,
 "name": &"cast",
@@ -169,6 +169,15 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86qyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibv70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tm147")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_aggjb")
 }, {
@@ -183,7 +192,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pqvwo")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 12.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4atr7")
 }, {
@@ -192,12 +206,7 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kit2w")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 12.0
 }, {
-"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_34efj")
 }, {
@@ -236,17 +245,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bug04")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ahdli")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g64la")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rqmc7")
 }],
 "loop": 1,
 "name": &"walk",
 "speed": 12.0
 }]
+metadata/visual_bounds = Rect2(36, 24, 183, 216)
+metadata/content_id = "xing_chuan"
+metadata/legacy_height_ratio = 1.0

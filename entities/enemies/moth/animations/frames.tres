@@ -2,35 +2,35 @@
 
 [ext_resource type="Texture2D" path="res://entities/enemies/moth/animations/move.png" id="1_vjaom"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wj5nt"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjaom"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qo6qj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj5nt"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(256, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ntbog"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qo6qj"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(512, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n182w"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntbog"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(768, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_by58n"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_n182w"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(0, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mq7vj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_by58n"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c6hgw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq7vj"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(512, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s7826"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6hgw"]
 atlas = ExtResource("1_vjaom")
 region = Rect2(768, 256, 256, 256)
 
@@ -42,6 +42,9 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjaom")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wj5nt")
 }, {
@@ -62,11 +65,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c6hgw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_s7826")
 }],
 "loop": 1,
 "name": &"move",
 "speed": 12.0
 }]
+metadata/visual_bounds = Rect2(20, 95, 216, 145)
+metadata/content_id = "moth"
+metadata/legacy_height_ratio = 0.9066967644845748

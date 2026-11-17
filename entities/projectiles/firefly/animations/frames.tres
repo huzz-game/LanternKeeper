@@ -2,35 +2,35 @@
 
 [ext_resource type="Texture2D" path="res://entities/projectiles/firefly/animations/flutter.png" id="1_x484c"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_msdnb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x484c"]
 atlas = ExtResource("1_x484c")
 region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1lmcf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_msdnb"]
 atlas = ExtResource("1_x484c")
 region = Rect2(256, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6wrgf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lmcf"]
 atlas = ExtResource("1_x484c")
 region = Rect2(512, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_33l4q"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wrgf"]
 atlas = ExtResource("1_x484c")
 region = Rect2(768, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_38xhk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_33l4q"]
 atlas = ExtResource("1_x484c")
 region = Rect2(0, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g42i0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_38xhk"]
 atlas = ExtResource("1_x484c")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1cg17"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_g42i0"]
 atlas = ExtResource("1_x484c")
 region = Rect2(512, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_crbgb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cg17"]
 atlas = ExtResource("1_x484c")
 region = Rect2(768, 256, 256, 256)
 
@@ -42,6 +42,9 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x484c")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_msdnb")
 }, {
@@ -62,11 +65,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1cg17")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_crbgb")
 }],
 "loop": 1,
 "name": &"flutter",
 "speed": 12.0
 }]
+metadata/visual_bounds = Rect2(20, 26, 216, 214)
+metadata/content_id = "firefly"
+metadata/legacy_height_ratio = 1.0

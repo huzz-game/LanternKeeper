@@ -3,16 +3,18 @@
 [ext_resource type="PackedScene" path="res://components/sprite_frame_animator/sprite_frame_animator.tscn" id="1"]
 [ext_resource type="SpriteFrames" path="res://entities/player/ah_ying/animations/frames.tres" id="2"]
 [ext_resource type="Texture2D" path="res://entities/player/ah_ying/animations/idle.png" id="3"]
+[ext_resource type="Script" path="res://components/sprite_frame_animator/sprite_frame_animator.gd" id="3_i7ylc"]
 
 [sub_resource type="AtlasTexture" id="Preview"]
 atlas = ExtResource("3")
 region = Rect2(0, 0, 256, 256)
 
-[node name="Preview" type="Sprite2D"]
-position = Vector2(640, 360)
+[node name="Preview" type="Sprite2D" unique_id=1440375676]
 texture_filter = 2
+position = Vector2(640, 360)
 texture = SubResource("Preview")
 
-[node name="Animator" parent="." node_paths=PackedStringArray("target") instance=ExtResource("1")]
-target = NodePath("..")
+[node name="Animator" type="Node" parent="." unique_id=9462546 instance=ExtResource("1")]
+script = ExtResource("3_i7ylc")
+target_path = NodePath("..")
 library = ExtResource("2")

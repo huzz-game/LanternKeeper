@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://entities/player/tong_hu/animations/idle.png" id="1_3oekn"]
+
+[resource]
+atlas = ExtResource("1_3oekn")
+region = Rect2(0, 0, 256, 256)

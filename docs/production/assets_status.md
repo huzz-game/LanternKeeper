@@ -2,6 +2,19 @@
 
 更新时间：2026-11-17。负责当前 PixelLab 素材对话。
 
+**演员同步稳定，可冻结源码运行三种子自然首夜 QA。**
+四个生产场景均已静态加入 `FrameAnimator` 并绑定 `target_path`；已 import，
+独立生产演员 5/5 集成测试和主入口 180 帧运行通过，无 null Animator 或 SCRIPT ERROR。
+当前 hero/enemy/street_lamp/projectile 的节点与脚本已经同步，可据此重新运行视觉采集。
+测试使用独立 `APPDATA=%TEMP%/lantern_pixellab_validation/roaming`。
+素材基线提交为 `a79fcde`；运行时接入已经通过完整验证，本对话不再改演员实现。
+
+接入范围：四名英雄 idle/walk/cast，十种敌人 move，Boss 冷却重新开始时 blink/cast，
+点亮街灯 flicker，以及 firefly/dandelion 弹体。Star 继续使用现有图标，池切换会重置图集格数。
+通过 `visual_bounds` 按可见轮廓校准脚底，hero 可见高度为 130px；敌人使用旧图透明轮廓与
+原 size 比例保持相对大小。原 Sprite2D 路径、材质、圆形 Aura、is_boss、状态与反馈 API 保留。
+没有修改 night_shell / night_world / bloom；地形和晶石/宝箱地图接入由总控整合。
+
 ## 已确认规格
 
 - 用户接受已展示的 PixelLab / MiniMax 像素样片，允许当前 HD2D 式视觉方向。
@@ -12,14 +25,12 @@
 
 ## 本轮工作区与文件所有权
 
-- 当前实际写入：`tools/pixellab_asset_pack.py`、
+- 当前实际写入：`tools/pixellab_asset_pack.py`、`tools/export_pixellab_pack.py`、
   `assets/_source/pixellab/2026_11_17_v1/`、`docs/reviews/2026_11_17_asset_pack/`、
   本文件、美术/动效规范中的本次用户决策。
-- 目前没有修改运行时角色、敌人、地图脚本与场景。
-- 后续若接入动画，预计需要修改 `entities/player/ah_ying/lantern_hero.gd/.tscn`、
-  `entities/enemies/shadows/shadow_enemy.gd/.tscn`，并新增独立帧动画组件及各主体的
-  `animations/` 资源。当前这些运行时文件已有其它对话未提交修改；本对话先完成素材、
-  预览和接入资源，避免并发覆盖。总控可据此协调接入文件所有权。
+- 在视觉任务 `cc31177` 交接后修改 `entities/player/ah_ying/lantern_hero.gd/.tscn`、
+  `entities/enemies/shadows/shadow_enemy.gd/.tscn`、`entities/pickups/street_lamp/` 和
+  `entities/projectiles/glimmer_shot/`，新增帧动画组件、逐主体动画资源与集成测试。
 - 地形接入会涉及 `game/bloom/bloom_field.gd/.tscn`；本轮暂不改这两个文件。
 - 只提交本轮所属文件，不提交其它对话暂存或工作区改动。
 - 总控指出 `is_boss()` 用 frame 推断身份的风险：本对话不修改 boss 身份判定或
@@ -58,11 +69,11 @@
 - 每个主体资源在 `entities/<player|enemies|pickups|projectiles>/<actor>/animations/frames.tres`。
   无损导出逐格核对源帧 RGBA 字节；具体映射及哈希在原始包的 `runtime_mapping.json`。
 - `stages/asset_gallery/pixellab_gallery.tscn` 是可 F6 的独立动画展示场景；
-  `components/sprite_frame_animator/` 是保留原 Sprite2D 的可选播放组件。
+  `components/sprite_frame_animator/` 是保留原 Sprite2D 的播放组件，已接入四类生产场景。
   组件本身不自行 `_process`，父级 `advance(delta)` 驱动，遵守暂停和对象池节奏。
-- 生产角色/敌人/地图场景尚未接入：相关文件仍由视觉对话持有；资源和组件已备妥。
-  不改 Boss 身份、不追加 atlas frame 充当敌人 id。接入时用明确 actor id 选库，保留现有
-  `$Visuals/Sprite2D`、flash material、朝向规则和碰撞/脚底比例；256 画布不能直接替代旧图高度。
+- 生产角色、敌人、街灯与两类弹体已接入；晶石和宝箱库已备妥，地图侧接入由总控负责。
+  使用明确 actor id 选库，保留 `$Visuals/Sprite2D`、flash material、朝向规则和反馈 API。
+  根据透明轮廓而非 256 画布归一化；不改变碰撞逻辑，不以图集 frame 推断 Boss。
 - 原 `flower_clumps.png` 第 0/1/2 格已有大朵粉/奶白/黄色花簇，适合目标参考的大花轮廓；
   当前视觉差距主要是屏幕占比/密度，建议视觉对话优先校正大小，不重新生成同类花。
 - 授权与披露记录见 `docs/licenses/pixellab_2026_11_17.md`。
@@ -80,9 +91,14 @@ PixelLab 地图 ZIP 的 `map-composite.png` 是 1×1 占位图；上轮保存的
   Animator 正确嵌套并引用根 Sprite2D。没有扁平化错误。
 - 本批组件的 2 个行为测试通过：单次动画结束后恢复最新移动状态、保持镜像、对象池重置、
   单帧动作解锁、零 delta 不推进。
-- 全项目单元测试 52/52 通过，9 个测试脚本无失败或运行时错误。
-- 全项目 smoke：59/59 通过，无 error / warning。一个 info 为旧 lantern_bolt 在生命周期
-  到期后自行释放，不是本批动画故障。
+- 接入后全项目单元测试 59/59 通过，11 个测试脚本无失败或运行时错误；包含新增的
+  5 个生产演员集成测试，验证全部角色和敌人 ID、池跨种类复用、Boss 动作和街灯激活。
+- 接入后全项目 smoke：63/63 通过，无 error / warning；info 记录见 runtime/smoke.json。
+- 并发 UI 任务新增升级卡图片后曾出现资源未导入错误；保留失败记录，刷新 import 后
+  全项目 validate 0 error / 0 warning，未修改其他任务文件来绕过检查。
+- 视觉任务真实引擎效果采集已通过，检查其中两张截图确认新演员、街灯与效果层正常。
+  `runtime/gameplay_preview.png` 为灯阵场景原始截图，来源与 SHA-256 随同保存；
+  它是受控引擎场景，不能替代自然首夜玩法验收。
 - 检查日志和正反向 GIF 在 `docs/reviews/2026_11_17_asset_pack/`；这些检查证明资源可加载、
   播放组件行为正确，不证明主游戏画面与概念参考已一致。
 - 本轮 34 项提交回执合计 69 个 generation units，包含 4 次重做；不含上轮样片和其他

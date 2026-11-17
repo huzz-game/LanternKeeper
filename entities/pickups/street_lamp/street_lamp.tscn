@@ -1,7 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://entities/pickups/street_lamp/street_lamp.gd" id="1"]
-[ext_resource type="Texture2D" path="res://stages/meadow/world_props.png" id="2_o4eeo"]
+[ext_resource type="Texture2D" path="res://entities/pickups/street_lamp/animations/rest_pose.tres" id="2_qh010"]
+[ext_resource type="PackedScene" path="res://components/sprite_frame_animator/sprite_frame_animator.tscn" id="3_ffarq"]
+[ext_resource type="Script" path="res://components/sprite_frame_animator/sprite_frame_animator.gd" id="4_nkcmq"]
+[ext_resource type="SpriteFrames" path="res://entities/pickups/street_lamp/animations/frames.tres" id="5_lp8fj"]
 
 [sub_resource type="Gradient" id="Gradient"]
 colors = PackedColorArray(1, 0.75, 0.3, 0.22, 1, 0.75, 0.3, 0)
@@ -42,10 +45,13 @@ color = Color(0.7, 0.5, 0.29, 1)
 polygon = PackedVector2Array(-12, 12, 12, 12, 9, 6, -9, 6)
 
 [node name="Artwork" type="Sprite2D" parent="." unique_id=2129945601]
-texture_filter = 4
-position = Vector2(0, -35)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_o4eeo")
-hframes = 4
-vframes = 2
-frame = 4
+texture_filter = 2
+scale = Vector2(0.4363426, 0.4363426)
+texture = ExtResource("2_qh010")
+offset = Vector2(0.5, -112)
+
+[node name="FrameAnimator" type="Node" parent="." unique_id=1400454852 instance=ExtResource("3_ffarq")]
+script = ExtResource("4_nkcmq")
+target_path = NodePath("../Artwork")
+library = ExtResource("5_lp8fj")
+fallback_animation = &"flicker"

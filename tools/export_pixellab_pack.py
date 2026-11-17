@@ -85,7 +85,26 @@ def main() -> None:
     (REVIEW / "resource_import.log").write_text(log, encoding="utf-8")
     dispatcher = ROOT / ".agents/skills/godot/scripts/core/dispatcher.gd"
     for actor, clips in libraries.items():
-        actions = [{"type": "call_method", "method": "clear_all"}]
+        reference = Image.open(PACK / "inputs" / (actor + ".png")).convert("RGBA")
+        bounds = reference.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()
+        assert bounds is not None, actor
+        x0, y0, x1, y1 = bounds
+        legacy_height_ratio = 1.0
+        if actor not in HEROES | PROPS | PROJECTILES:
+            source = plan["sources"]["shield" if actor in {"elite", "scissors"} else actor]
+            original = Image.open(ROOT / source["path"]).convert("RGBA")
+            cols, rows = source["grid"]
+            w, h = original.width // cols, original.height // rows
+            ox, oy = source["index"] % cols * w, source["index"] // cols * h
+            old_bounds = original.crop((ox, oy, ox + w, oy + h)).getchannel("A").point(
+                lambda a: 255 if a > 20 else 0).getbbox()
+            legacy_height_ratio = (old_bounds[3] - old_bounds[1]) / (w * 0.60)
+        actions = [{"type": "call_method", "method": "clear_all"},
+                   {"type": "set_metadata", "metadata": {
+                       "visual_bounds": {"__type": "Rect2", "x": x0, "y": y0,
+                                         "width": x1 - x0, "height": y1 - y0},
+                       "content_id": "round" if actor == "shadow" else actor,
+                       "legacy_height_ratio": legacy_height_ratio}}]
         for action, texture, count, loop in clips:
             for method, values in [("add_animation", [action]), ("set_animation_speed", [action, 12]),
                                    ("set_animation_loop", [action, loop])]:
@@ -103,6 +122,16 @@ def main() -> None:
         if '"ok":true' not in result.replace(" ", ""):
             raise RuntimeError(result)
         print(actor, len(clips), "clips", flush=True)
+        # A separate first-pose texture lets the production scene show real art in the editor.
+        first_clip = next((c for c in clips if c[0] == "idle"), clips[0])
+        pose_path = "res://" + (actor_folder(actor) / "rest_pose.tres").relative_to(ROOT).as_posix()
+        pose_params = {"resource_path": pose_path, "resource_type": "AtlasTexture",
+                       "create_if_missing": True, "actions": [{"type": "set_properties",
+                       "properties": {"atlas": {"__resource": first_clip[1]},
+                       "region": {"__type": "Rect2", "x": 0, "y": 0,
+                                  "width": 256, "height": 256}}}]}
+        run(args.godot, "--script", str(dispatcher), "resource_batch",
+            json.dumps(pose_params, separators=(",", ":")))
     (PACK / "runtime_mapping.json").write_text(json.dumps(mapping, indent=2), encoding="utf-8")
     print("Exported", len(mapping), "clips into", len(libraries), "libraries")
 

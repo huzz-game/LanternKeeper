@@ -1,7 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://entities/projectiles/glimmer_shot/glimmer_shot.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/vfx/ability_icons.png" id="2_mm2jf"]
+[ext_resource type="Texture2D" path="res://entities/projectiles/firefly/animations/rest_pose.tres" id="2_g6x5d"]
+[ext_resource type="PackedScene" path="res://components/sprite_frame_animator/sprite_frame_animator.tscn" id="3_sbl1r"]
+[ext_resource type="Script" path="res://components/sprite_frame_animator/sprite_frame_animator.gd" id="4_tspd5"]
+[ext_resource type="SpriteFrames" path="res://entities/projectiles/firefly/animations/frames.tres" id="5_h5xhp"]
 
 [node name="GlimmerShot" type="Node2D" unique_id=459849201]
 script = ExtResource("1")
@@ -13,11 +16,18 @@ default_color = Color(1, 0.78, 0.4, 0.35)
 antialiased = true
 
 [node name="Sprite" type="Polygon2D" parent="." unique_id=1465288426]
+visible = false
 color = Color(1, 0.85, 0.5, 1)
 polygon = PackedVector2Array(0, -7, 2, -2, 7, 0, 2, 2, 0, 7, -2, 2, -7, 0, -2, -2)
 
 [node name="Art" type="Sprite2D" parent="." unique_id=279857098]
-scale = Vector2(0.06, 0.06)
-texture = ExtResource("2_mm2jf")
-hframes = 4
-vframes = 2
+texture_filter = 2
+scale = Vector2(0.088785045, 0.088785045)
+texture = ExtResource("2_g6x5d")
+offset = Vector2(0, -5)
+
+[node name="FrameAnimator" type="Node" parent="." unique_id=1714400999 instance=ExtResource("3_sbl1r")]
+script = ExtResource("4_tspd5")
+target_path = NodePath("../Art")
+library = ExtResource("5_h5xhp")
+fallback_animation = &"flutter"

@@ -2,35 +2,35 @@
 
 [ext_resource type="Texture2D" path="res://entities/pickups/street_lamp/animations/flicker.png" id="1_oet5k"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b5ywx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_oet5k"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ovxn2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5ywx"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(256, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_edokg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovxn2"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(512, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_h18ev"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_edokg"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(768, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x0p1e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h18ev"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(0, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8jkjj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0p1e"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qe850"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jkjj"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(512, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_todl3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qe850"]
 atlas = ExtResource("1_oet5k")
 region = Rect2(768, 256, 256, 256)
 
@@ -42,6 +42,9 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oet5k")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b5ywx")
 }, {
@@ -62,11 +65,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qe850")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_todl3")
 }],
 "loop": 1,
 "name": &"flicker",
 "speed": 12.0
 }]
+metadata/visual_bounds = Rect2(82, 24, 91, 216)
+metadata/content_id = "street_lamp"
+metadata/legacy_height_ratio = 1.0

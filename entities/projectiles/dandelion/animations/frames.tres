@@ -2,35 +2,35 @@
 
 [ext_resource type="Texture2D" path="res://entities/projectiles/dandelion/animations/float.png" id="1_lpffc"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x20ml"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpffc"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(0, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_huc8x"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x20ml"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(256, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e0hgi"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_huc8x"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(512, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tvplj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0hgi"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(768, 0, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_owei6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvplj"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(0, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8s715"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_owei6"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tmpu8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s715"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(512, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kq4ln"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmpu8"]
 atlas = ExtResource("1_lpffc")
 region = Rect2(768, 256, 256, 256)
 
@@ -42,6 +42,9 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpffc")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x20ml")
 }, {
@@ -62,11 +65,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tmpu8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kq4ln")
 }],
 "loop": 1,
 "name": &"float",
 "speed": 12.0
 }]
+metadata/visual_bounds = Rect2(20, 37, 216, 203)
+metadata/content_id = "dandelion"
+metadata/legacy_height_ratio = 1.0

@@ -1,0 +1,9 @@
+{
+  "source": "build\\reports\\effects\\awakening_lantern.png",
+  "sha256": "fe4c0956a8739731f6ba5c7e71a37c191686b7c57fb96fee6851b0b8ab425395",
+  "producer": "visual task controlled real-engine effects fixture",
+  "report": "build/reports/effects_runs/20261117_210822_4312/report.json",
+  "exit_code": 0,
+  "diagnostics": [],
+  "scope": "Actual shared-workspace production hero, shadow enemies and lamps after animation integration; controlled fixture, not natural playthrough or visual-fidelity acceptance."
+}

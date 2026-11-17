@@ -2,6 +2,19 @@ class_name ShadowEnemy
 extends Node2D
 ## 对象池影团。行为与伤害由世界协调，节点只维护自身状态。
 
+const ANIMATIONS: Dictionary[String, SpriteFrames] = {
+	"round": preload("res://entities/enemies/shadow/animations/frames.tres"),
+	"bat": preload("res://entities/enemies/bat/animations/frames.tres"),
+	"moth": preload("res://entities/enemies/moth/animations/frames.tres"),
+	"worm": preload("res://entities/enemies/worm/animations/frames.tres"),
+	"mist": preload("res://entities/enemies/mist/animations/frames.tres"),
+	"elite": preload("res://entities/enemies/elite/animations/frames.tres"),
+	"eye": preload("res://entities/enemies/eye/animations/frames.tres"),
+	"witch": preload("res://entities/enemies/witch/animations/frames.tres"),
+	"shield": preload("res://entities/enemies/shield/animations/frames.tres"),
+	"scissors": preload("res://entities/enemies/scissors/animations/frames.tres"),
+}
+
 var data: Dictionary = {}
 var hp: float = 20.0
 var maximum_hp: float = 20.0
@@ -18,8 +31,10 @@ var _reveal: float = 0.0
 var _was_lit: bool = false
 var _rest_scale: float = 1.0
 var _entry_left: float = 0.0
+var _previous_behavior_left: float = 2.0
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var animator: SpriteFrameAnimator = $FrameAnimator
 
 
 func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
@@ -37,11 +52,17 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	_reveal = 0.0
 	_was_lit = false
 	_entry_left = 0.0
+	_previous_behavior_left = behavior_left
 	knockback = Vector2.ZERO
 	destination = pos
-	sprite.frame = int(data.frame)
-	var frame_width: float = sprite.texture.get_width() / 4.0
-	_rest_scale = float(data.size) / (frame_width * 0.60)
+	var frames: SpriteFrames = ANIMATIONS.get(str(data.id), ANIMATIONS["round"]) as SpriteFrames
+	animator.set_library(frames, &"move")
+	var bounds: Rect2 = frames.get_meta(&"visual_bounds")
+	var height_ratio: float = float(frames.get_meta(&"legacy_height_ratio", 1.0))
+	_rest_scale = float(data.size) * height_ratio / maxf(1.0, bounds.size.y)
+	sprite.offset = Vector2(128.0 - bounds.get_center().x, 128.0 - bounds.end.y)
+	sprite.position = Vector2.ZERO
+	sprite.flip_h = false
 	sprite.scale = Vector2.ONE * _rest_scale
 	sprite.rotation = 0.0
 	sprite.modulate = Color(0.42, 0.38, 0.65, 0.9)
@@ -55,9 +76,18 @@ func is_boss() -> bool:
 
 
 func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
+	if not alive:
+		return
+	if behavior_left > _previous_behavior_left + 0.5:
+		if str(data.id) == "eye":
+			animator.trigger(&"blink")
+		elif str(data.id) == "witch":
+			animator.trigger(&"cast")
 	age += delta
 	attack_left -= delta
 	behavior_left -= delta
+	_previous_behavior_left = behavior_left
+	animator.advance(delta)
 	flash_left = maxf(0.0, flash_left - delta)
 	root_left = maxf(0.0, root_left - delta)
 	_entry_left = maxf(0.0, _entry_left - delta)
@@ -120,3 +150,6 @@ func on_pool_released() -> void:
 	alive = false
 	visible = false
 	knockback = Vector2.ZERO
+	root_left = 0.0
+	slow_factor = 1.0
+	animator.reset()
