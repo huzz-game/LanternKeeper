@@ -1,14 +1,31 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/run_end/reference_result/result_flower_map.gd" id="Script"]
+[ext_resource type="Shader" path="res://assets/shaders/living_meadow.gdshader" id="3_48jy7"]
+[ext_resource type="Texture2D" path="res://stages/meadow/ground_atlas.png" id="4_x55hj"]
+[ext_resource type="Texture2D" path="res://stages/meadow/ground_cover/low_leaves_atlas.png" id="5_jr2nf"]
+[ext_resource type="Texture2D" path="res://stages/meadow/props/art/pixellab_soil.png" id="6_0l71s"]
+[ext_resource type="PackedScene" path="res://stages/meadow/meadow_scenery.tscn" id="8_3yl7h"]
+[ext_resource type="Script" path="res://ui/run_end/reference_result/result_meadow_scenery.gd" id="9_ckqt3"]
 [ext_resource type="PackedScene" path="res://game/bloom/bloom_field.tscn" id="Field"]
 [ext_resource type="Script" path="res://ui/run_end/reference_result/result_bloom_field.gd" id="Overview"]
+[ext_resource type="Script" path="res://ui/run_end/reference_result/result_flower_map.gd" id="Script"]
 
 [sub_resource type="ViewportTexture" id="MapTexture"]
-resource_local_to_scene = true
 viewport_path = NodePath("SubViewport")
 
-[node name="ResultFlowerMap" type="TextureRect"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_poppd"]
+resource_local_to_scene = true
+shader = ExtResource("3_48jy7")
+shader_parameter/ground_atlas = ExtResource("4_x55hj")
+shader_parameter/soil_texture = ExtResource("6_0l71s")
+shader_parameter/low_leaves_atlas = ExtResource("5_jr2nf")
+shader_parameter/lamp_position = null
+shader_parameter/lamp_radius = null
+shader_parameter/world_size = null
+shader_parameter/cave = null
+shader_parameter/boundary_fade = null
+
+[node name="ResultFlowerMap" type="TextureRect" unique_id=479795335]
 custom_minimum_size = Vector2(220, 220)
 mouse_filter = 2
 texture = SubResource("MapTexture")
@@ -16,27 +33,35 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("Script")
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2145806477]
 handle_input_locally = false
 size = Vector2i(896, 480)
 render_target_update_mode = 1
 
-[node name="TerrainContext" parent="SubViewport" instance=ExtResource("Field")]
+[node name="TerrainContext" parent="SubViewport" unique_id=740935737 instance=ExtResource("Field")]
+z_index = -3
 position = Vector2(448, 240)
 scale = Vector2(0.234375, 0.234375)
 draw_half_extent = Vector2i(34, 34)
 flower_stride = 7
 
-[node name="Ground" parent="SubViewport/TerrainContext" index="0"]
+[node name="Ground" parent="SubViewport/TerrainContext" index="0" unique_id=1160358515]
+material = SubResource("ShaderMaterial_poppd")
 polygon = PackedVector2Array(-1920, -1024, 1920, -1024, 1920, 1024, -1920, 1024)
 
-[node name="BloomField" parent="SubViewport" instance=ExtResource("Field")]
+[node name="BloomField" parent="SubViewport" unique_id=549819333 instance=ExtResource("Field")]
+z_index = -3
 position = Vector2(448, 240)
 scale = Vector2(0.234375, 0.234375)
+script = ExtResource("Overview")
 draw_half_extent = Vector2i(34, 34)
 flower_stride = 7
 flower_base_size = 80.0
 flower_size_variation = 20.0
-script = ExtResource("Overview")
+
+[node name="MeadowScenery" parent="SubViewport" unique_id=1220544261 instance=ExtResource("8_3yl7h")]
+position = Vector2(448, 240)
+scale = Vector2(0.234375, 0.234375)
+script = ExtResource("9_ckqt3")
 
 [editable path="SubViewport/TerrainContext"]

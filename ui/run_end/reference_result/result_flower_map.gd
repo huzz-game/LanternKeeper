@@ -7,6 +7,7 @@ extends "res://ui/night/flower_map.gd"
 @onready var _map_ground: Polygon2D = $SubViewport/BloomField/Ground
 @onready var _context_material: ShaderMaterial = _context_ground.material as ShaderMaterial
 @onready var _map_material: ShaderMaterial = _map_ground.material as ShaderMaterial
+@onready var _scenery: ResultMeadowScenery = $SubViewport/MeadowScenery
 
 
 func present(cells: PackedFloat32Array, cave: bool) -> void:
@@ -20,3 +21,4 @@ func present(cells: PackedFloat32Array, cave: bool) -> void:
 	# This overview has terrain outside the playfield; gameplay keeps its boundary fade.
 	_context_material.set_shader_parameter("boundary_fade", 0.0)
 	_map_material.set_shader_parameter("boundary_fade", 0.0)
+	_scenery.present(cave, field.light_position, field.light_radius)

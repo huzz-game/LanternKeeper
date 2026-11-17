@@ -162,3 +162,52 @@ func test_cancel_never_chooses_a_result_flow() -> void:
 	assert_signal_emit_count(view, "action_requested", 0)
 	assert_true(view.visible)
 	assert_false(view.call("get_result_data")["saved"])
+
+
+func test_meadow_scenery_preserves_authored_landmarks_and_isolates_world() -> void:
+	var path: String = "res://ui/run_end/reference_result/result_flower_map.tscn"
+	var first: NightFlowerMap = add_scene(path) as NightFlowerMap
+	var second: NightFlowerMap = add_scene(path) as NightFlowerMap
+	var first_viewport: SubViewport = first.get_node("SubViewport") as SubViewport
+	var second_viewport: SubViewport = second.get_node("SubViewport") as SubViewport
+	assert_false(first_viewport.world_2d == second_viewport.world_2d)
+	assert_false(first_viewport.world_2d == first.get_viewport().world_2d)
+	assert_false(first_viewport.find_world_2d().space == second_viewport.find_world_2d().space)
+	assert_false(first_viewport.find_world_2d().space == first.get_viewport().find_world_2d().space)
+	var cells: PackedFloat32Array = PackedFloat32Array()
+	cells.resize(4096)
+	cells.fill(0.5)
+	first.present(cells, false)
+	var scenery: ResultMeadowScenery = first.get_node("SubViewport/MeadowScenery") \
+		as ResultMeadowScenery
+	assert_true(scenery.visible)
+	assert_false(scenery.is_processing())
+	assert_eq(scenery.light_position, Vector2(448.0, 240.0))
+	assert_eq(scenery.light_radius, 56.25)
+	var original: Node2D = add_scene("res://stages/meadow/meadow_scenery.tscn") as Node2D
+	original.set_process(false)
+	var expected_transforms: Dictionary[String, Transform2D] = {}
+	var actual_transforms: Dictionary[String, Transform2D] = {}
+	var expected_sources: Dictionary[String, String] = {}
+	var actual_sources: Dictionary[String, String] = {}
+	var visible_landmarks: int = 0
+	for child: Node in original.get_children():
+		var authored: Node2D = child as Node2D
+		var reflected: Node2D = scenery.get_node(NodePath(authored.name)) as Node2D
+		expected_transforms[str(authored.name)] = authored.transform
+		actual_transforms[str(authored.name)] = reflected.transform
+		expected_sources[str(authored.name)] = authored.scene_file_path
+		actual_sources[str(authored.name)] = reflected.scene_file_path
+		if reflected.visible:
+			visible_landmarks += 1
+	assert_eq(actual_transforms, expected_transforms)
+	assert_eq(actual_sources, expected_sources)
+	assert_eq(visible_landmarks, original.get_child_count())
+	assert_eq(first.field.progress, cells)
+	first.present(cells, true)
+	assert_false(scenery.visible)
+	assert_false(scenery.is_processing())
+	assert_eq(first.field.progress, cells)
+	first.present(cells, false)
+	assert_true(scenery.visible)
+	assert_eq(first.field.progress, cells)
