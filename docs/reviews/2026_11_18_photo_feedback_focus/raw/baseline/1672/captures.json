@@ -1,0 +1,90 @@
+{
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"fixture": "controlled_result_focus_transition",
+	"frames": [
+		{
+			"feedback_focus_mode": 2,
+			"feedback_rect": [
+				500.0,
+				542.0,
+				165.0,
+				40.0
+			],
+			"feedback_text": "花海图保存失败，请检查磁盘权限。",
+			"feedback_tooltip": "C:/captures/error",
+			"feedback_visible": true,
+			"file": "failed_focused.png",
+			"focus": "Margin/Frame/Column/Body/Left/PhotoRow/PhotoStatus",
+			"image_size": [
+				1672,
+				941
+			],
+			"photo_rect": [
+				258.0,
+				539.0,
+				236.0,
+				47.0
+			]
+		},
+		{
+			"feedback_focus_mode": 2,
+			"feedback_rect": [
+				500.0,
+				542.0,
+				165.0,
+				40.0
+			],
+			"feedback_text": "",
+			"feedback_tooltip": "",
+			"feedback_visible": true,
+			"file": "saved_after_fill.png",
+			"focus": "Margin/Frame/Column/Body/Left/PhotoRow/PhotoStatus",
+			"image_size": [
+				1672,
+				941
+			],
+			"photo_rect": [
+				258.0,
+				539.0,
+				236.0,
+				47.0
+			]
+		},
+		{
+			"feedback_focus_mode": 2,
+			"feedback_rect": [
+				500.0,
+				542.0,
+				165.0,
+				40.0
+			],
+			"feedback_text": "花海图已保存",
+			"feedback_tooltip": "C:/captures/flower_map.png",
+			"feedback_visible": true,
+			"file": "feedback_restored.png",
+			"focus": "Margin/Frame/Column/Body/Left/PhotoRow/PhotoStatus",
+			"image_size": [
+				1672,
+				941
+			],
+			"photo_rect": [
+				258.0,
+				539.0,
+				236.0,
+				47.0
+			]
+		}
+	],
+	"size": "(1672, 941)",
+	"source_sha256": "ac610bcaa72a2525a19bc55f21e71c866a45f2b3cefc36a5dd4136d292b03c7b"
+}

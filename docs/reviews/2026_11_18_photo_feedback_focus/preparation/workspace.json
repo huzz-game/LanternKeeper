@@ -1,0 +1,10 @@
+{
+  "baseline": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\baseline",
+  "candidate": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+  "status": "frozen_not_imported",
+  "engine_started": false,
+  "head_at_freeze": "38a46017924cc37a131a41df1a605b7b13b59e0f",
+  "source_kind": "live inputs copied and reverified; original manifest is authoritative",
+  "files_per_side": 1475,
+  "runtime_difference": "ui/run_end/reference_result/reference_result.gd"
+}

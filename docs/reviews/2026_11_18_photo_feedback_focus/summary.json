@@ -1,0 +1,77 @@
+{
+  "product_commit": "a22626aa991a0a57d6af66af82654952979ab28a",
+  "tests": {
+    "scripts": 2,
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "assertions": 184,
+  "manual_image_review": {
+    "performed": true,
+    "observed": "Empty feedback focus rectangle removed; SavedRetry gains focus; nonempty feedback restored.",
+    "images": [
+      "baseline/1280/saved_after_fill.png",
+      "candidate/1280/saved_after_fill.png",
+      "candidate/1672/saved_after_fill.png",
+      "candidate/1280/feedback_restored.png"
+    ]
+  },
+  "scope": "Controlled result view focus transitions, not a natural result or final visual approval.",
+  "comparisons": [
+    {
+      "width": 1280,
+      "frame": "failed_focused.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    },
+    {
+      "width": 1280,
+      "frame": "saved_after_fill.png",
+      "changed_pixels": 15784,
+      "expected_focus_change": true
+    },
+    {
+      "width": 1280,
+      "frame": "feedback_restored.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    },
+    {
+      "width": 1672,
+      "frame": "failed_focused.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    },
+    {
+      "width": 1672,
+      "frame": "saved_after_fill.png",
+      "changed_pixels": 27998,
+      "expected_focus_change": true
+    },
+    {
+      "width": 1672,
+      "frame": "feedback_restored.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    }
+  ],
+  "production_files": [
+    {
+      "path": "ui/run_end/reference_result/reference_result.gd",
+      "production_sha256": "ac610bcaa72a2525a19bc55f21e71c866a45f2b3cefc36a5dd4136d292b03c7b",
+      "candidate_sha256": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667"
+    },
+    {
+      "path": "ui/run_end/reference_result/test_result_view.gd",
+      "production_sha256": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d",
+      "candidate_sha256": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+    }
+  ]
+}

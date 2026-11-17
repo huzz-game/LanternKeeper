@@ -1,0 +1,256 @@
+{
+  "files": [
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1280\\captures.json",
+      "archive": "raw/baseline/1280/captures.json",
+      "bytes": 1711,
+      "sha256": "498049cc5e8f790c84f1b547f9d7f7d552a4e642ba31694b44c333616dce6e3d"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1280\\failed_focused.png",
+      "archive": "raw/baseline/1280/failed_focused.png",
+      "bytes": 1071869,
+      "sha256": "6f923ba5b9a8e33d8ea94412a788b9463d9bef4c872b4f38b68020266580e69a"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1280\\feedback_restored.png",
+      "archive": "raw/baseline/1280/feedback_restored.png",
+      "bytes": 1055501,
+      "sha256": "827d7bead713732e2ed568d9f961998ed695a11775229afa2bc53e59822d46fc"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1280\\saved_after_fill.png",
+      "archive": "raw/baseline/1280/saved_after_fill.png",
+      "bytes": 1053668,
+      "sha256": "a30a196aec9e9dbc4cdf6a163aca52be984d8763b86007e1ec91123d284435c3"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1672\\captures.json",
+      "archive": "raw/baseline/1672/captures.json",
+      "bytes": 1711,
+      "sha256": "e620b594d235743cce2f99bad6b44565127ba88ba3ef000ae8a8f94aeb390aa4"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1672\\failed_focused.png",
+      "archive": "raw/baseline/1672/failed_focused.png",
+      "bytes": 1735154,
+      "sha256": "f828cae72dac213372bffcefe775fb0c356a0c54aed3a45c64d6630eb69bf1f1"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1672\\feedback_restored.png",
+      "archive": "raw/baseline/1672/feedback_restored.png",
+      "bytes": 1701790,
+      "sha256": "8ca4fa2f3e4e1deaebdb24435c5bbca2522a23bfbcd5cf3d1bf91c47d7f9ae3c"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\1672\\saved_after_fill.png",
+      "archive": "raw/baseline/1672/saved_after_fill.png",
+      "bytes": 1698006,
+      "sha256": "2fcd425ad1d37c6495413ecf1705ee8b3c742a6c3aa0f27cd117f712ddbd6539"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\baseline_import.log",
+      "archive": "raw/baseline/baseline_import.log",
+      "bytes": 36366,
+      "sha256": "80dac2beb574858deae5fa095a8eaccada2872554857e53cbaf0250e75bb09bc"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\capture_1280.log",
+      "archive": "raw/baseline/capture_1280.log",
+      "bytes": 295,
+      "sha256": "36d3bef5ddff577b7144a7f86e40f1432d769ba56e2cb08fc9722f305ebe0103"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\baseline\\capture_1672.log",
+      "archive": "raw/baseline/capture_1672.log",
+      "bytes": 295,
+      "sha256": "36d3bef5ddff577b7144a7f86e40f1432d769ba56e2cb08fc9722f305ebe0103"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1280\\captures.json",
+      "archive": "raw/candidate/1280/captures.json",
+      "bytes": 1720,
+      "sha256": "1a49fc90999299fa0650fe1d04ac247ca0262101f7f7e648ae3f4dde7cdf6633"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1280\\failed_focused.png",
+      "archive": "raw/candidate/1280/failed_focused.png",
+      "bytes": 1071869,
+      "sha256": "6f923ba5b9a8e33d8ea94412a788b9463d9bef4c872b4f38b68020266580e69a"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1280\\feedback_restored.png",
+      "archive": "raw/candidate/1280/feedback_restored.png",
+      "bytes": 1055501,
+      "sha256": "827d7bead713732e2ed568d9f961998ed695a11775229afa2bc53e59822d46fc"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1280\\saved_after_fill.png",
+      "archive": "raw/candidate/1280/saved_after_fill.png",
+      "bytes": 1050958,
+      "sha256": "b58c745e26c86d4d3bd7fb498efa6f3ca052e5386e986bd63bd89afc727bbaf1"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1672\\captures.json",
+      "archive": "raw/candidate/1672/captures.json",
+      "bytes": 1720,
+      "sha256": "85863686f74dab70b891a22ed42702286c07de7f7e6938f70fae8313a1c8bb5e"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1672\\failed_focused.png",
+      "archive": "raw/candidate/1672/failed_focused.png",
+      "bytes": 1735154,
+      "sha256": "f828cae72dac213372bffcefe775fb0c356a0c54aed3a45c64d6630eb69bf1f1"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1672\\feedback_restored.png",
+      "archive": "raw/candidate/1672/feedback_restored.png",
+      "bytes": 1701790,
+      "sha256": "8ca4fa2f3e4e1deaebdb24435c5bbca2522a23bfbcd5cf3d1bf91c47d7f9ae3c"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\1672\\saved_after_fill.png",
+      "archive": "raw/candidate/1672/saved_after_fill.png",
+      "bytes": 1693582,
+      "sha256": "be653f42c62c351ee87ceeeb4f0dbbd740dabff72f81781b90e165a235bb228e"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\candidate_import.log",
+      "archive": "raw/candidate/candidate_import.log",
+      "bytes": 36366,
+      "sha256": "80dac2beb574858deae5fa095a8eaccada2872554857e53cbaf0250e75bb09bc"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\capture_1280.log",
+      "archive": "raw/candidate/capture_1280.log",
+      "bytes": 295,
+      "sha256": "36d3bef5ddff577b7144a7f86e40f1432d769ba56e2cb08fc9722f305ebe0103"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\capture_1672.log",
+      "archive": "raw/candidate/capture_1672.log",
+      "bytes": 295,
+      "sha256": "36d3bef5ddff577b7144a7f86e40f1432d769ba56e2cb08fc9722f305ebe0103"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\lint.log",
+      "archive": "raw/candidate/lint.log",
+      "bytes": 670,
+      "sha256": "e9c67b4c6a1b3fa22c1d6c5b450ead82d4d664e6d87a609ea78ad026ed44e651"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\result_scene.log",
+      "archive": "raw/candidate/result_scene.log",
+      "bytes": 496,
+      "sha256": "43b2ae4146813724e4cea4cbccd72b6da0ed4d03720b6aa0796a347402522fc1"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\result_tests.log",
+      "archive": "raw/candidate/result_tests.log",
+      "bytes": 7001,
+      "sha256": "d91c5cd0a4ea3d55531039e57c5da4a98d8dfeed578e29b3486b7a46dbe8336f"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\candidate\\validate.log",
+      "archive": "raw/candidate/validate.log",
+      "bytes": 65474,
+      "sha256": "89d0800b3cb558ec3fa8af3175d6a0716badcc1565e3203619ca827b3a189907"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reports\\validation.json",
+      "archive": "raw/validation.json",
+      "bytes": 99213,
+      "sha256": "58cc62f45aa683bbbed450dd54868e7e3c61d035ebaafde5a1d9f2f371376f96"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\manifest.json",
+      "archive": "preparation/manifest.json",
+      "bytes": 672,
+      "sha256": "28938a95437308ba6f47961798a829a755e7c29dc1e10aeadaeafec1f9e7d8c5"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\workspace.json",
+      "archive": "preparation/workspace.json",
+      "bytes": 518,
+      "sha256": "e5c4fa47c0b7fd2560f08109e67683c2dd03ed521f2ab8b486d39e77dd11e1e8"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\original_source_manifest.json",
+      "archive": "preparation/original_source_manifest.json",
+      "bytes": 244754,
+      "sha256": "e8644e6b3b5aeba734914444a234c4e2f08968dcb3d79c32d31b22d1df64030c"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\baseline_source_manifest.json",
+      "archive": "preparation/baseline_source_manifest.json",
+      "bytes": 244900,
+      "sha256": "4dbb55b598f50ea2a208366ed2c132642c2268728d52e9493633c7b444587cc1"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\candidate_source_manifest.json",
+      "archive": "preparation/candidate_source_manifest.json",
+      "bytes": 244900,
+      "sha256": "c6d018a869d5281ed44a4a544121d8a1f4d8c81155ba184855fffdcfe96a5841"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\prepare.py",
+      "archive": "preparation/prepare.py",
+      "bytes": 2706,
+      "sha256": "2d116afe6245451c3500b50a9b57f08d9fd45167b388681fcbabae78489081d3"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\freeze.py",
+      "archive": "preparation/freeze.py",
+      "bytes": 2232,
+      "sha256": "73eadba5b347ae68db981eed0c067e976c99113caeb3edfe6546822b2eb45980"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\verify.py",
+      "archive": "preparation/verify.py",
+      "bytes": 5610,
+      "sha256": "479c864edccb9e74886b489e8ad3112afae639843ab9978e61d79546054003e5"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\capture.gd",
+      "archive": "preparation/capture.gd",
+      "bytes": 2988,
+      "sha256": "573b3ea668e40f65ce97833f51b8c392601b8cdf30666560357696f5e131597f"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\README.md",
+      "archive": "preparation/README.md",
+      "bytes": 1940,
+      "sha256": "f4fc0302cd9c7cfee359aaae98070f4e880c84527e443a3478c5660802cd8708"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\reference_result.gd.diff",
+      "archive": "preparation/reference_result.gd.diff",
+      "bytes": 1436,
+      "sha256": "d9b5bbd206eb2b3ef40e9672ed7065f1e9645048f21cc8a029cf36ef794726ad"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\test_result_view.gd.diff",
+      "archive": "preparation/test_result_view.gd.diff",
+      "bytes": 3906,
+      "sha256": "0a74a3ce75e31a82af548eda5124faf4baba2a2f847ba28d67965a55161f5afc"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\additional_tests.gd.txt",
+      "archive": "preparation/additional_tests.gd.txt",
+      "bytes": 3409,
+      "sha256": "b4215aed7071e1ed7881bda1a1526bb0837477d10daf72ad904b1ee3e0c70b46"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\candidate\\ui\\run_end\\reference_result\\reference_result.gd",
+      "archive": "tested_source/ui/run_end/reference_result/reference_result.gd",
+      "bytes": 6564,
+      "sha256": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667"
+    },
+    {
+      "source": "build\\photo_status_focus_candidate\\candidate\\ui\\run_end\\reference_result\\test_result_view.gd",
+      "archive": "tested_source/ui/run_end/reference_result/test_result_view.gd",
+      "bytes": 18502,
+      "sha256": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+    }
+  ]
+}

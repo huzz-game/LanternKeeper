@@ -1,0 +1,17 @@
+{
+  "status": "offline_prepared_not_executed",
+  "files": [
+    {
+      "path": "ui/run_end/reference_result/reference_result.gd",
+      "production_sha256": "ac610bcaa72a2525a19bc55f21e71c866a45f2b3cefc36a5dd4136d292b03c7b",
+      "candidate_sha256": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667"
+    },
+    {
+      "path": "ui/run_end/reference_result/test_result_view.gd",
+      "production_sha256": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d",
+      "candidate_sha256": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+    }
+  ],
+  "scene_layout_changed": false,
+  "engine_started": false
+}

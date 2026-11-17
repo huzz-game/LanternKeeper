@@ -1,0 +1,1468 @@
+{
+  "status": "passed_pending_manual_image_review",
+  "checks": [
+    {
+      "name": "baseline_import",
+      "seconds": 38.281,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\baseline",
+        "--import"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\baseline",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "capture_1280",
+      "seconds": 6.609,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\baseline",
+        "--resolution",
+        "1280x720",
+        "--fixed-fps",
+        "60",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tools/photo_status_capture.gd"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\baseline",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "capture_1672",
+      "seconds": 4.266,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\baseline",
+        "--resolution",
+        "1672x941",
+        "--fixed-fps",
+        "60",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tools/photo_status_capture.gd"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\baseline",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "candidate_import",
+      "seconds": 37.703,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "--import"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "lint",
+      "seconds": 2.109,
+      "command": [
+        "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate\\.agents\\skills\\godot\\scripts\\debug\\lint_project.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+      "report": {
+        "ok": true,
+        "project_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "counts": {
+          "total": 0,
+          "errors": 0,
+          "warnings": 0,
+          "parse_errors": 0
+        },
+        "categories": {
+          "godot3_api": 0,
+          "godot3_shader": 0,
+          "inference": 0,
+          "node_ref": 0,
+          "unique_name": 0,
+          "signal_target": 0,
+          "missing_resource": 0,
+          "input_action": 0,
+          "group_ref": 0,
+          "res_path": 0,
+          "animation_ref": 0
+        },
+        "scan_summary": {
+          "gd": 120,
+          "tscn": 95,
+          "tres": 165,
+          "shader": 12,
+          "project_godot": 1,
+          "scene_script_pairs": 80,
+          "node_paths_checked": 185,
+          "skipped_dynamic_paths": 0,
+          "skipped_gdignore_dirs": 4
+        },
+        "suppressions": {
+          "total": 0,
+          "used": 0,
+          "unused": []
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "name": "result_tests",
+      "seconds": 8.75,
+      "command": [
+        "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate\\.agents\\skills\\godot\\scripts\\test\\run_tests.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "--tests-dir",
+        "ui/run_end/reference_result",
+        "--strict",
+        "--timeout",
+        "90"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+      "report": {
+        "counts": {
+          "scripts": 2,
+          "tests": 13,
+          "passed": 13,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "pending": 0,
+          "risky": 0,
+          "timed_out": 0,
+          "non_test_failures": 0
+        },
+        "discovered_tests": [
+          "res://ui/run_end/reference_result/test_result_data.gd::test_real_statistics_and_save_states",
+          "res://ui/run_end/reference_result/test_result_data.gd::test_equipment_keeps_identity_and_recipe_without_mutating_source",
+          "res://ui/run_end/reference_result/test_result_data.gd::test_progress_requires_real_complete_finite_snapshot",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_states_intents_and_independent_export_feedback",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_complete_snapshot_slots_and_source_immutability",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_keyboard_gamepad_mouse_and_fixed_footer",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_cancel_never_chooses_a_result_flow",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_footer_rows_preserve_active_actions_focus_and_error_details",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_meadow_scenery_preserves_authored_landmarks_and_isolates_world",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_title_subset_covers_actual_states_and_body_keeps_sans",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_empty_photo_feedback_preserves_layout_and_skips_keyboard_focus",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_photo_feedback_focus_uses_new_result_state_after_fill",
+          "res://ui/run_end/reference_result/test_result_view.gd::test_photo_feedback_updates_do_not_steal_other_controls_focus"
+        ],
+        "duration_s": 8.282,
+        "failures": [],
+        "framework": "mini",
+        "notes": [],
+        "ok": true,
+        "results": [
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 0,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_data.gd",
+            "source": "res://ui/run_end/reference_result/test_result_data.gd",
+            "status": "passed",
+            "test": "test_real_statistics_and_save_states"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 0,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_data.gd",
+            "source": "res://ui/run_end/reference_result/test_result_data.gd",
+            "status": "passed",
+            "test": "test_equipment_keeps_identity_and_recipe_without_mutating_source"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 8,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_data.gd",
+            "source": "res://ui/run_end/reference_result/test_result_data.gd",
+            "status": "passed",
+            "test": "test_progress_requires_real_complete_finite_snapshot"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 22,
+            "duration_ms": 788,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_states_intents_and_independent_export_feedback"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 38,
+            "duration_ms": 674,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_complete_snapshot_slots_and_source_immutability"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 708,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_keyboard_gamepad_mouse_and_fixed_footer"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 3,
+            "duration_ms": 662,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_cancel_never_chooses_a_result_flow"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 23,
+            "duration_ms": 755,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_footer_rows_preserve_active_actions_focus_and_error_details"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 17,
+            "duration_ms": 387,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_meadow_scenery_preserves_authored_landmarks_and_isolates_world"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 23,
+            "duration_ms": 644,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_title_subset_covers_actual_states_and_body_keeps_sans"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 17,
+            "duration_ms": 708,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_empty_photo_feedback_preserves_layout_and_skips_keyboard_focus"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 700,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_photo_feedback_focus_uses_new_result_state_after_fill"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 3,
+            "duration_ms": 648,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "source": "res://ui/run_end/reference_result/test_result_view.gd",
+            "status": "passed",
+            "test": "test_photo_feedback_updates_do_not_steal_other_controls_focus"
+          }
+        ],
+        "scripts": [
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://ui/run_end/reference_result/test_result_data.gd",
+            "tests": 3
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://ui/run_end/reference_result/test_result_view.gd",
+            "tests": 10
+          }
+        ],
+        "tests_dir": "res://ui/run_end/reference_result",
+        "test_script_count": 2,
+        "command": [
+          "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--debug",
+          "--ignore-error-breaks",
+          "--path",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+          "--script",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate\\.agents\\skills\\godot\\scripts\\test\\mini_test_runner.gd",
+          "{\"tests_dir\":\"ui/run_end/reference_result\",\"select\":\"\",\"test_timeout_seconds\":10.0,\"strict\":true}"
+        ],
+        "returncode": 0,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "validate",
+      "seconds": 21.469,
+      "command": [
+        "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate\\.agents\\skills\\godot\\scripts\\debug\\validate_project.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "--warnings-as-errors"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+      "report": {
+        "ok": true,
+        "project_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "static": {
+          "checked": 392,
+          "config_hint_count": 33,
+          "config_warning_count": 0,
+          "config_warnings": [
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/common/equipment_slot/equipment_slot.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/common/equipment_slot/equipment_slot.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"node_path\":\"root/Details/RecipeBadge/Status\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Details/RecipeBadge/Status",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Play\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Play",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Shop\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Shop",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Book\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Book",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Settings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Settings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/KeyBindings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/KeyBindings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/settings_toggle_row.tscn\",\"node_path\":\"root/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/settings_toggle_row.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/hero_portrait.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/hero_portrait.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Meadow\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Meadow",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Crystal\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Crystal",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/SkillButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/SkillButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/UltimateButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/UltimateButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/PauseButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/PauseButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/ActiveCooldown\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/ActiveCooldown",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/TitlePlate\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/TitlePlate",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Left/MapTitle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Left/MapTitle",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/ArtsTitle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/ArtsTitle",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/WicksTitle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/WicksTitle",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            }
+          ],
+          "config_warnings_enabled": true,
+          "counts": {
+            "extensions": 0,
+            "plugins": 0,
+            "resources": 165,
+            "scenes": 95,
+            "scripts": 120,
+            "shaders": 12
+          },
+          "failed": [],
+          "failed_count": 0,
+          "instantiate": true,
+          "ok": 392,
+          "physics_layers": {
+            "2d": {
+              "layers": [
+                {
+                  "bit": 1,
+                  "name": "world",
+                  "occupied_by": [
+                    "res://stages/abyssal_ruins/abyssal_ruins_stage.tscn::root/ArenaBoundary",
+                    "res://stages/graveyard/graveyard_stage.tscn::root/ArenaBoundary",
+                    "res://stages/meadow/props/low_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/pixellab_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/purple_tree.tscn::root/Solid"
+                  ],
+                  "occupied_count": 9,
+                  "scanned_by": [
+                    "res://components/world_mover/world_mover.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/enemy_base.tscn::root",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root"
+                  ],
+                  "scanned_count": 13,
+                  "value": 1
+                },
+                {
+                  "bit": 2,
+                  "name": "player",
+                  "occupied_by": [
+                    "res://entities/player/player.tscn::root",
+                    "res://entities/player/player.tscn::root/Hurtbox",
+                    "res://game/run.tscn::root/World/Player"
+                  ],
+                  "occupied_count": 3,
+                  "scanned_by": [
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hitbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hitbox",
+                    "res://entities/enemies/enemy_base.tscn::root/Hitbox",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root/Hitbox",
+                    "res://entities/enemies/night_archbishop/night_archbishop.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 16,
+                  "value": 2
+                },
+                {
+                  "bit": 3,
+                  "name": "enemy",
+                  "occupied_by": [
+                    "res://components/hurtbox/hurtbox.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hurtbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hurtbox"
+                  ],
+                  "occupied_count": 15,
+                  "scanned_by": [
+                    "res://components/hitbox/hitbox.tscn::root",
+                    "res://components/light_radius/light_radius.tscn::root",
+                    "res://entities/player/player.tscn::root/LightRadius",
+                    "res://entities/projectiles/lantern_bolt/lantern_bolt.tscn::root/Hitbox",
+                    "res://entities/projectiles/solar_cross/solar_cross.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 9,
+                  "value": 4
+                },
+                {
+                  "bit": 4,
+                  "name": "pickup",
+                  "occupied_by": [
+                    "res://entities/pickups/chest/relic_chest.tscn::root",
+                    "res://entities/pickups/ember/ember.tscn::root"
+                  ],
+                  "occupied_count": 2,
+                  "scanned_by": [
+                    "res://components/pickup_magnet/pickup_magnet.tscn::root",
+                    "res://entities/player/player.tscn::root/PickupMagnet"
+                  ],
+                  "scanned_count": 2,
+                  "value": 8
+                }
+              ]
+            },
+            "3d": {
+              "layers": []
+            },
+            "finding_count": 3,
+            "findings": [
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://components/world_mover/world_mover.tscn\",\"node_path\":\"root\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root",
+                "rule": "body_layer_zero",
+                "scene": "res://components/world_mover/world_mover.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/enemies/shadows/shadow_enemy.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/enemies/shadows/shadow_enemy.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/player/ah_ying/lantern_hero.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/player/ah_ying/lantern_hero.tscn",
+                "severity": "hint"
+              }
+            ],
+            "truncated": false
+          },
+          "project_path": "res://",
+          "scenes_instantiated": 95
+        },
+        "counts": {
+          "total": 0,
+          "errors": 0,
+          "parse_errors": 0,
+          "warnings": 0,
+          "info": 0
+        },
+        "diagnostics": [],
+        "lint": {
+          "ran": true,
+          "ok": true,
+          "counts": {
+            "total": 0,
+            "errors": 0,
+            "warnings": 0,
+            "parse_errors": 0
+          },
+          "categories": {
+            "godot3_api": 0,
+            "godot3_shader": 0,
+            "inference": 0,
+            "node_ref": 0,
+            "unique_name": 0,
+            "signal_target": 0,
+            "missing_resource": 0,
+            "input_action": 0,
+            "group_ref": 0,
+            "res_path": 0,
+            "animation_ref": 0
+          },
+          "scan_summary": {
+            "gd": 120,
+            "tscn": 95,
+            "tres": 165,
+            "shader": 12,
+            "project_godot": 1,
+            "scene_script_pairs": 80,
+            "node_paths_checked": 185,
+            "skipped_dynamic_paths": 0,
+            "skipped_gdignore_dirs": 4
+          }
+        },
+        "node_config": {
+          "ran": true,
+          "counts": {
+            "warnings": 0,
+            "hints": 33
+          },
+          "hints": [
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/common/equipment_slot/equipment_slot.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/common/equipment_slot/equipment_slot.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"node_path\":\"root/Details/RecipeBadge/Status\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Details/RecipeBadge/Status",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Play\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Play",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Shop\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Shop",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Book\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Book",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Settings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Settings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/KeyBindings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/KeyBindings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/settings_toggle_row.tscn\",\"node_path\":\"root/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/settings_toggle_row.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/hero_portrait.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/hero_portrait.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Meadow\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Meadow",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Crystal\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Crystal",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/SkillButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/SkillButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/UltimateButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/UltimateButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/PauseButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/PauseButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/ActiveCooldown\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/ActiveCooldown",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/TitlePlate\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/TitlePlate",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Left/MapTitle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Left/MapTitle",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/ArtsTitle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/ArtsTitle",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/WicksTitle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/WicksTitle",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            }
+          ],
+          "physics_layers": {
+            "2d": {
+              "layers": [
+                {
+                  "bit": 1,
+                  "name": "world",
+                  "occupied_by": [
+                    "res://stages/abyssal_ruins/abyssal_ruins_stage.tscn::root/ArenaBoundary",
+                    "res://stages/graveyard/graveyard_stage.tscn::root/ArenaBoundary",
+                    "res://stages/meadow/props/low_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/pixellab_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/purple_tree.tscn::root/Solid"
+                  ],
+                  "occupied_count": 9,
+                  "scanned_by": [
+                    "res://components/world_mover/world_mover.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/enemy_base.tscn::root",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root"
+                  ],
+                  "scanned_count": 13,
+                  "value": 1
+                },
+                {
+                  "bit": 2,
+                  "name": "player",
+                  "occupied_by": [
+                    "res://entities/player/player.tscn::root",
+                    "res://entities/player/player.tscn::root/Hurtbox",
+                    "res://game/run.tscn::root/World/Player"
+                  ],
+                  "occupied_count": 3,
+                  "scanned_by": [
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hitbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hitbox",
+                    "res://entities/enemies/enemy_base.tscn::root/Hitbox",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root/Hitbox",
+                    "res://entities/enemies/night_archbishop/night_archbishop.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 16,
+                  "value": 2
+                },
+                {
+                  "bit": 3,
+                  "name": "enemy",
+                  "occupied_by": [
+                    "res://components/hurtbox/hurtbox.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hurtbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hurtbox"
+                  ],
+                  "occupied_count": 15,
+                  "scanned_by": [
+                    "res://components/hitbox/hitbox.tscn::root",
+                    "res://components/light_radius/light_radius.tscn::root",
+                    "res://entities/player/player.tscn::root/LightRadius",
+                    "res://entities/projectiles/lantern_bolt/lantern_bolt.tscn::root/Hitbox",
+                    "res://entities/projectiles/solar_cross/solar_cross.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 9,
+                  "value": 4
+                },
+                {
+                  "bit": 4,
+                  "name": "pickup",
+                  "occupied_by": [
+                    "res://entities/pickups/chest/relic_chest.tscn::root",
+                    "res://entities/pickups/ember/ember.tscn::root"
+                  ],
+                  "occupied_count": 2,
+                  "scanned_by": [
+                    "res://components/pickup_magnet/pickup_magnet.tscn::root",
+                    "res://entities/player/player.tscn::root/PickupMagnet"
+                  ],
+                  "scanned_count": 2,
+                  "value": 8
+                }
+              ]
+            },
+            "3d": {
+              "layers": []
+            },
+            "finding_count": 3,
+            "findings": [
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://components/world_mover/world_mover.tscn\",\"node_path\":\"root\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root",
+                "rule": "body_layer_zero",
+                "scene": "res://components/world_mover/world_mover.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/enemies/shadows/shadow_enemy.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/enemies/shadows/shadow_enemy.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/player/ah_ying/lantern_hero.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/player/ah_ying/lantern_hero.tscn",
+                "severity": "hint"
+              }
+            ],
+            "truncated": false
+          }
+        },
+        "godot": {
+          "returncode": 0,
+          "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n[INFO] Operation: check_project\n[INFO] Checking project resources under: res://\n[INFO] Compiling shader: res://assets/shaders/actor_flash.gdshader\n[INFO] Compiling shader: res://assets/shaders/lantern_aura.gdshader\n[INFO] Compiling shader: res://assets/shaders/living_meadow.gdshader\n[INFO] Compiling shader: res://assets/shaders/reference_hud.gdshader\n[INFO] Compiling shader: res://entities/enemies/shadows/enemy_instance_flash.gdshader\n[INFO] Compiling shader: res://ui/level_up/reference_upgrade/card_focus.gdshader\n[INFO] Compiling shader: res://ui/menus/reference_options/settings_card_surface.gdshader\n[INFO] Compiling shader: res://ui/menus/reference_options/settings_frame_surface.gdshader\n[INFO] Compiling shader: res://ui/menus/reference_prepare/portrait_clip.gdshader\n[INFO] Compiling shader: res://ui/run_end/reference_result/map_display_clip.gdshader\n[INFO] Compiling shader: res://ui/run_end/reference_result/section_rule_fade.gdshader\n[INFO] Compiling shader: res://ui/run_end/reference_result/title_glaze.gdshader\n[INFO] Check complete. Checked 392 files, 0 failed to load.\n{\"checked\":392,\"config_hint_count\":33,\"config_warning_count\":0,\"config_warnings\":[{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/common/equipment_slot/equipment_slot.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/common/equipment_slot/equipment_slot.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\\\",\\\"node_path\\\":\\\"root/Details/RecipeBadge/Status\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Details/RecipeBadge/Status\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Play\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Play\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Shop\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Shop\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Book\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Book\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Settings\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Settings\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/KeyBindings\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/KeyBindings\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/settings_toggle_row.tscn\\\",\\\"node_path\\\":\\\"root/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/settings_toggle_row.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_prepare/hero_portrait.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_prepare/hero_portrait.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_prepare/reference_prepare.tscn\\\",\\\"node_path\\\":\\\"root/Canvas/Maps/Meadow\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Canvas/Maps/Meadow\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_prepare/reference_prepare.tscn\\\",\\\"node_path\\\":\\\"root/Canvas/Maps/Crystal\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Canvas/Maps/Crystal\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/SkillButton\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/SkillButton\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/UltimateButton\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/UltimateButton\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/PauseButton\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/PauseButton\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/ActiveCooldown\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/ActiveCooldown\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/TitlePlate\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/TitlePlate\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Left/MapTitle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Left/MapTitle\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/ArtsTitle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/ArtsTitle\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/WicksTitle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/WicksTitle\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"}],\"config_warnings_enabled\":true,\"counts\":{\"extensions\":0,\"plugins\":0,\"resources\":165,\"scenes\":95,\"scripts\":120,\"shaders\":12},\"failed\":[],\"failed_count\":0,\"instantiate\":true,\"ok\":392,\"physics_layers\":{\"2d\":{\"layers\":[{\"bit\":1,\"name\":\"world\",\"occupied_by\":[\"res://stages/abyssal_ruins/abyssal_ruins_stage.tscn::root/ArenaBoundary\",\"res://stages/graveyard/graveyard_stage.tscn::root/ArenaBoundary\",\"res://stages/meadow/props/low_rock.tscn::root/Solid\",\"res://stages/meadow/props/pixellab_rock.tscn::root/Solid\",\"res://stages/meadow/props/purple_tree.tscn::root/Solid\"],\"occupied_count\":9,\"scanned_by\":[\"res://components/world_mover/world_mover.tscn::root\",\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root\",\"res://entities/enemies/enemy_base.tscn::root\",\"res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root\"],\"scanned_count\":13,\"value\":1},{\"bit\":2,\"name\":\"player\",\"occupied_by\":[\"res://entities/player/player.tscn::root\",\"res://entities/player/player.tscn::root/Hurtbox\",\"res://game/run.tscn::root/World/Player\"],\"occupied_count\":3,\"scanned_by\":[\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hitbox\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hitbox\",\"res://entities/enemies/enemy_base.tscn::root/Hitbox\",\"res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root/Hitbox\",\"res://entities/enemies/night_archbishop/night_archbishop.tscn::root/Hitbox\"],\"scanned_count\":16,\"value\":2},{\"bit\":3,\"name\":\"enemy\",\"occupied_by\":[\"res://components/hurtbox/hurtbox.tscn::root\",\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root\",\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hurtbox\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hurtbox\"],\"occupied_count\":15,\"scanned_by\":[\"res://components/hitbox/hitbox.tscn::root\",\"res://components/light_radius/light_radius.tscn::root\",\"res://entities/player/player.tscn::root/LightRadius\",\"res://entities/projectiles/lantern_bolt/lantern_bolt.tscn::root/Hitbox\",\"res://entities/projectiles/solar_cross/solar_cross.tscn::root/Hitbox\"],\"scanned_count\":9,\"value\":4},{\"bit\":4,\"name\":\"pickup\",\"occupied_by\":[\"res://entities/pickups/chest/relic_chest.tscn::root\",\"res://entities/pickups/ember/ember.tscn::root\"],\"occupied_count\":2,\"scanned_by\":[\"res://components/pickup_magnet/pickup_magnet.tscn::root\",\"res://entities/player/player.tscn::root/PickupMagnet\"],\"scanned_count\":2,\"value\":8}]},\"3d\":{\"layers\":[]},\"finding_count\":3,\"findings\":[{\"bit\":0,\"dimension\":\"2d\",\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://components/world_mover/world_mover.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"collision_layer\\\":1}}'\",\"layer_name\":\"\",\"message\":\"CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.\",\"node_path\":\"root\",\"rule\":\"body_layer_zero\",\"scene\":\"res://components/world_mover/world_mover.tscn\",\"severity\":\"hint\"},{\"bit\":0,\"dimension\":\"2d\",\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://entities/enemies/shadows/shadow_enemy.tscn\\\",\\\"node_path\\\":\\\"root/WorldMover\\\",\\\"properties\\\":{\\\"collision_layer\\\":1}}'\",\"layer_name\":\"\",\"message\":\"CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.\",\"node_path\":\"root/WorldMover\",\"rule\":\"body_layer_zero\",\"scene\":\"res://entities/enemies/shadows/shadow_enemy.tscn\",\"severity\":\"hint\"},{\"bit\":0,\"dimension\":\"2d\",\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://entities/player/ah_ying/lantern_hero.tscn\\\",\\\"node_path\\\":\\\"root/WorldMover\\\",\\\"properties\\\":{\\\"collision_layer\\\":1}}'\",\"layer_name\":\"\",\"message\":\"CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.\",\"node_path\":\"root/WorldMover\",\"rule\":\"body_layer_zero\",\"scene\":\"res://entities/player/ah_ying/lantern_hero.tscn\",\"severity\":\"hint\"}],\"truncated\":false},\"project_path\":\"res://\",\"scenes_instantiated\":95}\n",
+          "stderr": ""
+        },
+        "csharp": {
+          "requested": false,
+          "ran": false,
+          "projects": [],
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "result_scene",
+      "seconds": 3.313,
+      "command": [
+        "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate\\.agents\\skills\\godot\\scripts\\debug\\run_project.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "res://ui/run_end/reference_result/reference_result.tscn",
+        "--quit-after",
+        "120",
+        "--timeout",
+        "45"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+      "report": {
+        "ok": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 2.89,
+        "command": [
+          "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--debug",
+          "--ignore-error-breaks",
+          "--path",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+          "--quit-after",
+          "120",
+          "res://ui/run_end/reference_result/reference_result.tscn"
+        ],
+        "counts": {
+          "total": 0,
+          "errors": 0,
+          "parse_errors": 0,
+          "warnings": 0,
+          "info": 0
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "name": "capture_1280",
+      "seconds": 6.593,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "--resolution",
+        "1280x720",
+        "--fixed-fps",
+        "60",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tools/photo_status_capture.gd"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "capture_1672",
+      "seconds": 4.282,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+        "--resolution",
+        "1672x941",
+        "--fixed-fps",
+        "60",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tools/photo_status_capture.gd"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_photo_focus_ca_nv1ov\\candidate",
+      "report": {
+        "ok": true
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "width": 1280,
+      "frame": "failed_focused.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    },
+    {
+      "width": 1280,
+      "frame": "saved_after_fill.png",
+      "changed_pixels": 15784,
+      "expected_focus_change": true
+    },
+    {
+      "width": 1280,
+      "frame": "feedback_restored.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    },
+    {
+      "width": 1672,
+      "frame": "failed_focused.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    },
+    {
+      "width": 1672,
+      "frame": "saved_after_fill.png",
+      "changed_pixels": 27998,
+      "expected_focus_change": true
+    },
+    {
+      "width": 1672,
+      "frame": "feedback_restored.png",
+      "changed_pixels": 0,
+      "expected_focus_change": false
+    }
+  ],
+  "production_changed": false,
+  "baseline_import_changes": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "candidate_import_changes": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  }
+}
