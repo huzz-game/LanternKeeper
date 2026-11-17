@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://ui/run_end/reference_result/fonts/result_title_serif.ttf" id="Font"]
+
+[resource]
+base_font = ExtResource("Font")
+variation_opentype = {
+"weight": 650.0
+}

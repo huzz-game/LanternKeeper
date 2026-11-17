@@ -272,3 +272,28 @@ func test_meadow_scenery_preserves_authored_landmarks_and_isolates_world() -> vo
 	first.present(cells, false)
 	assert_true(scenery.visible)
 	assert_eq(first.field.progress, cells)
+
+
+func test_title_subset_covers_actual_states_and_body_keeps_sans() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	var title: Label = view.get_node("%Title") as Label
+	var title_font: FontVariation = title.get_theme_font("font") as FontVariation
+	if not assert_not_null(title_font):
+		return
+	assert_eq(title_font.base_font.resource_path,
+		"res://ui/run_end/reference_result/fonts/result_title_serif.ttf")
+	assert_eq(title_font.base_font.get_font_name(), "Lantern Result Serif")
+	assert_eq(title_font.variation_opentype.get("weight"), 650.0)
+	var body_font: Font = (view.get_node("%TimeValue") as Label).get_theme_font("font")
+	assert_eq(body_font, load("res://ui/theme/night_font.tres"))
+	var states: Array[Dictionary] = [
+		{"victory": true, "saved": true},
+		{"victory": false, "saved": false, "save_error": "保存失败"},
+		{"victory": false, "can_revive": true}]
+	for data: Dictionary in states:
+		view.call("fill", data)
+		for index: int in range(title.text.length()):
+			assert_true(title_font.base_font.has_char(title.text.unicode_at(index)),
+				"Title subset lacks actual character: " + title.text[index])
+		assert_eq(title.get_theme_font("font"), title_font)
+		assert_eq((view.get_node("%TimeValue") as Label).get_theme_font("font"), body_font)

@@ -1,0 +1,35 @@
+{
+  "source": "C:\\Users\\wps\\.codex\\generated_images\\01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44\\exec-933a0640-aa04-43b9-8701-4be2ab70d02c.png",
+  "tool": "built-in image_gen edit",
+  "sha256": "cd57c0b2fc7b84a429c6ab455b5e4ca2d2cca883b501d5813f5d56ee13f9464f",
+  "size": [
+    2061,
+    763
+  ],
+  "regions": {
+    "victory": [
+      235,
+      0,
+      1582,
+      332
+    ],
+    "defeat": [
+      235,
+      393,
+      1583,
+      319
+    ]
+  },
+  "parent_source": "exec-13c37b0e-5650-412e-9e66-ac76464ae37e.png",
+  "note": "Requested reduced lantern. Generated edit is not pixel-identical elsewhere, full comparisons retained.",
+  "approved_reference_sha256": {
+    "docs/production/reference/result_victory_landscape_proposal.png": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+    "docs/production/reference/result_save_failed_landscape_proposal.png": "f89556bedef5896e9c73d4b1aed0944e3b881e19d0782747e340699faf7e1f8b"
+  },
+  "parent_sha256": "5c60998fe828147ddc2d5082d608cc95de40f4c3b5db51af9767468c9dc57960",
+  "prompts": [
+    "Create one transparent production sprite atlas containing exactly TWO wide ornate title header plaques, in two equal-height rows. Strictly use the TOP CENTER title ornaments in the supplied approved game UI screenshots as the design reference. Row 1: dawn/victory plaque with half rising sun and short golden rays. Row 2: night/defeat plaque with a small suspended glowing lantern. Reproduce their silhouettes, curling plum-purple ornamental ribbons, warm copper gold leaves, thin bright LOWER HORIZONTAL baseline, subtle carved bevels, and painted shading faithfully. Remove ALL Chinese title lettering completely, leaving the dark purple center blank for real engine text. Do NOT redesign. Important: the reference plaques have free curling ribbon ends and a delicate bottom baseline, NOT a bright rounded capsule outline encircling the whole ornament; do not add any outer capsule frame. Do not include the main screen outer frame, foliage backdrop, game scene, other UI, labels, numbers or lettering. Alpha transparency outside each plaque, preserve opaque dark plum center. Each row centered, target plaque silhouette aspect ratio about 5.4:1, equal intended width, ample transparent gutter between rows, no clipping. The dawn top crest and the lantern must be fully visible. Match muted bronze leaf shadows with localized warm highlights, avoid uniformly neon-yellow gold strokes. This is a two-sprite asset sheet, not a full page design.",
+    "Edit this existing two-row transparent plaque atlas with ONE tightly scoped change. In the lower/night row only, reduce the complete hanging lantern symbol to 80% of its present width and height, keeping its TOP hanging ring at the same original top-center location. Its lower tip must end higher, leaving a clear blank dark purple text area beneath. Repair the small revealed background using the same plum ornamental center. Preserve the entire upper dawn row exactly, and preserve both plaques' dimensions, colors, lower baselines, curls, leaves, transparency, and empty no-text center. Do not add any text or new elements. Do not crop or shift the sheet. Keep RGBA transparency."
+  ],
+  "limitations": "AI-generated candidate ornaments differ from approved original; text is rendered by Godot, not baked into this atlas; strict full-image visual gate remains FAIL."
+}

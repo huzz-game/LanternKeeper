@@ -1,0 +1,103 @@
+{
+  "upstream_name": "Noto Serif SC",
+  "modified_family": "Lantern Result Serif",
+  "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+  "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/OFL.txt",
+  "source_font_sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+  "ofl_sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+  "tool": "fontTools.subset",
+  "tool_version": "4.68.0",
+  "command": [
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+    "-m",
+    "fontTools.subset",
+    "build\\font_trial\\noto_serif_sc.ttf",
+    "--text=黎明降临灯火暂歇",
+    "--unicodes=U+0020-007E",
+    "--layout-features=*",
+    "--name-IDs=*",
+    "--name-languages=*",
+    "--no-recalc-timestamp",
+    "--output-file=C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_result_title_e_lonb9j\\source\\ui\\run_end\\reference_result\\fonts\\result_title_serif.ttf"
+  ],
+  "renamed_name_ids": [
+    1,
+    4,
+    6,
+    16
+  ],
+  "timestamp_policy": "Preserve upstream head timestamp in subset and renamed save",
+  "variation_axis": "Original weight axis retained; UI selects 650",
+  "characters": "Actual three-state title text plus U+0020..007E",
+  "actual_titles_cmap_coverage": {
+    "victory": [
+      {
+        "character": "黎",
+        "codepoint": "U+9ECE",
+        "glyph": "uni9ECE"
+      },
+      {
+        "character": "明",
+        "codepoint": "U+660E",
+        "glyph": "uni660E"
+      },
+      {
+        "character": "降",
+        "codepoint": "U+964D",
+        "glyph": "uni964D"
+      },
+      {
+        "character": "临",
+        "codepoint": "U+4E34",
+        "glyph": "uni4E34"
+      }
+    ],
+    "save_failed": [
+      {
+        "character": "灯",
+        "codepoint": "U+706F",
+        "glyph": "uni706F"
+      },
+      {
+        "character": "火",
+        "codepoint": "U+706B",
+        "glyph": "uni706B"
+      },
+      {
+        "character": "暂",
+        "codepoint": "U+6682",
+        "glyph": "uni6682"
+      },
+      {
+        "character": "歇",
+        "codepoint": "U+6B47",
+        "glyph": "uni6B47"
+      }
+    ],
+    "revive": [
+      {
+        "character": "灯",
+        "codepoint": "U+706F",
+        "glyph": "uni706F"
+      },
+      {
+        "character": "火",
+        "codepoint": "U+706B",
+        "glyph": "uni706B"
+      },
+      {
+        "character": "暂",
+        "codepoint": "U+6682",
+        "glyph": "uni6682"
+      },
+      {
+        "character": "歇",
+        "codepoint": "U+6B47",
+        "glyph": "uni6B47"
+      }
+    ]
+  },
+  "subset_sha256": "6f4a7fcf083862754f91ae294f0eaea81561727cc84d9d63d747af2315df288b",
+  "bytes": 163888,
+  "license": "SIL Open Font License 1.1; modified subset, not the original Noto distribution"
+}

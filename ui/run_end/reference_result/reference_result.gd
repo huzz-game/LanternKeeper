@@ -5,6 +5,10 @@ signal action_requested(action: String)
 signal detail_requested(data: Dictionary)
 
 const DATA: Script = preload("res://ui/run_end/reference_result/result_data.gd")
+const VICTORY_TITLE: ShaderMaterial = preload(
+	"res://ui/run_end/reference_result/title_victory_material.tres")
+const DEFEAT_TITLE: ShaderMaterial = preload(
+	"res://ui/run_end/reference_result/title_defeat_material.tres")
 
 var _data: Dictionary = {}
 var _has_data: bool = false
@@ -58,6 +62,7 @@ func fill(data: Dictionary) -> void:
 	var focused: Control = get_viewport().gui_get_focus_owner()
 	var had_focus: bool = focused != null and is_ancestor_of(focused)
 	_title.text = str(_data.title)
+	_title.material = VICTORY_TITLE if bool(_data.get("victory", false)) else DEFEAT_TITLE
 	_title_plate.theme_type_variation = &"VictoryTitle" if bool(_data.get("victory", false)) \
 		else &"DefeatTitle"
 	_time.text = str(_data.time_text)

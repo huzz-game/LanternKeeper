@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/run_end/reference_result/title_glaze.gdshader" id="Shader"]
+
+[resource]
+shader = ExtResource("Shader")
+shader_parameter/upper_tint = Color(1, 0.94, 0.82, 1)
+shader_parameter/lower_tint = Color(0.91, 0.51, 0.38, 1)
+shader_parameter/gradient_top = 22.0
+shader_parameter/gradient_height = 38.0
