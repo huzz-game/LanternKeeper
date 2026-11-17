@@ -1,0 +1,11 @@
+{
+  ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+  "README.md": "393aea9e2a9df84b581a6d22201ae7085cd66c9ea30e2e14d00b3eb3a8749b47",
+  "release_gate_tested.py": "30fecb9adaa3fd2dd608c5afe35839e2c7c1f849d2e861483f93aa9136b942ec",
+  "run.py": "8466be286844cabef0f05df4586e7794ab5fd5edfc8506c700559be1f4d5b0f2",
+  "raw/engine.log": "1a6d1cdbcc37c1abc1cec9b2998e1bff4d5f3eba8f6f36773091b2a48e7ca431",
+  "raw/summary.json": "4146414f51fcd93ee96a01579a12d3c77cec147eb1c7ba3c07174d4e0607cc54",
+  "raw/wasapi_startup.log": "fbc9a5f42a563e3846c2d73ddca942e5b2e706d1c69586c73d6e7a0301e3c978",
+  "raw/wasapi_startup_close.json": "69eddfb7e0cdee69fe44c53f70f445ffec8f3e2d4c9829d9e8e1773d2c1125b7",
+  "raw/windows_audio_inventory.json": "18f66a0f82b92cb91b7c8cc449d1c0e0033a6cdaf1d135c5650781157beec29e"
+}

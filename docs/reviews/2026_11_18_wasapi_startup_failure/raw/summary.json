@@ -1,0 +1,20 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "zip_sha256": "226ba45a5cf571030cbcfc37f24910eadfb22790a0cb819df4cf64d02cf84606",
+  "exe_sha256": "455e0b9e4ba403210391c4ecd8d0c931492901c98f6cf9a14175ffae63a6e894",
+  "workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_real_audio__5_4ppjn",
+  "audio_driver_requested": "WASAPI",
+  "scope": "Unmodified released ZIP audio-backend startup and normal close, not listening, mixing or device certification",
+  "ok": false,
+  "error": "RuntimeError: Engine error despite successful exit",
+  "real_profile_before": {
+    "C:\\Users\\wps\\AppData\\Roaming\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json": "4d4d543d11ee30f2e264f41b93c55ab2bfd01ab8e3b461d7c3a29f1a3c5b579a",
+    "C:\\Users\\wps\\AppData\\Roaming\\Godot\\app_userdata\\Lantern Keeper\\settings.cfg": "8c023cc3593aababa44a36125be487d7bb03d2a5d1ff4cd8beb12b6de6a6044f"
+  },
+  "real_profile_after": {
+    "C:\\Users\\wps\\AppData\\Roaming\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json": "4d4d543d11ee30f2e264f41b93c55ab2bfd01ab8e3b461d7c3a29f1a3c5b579a",
+    "C:\\Users\\wps\\AppData\\Roaming\\Godot\\app_userdata\\Lantern Keeper\\settings.cfg": "8c023cc3593aababa44a36125be487d7bb03d2a5d1ff4cd8beb12b6de6a6044f"
+  },
+  "real_profile_unchanged": true,
+  "binary_unchanged": true
+}

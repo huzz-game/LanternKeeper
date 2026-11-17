@@ -37,6 +37,10 @@
 这套完整包尚不含后来的 `cf90342` 结算布局修正。原始发行包六轮性能记录见
 `docs/reviews/2026_11_18_release_formal_performance/`：180活跃敌人压力场景的
 P95均值26.7123ms，未达到稳定60FPS；GPU计时无效，真实音频硬件未验证。
+后续一次未修改03:38发行包的WASAPI启动检查返回ERR_CANT_OPEN并回退Dummy，严格门禁失败；
+音频服务处于Running，但PresentOnly AudioEndpoint查询无匹配。未改系统音频设置或重试，
+原因尚未确定，见 `docs/reviews/2026_11_18_wasapi_startup_failure/`。正常关闭和正式存档
+未变不等于音频播放通过，仍须在可用输出端点环境完成验证。
 它仍缺视觉与压力性能终验；
 后续源码改动必须重新冻结验证。Steam账号配置和移动SDK不作为本地Godot项目
 能否运行的判断条件，以下仅适用于相应渠道正式发布。

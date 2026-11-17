@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-11-18T06:46:42.4715936+08:00",
+  "services": [
+    {
+      "Name": "AudioEndpointBuilder",
+      "Status": "Running",
+      "StartType": "Automatic"
+    },
+    {
+      "Name": "Audiosrv",
+      "Status": "Running",
+      "StartType": "Automatic"
+    }
+  ],
+  "sound_devices": [
+    {
+      "Name": "英特尔(R) 显示器音频",
+      "Status": "OK",
+      "ConfigManagerErrorCode": 0
+    },
+    {
+      "Name": "Realtek Audio",
+      "Status": "OK",
+      "ConfigManagerErrorCode": 0
+    }
+  ],
+  "endpoint_query_error": "No matching Win32_PnPEntity objects found by CIM query for instances of the ROOT\\cimv2\\Win32_PnPEntity class on the  CIM server: SELECT * FROM Win32_PnPEntity  WHERE ((PNPClass = 'AudioEndpoint')) AND ((Present = TRUE)). Verify query parameters and retry."
+}
