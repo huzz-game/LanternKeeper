@@ -1,0 +1,114 @@
+{
+  "capture.gd": {
+    "bytes": 2171,
+    "sha256": "b4e321212b6a9a7891334252c1101278c9a07cb1380698bc35ec1a505a5024fe"
+  },
+  "final/capture_1280x720.log": {
+    "bytes": 727,
+    "sha256": "cd31764e0ae7e0681c643757dd528e3dd0147a193394583d4c6c4553c977b506"
+  },
+  "reference_comparison/report.json": {
+    "bytes": 7402,
+    "sha256": "fee15003c4fc727dd2a562803eb9e09220432c0923bb276640a1c24d170d178e"
+  },
+  "reference_comparison/heatmap.png": {
+    "bytes": 289293,
+    "sha256": "1e0c26f17ec17a1f3699e33b1d4d533d3354ae4d4f4def221e26fac20206f326"
+  },
+  "verified_020903/report.json": {
+    "bytes": 160884,
+    "sha256": "4f4fe3d9bbbd36054e26a4dfac0feaca76731d03bf283808eb1f66545e186fa6"
+  },
+  "verified_020903/1280x720/awaken_fixture.png": {
+    "bytes": 1102552,
+    "sha256": "9813548e1228438c765f3a021fbced91fca75652a4803917f37dbb1e5dfc4734"
+  },
+  "verified_021146/report.json": {
+    "bytes": 160882,
+    "sha256": "845d1d292756de7aa70838e1d0a3a503fbfce01905b9c9409cea934762134630"
+  },
+  "verified_021146/root_tests.log": {
+    "bytes": 42972,
+    "sha256": "e44aae38a033c36e4c2bb2a25e23465e345cb61cace0073d3ef45ccf548f579a"
+  },
+  "verified_021146/validate.log": {
+    "bytes": 65263,
+    "sha256": "1532c1574c18d56b60f7358f02d9c034093cfdaa356210b81df4a3e6a4bf7cf1"
+  },
+  "verified_021146/main.log": {
+    "bytes": 394,
+    "sha256": "c633a8696a074c108f3bd4c748dc047b42c2b42a71737ce14d5ca126415ccdeb"
+  },
+  "verified_021146/smoke.log": {
+    "bytes": 4265,
+    "sha256": "4da368d09ca4bde360ef718f81b44f312fe42b775e17ef8587a53e1d7c9d35e5"
+  },
+  "verified_021146/inspect_upgrade_effect.log": {
+    "bytes": 3619,
+    "sha256": "3e153757aa6b69df6a0b9e5f5eefea92d314d755020c54ee54f1bf254f52d1dc"
+  },
+  "verified_021146/inspect_reference_upgrade_card.log": {
+    "bytes": 12983,
+    "sha256": "b5d6ff3d7782bf6d5fc9ac5dbb7f37c945245731d60251d32af269db90fc3bf4"
+  },
+  "final_icon/report.json": {
+    "bytes": 5154,
+    "sha256": "84d33514c19e979a5b3ccaddc98fbbcc9324d5a3f9d3d51d262bb59518b6aa26"
+  },
+  "final_icon/state_tests.log": {
+    "bytes": 12372,
+    "sha256": "3d0a0df99e78c319f949e17b2985a2aacd19f5ab33fbd3239a60bcb5ab69f59a"
+  },
+  "final_icon/upgrade_tests.log": {
+    "bytes": 2356,
+    "sha256": "2c41527db72141c28e458d17d4024d24599e6d0e1a53806b150998b022147db5"
+  },
+  "final_icon/final_lint.log": {
+    "bytes": 627,
+    "sha256": "503fb9667f0c1b83eabdae73a73bbde0c06478f14b72b051041e20894b2f8ed1"
+  },
+  "final_icon/final_import.log": {
+    "bytes": 1727,
+    "sha256": "c4e5581c4c4cbc021ccf804d4fd59a80453b32866a38446bad9fe795f8df42a2"
+  },
+  "final_icon/capture_1280x720.log": {
+    "bytes": 295,
+    "sha256": "36d3bef5ddff577b7144a7f86e40f1432d769ba56e2cb08fc9722f305ebe0103"
+  },
+  "final_icon/capture_1920x1080.log": {
+    "bytes": 295,
+    "sha256": "36d3bef5ddff577b7144a7f86e40f1432d769ba56e2cb08fc9722f305ebe0103"
+  },
+  "final_icon/1280x720/actual_choices.png": {
+    "bytes": 1096088,
+    "sha256": "36bc2a2705177b5132afa81890dac52b0944ed900742db6ad6ccdcc8e7e7b2e9"
+  },
+  "final_icon/1280x720/awaken_fixture.png": {
+    "bytes": 1104436,
+    "sha256": "b9e41f6507eae4b4b9a77b07970cbdc0ffd3d9fcbebcf99964f4cab2f14803a9"
+  },
+  "final_icon/1280x720/lens_restore_fixture.png": {
+    "bytes": 1072343,
+    "sha256": "920aca4b4a60cc52b89aee1883cf859afe277553d9c0d74822507795a5dcdce8"
+  },
+  "final_icon/1280x720/manifest.json": {
+    "bytes": 44403,
+    "sha256": "42479a08ab8bba2e88337b1231592bd826322967362ebec43ce90561b1f6f0bc"
+  },
+  "final_icon/1920x1080/actual_choices.png": {
+    "bytes": 2079057,
+    "sha256": "29584edb37ba055bd508a6a8c43ee381a732b66f7a79dff12c6d0230a11e9aa3"
+  },
+  "final_icon/1920x1080/awaken_fixture.png": {
+    "bytes": 2097768,
+    "sha256": "dee7ec341d8658843feed67930be9a6c3b95faf66070e8887cf34d9fd66c10a9"
+  },
+  "final_icon/1920x1080/lens_restore_fixture.png": {
+    "bytes": 2041095,
+    "sha256": "1a83bc918cc9cf949ed365b79e0726523b533e3aa2853d91919dc3ff4dc13a27"
+  },
+  "final_icon/1920x1080/manifest.json": {
+    "bytes": 44403,
+    "sha256": "42479a08ab8bba2e88337b1231592bd826322967362ebec43ce90561b1f6f0bc"
+  }
+}

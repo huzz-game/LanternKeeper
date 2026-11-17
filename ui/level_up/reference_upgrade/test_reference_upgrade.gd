@@ -7,13 +7,24 @@ func test_real_data_and_intent_are_bound_to_visible_card_index() -> void:
 	var view: Control = add_scene(SCENE) as Control
 	var cards: Array[Dictionary] = [
 		{"id": "firefly", "name": "萤弹", "description": "真实说明", "level": 3,
-			"recipe": "真实配方", "kind": "art"},
-		{"id": "orbit", "name": "日轮", "description": "真实觉醒", "kind": "awaken"},
+			"recipe": "真实配方", "kind": "art",
+			"effect": {"primary": {"label": "威力", "before": 13.0, "after": 17.55}},
+			"recipe_data": {"id": "bottle", "name": "聚萤瓶", "owned": true}},
+		{"id": "orbit", "name": "日轮", "description": "真实觉醒", "kind": "awaken",
+			"effect": {"primary": {"label": "威力", "before": 31.2, "after": 56.16},
+				"secondary": {"label": "间隔", "before": 0.8, "after": 0.12, "unit": "秒"}}},
 	]
 	view.fill(cards, 2)
 	assert_eq(view.get_node("Cards/First/Name").text, "萤弹")
 	assert_eq(view.get_node("Cards/First/Details/Description").text, "真实说明")
 	assert_eq(view.get_node("Cards/First/Details/Recipe").text, "真实配方")
+	assert_false(view.get_node("Cards/First/Details/Description").visible)
+	assert_false(view.get_node("Cards/First/Details/Recipe").visible)
+	assert_eq(view.get_node("Cards/First/Details/Effect/Margin/Row/Value").text, "威力 13→17.6")
+	assert_true(view.get_node("Cards/First/Details/RecipeBadge").visible)
+	assert_eq(view.get_node("Cards/First/Details/RecipeBadge/Icon").texture,
+		NightIcons.texture_for("bottle"))
+	assert_eq(view.get_node("Cards/First/Details/RecipeBadge/Status").text, "✓")
 	assert_eq(view.get_node("Cards/First/Details/Level").rank, 3)
 	assert_eq(view.get_node("Cards/First/Details/Level/Three").texture,
 		ReferenceUpgradeRank.FILLED)
@@ -24,6 +35,9 @@ func test_real_data_and_intent_are_bound_to_visible_card_index() -> void:
 	assert_eq(view.get_node("Cards/Second/Details/Level").rank, 5)
 	assert_eq(view.get_node("Cards/Second/Details/Level/Five").texture,
 		ReferenceUpgradeRank.FILLED)
+	assert_eq(view.get_node("Cards/Second/Details/Effect/Margin/Row/Value").text,
+		"威力 31.2→56.2")
+	assert_string_contains(view.get_node("Cards/Second").tooltip_text, "间隔 0.8→0.12秒")
 	assert_not_null(view.get_node("Cards/First/Icon").texture)
 	assert_true(view.get_node("Cards/Second/Badge").visible)
 	assert_false(view.get_node("Cards/Third").visible)
@@ -73,3 +87,6 @@ func test_fill_does_not_pause_game_or_mutate_payload() -> void:
 	var lens: Array[Dictionary] = [{"id": "wide", "name": "散光镜", "kind": "lens"}]
 	view.fill(lens, 0)
 	assert_false(view.get_node("Cards/First/Details/Level").visible)
+	var restore: Array[Dictionary] = [{"id": "heal", "name": "暖光", "kind": "restore"}]
+	view.fill(restore, 0)
+	assert_eq(view.get_node("Cards/First/Icon").texture, NightIcons.texture_for("hearth"))

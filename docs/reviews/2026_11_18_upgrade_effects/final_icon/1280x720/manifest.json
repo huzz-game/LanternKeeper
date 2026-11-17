@@ -1,0 +1,2106 @@
+{
+	"captures": [
+		{
+			"controls": [
+				{
+					"path": "/root/LanternKeeper/UI/NightShell",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Dim",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "ColorRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title",
+					"rect": [
+						375.0,
+						24.0,
+						530.0,
+						144.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title/Text",
+					"rect": [
+						375.0,
+						17.0,
+						530.0,
+						151.0
+					],
+					"text": "升级",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards",
+					"rect": [
+						160.0,
+						175.0,
+						960.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "蒲公英 · 等级 1\n飘向暗处，落地伤敌并开花\n觉醒搭配 · 风铃\n新增 · 威力 24\n基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Frame",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Icon",
+					"rect": [
+						210.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Name",
+					"rect": [
+						199.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "蒲公英",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/One",
+					"rect": [
+						223.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Two",
+					"rect": [
+						259.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Three",
+					"rect": [
+						295.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Four",
+					"rect": [
+						331.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Five",
+					"rect": [
+						367.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect",
+					"rect": [
+						228.0,
+						513.0,
+						163.0,
+						34.0
+					],
+					"tooltip": "基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin",
+					"rect": [
+						229.0,
+						514.0,
+						161.0,
+						32.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row",
+					"rect": [
+						234.0,
+						516.0,
+						151.0,
+						28.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						234.0,
+						518.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row/Value",
+					"rect": [
+						262.0,
+						516.0,
+						123.0,
+						27.0
+					],
+					"text": "新增 · 威力 24",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/RecipeBadge",
+					"rect": [
+						202.0,
+						547.0,
+						216.0,
+						20.0
+					],
+					"tooltip": "觉醒搭配 · 风铃；觉醒还需灯术达到五级",
+					"type": "HBoxContainer"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/RecipeBadge/Label",
+					"rect": [
+						283.0,
+						547.0,
+						26.0,
+						20.0
+					],
+					"text": "配方",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/RecipeBadge/Icon",
+					"rect": [
+						312.0,
+						547.0,
+						20.0,
+						20.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/RecipeBadge/Status",
+					"rect": [
+						335.0,
+						547.0,
+						1.0,
+						20.0
+					],
+					"text": "",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Focus",
+					"rect": [
+						260.0,
+						585.0,
+						100.0,
+						30.0
+					],
+					"text": "◆ 选择 ◆",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "萤弹 · 等级 2\n追踪最近影团，逐级增加萤弹\n觉醒搭配 · 聚萤瓶\n威力 13→17.6\n基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Frame",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Icon",
+					"rect": [
+						540.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Name",
+					"rect": [
+						529.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "萤弹",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/One",
+					"rect": [
+						553.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Two",
+					"rect": [
+						589.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Three",
+					"rect": [
+						625.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Four",
+					"rect": [
+						661.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Five",
+					"rect": [
+						697.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect",
+					"rect": [
+						562.0,
+						513.0,
+						156.0,
+						34.0
+					],
+					"tooltip": "基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin",
+					"rect": [
+						563.0,
+						514.0,
+						154.0,
+						32.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row",
+					"rect": [
+						568.0,
+						516.0,
+						144.0,
+						28.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						568.0,
+						518.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row/Value",
+					"rect": [
+						596.0,
+						516.0,
+						116.0,
+						27.0
+					],
+					"text": "威力 13→17.6",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge",
+					"rect": [
+						532.0,
+						547.0,
+						216.0,
+						20.0
+					],
+					"tooltip": "觉醒搭配 · 聚萤瓶；觉醒还需灯术达到五级",
+					"type": "HBoxContainer"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge/Label",
+					"rect": [
+						613.0,
+						547.0,
+						26.0,
+						20.0
+					],
+					"text": "配方",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge/Icon",
+					"rect": [
+						642.0,
+						547.0,
+						20.0,
+						20.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge/Status",
+					"rect": [
+						665.0,
+						547.0,
+						1.0,
+						20.0
+					],
+					"text": "",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "回旋星 · 等级 1\n贯穿影团，飞到远处后折返\n觉醒搭配 · 星图\n新增 · 威力 17\n基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Frame",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Icon",
+					"rect": [
+						870.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Name",
+					"rect": [
+						859.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "回旋星",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/One",
+					"rect": [
+						883.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Two",
+					"rect": [
+						919.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Three",
+					"rect": [
+						955.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Four",
+					"rect": [
+						991.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Five",
+					"rect": [
+						1027.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect",
+					"rect": [
+						888.0,
+						513.0,
+						163.0,
+						34.0
+					],
+					"tooltip": "基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin",
+					"rect": [
+						889.0,
+						514.0,
+						161.0,
+						32.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row",
+					"rect": [
+						894.0,
+						516.0,
+						151.0,
+						28.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						894.0,
+						518.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row/Value",
+					"rect": [
+						922.0,
+						516.0,
+						123.0,
+						27.0
+					],
+					"text": "新增 · 威力 17",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/RecipeBadge",
+					"rect": [
+						862.0,
+						547.0,
+						216.0,
+						20.0
+					],
+					"tooltip": "觉醒搭配 · 星图；觉醒还需灯术达到五级",
+					"type": "HBoxContainer"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/RecipeBadge/Label",
+					"rect": [
+						943.0,
+						547.0,
+						26.0,
+						20.0
+					],
+					"text": "配方",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/RecipeBadge/Icon",
+					"rect": [
+						972.0,
+						547.0,
+						20.0,
+						20.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/RecipeBadge/Status",
+					"rect": [
+						995.0,
+						547.0,
+						1.0,
+						20.0
+					],
+					"text": "",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer",
+					"rect": [
+						537.0,
+						617.0,
+						206.0,
+						90.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll",
+					"rect": [
+						537.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "重抽 · 剩余 1 次",
+					"type": "Button"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll/Count",
+					"rect": [
+						599.0,
+						614.0,
+						27.0,
+						35.0
+					],
+					"text": "1",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Skip",
+					"rect": [
+						653.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "跳过本次升级",
+					"type": "Button"
+				}
+			],
+			"file": "actual_choices.png",
+			"fixture": "Seeded real choices with actual model-derived metrics",
+			"focus": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+			"focus_stable": true,
+			"logical_size": [
+				1280.0,
+				720.0
+			],
+			"page": "actual_choices",
+			"paused": true
+		},
+		{
+			"controls": [
+				{
+					"path": "/root/LanternKeeper/UI/NightShell",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Dim",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "ColorRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title",
+					"rect": [
+						375.0,
+						24.0,
+						530.0,
+						144.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title/Text",
+					"rect": [
+						375.0,
+						17.0,
+						530.0,
+						151.0
+					],
+					"text": "升级",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards",
+					"rect": [
+						160.0,
+						175.0,
+						960.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "萤河 · 觉醒\n高频追踪萤弹，威力提升；萤弹击败影团时额外获得萤火经验\n\n威力 31.2→56.2\n间隔 0.8→0.12秒\n基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Frame",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Icon",
+					"rect": [
+						210.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Name",
+					"rect": [
+						199.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "萤河",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/One",
+					"rect": [
+						223.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Two",
+					"rect": [
+						259.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Three",
+					"rect": [
+						295.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Four",
+					"rect": [
+						331.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Five",
+					"rect": [
+						367.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect",
+					"rect": [
+						224.0,
+						513.0,
+						172.0,
+						34.0
+					],
+					"tooltip": "基础威力：含当前角色、透镜与灯芯，不含临时大招、花地加成或技能命中倍率。",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin",
+					"rect": [
+						225.0,
+						514.0,
+						170.0,
+						32.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row",
+					"rect": [
+						230.0,
+						516.0,
+						160.0,
+						28.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						230.0,
+						518.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row/Value",
+					"rect": [
+						258.0,
+						516.0,
+						132.0,
+						27.0
+					],
+					"text": "威力 31.2→56.2",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Badge",
+					"rect": [
+						353.0,
+						196.0,
+						82.0,
+						44.0
+					],
+					"text": "觉醒",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Focus",
+					"rect": [
+						260.0,
+						585.0,
+						100.0,
+						30.0
+					],
+					"text": "◆ 选择 ◆",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "星图 · 等级 1\n光迹持续 +0.4 秒\n觉醒搭配 · 回旋星\n光迹 5→5.4秒\n同一角色与当前灯火条件下的属性前后值；百分比为当前倍率。",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Frame",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Icon",
+					"rect": [
+						540.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Name",
+					"rect": [
+						529.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "星图",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/One",
+					"rect": [
+						553.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Two",
+					"rect": [
+						589.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Three",
+					"rect": [
+						625.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Four",
+					"rect": [
+						661.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Five",
+					"rect": [
+						697.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect",
+					"rect": [
+						563.0,
+						513.0,
+						153.0,
+						34.0
+					],
+					"tooltip": "同一角色与当前灯火条件下的属性前后值；百分比为当前倍率。",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin",
+					"rect": [
+						564.0,
+						514.0,
+						151.0,
+						32.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row",
+					"rect": [
+						569.0,
+						516.0,
+						141.0,
+						28.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						569.0,
+						518.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row/Value",
+					"rect": [
+						597.0,
+						516.0,
+						113.0,
+						27.0
+					],
+					"text": "光迹 5→5.4秒",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge",
+					"rect": [
+						532.0,
+						547.0,
+						216.0,
+						20.0
+					],
+					"tooltip": "觉醒搭配 · 回旋星；觉醒还需灯术达到五级",
+					"type": "HBoxContainer"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge/Label",
+					"rect": [
+						613.0,
+						547.0,
+						26.0,
+						20.0
+					],
+					"text": "配方",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge/Icon",
+					"rect": [
+						642.0,
+						547.0,
+						20.0,
+						20.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/RecipeBadge/Status",
+					"rect": [
+						665.0,
+						547.0,
+						1.0,
+						20.0
+					],
+					"text": "",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "油壶 · 等级 1\n灯火上限 +15，消耗降低\n\n灯火 100→115\n同一角色与当前灯火条件下的属性前后值；百分比为当前倍率。",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Frame",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Icon",
+					"rect": [
+						870.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Name",
+					"rect": [
+						859.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "油壶",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/One",
+					"rect": [
+						883.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Two",
+					"rect": [
+						919.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Three",
+					"rect": [
+						955.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Four",
+					"rect": [
+						991.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Five",
+					"rect": [
+						1027.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect",
+					"rect": [
+						889.0,
+						513.0,
+						161.0,
+						34.0
+					],
+					"tooltip": "同一角色与当前灯火条件下的属性前后值；百分比为当前倍率。",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin",
+					"rect": [
+						890.0,
+						514.0,
+						159.0,
+						32.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row",
+					"rect": [
+						895.0,
+						516.0,
+						149.0,
+						28.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						895.0,
+						518.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row/Value",
+					"rect": [
+						923.0,
+						516.0,
+						121.0,
+						27.0
+					],
+					"text": "灯火 100→115",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer",
+					"rect": [
+						537.0,
+						617.0,
+						206.0,
+						90.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll",
+					"rect": [
+						537.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "重抽 · 剩余 1 次",
+					"type": "Button"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll/Count",
+					"rect": [
+						599.0,
+						614.0,
+						27.0,
+						35.0
+					],
+					"text": "1",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Skip",
+					"rect": [
+						653.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "跳过本次升级",
+					"type": "Button"
+				}
+			],
+			"file": "awaken_fixture.png",
+			"fixture": "Controlled prerequisite fixture; real guaranteed awaken choice",
+			"focus": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+			"focus_stable": true,
+			"logical_size": [
+				1280.0,
+				720.0
+			],
+			"page": "awaken_fixture",
+			"paused": true
+		},
+		{
+			"controls": [
+				{
+					"path": "/root/LanternKeeper/UI/NightShell",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Dim",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "ColorRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title",
+					"rect": [
+						375.0,
+						24.0,
+						530.0,
+						144.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title/Text",
+					"rect": [
+						375.0,
+						17.0,
+						530.0,
+						151.0
+					],
+					"text": "升级",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards",
+					"rect": [
+						160.0,
+						175.0,
+						960.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "散光镜 · 新获得\n光域扩大，亮度降低\n\n光域 193.2→251.2\n亮度 100→85%\n",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Frame",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Icon",
+					"rect": [
+						210.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Name",
+					"rect": [
+						199.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "散光镜",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect",
+					"rect": [
+						214.0,
+						479.0,
+						192.0,
+						64.0
+					],
+					"tooltip": "",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin",
+					"rect": [
+						215.0,
+						480.0,
+						190.0,
+						62.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row",
+					"rect": [
+						220.0,
+						482.0,
+						180.0,
+						58.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						220.0,
+						499.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 2,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Effect/Margin/Row/Value",
+					"rect": [
+						248.0,
+						482.0,
+						152.0,
+						58.0
+					],
+					"text": "光域 193.2→251.2\n亮度 100→85%",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 2
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Focus",
+					"rect": [
+						260.0,
+						585.0,
+						100.0,
+						30.0
+					],
+					"text": "◆ 选择 ◆",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "聚光镜 · 新获得\n光域缩小，亮度提升\n\n光域 193.2→154.6\n亮度 100→140%\n",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Frame",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Icon",
+					"rect": [
+						540.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Name",
+					"rect": [
+						529.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "聚光镜",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect",
+					"rect": [
+						544.0,
+						479.0,
+						192.0,
+						64.0
+					],
+					"tooltip": "",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin",
+					"rect": [
+						545.0,
+						480.0,
+						190.0,
+						62.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row",
+					"rect": [
+						550.0,
+						482.0,
+						180.0,
+						58.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						550.0,
+						499.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 2,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Effect/Margin/Row/Value",
+					"rect": [
+						578.0,
+						482.0,
+						152.0,
+						58.0
+					],
+					"text": "光域 193.2→154.6\n亮度 100→140%",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 2
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "暖光 · 新获得\n回复生命与灯火\n\n生命 93→100\n灯火 89→100\n",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Frame",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Icon",
+					"rect": [
+						870.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Name",
+					"rect": [
+						859.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "暖光",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect",
+					"rect": [
+						895.0,
+						479.0,
+						150.0,
+						64.0
+					],
+					"tooltip": "",
+					"type": "PanelContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin",
+					"rect": [
+						896.0,
+						480.0,
+						148.0,
+						62.0
+					],
+					"tooltip": "",
+					"type": "MarginContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row",
+					"rect": [
+						901.0,
+						482.0,
+						138.0,
+						58.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row/Icon",
+					"rect": [
+						901.0,
+						499.0,
+						24.0,
+						24.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 2,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Effect/Margin/Row/Value",
+					"rect": [
+						929.0,
+						482.0,
+						110.0,
+						58.0
+					],
+					"text": "生命 93→100\n灯火 89→100",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 2
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer",
+					"rect": [
+						537.0,
+						617.0,
+						206.0,
+						90.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll",
+					"rect": [
+						537.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "重抽 · 剩余 1 次",
+					"type": "Button"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll/Count",
+					"rect": [
+						599.0,
+						614.0,
+						27.0,
+						35.0
+					],
+					"text": "1",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Skip",
+					"rect": [
+						653.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "跳过本次升级",
+					"type": "Button"
+				}
+			],
+			"file": "lens_restore_fixture.png",
+			"fixture": "Controlled lens and capped restore view; no grants",
+			"focus": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+			"focus_stable": true,
+			"logical_size": [
+				1280.0,
+				720.0
+			],
+			"page": "lens_restore_fixture",
+			"paused": true
+		}
+	],
+	"card_bounds_passed": true
+}

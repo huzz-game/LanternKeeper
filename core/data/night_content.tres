@@ -4,6 +4,11 @@
 
 [resource]
 script = ExtResource("1")
+art_rank_power_gain = 0.35
+awakened_power_multiplier = 1.8
+ribbon_power_gain = 0.1
+bell_cooldown_reduction = 0.06
+bottle_experience_gain = 0.1
 characters = Array[Dictionary]([{
 "active": "灯爆",
 "art": "firefly",

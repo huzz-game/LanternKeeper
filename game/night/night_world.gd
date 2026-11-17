@@ -451,17 +451,12 @@ func _tick_weapons(delta: float, radius: float) -> void:
 		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
 		var rank: int = session.arts[id]
 		var evolved: bool = session.awakened.has(id)
-		var damage: float = float(art.damage) * (1.0 + (rank - 1) * 0.35) \
-			* session.brightness() * (1.0 + session.rank("ribbon") * 0.1)
-		if evolved:
-			damage *= 1.8
+		var damage: float = session.weapon_power(art, rank, evolved)
 		if ultimate_left > 0.0 and str(session.character.id) == "ah_ying":
 			damage *= CONTENT.sun_brightness_multiplier
 		if str(session.character.id) == "hua_ling" and field.is_flower(hero.position):
 			damage *= 1.15
-		cooldowns[id] = float(art.cooldown) * (1.0 - session.rank("bell") * 0.06)
-		if id == "firefly" and evolved:
-			cooldowns[id] = CONTENT.river_interval
+		cooldowns[id] = session.weapon_cooldown(art, evolved)
 		var target: ShadowEnemy = nearest_enemy(hero.position, radius)
 		match id:
 			"pulse":

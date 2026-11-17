@@ -416,6 +416,8 @@ func _on_choices_requested() -> void:
 			next_rank = rank + 1
 		cards.append({"art_id": str(choice.id), "name": label, "level": next_rank,
 			"description": str(choice.description), "kind": kind,
+			"effect": NightUpgradePreview.build(session, choice),
+			"recipe_data": _recipe_data(choice),
 			"recipe": _recipe_hint(choice).strip_edges()})
 	ui.show_page("upgrade", true)
 	ui.present_choices(cards, session.rerolls)
@@ -514,16 +516,25 @@ func _on_guide_completed() -> void:
 
 
 func _recipe_hint(choice: Dictionary) -> String:
+	var recipe: Dictionary = _recipe_data(choice)
+	if recipe.is_empty():
+		return ""
+	return "\n觉醒搭配 · " + str(recipe.name) + (" ✓" if bool(recipe.owned) else "")
+
+
+func _recipe_data(choice: Dictionary) -> Dictionary:
 	var id: String = str(choice.id)
 	if str(choice.kind) == "art":
 		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
 		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
-		return "\n觉醒搭配 · " + str(wick.name) + (" ✓" if session.wicks.has(str(wick.id)) else "")
+		return {"id": str(wick.id), "name": str(wick.name),
+			"owned": session.wicks.has(str(wick.id))}
 	if str(choice.kind) == "wick":
 		for art: Dictionary in CONTENT.arts:
 			if str(art.wick) == id:
-				return "\n觉醒搭配 · " + str(art.name) + (" ✓" if session.arts.has(str(art.id)) else "")
-	return ""
+				return {"id": str(art.id), "name": str(art.name),
+					"owned": session.arts.has(str(art.id))}
+	return {}
 
 
 func _build_description() -> String:

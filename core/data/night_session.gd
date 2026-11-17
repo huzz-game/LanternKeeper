@@ -97,11 +97,36 @@ static func xp_required(for_level: int) -> int:
 
 
 func add_xp(amount: int) -> void:
-	xp += maxi(0, roundi(amount * (1.0 + rank("bottle") * 0.1)))
+	xp += maxi(0, roundi(amount * experience_multiplier()))
 	while xp >= xp_required(level):
 		xp -= xp_required(level)
 		level += 1
 		pending_levels += 1
+
+
+func experience_multiplier() -> float:
+	return 1.0 + rank("bottle") * content.bottle_experience_gain
+
+
+func power_multiplier() -> float:
+	return 1.0 + rank("ribbon") * content.ribbon_power_gain
+
+
+func cooldown_multiplier() -> float:
+	return 1.0 - rank("bell") * content.bell_cooldown_reduction
+
+
+## Base weapon power before temporary ultimate and flower-ground bonuses.
+func weapon_power(art: Dictionary, art_rank: int, evolved: bool) -> float:
+	var power: float = float(art.damage) * (1.0 + (art_rank - 1) * content.art_rank_power_gain) \
+		* brightness() * power_multiplier()
+	return power * content.awakened_power_multiplier if evolved else power
+
+
+func weapon_cooldown(art: Dictionary, evolved: bool) -> float:
+	if str(art.id) == "firefly" and evolved:
+		return content.river_interval
+	return float(art.cooldown) * cooldown_multiplier()
 
 
 func advance_dawn(delta: float, bloom_ratio: float) -> void:

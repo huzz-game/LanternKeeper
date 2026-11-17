@@ -27,6 +27,7 @@ const WICKS: Dictionary[String, String] = {
 	"bottle": "firefly", "long_wick": "orbit", "bell": "pulse", "chart": "star",
 	"glass": "prism", "shears": "thorn", "ribbon": "lantern", "wind": "dandelion",
 	"oil": "lantern", "hearth": "firefly", "wide": "prism", "focus": "prism",
+	"heal": "hearth",
 }
 
 

@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/firefly.tres" id="3"]
 [ext_resource type="FontFile" path="res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf" id="4"]
 [ext_resource type="PackedScene" path="res://ui/level_up/reference_upgrade/rank_pips.tscn" id="5_3smup"]
+[ext_resource type="PackedScene" path="res://ui/level_up/reference_upgrade/upgrade_effect.tscn" id="6_y5q8c"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="7_ck01t"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/bottle.tres" id="7_klogx"]
 
 [sub_resource type="Theme" id="CardTheme"]
 Label/colors/font_shadow_color = Color(0, 0, 0, 0)
@@ -82,7 +85,39 @@ theme_override_constants/separation = 0
 [node name="Level" parent="Details" unique_id=261694265 instance=ExtResource("5_3smup")]
 layout_mode = 2
 
+[node name="Effect" parent="Details" unique_id=206070134 instance=ExtResource("6_y5q8c")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="RecipeBadge" type="HBoxContainer" parent="Details" unique_id=1354759567]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="Details/RecipeBadge" unique_id=1024047262]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43, 0.22, 0.08, 1)
+theme_override_fonts/font = ExtResource("7_ck01t")
+theme_override_font_sizes/font_size = 13
+text = "配方"
+
+[node name="Icon" type="TextureRect" parent="Details/RecipeBadge" unique_id=1983821232]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_klogx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Status" type="Label" parent="Details/RecipeBadge" unique_id=1542851798]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.35, 0.08, 1)
+theme_override_fonts/font = ExtResource("7_ck01t")
+theme_override_font_sizes/font_size = 13
+
 [node name="Description" type="Label" parent="Details" unique_id=1489096909]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22, 0.12, 0.07, 1)
 theme_override_fonts/font = SubResource("Body")
@@ -93,6 +128,7 @@ autowrap_mode = 3
 max_lines_visible = 3
 
 [node name="Recipe" type="Label" parent="Details" unique_id=1569438082]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.43, 0.22, 0.08, 1)
 theme_override_fonts/font = SubResource("Body")
