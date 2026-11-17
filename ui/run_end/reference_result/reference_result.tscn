@@ -7,12 +7,17 @@
 [ext_resource type="Material" path="res://ui/run_end/reference_result/title_defeat_material.tres" id="4_tf7f8"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/stat_icons.png" id="5_dcva3"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/slot_outline.png" id="7_5w3ct"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/map_title_plaque.tres" id="7_6bhhn"]
 [ext_resource type="StyleBox" path="res://ui/run_end/reference_result/stat_card.tres" id="8_xdl7f"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_leaf.tres" id="10_pl4ne"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/section_divider_left.tres" id="11_1cy2x"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/section_rule_left.tres" id="11_sei86"]
 [ext_resource type="Theme" path="res://ui/run_end/reference_result/footer_actions_theme.tres" id="11_slugd"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_lantern.tres" id="11_tiali"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/section_divider_right.tres" id="12_sei86"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_retry.tres" id="12_slugd"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_home.tres" id="13_hhjiq"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/section_rule_right.tres" id="13_tfbwv"]
 [ext_resource type="Theme" path="res://ui/run_end/reference_result/footer_caption_theme.tres" id="14_slugd"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_discard.tres" id="14_tf7f8"]
 [ext_resource type="PackedScene" path="res://ui/run_end/reference_result/result_flower_map.tscn" id="Map"]
@@ -263,10 +268,44 @@ size_flags_stretch_ratio = 1.12
 theme_override_constants/separation = 6
 
 [node name="MapTitle" type="Label" parent="Margin/Frame/Column/Body/Left" unique_id=74762250]
+custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+
+[node name="Plaque" type="TextureRect" parent="Margin/Frame/Column/Body/Left/MapTitle" unique_id=1995112804]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -23.0
+offset_right = 174.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_6bhhn")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Left/MapTitle" unique_id=306977698]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = -1.0
+offset_right = 21.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 27
 text = "本夜花海"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MapFrame" type="PanelContainer" parent="Margin/Frame/Column/Body/Left" unique_id=661583637]
 custom_minimum_size = Vector2(0, 270)
@@ -443,10 +482,64 @@ text = "星砂"
 horizontal_alignment = 1
 
 [node name="ArtsTitle" type="Label" parent="Margin/Frame/Column/Body/Right" unique_id=256384242]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "─────  灯术  ─────"
 horizontal_alignment = 1
+
+[node name="LeftDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/ArtsTitle" unique_id=1044114220]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("11_sei86")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -16.5
+offset_right = -46.0
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_1cy2x")
+expand_mode = 1
+
+[node name="RightDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/ArtsTitle" unique_id=127761780]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("13_tfbwv")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -16.5
+offset_right = 254.0
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_sei86")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/ArtsTitle" unique_id=1407720509]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.5
+offset_bottom = -4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 23
+text = "灯术"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Arts" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right" unique_id=1565174097]
 layout_mode = 2
@@ -549,10 +642,64 @@ texture = ExtResource("7_5w3ct")
 expand_mode = 1
 
 [node name="WicksTitle" type="Label" parent="Margin/Frame/Column/Body/Right" unique_id=437273762]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "─────  灯芯  ─────"
 horizontal_alignment = 1
+
+[node name="LeftDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/WicksTitle" unique_id=689973042]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("11_sei86")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -3.5
+offset_right = -46.0
+offset_bottom = 20.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_1cy2x")
+expand_mode = 1
+
+[node name="RightDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/WicksTitle" unique_id=712694502]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("13_tfbwv")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -3.5
+offset_right = 254.0
+offset_bottom = 20.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_sei86")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/WicksTitle" unique_id=911109353]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 23
+text = "灯芯"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Wicks" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right" unique_id=609291382]
 layout_mode = 2

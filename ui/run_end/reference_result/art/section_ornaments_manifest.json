@@ -1,0 +1,42 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "source": "C:/Users/wps/.codex/generated_images/01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44/exec-e23208e2-83fe-4abc-a87f-b042260444d8.png",
+  "reference": "docs/production/reference/result_victory_landscape_proposal.png",
+  "transparent_background": true,
+  "prompt": "Edit target: the supplied approved Lantern Keeper victory UI reference. Extract/reconstruct ONLY the small horizontal title plaque immediately above the flower map, the plaque currently reading 本夜花海, as one isolated production UI asset. Remove all text while preserving a blank continuous deep warm purple/brown painted interior. Preserve its simple thin amber-gold illuminated rim, softly rounded ends, subtle bevel highlights, and the two elegant outward gold leaf sprigs, one on each side. Match that specific small map-title ornament, not the large sunrise header. Overall plaque-with-leaves aspect approximately 7:1 (reference total x290..690,y155..212); central rounded panel approximately 5.2:1. Thin restrained gold rim, NOT a thick button frame. Render isolated centered on a wide transparent canvas with modest transparent padding; keep leaves fully visible and both sides balanced. Real alpha transparency outside the plaque and leaves. No map, no background, no outer screen frame, no sun, no lantern, no text, no letters, no numbers, no extra motifs, no checkerboard. Production painted raster asset matching original materials, not a redesign.",
+  "date": "2026-11-18",
+  "asset": "ui/run_end/reference_result/art/map_title_plaque.png",
+  "asset_sha256": "0a9f7bf08c8f4dcf927996a8f378f5b2710431f35efb8f6404da3c5bb2b6e0c4",
+  "reference_sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+  "atlas_regions": {
+    "map_title_plaque": [
+      "map_title_plaque.png",
+      [
+        128,
+        226,
+        1856,
+        258
+      ]
+    ],
+    "section_divider_left": [
+      "result_parts.png",
+      [
+        637,
+        818,
+        414,
+        58
+      ]
+    ],
+    "section_divider_right": [
+      "result_parts.png",
+      [
+        1058,
+        818,
+        416,
+        58
+      ]
+    ]
+  },
+  "reused_atlas_sha256": "aa67614388547ac6a0d7872002f0539bbfdfcbeb8c8c02d42883b7e80af5d7d9",
+  "note": "Original generated PNG bytes and alpha preserved. AtlasTexture regions only select rendering area. Approved references unchanged. New asset is a candidate, not a replacement approval reference."
+}
