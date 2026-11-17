@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-17",
+  "generator": "built-in imagegen",
+  "status": "navigation_revision_from_user_feedback",
+  "image": "reference/settings_close_only_revision.png",
+  "supersedes_layout": "reference/settings_landscape_proposal.png",
+  "prompt": "Edit this single LANDSCAPE game settings UI to eliminate duplicated navigation. Preserve exact four sliders (总音量80%,音乐65%,音效75%,震屏强度30%), three toggles (减弱闪光开,全屏关,首夜引导开), keyboard settings button, header gear and title, and existing top-right X close control. REMOVE the entire bottom '返回' button and its footer divider. Close the empty footer space by moving ONLY the bottom frame edge upward so there is a modest consistent margin below the lowest controls; then vertically center the resulting single wide window in the same landscape forest viewport. Do not add another back arrow or save/apply/done button anywhere. X is the one navigation exit. Keep all labels and existing artwork unchanged, warm gold carved wood and purple style. One complete 16:9 landscape page, no montage, no extra popups, no misleading controls. Retain readable control spacing and keyboard button as a real submenu action, not an exit.",
+  "runtime_changed": false
+}
