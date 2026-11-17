@@ -66,23 +66,7 @@ func apply_payload(data: Dictionary) -> void:
 
 
 func save_profile(path: String = SAVE_PATH) -> bool:
-	if read_only:
-		return false
-	var file: FileAccess = FileAccess.open(path + ".tmp", FileAccess.WRITE)
-	if file == null:
-		last_error = "无法写入存档，请检查磁盘空间与权限"
-		return false
-	file.store_string(JSON.stringify(payload(), "\t"))
-	file.flush()
-	file.close()
-	if FileAccess.file_exists(path):
-		var backup_result: Error = DirAccess.copy_absolute(path, path + ".bak")
-		if backup_result != OK:
-			last_error = "无法创建存档备份"
-			return false
-	var result: Error = DirAccess.rename_absolute(path + ".tmp", path)
-	last_error = "" if result == OK else "存档替换失败，临时文件已保留"
-	return result == OK
+	return _write_payload(payload(), path)
 
 
 func load_profile(path: String = SAVE_PATH) -> bool:
@@ -121,26 +105,32 @@ func load_profile(path: String = SAVE_PATH) -> bool:
 	return false
 
 
-func settle(session: NightSession, victory: bool) -> int:
+## Returns zero on failure; callers must retain the run and offer a retry.
+func settle(session: NightSession, victory: bool, path: String = SAVE_PATH) -> int:
 	if session.settled:
 		return session.earned
-	session.settled = true
-	session.earned = session.reward(victory)
-	stardust += session.earned
-	runs += 1
-	total_loops += session.loops
-	best_bloom = maxf(best_bloom, session.max_bloom)
+	var earned: int = session.reward(victory)
+	var next: Dictionary = payload().duplicate(true)
+	next.stardust = stardust + earned
+	next.runs = runs + 1
+	next.total_loops = total_loops + session.loops
+	next.best_bloom = maxf(best_bloom, session.max_bloom)
 	if victory:
-		wins += 1
-		shards += 4 + session.depth
-		depths[session.map_id] = mini(10, maxi(int(depths.get(session.map_id, 1)), session.depth + 1))
+		next.wins = wins + 1
+		next.shards = shards + 4 + session.depth
+		next.depths[session.map_id] = mini(10,
+			maxi(int(depths.get(session.map_id, 1)), session.depth + 1))
 	for id: String in session.arts:
-		if not discoveries.has(id):
-			discoveries.append(id)
+		if not next.discoveries.has(id):
+			next.discoveries.append(id)
 	for id: String in session.awakened:
-		if not discoveries.has(id + "_awaken"):
-			discoveries.append(id + "_awaken")
-	save_profile()
+		if not next.discoveries.has(id + "_awaken"):
+			next.discoveries.append(id + "_awaken")
+	if not _write_payload(next, path):
+		return 0
+	apply_payload(next)
+	session.earned = earned
+	session.settled = true
 	profile_changed.emit()
 	return session.earned
 
@@ -149,7 +139,7 @@ func building_cost(entry: Dictionary) -> int:
 	return roundi(float(entry.cost) * pow(1.45, int(buildings.get(str(entry.id), 0))))
 
 
-func buy_building(id: String) -> bool:
+func buy_building(id: String, path: String = SAVE_PATH) -> bool:
 	var entry: Dictionary = CONTENT.find_entry(CONTENT.buildings, id)
 	if entry.is_empty() or read_only:
 		return false
@@ -157,14 +147,17 @@ func buy_building(id: String) -> bool:
 	var price: int = building_cost(entry)
 	if current >= int(entry.max) or stardust < price:
 		return false
-	stardust -= price
-	buildings[id] = current + 1
-	save_profile()
+	var next: Dictionary = payload().duplicate(true)
+	next.stardust = stardust - price
+	next.buildings[id] = current + 1
+	if not _write_payload(next, path):
+		return false
+	apply_payload(next)
 	profile_changed.emit()
 	return true
 
 
-func unlock_character(id: String) -> bool:
+func unlock_character(id: String, path: String = SAVE_PATH) -> bool:
 	var entry: Dictionary = CONTENT.find_entry(CONTENT.characters, id)
 	if entry.is_empty() or read_only:
 		return false
@@ -172,8 +165,37 @@ func unlock_character(id: String) -> bool:
 		return true
 	if shards < int(entry.cost):
 		return false
-	shards -= int(entry.cost)
-	unlocked.append(id)
-	save_profile()
+	var next: Dictionary = payload().duplicate(true)
+	next.shards = shards - int(entry.cost)
+	next.unlocked.append(id)
+	if not _write_payload(next, path):
+		return false
+	apply_payload(next)
 	profile_changed.emit()
 	return true
+
+
+func _write_payload(data: Dictionary, path: String) -> bool:
+	if read_only:
+		if last_error.is_empty():
+			last_error = "存档处于只读保护，未保存本次进度"
+		return false
+	var file: FileAccess = FileAccess.open(path + ".tmp", FileAccess.WRITE)
+	if file == null:
+		last_error = "无法写入存档，请检查磁盘空间与权限"
+		return false
+	var written: bool = file.store_string(JSON.stringify(data, "\t"))
+	file.flush()
+	var write_error: Error = file.get_error()
+	file.close()
+	if not written or write_error != OK:
+		last_error = "存档写入未完成，原进度已保留，请检查磁盘空间"
+		return false
+	if FileAccess.file_exists(path):
+		var backup_result: Error = DirAccess.copy_absolute(path, path + ".bak")
+		if backup_result != OK:
+			last_error = "无法创建存档备份"
+			return false
+	var result: Error = DirAccess.rename_absolute(path + ".tmp", path)
+	last_error = "" if result == OK else "存档替换失败，临时文件已保留"
+	return result == OK
