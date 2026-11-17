@@ -1,0 +1,67 @@
+{
+  "index": 5,
+  "depth": 6,
+  "seed": 1122,
+  "mode": "earned",
+  "technical_ok": true,
+  "victory": true,
+  "report_dir": "E:\\code\\huzz-game\\LanternKeeper\\build\\strict_earned_chain\\20261118_041809_6464\\case_005_depth_6",
+  "outcome": "victory",
+  "game_seconds": 420.7,
+  "profile_after": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 7
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken"
+    ],
+    "runs": 6,
+    "shards": 37,
+    "stardust": 1770,
+    "total_loops": 407,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 6
+  },
+  "profile_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_strict_earned_7i5xq07l\\users\\earned\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+  "profile_sha256": "bd68e8cbb5f64cd9daf1290fce9d8c711548a65f77f1e04f19d53952568da8fd",
+  "character_purchase": {
+    "already_owned": true,
+    "attempted": false,
+    "cost": 8,
+    "requested": "hua_ling"
+  },
+  "wall_seconds": 142.872
+}
