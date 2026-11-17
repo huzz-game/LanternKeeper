@@ -152,3 +152,64 @@ func test_failed_save_offers_explicit_exit_without_granting_rewards() -> void:
 	assert_eq(NightProfile.runs, int(_profile_before.runs))
 	assert_eq(NightProfile.stardust, int(_profile_before.stardust))
 	assert_true(NightProfile.read_only)
+
+
+func test_actual_hud_supports_move_and_skill_touches_then_clears_on_pause() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	app.ui.touch_controls.set("force_show", true)
+	app.start_run(2618)
+	await get_tree().process_frame
+	var stick: Control = app.ui.touch_controls
+	var point: Vector2 = stick.get_global_rect().position + Vector2(134, 80)
+	var flare: Node2D = app.ui.touch_actions.get_node("Flare") as Node2D
+	var flare_point: Vector2 = flare.get_global_transform_with_canvas().origin
+	assert_true(stick.is_visible_in_tree())
+	assert_true(app.ui.touch_actions.is_visible_in_tree())
+	_send_touch(0, point, true)
+	assert_gt(Input.get_action_strength(&"move_right"), 0.7)
+	_send_touch(1, flare_point, true)
+	await get_tree().process_frame
+	assert_gt(app.world.active_left, 0.0, "The actual HUD touch must cast the skill")
+	assert_gt(Input.get_action_strength(&"move_right"), 0.7)
+	app._pause()
+	await get_tree().process_frame
+	assert_false(stick.is_visible_in_tree())
+	assert_false(app.ui.touch_actions.is_visible_in_tree())
+	assert_almost_eq(Input.get_action_strength(&"move_right"), 0.0)
+	_send_touch(0, point, false)
+	_send_touch(1, flare_point, false)
+	app._resume()
+	await get_tree().process_frame
+	assert_true(stick.is_visible_in_tree())
+	assert_almost_eq(Input.get_action_strength(&"move_right"), 0.0)
+
+
+func _send_touch(index: int, position: Vector2, pressed: bool) -> void:
+	var event: InputEventScreenTouch = InputEventScreenTouch.new()
+	event.index = index
+	event.position = position
+	event.pressed = pressed
+	get_viewport().push_input(event, true)
+	Input.flush_buffered_events()
+
+
+func test_equipment_view_preserves_identity_and_actual_awakened_description() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	app.start_run(3619)
+	app.session.arts.assign({"firefly": 5})
+	app.session.wicks.assign({"bottle": 2, "hearth": 1})
+	app.session.awakened.assign({"firefly": true})
+	var arts: Array[Dictionary] = app._equipment_entries(app.session.arts, "art")
+	var wicks: Array[Dictionary] = app._equipment_entries(app.session.wicks, "wick")
+	assert_eq(arts[0].id, "firefly")
+	assert_eq(arts[0].name, "萤河")
+	assert_eq(arts[0].rank, 5)
+	assert_eq(arts[0].recipe_id, "bottle")
+	assert_true(arts[0].awakened)
+	assert_true(str(arts[0].description).contains("经验"))
+	assert_eq(wicks[0].id, "bottle")
+	assert_eq(wicks[0].rank, 2)
+	assert_eq(wicks[0].recipe_id, "firefly")
+	assert_false(wicks[0].awakened)
+	assert_eq(wicks[1].recipe_id, "")
+	assert_ne(NightIcons.texture_for(arts[0].id), NightIcons.texture_for(wicks[0].id))

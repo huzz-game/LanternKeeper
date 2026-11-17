@@ -1,12 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/night/night_card.gd" id="1"]
-[ext_resource type="Theme" path="res://ui/theme/night_theme.tres" id="2"]
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="1_805dk"]
 
 [node name="NightCard" type="Button" unique_id=1109272877]
 custom_minimum_size = Vector2(260, 170)
 size_flags_horizontal = 3
-theme = ExtResource("2")
+theme = ExtResource("1_805dk")
+theme_type_variation = &"DialogCard"
 theme_override_constants/icon_max_width = 90
 text = "✦  萤弹
 

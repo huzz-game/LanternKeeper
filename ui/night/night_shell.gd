@@ -51,6 +51,8 @@ var _active_page: String = "menu"
 @onready var active_key: Label = $HUD/ReferenceLayout/ActiveKey
 @onready var ultimate_key: Label = $HUD/ReferenceLayout/UltimateKey
 @onready var active_cooldown: Label = $HUD/ReferenceLayout/ActiveCooldown
+@onready var touch_controls: Control = $HUD/NightTouchControls
+@onready var touch_actions: Node2D = $HUD/ReferenceLayout/TouchActions
 
 
 func _ready() -> void:
@@ -63,6 +65,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	touch_actions.visible = touch_controls.is_visible_in_tree()
 	_notice_left = maxf(0.0, _notice_left - delta)
 	notice.visible = _notice_left > 0.0 and _active_page not in [
 		"upgrade", "pause", "result", "settings"]
@@ -70,6 +73,7 @@ func _process(delta: float) -> void:
 
 func show_page(page: String, keep_world: bool = false) -> void:
 	_active_page = page
+	touch_controls.call("set_gameplay_enabled", page == "hud")
 	if page in ["upgrade", "pause", "result", "settings"]:
 		notice.hide()
 	for key: String in _pages:

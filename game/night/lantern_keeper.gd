@@ -334,6 +334,32 @@ func _show_codex() -> void:
 	ui.show_page("codex")
 
 
+func _equipment_entries(owned: Dictionary, kind: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var catalog: Array[Dictionary] = CONTENT.arts if kind == "art" else CONTENT.wicks
+	for id: String in owned:
+		var source: Dictionary = CONTENT.find_entry(catalog, id)
+		if source.is_empty():
+			continue
+		var awakened: bool = kind == "art" and session != null and session.awakened.has(id)
+		var recipe: Dictionary = {}
+		if kind == "art":
+			recipe = CONTENT.find_entry(CONTENT.wicks, str(source.get("wick", "")))
+		else:
+			for art: Dictionary in CONTENT.arts:
+				if str(art.get("wick", "")) == id:
+					recipe = art
+					break
+		result.append({"id": id, "kind": kind, "rank": int(owned[id]),
+			"name": str(source.awaken) if awakened else str(source.name),
+			"description": str(source.get("awaken_description", source.description)) \
+				if awakened else str(source.description),
+			"awakened": awakened, "recipe_id": str(recipe.get("id", "")),
+			"recipe_name": str(recipe.get("name", "")),
+			"recipe_description": str(recipe.get("description", ""))})
+	return result
+
+
 func _pause() -> void:
 	if session == null:
 		return

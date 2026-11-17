@@ -7,6 +7,7 @@
 [ext_resource type="Theme" path="res://ui/theme/night_theme.tres" id="5_uqnxr"]
 [ext_resource type="Script" path="res://ui/night/night_shell.gd" id="6_gyt14"]
 [ext_resource type="PackedScene" path="res://ui/input_settings/input_settings.tscn" id="7_sjvii"]
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="8_uqnxr"]
 [ext_resource type="Script" path="res://ui/input_settings/input_settings.gd" id="8_xflma"]
 
 [node name="LanternKeeper" type="Node" unique_id=915401511]
@@ -16,6 +17,7 @@ script = ExtResource("1")
 [node name="NightWorld" type="Node2D" parent="." unique_id=446395276 instance=ExtResource("2")]
 process_mode = 1
 visible = false
+y_sort_enabled = true
 texture_filter = 4
 script = ExtResource("3_vjnwu")
 
@@ -42,7 +44,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("5_uqnxr")
+theme = ExtResource("8_uqnxr")
 script = ExtResource("8_xflma")
 
 [connection signal="choices_requested" from="NightWorld" to="." method="_on_choices_requested"]
