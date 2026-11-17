@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+HBoxContainer/constants/separation = 60
+ReviveActions/base_type = &"HBoxContainer"
+ReviveActions/constants/separation = 48

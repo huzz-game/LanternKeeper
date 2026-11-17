@@ -164,6 +164,67 @@ func test_cancel_never_chooses_a_result_flow() -> void:
 	assert_false(view.call("get_result_data")["saved"])
 
 
+func test_footer_rows_preserve_active_actions_focus_and_error_details() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	watch_signals(view)
+	view.call("fill", {"saved": true, "victory": true})
+	await wait_frames(3)
+	var retry: Button = view.call("get_action_control", "retry") as Button
+	var home: Button = view.call("get_action_control", "return") as Button
+	var saved_status: RichTextLabel = view.get_node("%SavedStatus") as RichTextLabel
+	assert_true(retry.is_visible_in_tree())
+	assert_true(home.is_visible_in_tree())
+	assert_false((view.get_node("%Status") as Control).is_visible_in_tree())
+	assert_true(absf(saved_status.get_global_rect().get_center().y
+		- retry.get_global_rect().get_center().y) < 6.0)
+	assert_true(saved_status.get_global_rect().end.x < retry.get_global_rect().position.x)
+	view.call("focus_default")
+	assert_eq(view.get_viewport().gui_get_focus_owner(), retry)
+	send_key(KEY_ENTER)
+	await wait_frames(2)
+	send_key(KEY_ENTER, false)
+	assert_signal_emitted_with(view, "action_requested", ["retry"])
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.position = home.get_global_rect().get_center()
+	motion.global_position = motion.position
+	view.get_viewport().notify_mouse_entered()
+	view.get_viewport().push_input(motion, true)
+	await wait_frames(2)
+	for pressed: bool in [true, false]:
+		var click: InputEventMouseButton = InputEventMouseButton.new()
+		click.position = motion.position
+		click.global_position = motion.position
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = pressed
+		view.get_viewport().push_input(click, true)
+		await wait_frames(2)
+	assert_signal_emitted_with(view, "action_requested", ["return"])
+	var error_text: String = "磁盘写入失败 [error]，请检查可用空间。".repeat(12)
+	view.call("fill", {"can_discard_unsaved": true, "save_error": error_text})
+	await wait_frames(3)
+	var status: RichTextLabel = view.get_node("%Status") as RichTextLabel
+	assert_false(saved_status.is_visible_in_tree())
+	assert_true(status.is_visible_in_tree())
+	assert_string_contains(status.get_parsed_text(), "本局奖励尚未保存")
+	assert_string_contains(status.get_parsed_text(), "返回或重试时再次保存")
+	assert_string_contains(status.get_parsed_text(), error_text)
+	assert_eq(status.tooltip_text, error_text)
+	assert_eq(view.get_viewport().gui_get_focus_owner(), view.get_node("%Retry"))
+	var discard: Button = view.call("get_action_control", "discard_unsaved") as Button
+	assert_true(discard.is_visible_in_tree())
+	discard.grab_focus()
+	view.call("fill", {"can_revive": true, "saved": false})
+	await wait_frames(3)
+	var revive: Button = view.call("get_action_control", "revive") as Button
+	assert_eq(view.get_viewport().gui_get_focus_owner(), revive)
+	assert_true(revive.is_visible_in_tree())
+	assert_false(discard.is_visible_in_tree())
+	assert_eq((view.get_node("%Count") as Label).text, "1/1")
+	assert_true((view.get_node("%Count") as Label).is_visible_in_tree())
+	assert_string_contains(status.get_parsed_text(), "本局可复活一次")
+	assert_eq(status.tooltip_text, "")
+
+
 func test_meadow_scenery_preserves_authored_landmarks_and_isolates_world() -> void:
 	var path: String = "res://ui/run_end/reference_result/result_flower_map.tscn"
 	var first: NightFlowerMap = add_scene(path) as NightFlowerMap

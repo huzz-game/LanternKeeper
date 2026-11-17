@@ -118,7 +118,12 @@ func _capture_states(page: Control, data: Dictionary, prefix: String) -> Array[D
 			for node_name: String in ["Title", "Photo", "MapEmpty", "TimeValue", "ArtOne",
 					"WickFour", "Status", "Retry", "Return", "Revive", "Discard"]:
 				var node: Control = page.get_node("%" + node_name) as Control
-				bounds[node_name] = {"rect": str(node.get_global_rect()), "visible": node.visible}
+				if node_name == "Retry" or node_name == "Return":
+					node = page.call("get_action_control", node_name.to_lower()) as Control
+				if node_name == "Status" and bool(data.get("saved", false)):
+					node = page.get_node("%SavedStatus") as Control
+				bounds[node_name] = {"rect": str(node.get_global_rect()),
+					"visible": node.is_visible_in_tree()}
 			captures.append({"file": filename, "state": state,
 				"viewport": [root.size.x, root.size.y], "bounds": bounds,
 				"progress_sha256": progress_hash, "progress_cells": cells.size()})

@@ -1,0 +1,69 @@
+{
+  "tool": "built-in image_gen",
+  "source": "C:\\Users\\wps\\.codex\\generated_images\\01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44\\exec-dcecbbdb-3e97-46d4-80ac-77d9a2b82316.png",
+  "sha256": "6b7eab415d7bef46f23cd8be1197b393f5a2f8bf656e155bd6a99d2de421b500",
+  "size": [
+    1774,
+    887
+  ],
+  "regions": {
+    "retry": [
+      92,
+      116,
+      255,
+      260
+    ],
+    "home": [
+      531,
+      118,
+      269,
+      238
+    ],
+    "discard": [
+      986,
+      130,
+      252,
+      231
+    ],
+    "lantern": [
+      1442,
+      83,
+      218,
+      313
+    ],
+    "check": [
+      86,
+      531,
+      272,
+      278
+    ],
+    "warning": [
+      531,
+      540,
+      265,
+      249
+    ],
+    "clock": [
+      969,
+      527,
+      272,
+      282
+    ],
+    "leaf": [
+      1391,
+      557,
+      305,
+      192
+    ]
+  },
+  "references": [
+    "docs/production/reference/result_save_failed_landscape_proposal.png",
+    "docs/production/reference/result_revive_landscape_proposal.png"
+  ],
+  "prompt": "Use these approved game UI images as strict visual references. Produce ONE transparent RGBA sprite atlas, 4 equal columns x 2 equal rows, each sprite centered in its cell with large equal transparent padding. No text, no letters, no numbers, no buttons or backgrounds, no UI mockup. Exactly eight isolated painted game UI symbols, softly beveled gold/orange/amber edges, same polished fantasy 2D style and proportions as the references. Row1 left to right: (1) clockwise circular retry arrow, dark chestnut fill with fine warm gold bevel, exactly the retry arrow on the yellow bottom button; (2) small golden house/home symbol, orange walls and cream gold roof highlight, exactly the bottom return button icon; (3) coral red door/logout arrow pointing right, warm salmon highlight, exactly the red discard reward button icon; (4) hanging lantern glowing orange yellow, black brown metal outline, exactly the revive button lantern. Row2 left to right: (5) green circular checkmark medallion, lime ring and pale yellow check; (6) amber warning triangle with exclamation mark and restrained glow; (7) gold clock ring with two hands, matching revive footer status symbol; (8) small sweeping golden leaf flourish with three tapering leaves, matching bottom status strip decorative leaves. All symbols separate, fully visible, alpha outside symbols; no checkerboard baked in, no opaque boxes. Large landscape atlas, consistent grid so crop each cell deterministically. Preserve original icons visual identity, do not redesign.",
+  "limitations": "Generated candidate icons differ from approved reference; full visual gate remains FAIL. Original atlas alpha retained; no post-generation recolor or pixel edits.",
+  "reference_sha256": {
+    "docs/production/reference/result_save_failed_landscape_proposal.png": "f89556bedef5896e9c73d4b1aed0944e3b881e19d0782747e340699faf7e1f8b",
+    "docs/production/reference/result_revive_landscape_proposal.png": "933a3a5407dc01cc1622e259e7b2ef778514989d3b75dfea26b70f79f375ed7a"
+  }
+}

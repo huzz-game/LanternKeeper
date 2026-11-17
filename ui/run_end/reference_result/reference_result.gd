@@ -25,7 +25,13 @@ var _has_data: bool = false
 @onready var _retry: Button = %Retry
 @onready var _return: Button = %Return
 @onready var _discard: Button = %Discard
+@onready var _notice_layout: VBoxContainer = %NoticeLayout
+@onready var _saved_layout: MarginContainer = %SavedLayout
+@onready var _saved_retry: Button = %SavedRetry
+@onready var _saved_return: Button = %SavedReturn
 @onready var _actions: HBoxContainer = %Actions
+@onready var _retry_caption: Label = %RetryCaption
+@onready var _saved_divider: HSeparator = %SavedDivider
 @onready var _arts: Array[Button] = [%ArtOne, %ArtTwo, %ArtThree, %ArtFour]
 @onready var _wicks: Array[Button] = [%WickOne, %WickTwo, %WickThree, %WickFour]
 
@@ -49,6 +55,8 @@ func fill(data: Dictionary) -> void:
 	_has_data = true
 	if not is_node_ready():
 		return
+	var focused: Control = get_viewport().gui_get_focus_owner()
+	var had_focus: bool = focused != null and is_ancestor_of(focused)
 	_title.text = str(_data.title)
 	_title_plate.theme_type_variation = &"VictoryTitle" if bool(_data.get("victory", false)) \
 		else &"DefeatTitle"
@@ -70,25 +78,31 @@ func fill(data: Dictionary) -> void:
 	_detail.text = "选择灯术或灯芯查看详情"
 	_revive.visible = bool(_data.get("can_revive", false))
 	_discard.visible = bool(_data.show_discard)
-	_actions.alignment = BoxContainer.ALIGNMENT_CENTER if _revive.visible or _discard.visible \
-		else BoxContainer.ALIGNMENT_END
+	_saved_layout.visible = bool(_data.get("saved", false)) and not _revive.visible
+	_notice_layout.visible = not _saved_layout.visible
+	_saved_divider.visible = _saved_layout.visible
+	_actions.theme_type_variation = &"ReviveActions" if _revive.visible else &"HBoxContainer"
 	_retry.theme_type_variation = &"Button" if _revive.visible else &"PrimaryButton"
+	_retry_caption.theme_type_variation = &"WoodCaption" if _revive.visible else &"PrimaryCaption"
+	_status.tooltip_text = str(_data.get("save_error", ""))
 	if _revive.visible:
-		_status.text = "◷  结束本局后领取奖励    |    本局可复活一次"
+		_status.text = "[center][img=28x28]" \
+			+ "res://ui/run_end/reference_result/art/footer_clock.tres[/img]  " \
+			+ "结束本局后领取奖励    |    本局可复活一次[/center]"
 	elif bool(_data.get("saved", false)):
-		_status.clear()
-		_status.push_color(Color(0.65, 0.85, 0.25))
-		_status.add_text("✓  ")
-		_status.pop()
-		_status.add_text("本局奖励已保存")
+		_status.text = "本局奖励已保存"
 	else:
-		_status.text = "⚠  本局奖励尚未保存    |    返回或重试时再次保存"
+		_status.text = "[center][img=28x28]" \
+			+ "res://ui/run_end/reference_result/art/footer_warning.tres[/img]  " \
+			+ "本局奖励尚未保存    |    返回或重试时再次保存"
 		var error_text: String = str(_data.get("save_error", ""))
 		if not error_text.is_empty():
-			_status.text += "\n" + error_text
+			_status.text += "\n[font_size=12]" + error_text.replace("[", "[lb]") \
+				+ "[/font_size]"
+		_status.text += "[/center]"
 	# Fix focus after state transitions hide a previously focused action.
-	var focused: Control = get_viewport().gui_get_focus_owner()
-	if focused != null and is_ancestor_of(focused) and not focused.is_visible_in_tree():
+	focused = get_viewport().gui_get_focus_owner()
+	if had_focus and (focused == null or not focused.is_visible_in_tree()):
 		focus_default()
 
 
@@ -96,7 +110,7 @@ func focus_default() -> void:
 	if _revive.visible:
 		_revive.grab_focus()
 	else:
-		_retry.grab_focus()
+		get_action_control("retry").grab_focus()
 
 
 func get_action_control(action: String) -> Button:
@@ -106,9 +120,9 @@ func get_action_control(action: String) -> Button:
 		"revive":
 			return _revive
 		"retry":
-			return _retry
+			return _saved_retry if _saved_layout.visible else _retry
 		"return":
-			return _return
+			return _saved_return if _saved_layout.visible else _return
 		"discard_unsaved":
 			return _discard
 	return null
