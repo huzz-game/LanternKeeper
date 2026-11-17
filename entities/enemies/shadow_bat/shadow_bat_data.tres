@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://entities/enemies/shadow_bat/shadow_bat_sprite.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/shadow_bat/shadow_bat_frames.tres" id="3_frames"]
 
 [resource]
 script = ExtResource("1_script")
@@ -14,5 +15,6 @@ xp_value = 7
 fuel_value = 8.0
 tint_color = Color(0.75, 0.48, 0.92, 1)
 sprite_texture = ExtResource("2_tex")
+sprite_frames = ExtResource("3_frames")
 dark_speed_multiplier = 1.35
 visual_scale = 0.95

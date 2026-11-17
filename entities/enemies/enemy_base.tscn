@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="4_hurtbox"]
 [ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="5_hitbox"]
 [ext_resource type="Texture2D" path="res://entities/enemies/slime/slime_sprite.png" id="6_sprite"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/slime/slime_frames.tres" id="7_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
 radius = 10.0
@@ -21,7 +22,14 @@ shape = SubResource("CircleShape2D_enemy")
 
 [node name="Visuals" type="Node2D" parent="."]
 
+[node name="AnimSprite" type="AnimatedSprite2D" parent="Visuals"]
+texture_filter = 1
+sprite_frames = ExtResource("7_frames")
+animation = &"move"
+autoplay = "move"
+
 [node name="BodySprite" type="Sprite2D" parent="Visuals"]
+visible = false
 texture_filter = 1
 texture = ExtResource("6_sprite")
 

@@ -17,3 +17,4 @@ extends Resource
 @export var secondary_weapon_id: StringName = &""
 @export var body_color: Color = Color(0.28, 0.44, 0.72, 1.0)
 @export var sprite_texture: Texture2D
+@export var sprite_frames: SpriteFrames

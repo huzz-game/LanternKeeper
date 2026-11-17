@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://entities/enemies/abyss_herald/abyss_herald_sprite.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/abyss_herald/abyss_herald_frames.tres" id="3_frames"]
 
 [resource]
 script = ExtResource("1_script")
@@ -14,6 +15,7 @@ xp_value = 14
 fuel_value = 11.0
 tint_color = Color(0.68, 0.36, 0.95, 1)
 sprite_texture = ExtResource("2_tex")
+sprite_frames = ExtResource("3_frames")
 dark_speed_multiplier = 1.25
 fuel_drain_on_hit = 5.0
 visual_scale = 1.12

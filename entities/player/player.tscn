@@ -9,8 +9,9 @@
 [ext_resource type="PackedScene" path="res://weapons/lantern_bolt/lantern_bolt_weapon.tscn" id="7_weapon"]
 [ext_resource type="PackedScene" path="res://weapons/cinder_orbit/cinder_orbit_weapon.tscn" id="8_orbit"]
 [ext_resource type="PackedScene" path="res://weapons/sanctuary_nova/sanctuary_nova_weapon.tscn" id="9_nova"]
-[ext_resource type="Texture2D" path="res://entities/player/player_sprite.png" id="10_sprite"]
+[ext_resource type="Texture2D" path="res://entities/player/keeper_sprite.png" id="10_sprite"]
 [ext_resource type="PackedScene" path="res://weapons/solar_cross/solar_cross_weapon.tscn" id="11_cross"]
+[ext_resource type="SpriteFrames" path="res://entities/player/keeper_frames.tres" id="12_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 11.0
@@ -26,7 +27,14 @@ shape = SubResource("CircleShape2D_player")
 
 [node name="Visuals" type="Node2D" parent="."]
 
+[node name="AnimSprite" type="AnimatedSprite2D" parent="Visuals"]
+texture_filter = 1
+sprite_frames = ExtResource("12_frames")
+animation = &"idle"
+autoplay = "idle"
+
 [node name="BodySprite" type="Sprite2D" parent="Visuals"]
+visible = false
 texture_filter = 1
 texture = ExtResource("10_sprite")
 

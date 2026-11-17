@@ -17,6 +17,7 @@ var _overflow_fuel_accum: float = 0.0
 var _flare_cooldown_left: float = 0.0
 var _walk_phase: float = 0.0
 
+@onready var _anim_sprite: AnimatedSprite2D = $Visuals/AnimSprite
 @onready var _body_sprite: Sprite2D = $Visuals/BodySprite
 @onready var _body_polygon: Polygon2D = $Visuals/BodyPolygon
 @onready var _health: Health = $Health
@@ -53,8 +54,14 @@ func _initialize_from_character() -> void:
 	if character_data != null:
 		if _body_polygon != null:
 			_body_polygon.color = character_data.body_color
-		if _body_sprite != null:
-			_body_sprite.modulate = character_data.body_color.lightened(0.52)
+		if _body_sprite != null and character_data.sprite_texture != null:
+			_body_sprite.texture = character_data.sprite_texture
+		if _anim_sprite != null and character_data.sprite_frames != null:
+			_anim_sprite.sprite_frames = character_data.sprite_frames
+			_anim_sprite.play(&"idle")
+			_anim_sprite.visible = true
+			if _body_sprite != null:
+				_body_sprite.visible = false
 		var bonus_hp: int = roundi(GameState.get_stat(&"bonus_max_health", 0.0))
 		_health.reset(character_data.max_health + bonus_hp)
 		_light_radius.configure(
@@ -216,6 +223,12 @@ func _physics_process(delta: float) -> void:
 	var base_speed: float = character_data.move_speed if character_data != null else 185.0
 	var speed_mult: float = GameState.get_stat(&"move_speed_multiplier", 1.0)
 	velocity = input_vec * base_speed * speed_mult
+	if _anim_sprite != null:
+		if absf(velocity.x) > 4.0:
+			_anim_sprite.flip_h = velocity.x < 0.0
+		var target_anim: StringName = &"walk" if velocity.length_squared() > 9.0 else &"idle"
+		if _anim_sprite.sprite_frames != null and _anim_sprite.animation != target_anim:
+			_anim_sprite.play(target_anim)
 	if _body_sprite != null:
 		if absf(velocity.x) > 4.0:
 			_body_sprite.flip_h = velocity.x < 0.0

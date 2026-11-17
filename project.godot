@@ -30,6 +30,10 @@ window/size/viewport_height=720.0
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[dotnet]
+
+project/assembly_name="Lantern Keeper"
+
 [gui]
 
 theme/custom="res://ui/theme/main_theme.tres"

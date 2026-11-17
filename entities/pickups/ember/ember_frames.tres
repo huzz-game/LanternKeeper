@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://entities/pickups/ember/ember_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0_c0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0_c1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(20, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0_c2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(40, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0_c3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(60, 0, 20, 20)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0_c0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0_c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0_c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0_c3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]

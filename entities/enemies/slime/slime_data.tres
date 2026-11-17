@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://entities/enemies/slime/slime_sprite.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/slime/slime_frames.tres" id="3_frames"]
 
 [resource]
 script = ExtResource("1_script")
@@ -14,4 +15,5 @@ xp_value = 5
 fuel_value = 6.0
 tint_color = Color(0.52, 0.86, 0.54, 1)
 sprite_texture = ExtResource("2_tex")
+sprite_frames = ExtResource("3_frames")
 visual_scale = 1.0

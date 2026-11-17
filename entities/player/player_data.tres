@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3]
 
 [ext_resource type="Script" path="res://core/data/character_data.gd" id="1_char"]
-[ext_resource type="Texture2D" path="res://entities/player/player_sprite.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://entities/player/keeper_sprite.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://entities/player/keeper_frames.tres" id="3_frames"]
 
 [resource]
 script = ExtResource("1_char")
@@ -20,3 +21,4 @@ starting_weapon_id = &"lantern_bolt"
 secondary_weapon_id = &""
 body_color = Color(0.28, 0.44, 0.72, 1)
 sprite_texture = ExtResource("2_tex")
+sprite_frames = ExtResource("3_frames")

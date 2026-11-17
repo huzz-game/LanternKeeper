@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://entities/pickups/ember/ember.gd" id="1_ember"]
 [ext_resource type="Texture2D" path="res://entities/pickups/ember/ember_sprite.png" id="2_sprite"]
+[ext_resource type="SpriteFrames" path="res://entities/pickups/ember/ember_frames.tres" id="3_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ember"]
 radius = 8.0
@@ -22,6 +23,13 @@ visible = false
 color = Color(1, 0.72, 0.2, 1)
 polygon = PackedVector2Array(0, -8, 6, -3, 6, 3, 0, 8, -6, 3, -6, -3)
 
+[node name="AnimSprite" type="AnimatedSprite2D" parent="Visuals"]
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+autoplay = "idle"
+
 [node name="EmberSprite" type="Sprite2D" parent="Visuals"]
+visible = false
 texture_filter = 1
 texture = ExtResource("2_sprite")

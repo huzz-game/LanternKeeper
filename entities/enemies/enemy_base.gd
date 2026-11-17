@@ -20,6 +20,7 @@ var _bob_phase: float = 0.0
 
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var _visuals: Node2D = $Visuals
+@onready var _anim_sprite: AnimatedSprite2D = $Visuals/AnimSprite
 @onready var _body_sprite: Sprite2D = $Visuals/BodySprite
 @onready var _body_polygon: Polygon2D = $Visuals/BodyPolygon
 @onready var _health: Health = $Health
@@ -99,6 +100,8 @@ func _physics_process(delta: float) -> void:
 				_trigger_boss_eclipse()
 	var dir: Vector2 = global_position.direction_to(_target.global_position)
 	velocity = dir * move_spd
+	if _anim_sprite != null and absf(velocity.x) > 3.0:
+		_anim_sprite.flip_h = velocity.x < 0.0
 	if _body_sprite != null:
 		if absf(velocity.x) > 3.0:
 			_body_sprite.flip_h = velocity.x < 0.0
@@ -157,6 +160,15 @@ func _apply_data_visuals() -> void:
 		_visuals.scale = Vector2.ONE * base_scale
 	if _body_sprite != null and enemy_data != null and enemy_data.sprite_texture != null:
 		_body_sprite.texture = enemy_data.sprite_texture
+	if _anim_sprite != null and enemy_data != null and enemy_data.sprite_frames != null:
+		_anim_sprite.sprite_frames = enemy_data.sprite_frames
+		_anim_sprite.play(&"move")
+		_anim_sprite.visible = true
+		if _body_sprite != null:
+			_body_sprite.visible = false
+		if _body_polygon != null:
+			_body_polygon.visible = false
+	elif _body_sprite != null and _body_sprite.texture != null:
 		_body_sprite.visible = true
 		if _body_polygon != null:
 			_body_polygon.visible = false
@@ -164,10 +176,13 @@ func _apply_data_visuals() -> void:
 
 
 func _refresh_visual_tint() -> void:
+	var sprite_tint: Color = (
+		Color(1.12, 1.08, 1.0, 1.0) if _is_lit else Color(0.55, 0.58, 0.72, 1.0)
+	)
+	if _anim_sprite != null:
+		_anim_sprite.modulate = sprite_tint
 	if _body_sprite != null:
-		_body_sprite.modulate = (
-			Color(1.12, 1.08, 1.0, 1.0) if _is_lit else Color(0.55, 0.58, 0.72, 1.0)
-		)
+		_body_sprite.modulate = sprite_tint
 	if _body_polygon != null:
 		var base_col: Color = enemy_data.tint_color if enemy_data != null else Color(0.55, 0.85, 0.55, 1.0)
 		_body_polygon.color = base_col.lightened(0.28) if _is_lit else base_col.darkened(0.45)
@@ -195,6 +210,8 @@ func _on_hurtbox_hurt(final_damage: int) -> void:
 	var flash_col: Color = (
 		Color(1.35, 1.32, 1.25, 1.0) if Settings.reduce_flashing else Color(2.4, 2.3, 2.1, 1.0)
 	)
+	if _anim_sprite != null:
+		_anim_sprite.modulate = flash_col
 	if _body_sprite != null:
 		_body_sprite.modulate = flash_col
 	if _body_polygon != null:

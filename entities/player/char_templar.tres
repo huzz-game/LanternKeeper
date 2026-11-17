@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/data/character_data.gd" id="1_char"]
 [ext_resource type="Texture2D" path="res://entities/player/templar_sprite.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://entities/player/templar_frames.tres" id="3_frames"]
 
 [resource]
 script = ExtResource("1_char")
@@ -20,3 +21,4 @@ starting_weapon_id = &"lantern_bolt"
 secondary_weapon_id = &"sanctuary_nova"
 body_color = Color(0.75, 0.66, 0.32, 1)
 sprite_texture = ExtResource("2_tex")
+sprite_frames = ExtResource("3_frames")

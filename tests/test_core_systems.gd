@@ -296,6 +296,40 @@ func test_m4_solar_cross_evolution_braziers_difficulty_and_achievements() -> voi
 	_restore_save_file(had_save)
 
 
+func test_pixellab_animated_sprites_and_sprite_frames_bound() -> void:
+	for ch in GameState.CHARACTERS:
+		assert_not_null(ch.sprite_texture)
+		assert_not_null(ch.sprite_frames)
+		assert_true(ch.sprite_frames.has_animation(&"idle"))
+		assert_true(ch.sprite_frames.has_animation(&"walk"))
+		assert_eq(ch.sprite_frames.get_frame_count(&"idle"), 4)
+		assert_eq(ch.sprite_frames.get_frame_count(&"walk"), 6)
+
+	var player: Player = add_scene("res://entities/player/player.tscn") as Player
+	assert_not_null(player)
+	var player_anim: AnimatedSprite2D = player.get_node_or_null("Visuals/AnimSprite") as AnimatedSprite2D
+	assert_not_null(player_anim)
+	assert_not_null(player_anim.sprite_frames)
+
+	var enemy_scenes: Array[String] = [
+		"res://entities/enemies/slime/slime.tscn",
+		"res://entities/enemies/shadow_bat/shadow_bat.tscn",
+		"res://entities/enemies/gloom_wisp/gloom_wisp.tscn",
+		"res://entities/enemies/abyss_herald/abyss_herald.tscn",
+		"res://entities/enemies/dusk_colossus/dusk_colossus.tscn",
+		"res://entities/enemies/night_archbishop/night_archbishop.tscn",
+	]
+	for scene_path in enemy_scenes:
+		var enemy: EnemyBase = add_scene(scene_path) as EnemyBase
+		assert_not_null(enemy)
+		assert_not_null(enemy.enemy_data.sprite_frames)
+		assert_true(enemy.enemy_data.sprite_frames.has_animation(&"move"))
+		assert_eq(enemy.enemy_data.sprite_frames.get_frame_count(&"move"), 6)
+		var eanim: AnimatedSprite2D = enemy.get_node_or_null("Visuals/AnimSprite") as AnimatedSprite2D
+		assert_not_null(eanim)
+		assert_not_null(eanim.sprite_frames)
+
+
 func _restore_save_file(had_save: bool) -> void:
 	if had_save:
 		SaveService.save_game()
