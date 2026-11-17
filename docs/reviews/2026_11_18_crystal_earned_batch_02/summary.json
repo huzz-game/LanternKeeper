@@ -1,0 +1,223 @@
+{
+  "tool_commit": "5d1528f",
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "parent_chain_id": "20261118_041809_6464",
+  "parent_ledger_sha256": "d99e2f06844778bc904dd38987011f1bc9024d8009ad390fdb1c0f4d2309d3d1",
+  "parent_save_sha256": "8c87390cd906b01e67060741dfd65531cc96abbd28eda22d4ba17e3b8d33a9eb",
+  "active_child_ledger": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\ledger.json",
+  "status": "ready",
+  "chain_complete": false,
+  "import_verified": true,
+  "natural_victory_depths": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "next_depth": 5,
+  "next_seed": 1131,
+  "batch_runs": [
+    {
+      "depth": 3,
+      "seed": 1129,
+      "map": "crystal",
+      "hero": "ah_ying",
+      "victory": true,
+      "technical_ok": true,
+      "earned_stardust": 256,
+      "earned_shards": 7,
+      "profile_after": {
+        "best_bloom": 0.283203125,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.283203125,
+          "meadow": 0.279541015625
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 4,
+          "meadow": 10
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken",
+          "orbit",
+          "orbit_awaken",
+          "dandelion",
+          "dandelion_awaken",
+          "lantern",
+          "lantern_awaken",
+          "pulse_awaken",
+          "star",
+          "star_awaken"
+        ],
+        "runs": 13,
+        "shards": 105,
+        "stardust": 4372,
+        "total_loops": 724,
+        "unlocked": [
+          "ah_ying",
+          "hua_ling"
+        ],
+        "version": 3,
+        "wins": 13
+      },
+      "save_sha256": "488f74f50c5f35113b497fd58990c9a693a1d3257e4da82eb3813cd8f05a2e6e",
+      "driver_wall_seconds": 98.933275,
+      "game_seconds": 410.5,
+      "combined_run_readback_seconds": 148.761,
+      "boss_seen": true,
+      "bosses_defeated": 1,
+      "character_purchase": {
+        "attempted": false,
+        "requested": ""
+      },
+      "restart_menu_checks": {
+        "crystal_available": true,
+        "crystal_depth": 4,
+        "hua_ling_selectable": true
+      }
+    },
+    {
+      "depth": 4,
+      "seed": 1130,
+      "map": "crystal",
+      "hero": "ah_ying",
+      "victory": true,
+      "technical_ok": true,
+      "earned_stardust": 287,
+      "earned_shards": 8,
+      "profile_after": {
+        "best_bloom": 0.283203125,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.283203125,
+          "meadow": 0.279541015625
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 5,
+          "meadow": 10
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken",
+          "orbit",
+          "orbit_awaken",
+          "dandelion",
+          "dandelion_awaken",
+          "lantern",
+          "lantern_awaken",
+          "pulse_awaken",
+          "star",
+          "star_awaken"
+        ],
+        "runs": 14,
+        "shards": 113,
+        "stardust": 4659,
+        "total_loops": 749,
+        "unlocked": [
+          "ah_ying",
+          "hua_ling"
+        ],
+        "version": 3,
+        "wins": 14
+      },
+      "save_sha256": "a56928741bb5d43fce2b399c4621a50c45e636e02c11a3cd02e4bc71cdfa8e1a",
+      "driver_wall_seconds": 101.969543,
+      "game_seconds": 421.93,
+      "combined_run_readback_seconds": 153.372,
+      "boss_seen": true,
+      "bosses_defeated": 1,
+      "character_purchase": {
+        "attempted": false,
+        "requested": ""
+      },
+      "restart_menu_checks": {
+        "crystal_available": true,
+        "crystal_depth": 5,
+        "hua_ling_selectable": true
+      }
+    }
+  ],
+  "final_profile": {
+    "best_bloom": 0.283203125,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.283203125,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 5,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 14,
+    "shards": 113,
+    "stardust": 4659,
+    "total_loops": 749,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 14
+  },
+  "final_save_sha256": "a56928741bb5d43fce2b399c4621a50c45e636e02c11a3cd02e4bc71cdfa8e1a",
+  "final_ledger_sha256": "404a39323d92817338bee546ee1c59627122e627dbd7506b38bbef57253a138f",
+  "parent_and_original_helpers_unchanged": true,
+  "frozen_child_files_and_history_verified": true,
+  "scope": "Actual headless fixed-60 earned crystal depths 1-4; not full crystal completion, rendered FPS, human difficulty, exhaustive boss phase/skill coverage or visual approval"
+}
