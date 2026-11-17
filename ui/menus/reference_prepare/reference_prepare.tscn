@@ -1,0 +1,527 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/reference_prepare/reference_prepare.gd" id="1"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_prepare/art/background.png" id="2"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_prepare/art/prepare_elements.png" id="3"]
+[ext_resource type="Texture2D" path="res://entities/player/ah_ying/ah_ying.png" id="4"]
+[ext_resource type="Texture2D" path="res://entities/player/ah_ying/lantern_friends.png" id="5"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="6"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_prepare/hero_portrait.tscn" id="7"]
+
+[sub_resource type="AtlasTexture" id="Header"]
+atlas = ExtResource("3")
+region = Rect2(1185, 30, 462, 103)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Meadow"]
+atlas = ExtResource("3")
+region = Rect2(1213, 129, 405, 301)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Crystal"]
+atlas = ExtResource("3")
+region = Rect2(1213, 424, 405, 303)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Depart"]
+atlas = ExtResource("3")
+region = Rect2(1170, 726, 485, 210)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Track"]
+atlas = ExtResource("3")
+region = Rect2(699, 708, 316, 63)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="FlowerFace"]
+atlas = ExtResource("5")
+region = Rect2(80, 0, 570, 500)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="StarFace"]
+atlas = ExtResource("5")
+region = Rect2(790, 0, 580, 500)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="KettleFace"]
+atlas = ExtResource("5")
+region = Rect2(1490, 0, 600, 500)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="SmallNormal"]
+texture = SubResource("Header")
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="SmallHover"]
+texture = SubResource("Header")
+modulate_color = Color(1.15, 1.1, 1.0, 1)
+
+[sub_resource type="StyleBoxTexture" id="SmallPressed"]
+texture = SubResource("Header")
+modulate_color = Color(0.82, 0.75, 0.65, 1)
+
+[sub_resource type="StyleBoxTexture" id="MeadowNormal"]
+texture = SubResource("Meadow")
+
+[sub_resource type="StyleBoxTexture" id="MeadowPressed"]
+texture = SubResource("Meadow")
+modulate_color = Color(1.18, 1.12, 0.94, 1)
+
+[sub_resource type="StyleBoxTexture" id="CrystalNormal"]
+texture = SubResource("Crystal")
+
+[sub_resource type="StyleBoxTexture" id="CrystalPressed"]
+texture = SubResource("Crystal")
+modulate_color = Color(1.18, 1.12, 0.94, 1)
+
+[sub_resource type="StyleBoxTexture" id="DepartNormal"]
+texture = SubResource("Depart")
+
+[sub_resource type="StyleBoxTexture" id="DepartHover"]
+texture = SubResource("Depart")
+modulate_color = Color(1.15, 1.09, 1.0, 1)
+
+[sub_resource type="StyleBoxTexture" id="DepartPressed"]
+texture = SubResource("Depart")
+modulate_color = Color(0.85, 0.74, 0.58, 1)
+
+[sub_resource type="StyleBoxTexture" id="DepartDisabled"]
+texture = SubResource("Depart")
+modulate_color = Color(0.55, 0.5, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.95, 0.65, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_color = Color(1, 0.76, 0.3, 0.35)
+shadow_size = 8
+
+[sub_resource type="Theme" id="Theme"]
+default_font = ExtResource("6")
+default_font_size = 22
+Label/colors/font_color = Color(1, 0.92, 0.72, 1)
+Label/colors/font_shadow_color = Color(0.07, 0.04, 0.12, 1)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
+Button/colors/font_color = Color(0.25, 0.11, 0.035, 1)
+Button/colors/font_hover_color = Color(0.2, 0.08, 0.02, 1)
+Button/colors/font_pressed_color = Color(0.2, 0.08, 0.02, 1)
+Button/colors/font_focus_color = Color(0.2, 0.08, 0.02, 1)
+Button/styles/normal = SubResource("SmallNormal")
+Button/styles/hover = SubResource("SmallHover")
+Button/styles/pressed = SubResource("SmallPressed")
+Button/styles/focus = SubResource("Focus")
+
+[node name="ReferencePrepare" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme")
+texture_filter = 4
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Canvas"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 24.0
+offset_right = 170.0
+offset_bottom = 72.0
+text = "‹  返回"
+focus_neighbor_right = NodePath("../HeroZero")
+focus_neighbor_bottom = NodePath("../HeroOne")
+
+[node name="HeroZero" parent="Canvas" instance=ExtResource("7")]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 60.0
+offset_right = 371.0
+offset_bottom = 216.0
+button_pressed = true
+focus_neighbor_left = NodePath("../HeroOne")
+focus_neighbor_right = NodePath("../Maps/Meadow")
+focus_neighbor_bottom = NodePath("../HeroTwo")
+
+[node name="HeroOne" parent="Canvas" instance=ExtResource("7")]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 220.0
+offset_right = 208.0
+offset_bottom = 376.0
+hero_id = "hua_ling"
+accessibility_name = "花铃"
+tooltip_text = "花铃 · 小花匠"
+focus_neighbor_top = NodePath("../Back")
+focus_neighbor_right = NodePath("../HeroZero")
+focus_neighbor_bottom = NodePath("../HeroThree")
+
+[node name="Portrait" parent="Canvas/HeroOne" index="0"]
+texture = SubResource("FlowerFace")
+
+[node name="Name" parent="Canvas/HeroOne" index="1"]
+text = "花铃"
+
+[node name="HeroTwo" parent="Canvas" instance=ExtResource("7")]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 350.0
+offset_right = 371.0
+offset_bottom = 506.0
+hero_id = "xing_chuan"
+accessibility_name = "星川"
+tooltip_text = "星川 · 观星少年"
+focus_neighbor_top = NodePath("../HeroZero")
+focus_neighbor_left = NodePath("../HeroThree")
+focus_neighbor_right = NodePath("../Maps/Crystal")
+focus_neighbor_bottom = NodePath("../Depart")
+
+[node name="Portrait" parent="Canvas/HeroTwo" index="0"]
+texture = SubResource("StarFace")
+
+[node name="Name" parent="Canvas/HeroTwo" index="1"]
+text = "星川"
+
+[node name="HeroThree" parent="Canvas" instance=ExtResource("7")]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 470.0
+offset_right = 208.0
+offset_bottom = 626.0
+hero_id = "tong_hu"
+accessibility_name = "铜壶"
+tooltip_text = "铜壶 · 蒸汽灯傀"
+focus_neighbor_top = NodePath("../HeroOne")
+focus_neighbor_right = NodePath("../HeroTwo")
+focus_neighbor_bottom = NodePath("../Depart")
+
+[node name="Portrait" parent="Canvas/HeroThree" index="0"]
+texture = SubResource("KettleFace")
+
+[node name="Name" parent="Canvas/HeroThree" index="1"]
+text = "铜壶"
+
+[node name="HeroTitle" type="Label" parent="Canvas"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 26.0
+offset_right = 870.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "阿萤 · 提灯学徒"
+horizontal_alignment = 1
+
+[node name="Hero" type="TextureRect" parent="Canvas"]
+layout_mode = 0
+offset_left = 455.0
+offset_top = 70.0
+offset_right = 835.0
+offset_bottom = 455.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Details" type="VBoxContainer" parent="Canvas"]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 535.0
+offset_right = 790.0
+offset_bottom = 700.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Passive" type="TextureRect" parent="Canvas/Details"]
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Track")
+expand_mode = 1
+
+[node name="Icon" type="Label" parent="Canvas/Details/Passive"]
+layout_mode = 0
+offset_left = -54.0
+offset_top = 7.0
+offset_right = -6.0
+offset_bottom = 39.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "天赋"
+
+[node name="Text" type="Label" parent="Canvas/Details/Passive"]
+layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = -12.0
+offset_bottom = -4.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "萤火回复提升 50%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Active" type="TextureRect" parent="Canvas/Details"]
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Track")
+expand_mode = 1
+
+[node name="Icon" type="Label" parent="Canvas/Details/Active"]
+layout_mode = 0
+offset_left = -54.0
+offset_top = 7.0
+offset_right = -6.0
+offset_bottom = 39.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "灯术"
+
+[node name="Text" type="Label" parent="Canvas/Details/Active"]
+layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = -12.0
+offset_bottom = -4.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "灯爆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ultimate" type="TextureRect" parent="Canvas/Details"]
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Track")
+expand_mode = 1
+
+[node name="Icon" type="Label" parent="Canvas/Details/Ultimate"]
+layout_mode = 0
+offset_left = -54.0
+offset_top = 7.0
+offset_right = -6.0
+offset_bottom = 39.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "大招"
+
+[node name="Text" type="Label" parent="Canvas/Details/Ultimate"]
+layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = -12.0
+offset_bottom = -4.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "小太阳"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapHeader" type="TextureRect" parent="Canvas"]
+layout_mode = 0
+offset_left = 930.0
+offset_top = 28.0
+offset_right = 1252.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = SubResource("Header")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Canvas/MapHeader"]
+layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.25, 0.11, 0.035, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+text = "地图选择"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Maps" type="VBoxContainer" parent="Canvas"]
+layout_mode = 0
+offset_left = 945.0
+offset_top = 102.0
+offset_right = 1240.0
+offset_bottom = 542.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Meadow" type="Button" parent="Canvas/Maps"]
+custom_minimum_size = Vector2(295, 215)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+theme_override_styles/normal = SubResource("MeadowNormal")
+theme_override_styles/hover = SubResource("MeadowPressed")
+theme_override_styles/pressed = SubResource("MeadowPressed")
+theme_override_styles/hover_pressed = SubResource("MeadowPressed")
+tooltip_text = "萤火草坡"
+accessibility_name = "萤火草坡"
+focus_neighbor_left = NodePath("../../HeroZero")
+focus_neighbor_bottom = NodePath("../Crystal")
+
+[node name="Name" type="Label" parent="Canvas/Maps/Meadow"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.23, 0.09, 0.025, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+text = "萤火草坡"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crystal" type="Button" parent="Canvas/Maps"]
+custom_minimum_size = Vector2(295, 215)
+layout_mode = 2
+toggle_mode = true
+theme_override_styles/normal = SubResource("CrystalNormal")
+theme_override_styles/hover = SubResource("CrystalPressed")
+theme_override_styles/pressed = SubResource("CrystalPressed")
+theme_override_styles/hover_pressed = SubResource("CrystalPressed")
+tooltip_text = "晶石洞"
+accessibility_name = "晶石洞"
+focus_neighbor_left = NodePath("../../HeroTwo")
+focus_neighbor_top = NodePath("../Meadow")
+focus_neighbor_bottom = NodePath("../../RunOptions/Depth")
+
+[node name="Name" type="Label" parent="Canvas/Maps/Crystal"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.23, 0.09, 0.025, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+text = "晶石洞"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lock" type="Label" parent="Canvas/Maps/Crystal"]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+text = "迎来一次黎明后开放"
+horizontal_alignment = 1
+
+[node name="RunOptions" type="HBoxContainer" parent="Canvas"]
+layout_mode = 0
+offset_left = 945.0
+offset_top = 548.0
+offset_right = 1240.0
+offset_bottom = 590.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Depth" type="Button" parent="Canvas/RunOptions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "夜深 1  ↻"
+tooltip_text = "切换已解锁的夜深难度"
+focus_neighbor_top = NodePath("../../Maps/Crystal")
+focus_neighbor_bottom = NodePath("../../Depart")
+
+[node name="Mode" type="Button" parent="Canvas/RunOptions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "标准夜  ↔"
+tooltip_text = "切换标准夜与长夜"
+focus_neighbor_top = NodePath("../../Maps/Crystal")
+focus_neighbor_bottom = NodePath("../../Depart")
+
+[node name="Depart" type="Button" parent="Canvas"]
+layout_mode = 0
+offset_left = 915.0
+offset_top = 588.0
+offset_right = 1264.0
+offset_bottom = 716.0
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("DepartNormal")
+theme_override_styles/hover = SubResource("DepartHover")
+theme_override_styles/pressed = SubResource("DepartPressed")
+theme_override_styles/disabled = SubResource("DepartDisabled")
+text = "出 发"
+focus_neighbor_top = NodePath("../RunOptions/Depth")
+focus_neighbor_left = NodePath("../HeroThree")
+
+[connection signal="pressed" from="Canvas/Back" to="." method="_on_action_pressed" binds=["menu"]]
+[connection signal="hero_requested" from="Canvas/HeroZero" to="." method="_on_hero_requested"]
+[connection signal="hero_requested" from="Canvas/HeroOne" to="." method="_on_hero_requested"]
+[connection signal="hero_requested" from="Canvas/HeroTwo" to="." method="_on_hero_requested"]
+[connection signal="hero_requested" from="Canvas/HeroThree" to="." method="_on_hero_requested"]
+[connection signal="pressed" from="Canvas/Maps/Meadow" to="." method="_on_map_pressed" binds=["meadow"]]
+[connection signal="pressed" from="Canvas/Maps/Crystal" to="." method="_on_map_pressed" binds=["crystal"]]
+[connection signal="pressed" from="Canvas/RunOptions/Depth" to="." method="_on_action_pressed" binds=["depth"]]
+[connection signal="pressed" from="Canvas/RunOptions/Mode" to="." method="_on_action_pressed" binds=["mode"]]
+[connection signal="pressed" from="Canvas/Depart" to="." method="_on_action_pressed" binds=["start"]]
+
+[editable path="Canvas/HeroOne"]
+[editable path="Canvas/HeroTwo"]
+[editable path="Canvas/HeroThree"]

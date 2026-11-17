@@ -1,0 +1,57 @@
+{
+  "generated_on": "2026-11-17",
+  "generator": "OpenAI built-in imagegen",
+  "design_reference": "docs/gdd/images/ui_02_hero_select.jpg",
+  "provenance_note": "Imagegen derivations from project-approved UI reference. No third-party asset download. Background and transparent component sheet copied unchanged from native imagegen outputs. Crop regions are Godot AtlasTexture metadata, not pixel edits. Store disclosure must include AI-generated artwork. Briefs below summarize requests; they are not exact transcript exports.",
+  "generation_briefs": {
+    "background.png": "Preserve the approved purple-blue starfield, illustrated central moss-covered pedestal and flowers. Remove every UI frame, label, character and map card to leave an empty background for real Godot controls.",
+    "prepare_elements.png": "Extract an organized transparent component sheet matching the approved wooden UI: empty normal/selected portrait frames, blank map header, two illustrated map cards with blank title bars, empty golden departure button, empty skill/stat track frames. Remove all lettering and character artwork."
+  },
+  "sources": [
+    {
+      "path": "docs/gdd/images/ui_02_hero_select.jpg",
+      "sha256": "0f8fb237098e0e16d61b5920c8dbfd090463a23c984592bd8ed450d6817cb564",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "ui/menus/reference_prepare/art/background.png",
+      "sha256": "ac3dfd7f3417f4b2cfc9c5f6f1db828aa228927c828f6dd48d5ddbc778cda720",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "ui/menus/reference_prepare/art/prepare_elements.png",
+      "sha256": "b666c6434b21c5cf4f602e3d3670877a8918ed0b3ec1b0631eeee80c9453fecb",
+      "dimensions": [
+        1679,
+        937
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "entities/player/ah_ying/ah_ying.png",
+      "sha256": "2aa0df8321355c14e8ced056ead258f1f0568addc81742e7dd71e63efdcf0443",
+      "dimensions": [
+        1145,
+        1374
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "entities/player/ah_ying/lantern_friends.png",
+      "sha256": "4ea3fa194454d1008b71f4469bb57ecc4cc4cb07fa08da7d5f096b9fac3c729b",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA"
+    }
+  ]
+}
