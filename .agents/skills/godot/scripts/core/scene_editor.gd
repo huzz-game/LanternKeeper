@@ -33,7 +33,10 @@ func open_existing_scene(scene_path_value: Variant) -> bool:
         utils_script.log_error("Failed to load scene: " + scene_path)
         return false
 
-    scene_root = scene.instantiate()
+    # Preserve the serialized instance/inheritance state while editing. Runtime
+    # instantiation loses that provenance, causing pack() to copy child defaults
+    # and child-owned persistent signals into the host scene as overrides.
+    scene_root = scene.instantiate(PackedScene.GEN_EDIT_STATE_MAIN)
     if not scene_root:
         utils_script.log_error("Failed to instantiate scene: " + scene_path)
         return false
@@ -202,7 +205,7 @@ func instantiate_scene(params: Dictionary) -> bool:
         utils_script.log_error("Failed to load packed scene: " + instance_scene_path)
         return false
 
-    var instance_root = packed_scene.instantiate()
+    var instance_root = packed_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
     if not (instance_root is Node):
         utils_script.log_error("Failed to instantiate packed scene: " + instance_scene_path)
         return false

@@ -92,3 +92,21 @@ Frozen real-project evidence is retained under
 the 6/2 failure, `full_check_touch_held.log` is the diagnostic control, and
 `general_fix_full_check.log` verifies the general implementation over 313 files
 and 79 instantiated scenes with no raw warnings, errors or leaked instances.
+
+## Scene save preserves ownership and inheritance
+
+`test_scene_save_preservation.py` reproduces a separate save defect: opening a
+PackedScene with runtime instantiation state discards its editor provenance.
+Repacking then serializes child-owned defaults and persistent internal signals
+as host overrides, and flattens an inherited root. The scene editor now opens an
+existing scene with `GEN_EDIT_STATE_MAIN` and adds a new PackedScene instance with
+`GEN_EDIT_STATE_INSTANCE`. No connection-removal filter or child-scene mutation is
+used.
+
+Three regressions failed before this change and pass afterward. They verify
+repeated host saves, exactly one child callback and one host callback per emitted
+signal, propagation of later child text/style changes, preservation of an explicit
+host override, and preservation of the root's base scene plus subsequent base
+property changes. Combined with the lifecycle suite, all 11 tests pass. Logs:
+`scene_save_before.log`, `scene_save_after.log`, and
+`combined_tool_regressions.log` in the same QA evidence directory above.
