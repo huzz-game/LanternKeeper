@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 7af58b9b-ce8f-4a8d-96b6-76be9ae47aeb\njob_id: 7af58b9b-ce8f-4a8d-96b6-76be9ae47aeb\ndescription: Exactly fixed original three-quarter front view, two glowing eyes ALWAYS visible. Torso, head, hat and feet keep their original orientation and position. Only the cloak tips lift gently and a tiny purple light pulses at her hands, then fade. No turning, no back view, no body rotation.\nframes: 8\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171433\ncost: 1 generation\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"7af58b9b-ce8f-4a8d-96b6-76be9ae47aeb\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/7af58b9b-ce8f-4a8d-96b6-76be9ae47aeb/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: e9615397-f57b-5b39-84e3-5bb0b770d01e\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

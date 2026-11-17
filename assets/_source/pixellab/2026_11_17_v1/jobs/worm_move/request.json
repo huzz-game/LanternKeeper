@@ -1,0 +1,18 @@
+{
+  "name": "worm_move",
+  "actor": "worm",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Crawl IN PLACE toward viewer right, a gentle wave passes through body segments and little feet alternate. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 16,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a purple segmented caterpillar with mint leaf antennae and glowing eyes",
+    "initial_pose": "resting in the pose shown in the input",
+    "seed": 171114
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "eye_move_fixed",
+  "actor": "eye",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "A single amber eye faces the viewer continuously. Preserve the open amber iris and vertical pupil fully visible at the image center in EVERY frame. Only the outer purple wisps breathe slightly. Do not blink, close the eye, turn around or rotate.",
+    "frame_count": 8,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south",
+    "subject_description": "one large amber slit-pupil eye surrounded by a round purple cloud body",
+    "initial_pose": "resting in the pose shown in the input",
+    "seed": 171432
+  },
+  "pin_end": true
+}

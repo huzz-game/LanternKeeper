@@ -1,0 +1,18 @@
+{
+  "name": "chest_open",
+  "actor": "chest",
+  "kind": "animation",
+  "loop_intended": false,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "The closed chest lid hinges backward and opens, revealing a soft warm glow. Base stays still. End with the lid open. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+    "frame_count": 16,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a closed rounded wooden treasure chest with brass bands",
+    "initial_pose": "stationary on the ground",
+    "seed": 171123
+  }
+}

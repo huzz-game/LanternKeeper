@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[INFO] Operation: inspect_scene
+{"base_scene_path":"","connection_count":0,"connections":[],"dependencies":["res://components/sprite_frame_animator/sprite_frame_animator.tscn","res://entities/player/ah_ying/animations/frames.tres","res://entities/player/ah_ying/animations/idle.png"],"node_count":2,"nodes":[{"groups":[],"index":0,"instance_placeholder":"","name":"Preview","owner_path":"","path":".","sibling_index":-1,"type":"Sprite2D"},{"groups":[],"index":1,"instance":{"__resource":"res://components/sprite_frame_animator/sprite_frame_animator.tscn","resource_type":"PackedScene"},"instance_placeholder":"","name":"Animator","owner_path":".","path":"./Animator","sibling_index":-1,"type":""}],"scene_path":"res://components/sprite_frame_animator/preview.tscn","uid":""}

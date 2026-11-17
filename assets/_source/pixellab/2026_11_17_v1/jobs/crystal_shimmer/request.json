@@ -1,0 +1,18 @@
+{
+  "name": "crystal_shimmer",
+  "actor": "crystal",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "A small light shimmer travels over the crystal facets. Crystal geometry and base remain completely stationary. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 8,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a stationary cluster of cyan crystals on dark stones",
+    "initial_pose": "stationary on the ground",
+    "seed": 171122
+  }
+}

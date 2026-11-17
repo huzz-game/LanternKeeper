@@ -1,0 +1,18 @@
+{
+  "name": "xing_chuan_walk",
+  "actor": "xing_chuan",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Walk briskly IN PLACE facing toward viewer right at the original three-quarter angle. Alternate the feet with small steps, body bob gentle, held lantern and clothing sway with delayed motion. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 16,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a chibi silver-haired boy in a blue star-patterned pointed hat holding an armillary lantern",
+    "initial_pose": "standing in place",
+    "seed": 171106
+  }
+}

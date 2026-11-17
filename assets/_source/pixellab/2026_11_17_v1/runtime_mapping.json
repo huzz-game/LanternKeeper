@@ -1,0 +1,992 @@
+[
+  {
+    "actor": "ah_ying",
+    "animation": "walk",
+    "source_job": "ah_ying_walk",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/player/ah_ying/animations/walk.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "d034de3e96ae4811626279cf16e9fa3727d69121dffb5136161695695590fdc6",
+      "d738c08f9538ae1e26829cfba1bca5af6605ff9495a8d79150eb1c26f2534bb8",
+      "8af95a921ae18675f8e139a7496a62fe1083010da446b3ee8224c602e277ad7a",
+      "d9e8369e8bc8682c75326c8a00778264884612bbe232a1e8daf3fba2fad422ad",
+      "1393a4fa9050d0521c96c3ddb3c1a793092d9cb797c38fd1a1b3fab045c2742b",
+      "b244b6b33e87788b9e09c9f532a93137e0f0c7c6dd5870bdf82b0888848ea317",
+      "49e12f7ebce7b6f2aeae27c85d322ffe7bb9f82080cb8ca4fca18873d1352dc2",
+      "d1fbb8c68b55c407da9bbbe20bb1d0a19ae9ed38601eb012b37d563ca7713a7f",
+      "a33c69662e5b364e4a9feba5002785b302b59f3621a0511ec4e22979135754e6",
+      "003cecd5e844714f63cbcc2832fed99c4b82ff5291d170fe1cbe72e96e252113",
+      "4267a700c37cd4355286c9786d27063643dd03cfe67ef4379a9adf951f6f8572",
+      "e10a67f862e947907cf15b9e457ae6f67f4285c48f1f09874e678408cd0e06c2",
+      "6880e292a8cc1a28033f919b8359fec7e5a1671cb6e3e7445d84fdcbd900de6b",
+      "98d22a351bf46b994de72806554ea3cb6be24b9e818ea2ec54f41222d6f1d015",
+      "ef967223af903766702ab700160a6a7f6bae35a688bc0a2388bd323beef3d635",
+      "e761088ff36113c0ef54c738b16ca7b8173f81427f75daddef5f8b9cb79972e3"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "ah_ying"
+  },
+  {
+    "actor": "hua_ling",
+    "animation": "idle",
+    "source_job": "hua_ling_idle",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/player/hua_ling/animations/idle.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "e8cbf919fe3c3287b3dc3737673aaccd5bdb32a39474b777a5b81573f4195a0f",
+      "cb98d648bfe3a349764f109aa72ea84198eeeb38d9f4118bc6c8bf1357143fcc",
+      "c188acf2dd22829ca130f7cf1ce5fa18ef452b74098eb20d3e746aabc1b9c42f",
+      "6f582800d3fe913d886d970db0277487bb97a08bb553aa1107986aeec5597f82",
+      "0883d7d9b8f57a564aac12d0457ad0f1376309bfa0fd421e32dcba8636e20bd3",
+      "909816b943e5bb34d3cdcd62a8467f11d1aa4c82e9e64d9cdbaec2299e28482b",
+      "e269ad5fafecf421877749fc3761b5011c4ed89d601f39b3065f127f1bc12de3",
+      "0d0e9fc43acdb1d4a5b1b2411e220c1d086f7c6fe4e06939d2df0a557df82800"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "hua_ling"
+  },
+  {
+    "actor": "hua_ling",
+    "animation": "walk",
+    "source_job": "hua_ling_walk",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/player/hua_ling/animations/walk.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "96fc5b6cd1e8a15ba1ed5b424c46c624877cdef9343f4f0df3fbfe8094ca49da",
+      "e0aaaa1c8d573a03ad2a947fe4f7b0280fcd49a692304951f427b5a86f13dc5c",
+      "6918ca3fa6cda8521ffcc1ea57643a838f3cc0b4e490257398a76973220c5ff4",
+      "5ae39b36dc850f6574be0295d35ccf0f181b773167ba29da0decc646aff9ce39",
+      "1ccb67212b4385ec70459721c6b101048aefefed330f130b87d37a3791079882",
+      "808f73c3a5f0bd9a771d3f5fbe494a1180af7ee9e486caa909674b92fc3476a2",
+      "6711ff8344ae2348fb1fce16cdd0e2a6133982c87483253d3386a4bbfa6a332c",
+      "1fbea5601078f2838bb1c3f4a5c7671847fa69f2b0a964c9e876fa107d92082d",
+      "cc8154c132fa41efd8aabadf89341422046f4a63148b8c4478a18949ce18a4bc",
+      "7b98df4f31143b18e2eac40627142e5b2611e62db5e8aa5cf0b4f967cd6e09b1",
+      "4da11d4d3cb92d103d25b1c225075c61919506628d1f49bf58ba7ca0cdc6a818",
+      "4fd1232946b2f935bc9c12de1bc9cdc9e91dae9ce30273b79f92125f14c9c283",
+      "a6aaf99b64a03840883d00a5246a1c3c8a24c31adac8f87463573c9d6cf57d5d",
+      "deed979a5088cbdb286d4a203b1fee9c19c0b36a9a15537f0de66d5e2daef2cd",
+      "a6fc5f04ce81782c647682d830364dadac6240004555ca071c5f7003a8b7de0f",
+      "5bdbb76d87ffa1f96c1c64a4107195a0400aa6a017f984584cbbc6eb05df10cf"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "hua_ling"
+  },
+  {
+    "actor": "hua_ling",
+    "animation": "cast",
+    "source_job": "hua_ling_cast",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/player/hua_ling/animations/cast.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "40ba68f0772bd89a13382870d0af44c21c258cdea86af7b4643b2ceda3f91a40",
+      "15b0d632bd91a3ee55b54ba3b5b5bd78849f3dc5dff323f353a5f93c729290eb",
+      "fddb85f6fdaaaf14b55e4ad65b8e6043ffbfd2f8803d1e57d1cc48915f54e03a",
+      "0fdcc6f861a23e1231dda503f86b329967a8e8427b483ee6765fa790abf2046b",
+      "3de7fa7eb74c5b7a2b0d46b3c6559181c1d47095485e311475447f278e47aa46",
+      "cb22b55a042d2994116567f77ffe68e377030ffe3a9bf11ad3c80d3ff7a40b2a",
+      "b132aac53822dc475cac2b74ef14601809cb44ae7e3ab66804094048427a93ef",
+      "0e8d65ee68274de8cb14a057882d7840aa762daba7bbffa89a248ccc813276b9"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": false,
+    "reverse_facing": "flip_h",
+    "content_id": "hua_ling"
+  },
+  {
+    "actor": "xing_chuan",
+    "animation": "idle",
+    "source_job": "xing_chuan_idle",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/player/xing_chuan/animations/idle.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "4e2da82a9d620bda593d129de80544ceb03063bbdbeae7495c648863c5ce05d2",
+      "416c09c462915e2b571f29cab093d6ed1576150fe489f7a986a5a44576438336",
+      "ed06963ee5696de261c8cda514073072b78a21b778df1bfdc7d2c3a0379af52a",
+      "5187848620f883b702814a050d4be7699fcf15c312adc80c3def899f6010a92f",
+      "895f28191b48b6aefa4c678894b1f998b502c376e7ffc51fc61c9713a09e1cf5",
+      "1df3f85f56c58690b15efa34274cc1f02a0be5820b0a304c6c0e9792e5c17460",
+      "2d22e89a871cf3b9728aa8528c13eecb0f25c11209fab06eb91beba4f9943059",
+      "ec5f7f76674eadb1b436ebd10e4f2bfbdc7671518cc0dc121f104c45a60c9945"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "xing_chuan"
+  },
+  {
+    "actor": "xing_chuan",
+    "animation": "walk",
+    "source_job": "xing_chuan_walk",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/player/xing_chuan/animations/walk.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "4a7cc55253012674ed955f5898db1f8d95932bdd9246832438d282b070b6290f",
+      "bb0827d20b7f6fbb974d7ffe191a1f15f90b2b024c300361446c8db6bd38d921",
+      "a7e9c08bcad86f74906dc93f11cea8c4b44be5f96d5acc208507a9cecb168281",
+      "cfd3260b5ae56756c871bb4f324adc8c92360a3b60260c18646c991c42f994d3",
+      "2d167cdb5226b0b970fa340943656cb609166258bf8dcb05853abf346ab1cc2b",
+      "e056a6947dee5d7f2e74a83920ff8861fa0960f6dcbc729d36be5a040f830b8a",
+      "fdeddf2aa8686c318e4c4c481efe6beee77c75fdb552ef382ffdf55242913364",
+      "23e0821a5a853f52dae65e3dd793a99644f954b9fcc834452e82e2d30c744bda",
+      "9585984d5f6b7b878ac635483eaa76e9abacf31b2047edd58254acf3cb20032e",
+      "62843a1233dcfa5834b937882b25bb3b9a8fd8f7de40db66242fdf38a9feb419",
+      "2b72e110741ae2ef0c96004efcd0e7003b7d0d451ef653bc5b7899a14fb5527b",
+      "94fc2f2c7d79f751defc71d58d08feb516899623799001506d564b37905ca174",
+      "f45e9e67cd4717f19b2181cf6a0fa60e66b9ac5138a17d62cf8156ce28f07329",
+      "b70dceafd97f8d1b40a08b074868113723b1499b743a1c81ad99aadcbc039ad1",
+      "b7554e518bfed1d4f7bcc1e17514688c2549b6ea60a344877624d6211f973d1c",
+      "383b32557b33faf6d27cfb77e96da60ab7634f728048ac7d0951483ad9cf090f"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "xing_chuan"
+  },
+  {
+    "actor": "xing_chuan",
+    "animation": "cast",
+    "source_job": "xing_chuan_cast",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/player/xing_chuan/animations/cast.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "3ab0b745ef7528417aef550a2ca343c2671104002e2eeded706ed6909b6c3cb9",
+      "4e51f57c1941d8b79201e4d380649439e59cd8f235ed55d612b7dc9c465c4a7b",
+      "fc3c087b65ba62070e2f6cdc999277c4df970fd533fae83089c30b795161f2f1",
+      "013851aed47af6092cdfcddc6c000e5bd23baf438f9c1be3effe9bd17e4d0c7b",
+      "03287ccd01ea38767cc65fb8713d4a667e89a109e59beb5db1f20b125bb667bc",
+      "ee9aa3cfb6f540acc097cdbdedf9a491b82d3e498b6678c570ce88b3c81bff6a",
+      "a9e220923c557cd730449c5020f947da6b377d50bb07a03e1758a9b47cc2e3de",
+      "0b0d5732a8a109968dda19adbbcaaa44fb4bf08b816bf115160a739fc72508de"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": false,
+    "reverse_facing": "flip_h",
+    "content_id": "xing_chuan"
+  },
+  {
+    "actor": "tong_hu",
+    "animation": "idle",
+    "source_job": "tong_hu_idle",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/player/tong_hu/animations/idle.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "954d57b608f88c2e18aac9984fc02926a921decc1b7645ed58704155e0252e0e",
+      "1660ad12b6c3541b6ecf3d9fb150dbfb7bc86336e2a9e89c56f9ff3ec32e53f0",
+      "41571ecf33093b7b9086cd33cd25d51ea97f2dc6b2662d2382b9ebe0a8b9bfeb",
+      "b329cb047a0be2aa04d941ef701bd921e13edab60a7aa81e231bacacb117783f",
+      "f97474ca374de3de65bb569f74a2eef3f97cfa123a8fc331e0c174cc8982ccf8",
+      "ff8a0c571f8d82d8c5af4ccdafea422d08ec11d172dff1bdd2efd40060de8175",
+      "3b9408096171e1a91224b1372926c9051b9da2f61ad2910d64fe46c9455ae909",
+      "3b6060c26469714e1ae83e683bae4ecba727e5cf547a4d8f23d9a9f0f9d3502c"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "tong_hu"
+  },
+  {
+    "actor": "tong_hu",
+    "animation": "walk",
+    "source_job": "tong_hu_walk",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/player/tong_hu/animations/walk.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "6090dc2c3fac803fde035ac34f726d191bfd9f47dfe6ce46c42373fb98195d59",
+      "dc724a9e28fdacefbe9f37d9e4468393374b84b0257a781b815dcd4598b873e8",
+      "b0e6c8b73c1e61b43f87190d4593180b44ee9ecc93e73925cb56e17e7a87d840",
+      "23b361f3d595b4236a2c59aa548434c8375db5368ad9fb61ab180d588cc9218f",
+      "4acb9cc0f4c30e02af35ed37e183ec4c374467c6533ae189a5312ca0dd519404",
+      "f09b2b58ee5ddfb2f507d4d8fd62d15b7503f359dd202529ce41b1a57bac079a",
+      "bfedb513cc837eec59d71891c1a360a5d1e518f8ee35ae30769467325da07eda",
+      "4d571c616c6d16e6a1e55dae806a7b22379152bc691b6301cd9eb4de6685dc45",
+      "c73ca92404ea8b34730951c9cfe6fe64f1b098ac323c7449a173c134495f03d1",
+      "fe63700298dc0fdbf63ce793737d1bd727cc09d385ee4006e2fe17b885a18f59",
+      "a01317a8340db35aff6c88545805c9d5aae9184a5c6aad9182281711c6f3958f",
+      "5479a1f6c7cf3231fb46d4f683bec2f7d5504740a3858c0efc6b9c584ae69ee7",
+      "5ccbbd70ad7b1eab2c283be614f1ff1e17cb53bbdef41364454f609bb9447f1a",
+      "0258ea7695e3e18b041481793e1a78c07416db47d163493ef8b119729975c79e",
+      "de06d1b4e6c0fac716948005a16a932b5184a8b1a6846a45e1e2cc4c0cd73e45",
+      "7b67d2e7ba9c4702775dd01d80ea4fa22f79674f962d69b109eeaeeb75a324e1"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "tong_hu"
+  },
+  {
+    "actor": "tong_hu",
+    "animation": "cast",
+    "source_job": "tong_hu_cast",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/player/tong_hu/animations/cast.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "e80199f6865f15b72843e0942078f10e527576fb66703612aa6edab68c554d6e",
+      "b755a829a52fa96d7099371edfdc10b669051d57f6ed6b1eaf5858de3c1fa1f7",
+      "8b627ecdbc81f41a265148d5f70468795a76f0fb1d3df8068d7c817645112155",
+      "d2739e4362880ef6510756922910d2b644f55b122f783c7bb8e1a129dcd6c49e",
+      "504e5c67d61cf7aca601402198d79747c0831371f24f514551e325461b3d37e2",
+      "472cad0b4a6f582b413ea6649c8be321ca6b351034e43be14f3fd1865e686d5e",
+      "8de5edb518c4802d1bf0037601f7e6d246fba46c6f8c017b5cda115a598f408e",
+      "3a2969159fbcabcde9979ec87a5e3d7b6cee43b658571bcc618d5d1885b464d6"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": false,
+    "reverse_facing": "flip_h",
+    "content_id": "tong_hu"
+  },
+  {
+    "actor": "shadow",
+    "animation": "move",
+    "source_job": "shadow_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/shadow/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "969915f16c15903a6c35ef3e67d83669736a42ad01eaf2081f9d6f7523aada33",
+      "38859a610b2f78581801b80ed6e48b077dc03ca7b305177f78e4688b1d9bda4a",
+      "cb0793860b9ea70cc2cc08a6b2723cbade608674b377dd860151011b9f9df6df",
+      "9b60892575db5345ee3b4e10e33fcbbc409a1c200dbd4e1fb895c5d6b8795256",
+      "325817afb5ee6fe83949b4c3534c6918de0afee05d17070b99cc2acfa5b9cd6b",
+      "b098b756bc8e10fed5105e56b18b7c28fe9d6e9ad6f980230ca7a4b5818f202d",
+      "1d2cebde6e2b15a0189fc3a26db7231f252bc6e7255660bc9ed3f00b48462487",
+      "e917daf136a0cccafb73bd284dd628ee88970ae076b9e651d35d42d42aacc7d7",
+      "c16ed91a578e6aa80898876726b57e507cab47185f2235fbda8af789ce4ea3a5",
+      "9ff09714a430f0b1438e582d77472a2e116c8b1c5038a61e5dcbc573039ed938",
+      "7fb97c823d2a7f125a51e78b249a48e0112c1306037529698040a649f3fe1df2",
+      "787b4ef3268edb3e0149220185a9ac50fb6286023ec647031c269fa212c7824b",
+      "83b954b52319c65f58259d2792ed681df8cc37d7741b8404b63c98efcd5c082a",
+      "36c27c2b2eddc07edae59d3d66498f69e5c47bc5d639aaef9cfcc9aedd1d1eda",
+      "56a3f01c7c119204fcec679d376c157942914c4746fd02c6c96f789381c63ed2",
+      "0b2e813ad19a0784bbb4fb02ad414e039c8e270decb3ea2beda0348949296b00"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "round"
+  },
+  {
+    "actor": "bat",
+    "animation": "move",
+    "source_job": "bat_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/bat/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "32106c4ce97b9b5ef5bd832ce08b145f1934201812a5cb38079ec5d5f9568f5b",
+      "e2cd675f31212f00a4e284ca5e00756425bf04e52edff6f545083d1dfe50db50",
+      "29352c89aa9bb4355838ba4d89f0843fc890657d862b2545619266721ea34f57",
+      "5adf70a26f16a2491441b5b7d0dc6856d0365949e122e3306446fd237ad7ac16",
+      "b48e39fd057baa80d12f8df2c02b579e08f50014cbd160b59ed65c5d1b4c7cc5",
+      "85337975529e5c7cdddf76b919a14d18431dcf5c8a688e691bcd9ef4302b02b2",
+      "d29b60b7ad828daa4a71604b9cad94ed96382e8668f1948d3bd3ed84e9d42f02",
+      "6d280bec40d354d2291a1dfa51fed9ad5c83e02c7bdb02b9252e4f8e1959b8e4",
+      "71571ef96aa61ebf980c68bee8e50bb0e4cd7e325305a1f4346e862c80077f8d",
+      "0bd3158a9ef64bf6ff82768836dbe9e05a76a14927a0a0ea7d1a136c05de7605",
+      "880a7185c249faf83883438de95917f5913b4ee0ae443105ba06897554ec6e12",
+      "519dab5c3bb7ad22da5abc4c9bcfb50b1a8becb9751a0f23868bcfd68c6fbc86",
+      "6228f08f9b03155ca94b9bb2d29adb9fca127036cf6fa49bf46e0c293c42aa4b",
+      "cab425ffa150780673c609c56c73122ac6ba362aa40000397fe566356ac42c44",
+      "2ba855fea5510f209b8b456a68ae3b107d1e01af650374280d8e132415e5fc48",
+      "0279dde857d11da4879f0945e1ebddf6921b3ccbb315a43321f2374aee52e73f"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "bat"
+  },
+  {
+    "actor": "worm",
+    "animation": "move",
+    "source_job": "worm_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/worm/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "ae5a101d66b7e5e8bf6333617e24e375fb97c2a314bacd3a927a4e208b46d4c2",
+      "0c87a74c33aa30f32ba53509c3bcda1d786a4145d5fc4d73c71eb0a0fb08cf77",
+      "0d7e3924b58edc51a5c86dbe4bf6f11aff9c35ffa6f404a252a37c2b959b2137",
+      "9b3ac368c825f4da0e6d9ec43408bfd0db78641d0ab90dfe41e7b9b444f0faa4",
+      "a1448650a5c965c524d4c747e8ac5aaf313097043e498086b524a54bc83c82b1",
+      "cfd906a01c7b6afd3505b73232db7ca6e74bdffca912457930e77a65a2a34c5a",
+      "a12de000f9e6921a20828fb34e28433f68829ca8a85829c5fc3c7a92d2d39f17",
+      "12840674a9ae8330c07b23b0b32a1cc03b6074046f6f48df0f4581b807967ba7",
+      "8e4dac2c52f6b43564a740e0e2ca5d851933a6b758008c6439be0fea0c3b7273",
+      "0bce18d507e666d060958415f3fa2c91f7e6b11faa0f9ad29bad02d708b62ed0",
+      "cb6b444bbc36b48ece38da94e129a630a53f4f50eaf52b51d50def4510360ffa",
+      "c52fe77a174560a8659c08130c6e6774614215882e46d05ce117b900219b2e6d",
+      "d0485598d343bd07833f57f2d71a37cb222b3c628750cd1c0530481e5816ba14",
+      "13ac23781044b93244fee9bcd9d0078dfa6b0d89b93f5e00fbab3bfa97f505ca",
+      "3fa09b03dfe1c760ea1f785da84965b7c982e29f37dfb660a057b86e3e52dae4",
+      "608d8542d29ee6483ca3658958b77327df620c48d7790798034ce5fca9e8fa34"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "worm"
+  },
+  {
+    "actor": "mist",
+    "animation": "move",
+    "source_job": "mist_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/mist/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "a235f7f1b064b798fbf8a033b9cfc6e22edfbb3fa3edc6abd3ce04e69d5b49fb",
+      "01888cf5f040e8926fc66f2cc397baa428e06a2cb74d41cd08608b37cff996c0",
+      "7ddbf5a45c505a59b72c12985bbcb81072d6adbd29d160e4b77c1848fbd0c480",
+      "ff22d916d9b51f6b8c7b35b8ee6550459692747d101af0ce3603fd9d90930f27",
+      "31448cab0c015fcfc008464f517ad40eedd5c73fd79bfa58924ba5c7430c0447",
+      "6716b485d78ef2c8fd30c485b1bc76da1f52efffecfc62dac1d5cecdd60c218e",
+      "685c2609fc54be1c43d2abd7dabafcdd9b7057fd603bfa8018087e030fca6a0b",
+      "481529c7753bf211b69d63c3181d931b38006ba1b631916c2bc0121d2e64cccd",
+      "3aa9dc08f1c7cd16947ea22e118ad95368e0a5b34663fd5e8b7a68b3af92728b",
+      "694f1c4b548829ee6b1c38e8ca1bd1abd0964b54027ca2c30a0e11571660ce80",
+      "2a8db02342a305ad611a25666361e10e8fc5fde39c488cb13e44d27a3086ec08",
+      "0ee53eac0ad8d15af669da4a31c83b38a68e7a85816a2695409c011a939f6c95",
+      "e1b6b25ba760b524824a7e9d2cd1fb5174ef14b21f29920bf4cdb130bc010d2c",
+      "cfa95df3a0822b22ab8775ccb8a72abeaba1b53988762af56ba6c70926b939c9",
+      "c271ee657ea7e30a7a4d2d8ba87a2020cf4dcc9f249ac11f5c71725169749816",
+      "ca5a37327e64ace3aa763a10ee0959c48d13703c5bc457758204be5a84fc8459"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "mist"
+  },
+  {
+    "actor": "shield",
+    "animation": "move",
+    "source_job": "shield_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/shield/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "000aa00651241588c9f3bcb148da811deec07fe2b715a6b5bc4390114de1c246",
+      "4a488a6bb5e9d7199ce394f3e371de8a984e2cf281d4382e9f222e824be05a26",
+      "824d951b3a5c477cdf5ac9189498fb5ff7c6fd9fc02b838fed50492bcd0aa07c",
+      "5df6d21e4ebf653720ac31cab7b37e6f2b979f9450cc506ed60cc291dd998029",
+      "45b1d75e112395b39d415c8a6a6cb4e7a7c65ac675e53c1ec740c62e7c60a831",
+      "c2315ea0100cb8c294f7ce069a0774480f2f8bffc28c0365f4ecba4cd8abdf6e",
+      "d942bf7b6943304c0b6a6ee12dbc56518f441282b555fe59f2b52b7992923f47",
+      "622ed03af964a2eafb8d6b069d9e18cbbd9d4bb6b8191f91e61128f83dcff068",
+      "e4f959f634218fed49e40a8351a2629b22590707270b2e593fa2ceeebf64f1a3",
+      "b7d021126b4c6d3576e4ee0711b9bdc06ac6a2567bddd9ccc558457ab10f8265",
+      "33a96854a233d9f3fbddddaa5e786df9ab6c1f68f1e0068baac11cf69023c6bf",
+      "c85d19521a58736cf2d1e35ce420f1499950b85b988318c60f3daeb6d9280ca2",
+      "eef98bf3e635df7f5681dd7ab14627427e36d41f152c92dd7b2f1dce25707ec7",
+      "668781c034feb4b2b0f5a9b5a369ee05e3e49c8762e6410ebfc9a806c9ca6d02",
+      "1f6f19de8eef1269980f36d4c782df45b05d71c932acac1e1eb1b6c59cd1584a",
+      "5bdfd28c16afeeff87b01acdd1b4a24a0281b4ba80a43da8c41dd9729a82036e"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "shield"
+  },
+  {
+    "actor": "witch",
+    "animation": "move",
+    "source_job": "witch_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/witch/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "231d879717f96c2f7c9c52e00707a46235df7330e5f43c605300f9e47eaa57f7",
+      "a586d4f459bab3a158846814f0366a8d80848f5fc3526a2dfec2c0a266d2db3d",
+      "3ed7cb2890b9d2469243e584a707310dcd9dcf9902ef3956c4175c909e8fdf72",
+      "3b59a9f6dcd424763ba1b51571522c7963e2f12c0a33384a09635d5b037fddb8",
+      "eca7c0454c837b547ccd452a972d95c6d07303223793a5b98f6df60612a85dd4",
+      "60d658462715bc937122f3b2daa99693d310cb0e01a4dc456eeed7440d03917f",
+      "897e4df18258d32cfb17bd3016f7d0e675d19f3930c6fc4b274b32af4d8f93bd",
+      "fd0be00c3eeb930b90c1736c449760a6db07830cb7aeddbecc668ea5eccc7e4f",
+      "81d1b2c169f7aa38f042f493f769888fbe7b6f16c4100bc626d2ce62fbe22b09",
+      "25f0d031e3b03ddae3b68adfca0a07c0aebb76db514b53d82c2bf2112c8ae8d7",
+      "7833be67fdcdd036bef38ab555920aa37dad973a6a545b87df1a494b328e3dc8",
+      "531ecac04f7b48d0e179d69be13cafd915409360da462b84d51c6b24a7f91d7b",
+      "da9602898940604433ebae48cd791d9ac3711490ba7d93c0ca235c12e35fb7bd",
+      "b4ea700f52b1f0fcfe81b431133582fc3408f32b3d2b36f419115a9c3901f723",
+      "dccc93601c03ebd91a8c7796e0be3f42c5170bd4904f84f64067d874a7c6bf04",
+      "6836560a7aaac7de75040aa9817dfe1e5583c5db76d9bf4b308ecfae3bdd23f1"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "witch"
+  },
+  {
+    "actor": "eye",
+    "animation": "blink",
+    "source_job": "eye_blink",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/eye/animations/blink.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "a83157f942e19f84c2d493ad415a396bdc9210ad09cf7892242c53957d7c6330",
+      "c5c99ed0d68b4d4d033af78c3c4cb9509258300a198562eaf109246aeba09314",
+      "aa1d6d68c4243a6fb84c4d619e0da1770ea72f7dbb08008e8a9441595a548c40",
+      "24246015a046e320aeb118e60a2173062ca38daa51b71d012d530a2a270de6d3",
+      "ce446205a55837e2769c514a734685ee3204c2b770206c8bf5b0c0078cdef2a9",
+      "7ec02e3638b5187fdc1a69327a5146dbacb642ba170c60a98af582839bda06d4",
+      "b385c2649cf6689fcba890239d82237412b09c106e895c3a50a8c77d96a16532",
+      "65c9638f58e8fa9d9684d5b2d963566948021ec0c959b960d43b0b81aab879d4",
+      "a49dd6a09d717b9bbb95bf783a39de36824e03a4bd1a2b0b9bc3ecce8e28a8ce",
+      "52cdcc1d28bc7cb81c1a1ea79a6c5c950204fe8433c0d030fd4e7423d171a00e",
+      "da1a440cc902c0694f0e638f653aee04caf56158642e271f9c122d9c366e5a88",
+      "820e5b8ccc91341ec68cf8ec8a30963939728b9918b280e8ceb50ced2a98abf4",
+      "96d90e3a481233d2adf5bdaa3b5acbde6b4950e26e9af103d2eaf1bc7618bfe3",
+      "d0a4fbea475bbbd1432feeaff93afa285d2323a9e785404031bdb74e24f39bd1",
+      "3c7e6e542671d1ba3a558202e384390fb25ad279f677dc70ee688db80d6880a9",
+      "1f8ff0e910923b0b075144de5c248423d14ee9f6608e6c610bd9ceb2466504fc"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": false,
+    "reverse_facing": "flip_h",
+    "content_id": "eye"
+  },
+  {
+    "actor": "street_lamp",
+    "animation": "flicker",
+    "source_job": "street_lamp_flicker",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/pickups/street_lamp/animations/flicker.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "b0d3120bb0ade788367fb5b94296202307e8b4405685d55858fc12b6699310af",
+      "4b179388df458e9eef55a84fb86a526bdc8b49bc47038b7411aa265f17e16604",
+      "c3a20453a1f2882b2ea65332b5700f352c87400bc6410644eb2f7b5fd945330e",
+      "441cad1b7d750f9693373ae2c0b1deeae89944c490a09bd6565ab69af660dc3a",
+      "4c10de80adc14272a54ae4c751cfdffc2ec6132e4599b58618af45394f235c51",
+      "05cfd02a85ace1d7ae78757750a44cc370729f0eefd496d3dce602d2d4ce6c65",
+      "58a2ec33f8d14ffb021976dd1f9529be7c4ade982c167cbadeb22b9bbdece0d3",
+      "249f1d01a962cc147eaadee246ed17630b68bf1316576026f3b634e19b2556b8"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "street_lamp"
+  },
+  {
+    "actor": "crystal",
+    "animation": "shimmer",
+    "source_job": "crystal_shimmer",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/pickups/crystal/animations/shimmer.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "862ce047d15a5d590ded08b36544414c5f95711833bc96826dc1a524325bffe8",
+      "bbbfd963f9856690eef17ba8cf82b7caa393b3e0f729c8bfdb34403440e46014",
+      "c58c1cd951166badecd9b71555dc526b6e5ca0c120173960a524fcf9226852b7",
+      "10cbe5881fefe8867597e44a49a808993f2bba9df094c8ff641f42ca6e7d7d2e",
+      "fc7d6d23cc2f37a38eb6cf35f47eb6a8e095102b28cb7c91321607a87efde53a",
+      "2d7881b9e66b358c5fe29d35c6bdb7bea00c7ee655a585d997132d36b8725a36",
+      "6c93c42434b2ea90e4fc62656641334b7605b5c094652cab7185d717797818a7",
+      "5068a19380615aaaeb7759871ea753e0780107965d5b6fa319806ec9e2fd7cda"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "crystal"
+  },
+  {
+    "actor": "chest",
+    "animation": "open",
+    "source_job": "chest_open",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/pickups/chest/animations/open.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "fd8a18260807f552ec09d488fb4af226b398ea7a465d77b0afeaff42c1cdd3c4",
+      "855250f50c32416b5091dfc2f43269a9484998d8af7aaac4ab9bca9a1a241af6",
+      "7c71910909860b152d8d9b5366a2f44aa767c4f8c29d423c20c1862b73b1c0e7",
+      "a492f2a8ef0207deb4db9628f570683615238b5060b72554dcd1b3110c91f5e3",
+      "56d2646e7425a7233bc3f5e9789a0b3fabd1cf56f1424dc33b4a979209360762",
+      "e850084fea4cb6edf4806d5d75b2b51b07ccf2cbdb8dddf7763dc4dd257f8cf7",
+      "dd053f6d60f2de5ca7683d9e22baf1cc3055e32d5da08103b9c9fac7c0e93882",
+      "83cd74289be2dfbbd15f7dde2397d6d1da1ea6cf9b76ed117522ad37ec00b3b9",
+      "05d138a5f62be10dc0a1eece179a6c5b70df8ef21cf5a16f658402a778480298",
+      "aa153818197aaadd49233073b9085a62b86f877658301c1fae528d2c1ef6ac5a",
+      "67b1d5cf6cee8e1e5c08c2e73cc899f7b3062b2bb2782d89f01894bdc6b9fd69",
+      "e135bd5d7419712c130c5d8f2428bde3ea1a0aed4bc1f1669cc3378567e7b8e9",
+      "d7dc1672194d99483b002cc814704f7c343847f95474e8f437da05ce4424cf7c",
+      "12d8c73e1d4ff6797468a839333d15f5cbf0d7ed2da0ab120eb69043fd99e3de",
+      "f5d0b753367c43f4896cc302b2bbc5530b811b3899f6403c448d370f291e769e",
+      "401254942dd59c8a31588ac2e0524ebde05a3351b39248d60b87359e83f9340f"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": false,
+    "reverse_facing": "flip_h",
+    "content_id": "chest"
+  },
+  {
+    "actor": "firefly",
+    "animation": "flutter",
+    "source_job": "firefly_flutter",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/projectiles/firefly/animations/flutter.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "3d89daa7e4c95d336b9b0005cd458f1fa0bdea850f0708f9d0ef4b09ce61c6de",
+      "de4a02eefa84cb704baac1a3300ba8f13953e2cc053008d0bd4f227b6ad2c2bb",
+      "6bac90565151a88db80cfabac8438d443110d8748fe60a9525626104d78e4115",
+      "d91c063f8de359a68c26fff928dde0c8b802ee336537d20616774051e0a24a23",
+      "ca655c5e7a59017ed5e95ec884f59a26059e2388a49ffe809c772e721de32426",
+      "c1af53dd78d5322add32d94c7085e238a995402570720f85d73bf9e263e41d0f",
+      "eefffef98d83a5c8ea3d78bfed7587cf0c21480300721a1a41ddd8dbe200fc2a",
+      "2b67687f1f21407f455d32b8aef73a1f722888a31b3d93aab7c4d5013a02c466"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "firefly"
+  },
+  {
+    "actor": "dandelion",
+    "animation": "float",
+    "source_job": "dandelion_float",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/projectiles/dandelion/animations/float.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "6a46a811c02f3302543bb303e27d388b59313e1b407bdccb386cb316dbd0eea0",
+      "128b681c6bf2966210b54a346e70a54d4609d4c48ba42cfe2bcb14222dbb8c5c",
+      "bbb33ddf327176fc9701be2b8d7fb388e65bfb81fa253059bfd4166f44004344",
+      "5699a3e3fa7804296286e90b501cefba9309297e1c936e6c49b21f6a104e1992",
+      "cee9e5ee98cf274ec999adec06890476f476578bba95a495b9a21bed2ecd772d",
+      "6fe2a744230d4fe5144559c5fc4fbeb1447e212d694a4186c4e745c11d7f82c0",
+      "4253c8d4f2edad68f471229e296490424455e7238be36c8b7bc5d6b5ed7966c3",
+      "e1986775700d4b6726d10a1d1e45eb1f739441c1f1314c96182b82a8e706a8ca"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "dandelion"
+  },
+  {
+    "actor": "elite",
+    "animation": "move",
+    "source_job": "elite_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/elite/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "e7ba593bf5a3280ddfed936c25e260ebef6c890564d7bac7b316b1bbbb58c9da",
+      "7600c54a4cb77b3a871d33c6d04955b8131f1214dc02f58c7b0de8b9c1dc180c",
+      "742c3f3342c2ae97be4318654538c4e6f46cd5ce3ce8e829041efa4fd1f39b29",
+      "9f2ad60d1561b87ddcfed0e552a8561fa4553d810e1a64244d98c35a12268494",
+      "8b8e61a6f9ed77ee69b667d2c1dff6f840276109c6bb6bb8fa359fbffae0cb58",
+      "bf7c9ff018a6652d255a44fd1bb3a9a399058a9e9147bedc62c445b578e96a52",
+      "6c8d1f8663834681537f84ba9d9cf486dbfe054d69005a5ce7e1ace739b8bb33",
+      "3b157c0510e49ed27dd148e9fe3ea4505c1ed1fa2d52984cb36b1e17a7b838fb",
+      "198d278e42d27541b451140d903c3aa7e87d6e8c497cfc9ba00b59380291d9ff",
+      "dbf4aa1247c13fbd7b9df851af37c077ec485ef995ac65c0925cf0f64faf7605",
+      "e42d9480d7e3222d8b1e0b65dd51bb2b597782f00e6dfb9ff7d2fe65ce5cd5e0",
+      "95de90414d65eadfcc18439f132fbfd43170c7d61d3ebe7eb89e1871de6a7929",
+      "93b7b6434929a1fa36d7c53a53beedc64e9d9e507c5a5202485cc70437b686e6",
+      "e3d078b63811e3688c7f8f8b65b9abe41e71d97b637e25517475a8fef0d150f9",
+      "b8631a0196ae09a667db5e653eb73a0dcdbf8f48aa2f879c52bbc8edf9e42948",
+      "d66e2cf0c7bcc514cab902d2fba7a0ed0a99dad19b28263f0e4c4d8cf44c1222"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "elite"
+  },
+  {
+    "actor": "scissors",
+    "animation": "move",
+    "source_job": "scissors_move",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/enemies/scissors/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "27a0f63a799d7941f610fdf61c8b713c15e407355ddbe7a1f331ad3fc0763ef5",
+      "ba424494a9d89f5dc067e01e6b87d18d0a0118358d2e646a4ab7e4770c25abdb",
+      "81eebd278580eed27660dbea3e4e8b915a1ccfb972aa96e039941cd340d66d04",
+      "fe15526a399f1253f7a118969d02921f2d2138f83dd2ddf6a53673b9db292aba",
+      "5b652e68af9ec35927ac80089b5b603165e30bdfedc306c390fad6411b6e45e3",
+      "a3a6bdad4fa8a3e1d23049bbe09b3fd3644fb60b36de70b77cfe24760145b1e6",
+      "7860ecf5c7b56eb8f6674def7ec270096330ded648449fb45dab1c8c07163168",
+      "e8cc8f6dd5a138ab1398c82b2dcf2c705f31b92e774a4bd7097ebc7d5f389c7f",
+      "87347ab3a1a3191d1ded968a08d29c41e2651bfe0af2e9821005c78fd9fbbee8",
+      "0c816b0a67c0d711dc8dcaab24e28facd368a7a38d693477705189fcc1ce22f3",
+      "b3a98d952736a2e5d3ae80eac3e33829801c44f4b539d5392a89bb3085bbd933",
+      "eada3596ae1d6bfee3a44d846d4dedad43a070b3e9833e6d78b6519adc6cb143",
+      "5e717e8c6fce0445c5dd84aecac43f421b8a30c72cd4a4a26084aab81fa13921",
+      "1b0c052b84975e5fe85dc64539b50174390ae6ef470b21aa52bee782f37868d3",
+      "b12ca816b4a7d47cedcb5a8d94ad7269a2b023926bfb1eff9afb324db2f32b7b",
+      "a57ec4bca4f7444e24a96732df90d152c69a57be5a18e6f3085f342321e2233e"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "scissors"
+  },
+  {
+    "actor": "ah_ying",
+    "animation": "cast",
+    "source_job": "ah_ying_cast_fixed",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/player/ah_ying/animations/cast.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "dd93cfb6d0d0cf4988429584d1fddf0094fbc600d132b73cb092609dafc4490f",
+      "7f48e92bcd29360bb668319b9a73a3b2e39bed7fa1113a28d72cfc6eb67cfb2a",
+      "7c31a68f19eb75b73d74e37458189a9f5c993701bc58dcb796f3681858601ed9",
+      "29773ba2b857f66dd1c91666f6de879f24555960330f731df8040307770c2a8d",
+      "01441d51d313f5876346ff05d0c8de59c8f01f64954b4623391f713ad22875a0",
+      "3871635adb7237f5777a0e6de92073c07864c8b09d97f744d4496da578990417",
+      "e2a5b29ca039750666b2974757cddaeb3f375c4ea17723dad34e334659d69645",
+      "f51d84388104d7a6b92c7fcdcce6f006674d69c984f5029b09ada018eb86430b"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": false,
+    "reverse_facing": "flip_h",
+    "content_id": "ah_ying"
+  },
+  {
+    "actor": "moth",
+    "animation": "move",
+    "source_job": "moth_move_fixed",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/enemies/moth/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "af204464bea8d745459ce76f8dcd55c2f52a91905bad09a21d48c4ce4123ebf6",
+      "0069f755271f94fdd488a6a91b33cd3d173a37e29882ae13d3e2da1e26104d77",
+      "9f8bfbf81851a1e017d0e5e46ee5321cfdf3ad8a3aea1dbac19233e76ad929c9",
+      "a76aa3b607d73c46c324e3b33224b939c4665db195ff603d5e39fdca59cf3b96",
+      "cea877f182bfbaff71f7a554a15abf203277179e6db2fe9b96637879f6c86858",
+      "da327e3c8b4f5a88a878792c0f28e89448bdc7176e3c1fc80fb15ea065b63f3b",
+      "1efd902e9610b0ab6c6f5ae84f16ac6559ba20ed622619e275465b24673153e4",
+      "116800f5f569132c63e1d89868e4d5589ddb2bf902f6bc99e4a92151a6452fd7"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "moth"
+  },
+  {
+    "actor": "eye",
+    "animation": "move",
+    "source_job": "eye_move_fixed",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/enemies/eye/animations/move.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "846c4c106f3e234e0d464dc2e6035aaa96f0472b75bb66af20542490e1c88f76",
+      "fffef95be9a3dfcff6f4808b23a2a568b180cf894429b9e7c70d46e46b2dc2be",
+      "1fb8bd4729fbdc7cce69b6e36493f24b8d07d44a315bf010075e0ba020232588",
+      "6642680d626f59a64a2f34c21ab7b508933cec02702a5846488050e606cb3135",
+      "e8aa63fb40ab485338242456477d332cec8354077f368071edaea9a193c669d4",
+      "ac1371c75e48605556904cc9cf01f6b4ee46c6c76231bf01cb7f7db9132a9fd9",
+      "75ba35c11364274e3689f44db5e4db7b9441f7f5cf246eeba8d624baecf6226b",
+      "89091266ffd388a22105669af0993c20b88c0b5a37a870f1d21e1f6dfe8be6ca"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "eye"
+  },
+  {
+    "actor": "witch",
+    "animation": "cast",
+    "source_job": "witch_cast_fixed",
+    "source_frame_indices": [
+      1,
+      8
+    ],
+    "atlas": "res://entities/enemies/witch/animations/cast.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "4e74d156f51b75ce047c04c7d2270c770c48575ae0a5f6673128105c1e3716c8",
+      "1834829773c4513ff5f35f7523ec44430181216f01ce552bb6ca67e05a37534a",
+      "fdd6c9b308cadfeb903c7dc63c4ebec319d4058d89453b8eeef3d1f7c3838ca4",
+      "c9307a680a09f99c96ceab8938bc1e446a9dcd4546519746648df0abccadaf06",
+      "07b3e0bdd131818b0f3d4a8625a27c21329441d0f8db1f404ccbf3b34de7e30e",
+      "146503b933cff1830d696b0a2679f759e730e239332a053e17fb33bb3998eab5",
+      "5517876f90d855e785b28376fe7b3cd9adcfd6d113e43de72e14251bd9225eba",
+      "5dfde9554f8237b3d5661d4618c6983617277e7dc6887b85d1e79a51b15ad7e5"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": false,
+    "reverse_facing": "flip_h",
+    "content_id": "witch"
+  },
+  {
+    "actor": "ah_ying",
+    "animation": "idle",
+    "source_job": "ah_ying_idle_reused",
+    "source_frame_indices": [
+      1,
+      16
+    ],
+    "atlas": "res://entities/player/ah_ying/animations/idle.png",
+    "cell_size": [
+      256,
+      256
+    ],
+    "columns": 4,
+    "frame_rgba_sha256": [
+      "0a92b5abd36e84f697172747556f0c483e70210ee7bcb08f16970b811280ba15",
+      "a19a1179a8b7e1025356b07fc8bd9f340a5281d85b4e73bf6a7bcb9276a5e35d",
+      "2ba85cf20632280cc2c74cc9277cc742cb4230c44e3a32fc2b9b7cf5c68dc322",
+      "87305476b61d087064db64c681084c4bc5f702dd14f5dd9f85a74430dc26b4bc",
+      "0786f47812b8373c731a2e628527896d3c3f49219d1edb8ffd148ad433e2d222",
+      "bbe4859a57d994aed5b07a58be8b2d446d8b236c9ea4760d678d1a84657d4b98",
+      "91b7224a980bde7598694f11bb57cb99dc3bcf12bfd4ad1e0120e06542b9a3aa",
+      "0f6e54abb37f1c2d441786934849573924db6a1c0f71bdb99ff745d68e991571",
+      "f37b39203b3c2b6d03c2539caefd4db237cb3a44287dc6fef9827de10c89189d",
+      "0e6d00877847248aadc6dd083db8de80eb1219691f1cd7657cea2b1eadf36266",
+      "95ddc618cf01cffd2ad969d3c24bab1ce404461257fc140d3ba10454d66c020a",
+      "37a68c9560b9ce9e74b66ffaa9751d68d45e8834bdf647faf732e07229286e12",
+      "e6591a0b2f1629d3605c3d2b002a4527fbb5302fc00237988e2e39e3c7a36486",
+      "cd6cde46816ea361718a81a7c39dedcd2b40befb2d955865989f46b415276b18",
+      "22a4756bd119ec38ee34918031080038a5ffe9bd3674ce8d3afd9cb8a4bc4e10",
+      "6be1f22b711e04d3d047a7adf7fd48b637380a5fb3eefa4387a977e8c7365b1c"
+    ],
+    "pixel_transform": "none",
+    "fps": 12,
+    "loop": true,
+    "reverse_facing": "flip_h",
+    "content_id": "ah_ying"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: eb0296f7-6f92-4024-97f2-1fc69062c63a\njob_id: eb0296f7-6f92-4024-97f2-1fc69062c63a\ndescription: One brief casting gesture: lean forward slightly, lift the leading hand or lantern, make a small outward thrust, then return to rest. Feet stay planted. No large magic effect obscures the body. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.\nframes: 8\nsize: 256x256px\ntransparent: True\nseed: 171104\ncost: 1 generation\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"eb0296f7-6f92-4024-97f2-1fc69062c63a\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/eb0296f7-6f92-4024-97f2-1fc69062c63a/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 933fb16a-cb49-5673-8840-3ed547ac4b78\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

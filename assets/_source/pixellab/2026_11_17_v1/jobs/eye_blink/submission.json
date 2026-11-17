@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 04b9ed95-d636-4c14-9a7d-77364781147f\njob_id: 04b9ed95-d636-4c14-9a7d-77364781147f\ndescription: The large eye slowly closes completely, holds briefly, then opens again. Purple body stays centered. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.\nframes: 16\nsize: 256x256px\ntransparent: True\nseed: 171119\ncost: 2 generations\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"04b9ed95-d636-4c14-9a7d-77364781147f\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/04b9ed95-d636-4c14-9a7d-77364781147f/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 2e3cb04a-7ab0-5d6f-98b3-2171c9856dcb\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

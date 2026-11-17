@@ -1,0 +1,18 @@
+{
+  "name": "tong_hu_idle",
+  "actor": "tong_hu",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Very gentle idle breathing. Feet planted, accessories sway slightly. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 8,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a small friendly brass robot with a glowing lantern head, red scarf and apron",
+    "initial_pose": "standing in place",
+    "seed": 171108
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 2b63a620-54e8-45d3-99e9-e967e5ee8282\njob_id: 2b63a620-54e8-45d3-99e9-e967e5ee8282\ndescription: Very gentle idle breathing. Feet planted, accessories sway slightly. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.\nframes: 8\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171105\ncost: 1 generation\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"2b63a620-54e8-45d3-99e9-e967e5ee8282\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/2b63a620-54e8-45d3-99e9-e967e5ee8282/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 78f9cafe-68f0-5f5d-b9e1-b4f22551f61c\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

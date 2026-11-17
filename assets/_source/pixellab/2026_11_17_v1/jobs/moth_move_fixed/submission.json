@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: bbed53fb-fb50-4ac7-acb0-c2dde49b1edb\njob_id: bbed53fb-fb50-4ac7-acb0-c2dde49b1edb\ndescription: The moth holds exactly its original FRONT VIEW. Its two eyes remain visible in exactly the same position in every frame. Only the outer wing edges tremble slightly. Head, torso, antennae stay motionless. Never rotate the body, wings, head or camera. No side or back view.\nframes: 8\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171431\ncost: 1 generation\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"bbed53fb-fb50-4ac7-acb0-c2dde49b1edb\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/bbed53fb-fb50-4ac7-acb0-c2dde49b1edb/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 77240bc8-6462-5f11-a902-883f9d8d0164\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

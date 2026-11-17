@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://entities/player/ah_ying/animations/frames.tres" id="1"]
+[ext_resource type="SpriteFrames" path="res://entities/player/hua_ling/animations/frames.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://entities/player/xing_chuan/animations/frames.tres" id="3"]
+[ext_resource type="SpriteFrames" path="res://entities/player/tong_hu/animations/frames.tres" id="4"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/shadow/animations/frames.tres" id="5"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/bat/animations/frames.tres" id="6"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/moth/animations/frames.tres" id="7"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/worm/animations/frames.tres" id="8"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/mist/animations/frames.tres" id="9"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/shield/animations/frames.tres" id="10"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/eye/animations/frames.tres" id="11"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/witch/animations/frames.tres" id="12"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/elite/animations/frames.tres" id="13"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/scissors/animations/frames.tres" id="14"]
+[ext_resource type="SpriteFrames" path="res://entities/pickups/street_lamp/animations/frames.tres" id="15"]
+[ext_resource type="SpriteFrames" path="res://entities/pickups/crystal/animations/frames.tres" id="16"]
+[ext_resource type="SpriteFrames" path="res://entities/pickups/chest/animations/frames.tres" id="17"]
+[ext_resource type="SpriteFrames" path="res://entities/projectiles/firefly/animations/frames.tres" id="18"]
+[ext_resource type="SpriteFrames" path="res://entities/projectiles/dandelion/animations/frames.tres" id="19"]
+
+[node name="PixelLabGallery" type="Node2D"]
+texture_filter = 2
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.118, 0.106, 0.294, 1)
+
+[node name="AhYing" type="AnimatedSprite2D" parent="."]
+position = Vector2(160, 100)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("1")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="HuaLing" type="AnimatedSprite2D" parent="."]
+position = Vector2(480, 100)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("2")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="XingChuan" type="AnimatedSprite2D" parent="."]
+position = Vector2(800, 100)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("3")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="TongHu" type="AnimatedSprite2D" parent="."]
+position = Vector2(1120, 100)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("4")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+position = Vector2(128, 275)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("5")
+animation = &"move"
+autoplay = "move"
+
+[node name="Bat" type="AnimatedSprite2D" parent="."]
+position = Vector2(384, 275)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("6")
+animation = &"move"
+autoplay = "move"
+
+[node name="Moth" type="AnimatedSprite2D" parent="."]
+position = Vector2(640, 275)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("7")
+animation = &"move"
+autoplay = "move"
+
+[node name="Worm" type="AnimatedSprite2D" parent="."]
+position = Vector2(896, 275)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("8")
+animation = &"move"
+autoplay = "move"
+
+[node name="Mist" type="AnimatedSprite2D" parent="."]
+position = Vector2(1152, 275)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("9")
+animation = &"move"
+autoplay = "move"
+
+[node name="Shield" type="AnimatedSprite2D" parent="."]
+position = Vector2(128, 450)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("10")
+animation = &"move"
+autoplay = "move"
+
+[node name="Eye" type="AnimatedSprite2D" parent="."]
+position = Vector2(384, 450)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("11")
+animation = &"move"
+autoplay = "move"
+
+[node name="Witch" type="AnimatedSprite2D" parent="."]
+position = Vector2(640, 450)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("12")
+animation = &"move"
+autoplay = "move"
+
+[node name="Elite" type="AnimatedSprite2D" parent="."]
+position = Vector2(896, 450)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("13")
+animation = &"move"
+autoplay = "move"
+
+[node name="Scissors" type="AnimatedSprite2D" parent="."]
+position = Vector2(1152, 450)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("14")
+animation = &"move"
+autoplay = "move"
+
+[node name="StreetLamp" type="AnimatedSprite2D" parent="."]
+position = Vector2(128, 625)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("15")
+animation = &"flicker"
+autoplay = "flicker"
+
+[node name="Crystal" type="AnimatedSprite2D" parent="."]
+position = Vector2(384, 625)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("16")
+animation = &"shimmer"
+autoplay = "shimmer"
+
+[node name="Chest" type="AnimatedSprite2D" parent="."]
+position = Vector2(640, 625)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("17")
+animation = &"open"
+autoplay = "open"
+
+[node name="Firefly" type="AnimatedSprite2D" parent="."]
+position = Vector2(896, 625)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("18")
+animation = &"flutter"
+autoplay = "flutter"
+
+[node name="Dandelion" type="AnimatedSprite2D" parent="."]
+position = Vector2(1152, 625)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("19")
+animation = &"float"
+autoplay = "float"

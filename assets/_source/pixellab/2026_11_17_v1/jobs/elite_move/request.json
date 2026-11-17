@@ -1,0 +1,18 @@
+{
+  "name": "elite_move",
+  "actor": "elite",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Hover slowly in place, cloak hem and held tool sway subtly. Keep both eyes visible and the tool shape stable. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 16,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a small floating purple shadow lantern-snuffer, oversized bell-shaped hood, two worried cream glowing eyes, carrying a short unlit candle extinguisher, no armor or shield",
+    "initial_pose": "hovering in place facing slightly toward viewer right",
+    "seed": 171127
+  }
+}

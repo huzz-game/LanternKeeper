@@ -1,0 +1,18 @@
+{
+  "name": "shadow_move",
+  "actor": "shadow",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Small soft squash-and-stretch hopping cycle in place, preserve round body and two eyes. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 16,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a round purple shadow blob with two cream glowing eyes",
+    "initial_pose": "resting in the pose shown in the input",
+    "seed": 171111
+  }
+}

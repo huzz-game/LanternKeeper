@@ -1,0 +1,147 @@
+{
+  "ah_ying_cast": {
+    "status": "rejected",
+    "reason": "Turns to a back view despite fixed-facing instructions; never export to runtime."
+  },
+  "moth_move": {
+    "status": "rejected",
+    "reason": "Generated animation changes facing; excluded from runtime export."
+  },
+  "eye_move": {
+    "status": "rejected",
+    "reason": "Generated animation changes facing; excluded from runtime export."
+  },
+  "witch_cast": {
+    "status": "rejected",
+    "reason": "Generated animation changes facing; excluded from runtime export."
+  },
+  "ah_ying_walk": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "hua_ling_idle": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "hua_ling_walk": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "hua_ling_cast": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "xing_chuan_idle": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "xing_chuan_walk": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "xing_chuan_cast": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "tong_hu_idle": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "tong_hu_walk": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "tong_hu_cast": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "shadow_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "bat_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "worm_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "mist_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate.",
+    "note": "Model brightens purple wisps compared with input; preserve source output, assess saturation in final scene."
+  },
+  "shield_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "witch_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "eye_blink": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "street_lamp_flicker": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "crystal_shimmer": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "chest_open": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "firefly_flutter": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "dandelion_float": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "elite_base": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "elite_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "scissors_base": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "scissors_move": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate."
+  },
+  "ah_ying_cast_fixed": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate.",
+    "note": "Retake preserves visible face. Motion deliberately restrained."
+  },
+  "moth_move_fixed": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate.",
+    "note": "Retake preserves visible face. Motion deliberately restrained."
+  },
+  "eye_move_fixed": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate.",
+    "note": "Retake preserves visible face. Motion deliberately restrained."
+  },
+  "witch_cast_fixed": {
+    "status": "accepted",
+    "scope": "Facing and silhouette reviewed in contact sheets; scene composition acceptance remains separate.",
+    "note": "Retake preserves visible face. Motion deliberately restrained."
+  },
+  "ah_ying_idle_reused": {
+    "status": "accepted",
+    "scope": "Previously reviewed approved idle sample reused without another paid generation."
+  }
+}

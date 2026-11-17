@@ -1,0 +1,19 @@
+{
+  "name": "witch_cast_fixed",
+  "actor": "witch",
+  "kind": "animation",
+  "loop_intended": false,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Exactly fixed original three-quarter front view, two glowing eyes ALWAYS visible. Torso, head, hat and feet keep their original orientation and position. Only the cloak tips lift gently and a tiny purple light pulses at her hands, then fade. No turning, no back view, no body rotation.",
+    "frame_count": 8,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a small faceless purple mist witch in a star-decorated hat with glowing eyes",
+    "initial_pose": "resting in the pose shown in the input",
+    "seed": 171433
+  },
+  "pin_end": true
+}

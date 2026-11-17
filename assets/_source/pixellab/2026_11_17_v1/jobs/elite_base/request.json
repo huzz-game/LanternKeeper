@@ -1,0 +1,14 @@
+{
+  "name": "elite_base",
+  "actor": "elite",
+  "kind": "image",
+  "tool": "create_image_pro",
+  "style_actor": "shield",
+  "arguments": {
+    "description": "a small floating purple shadow lantern-snuffer, oversized bell-shaped hood, two worried cream glowing eyes, carrying a short unlit candle extinguisher, no armor or shield. Full body isolated game sprite, friendly cozy nocturnal fantasy. Low top-down three-quarter front view facing viewer RIGHT, same camera angle and outline style as reference. Indigo violet body, warm cream eyes, restrained bronze details. Large clear silhouette, generous transparent margin. One character, no letters, no ground or scene.",
+    "width": 256,
+    "height": 256,
+    "no_background": true,
+    "seed": 171226
+  }
+}

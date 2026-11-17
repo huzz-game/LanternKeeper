@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://components/sprite_frame_animator/sprite_frame_animator.tscn" id="1"]
+[ext_resource type="SpriteFrames" path="res://entities/player/ah_ying/animations/frames.tres" id="2"]
+[ext_resource type="Texture2D" path="res://entities/player/ah_ying/animations/idle.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="Preview"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 256, 256)
+
+[node name="Preview" type="Sprite2D"]
+position = Vector2(640, 360)
+texture_filter = 2
+texture = SubResource("Preview")
+
+[node name="Animator" parent="." node_paths=PackedStringArray("target") instance=ExtResource("1")]
+target = NodePath("..")
+library = ExtResource("2")

@@ -1,0 +1,862 @@
+{
+  "date": "2026-11-17",
+  "scope": "current runtime roster and existing prop/skill sprites",
+  "approval": "User accepted PixelLab sample style and requested required assets with correct view",
+  "facing_policy": "One original facing plus horizontal mirror. No up/down/back views. Front-facing symmetric enemies remain front-facing.",
+  "movement_policy": "World movement remains omnidirectional; visual facing only follows horizontal movement",
+  "terrain_policy": "Orthographic square top-down ground; no isometric diamond or extruded blocks",
+  "reused_animation": "docs/reviews/2026_11_17_pixellab_samples/ah_ying_frames",
+  "existing_assets_reused": [
+    "stages/meadow/ground_atlas.png",
+    "stages/meadow/flower_clumps.png",
+    "stages/meadow/world_props.png",
+    "assets/vfx/ability_icons.png",
+    "docs/reviews/2026_11_17_pixellab_samples"
+  ],
+  "sources": {
+    "ah_ying": {
+      "path": "entities/player/ah_ying/ah_ying.png",
+      "grid": [
+        1,
+        1
+      ],
+      "index": 0,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a chibi girl in an indigo hooded cloak with glowing antennae holding a golden flame lantern",
+      "pose": "standing in place",
+      "source_sha256": "2aa0df8321355c14e8ced056ead258f1f0568addc81742e7dd71e63efdcf0443",
+      "preparation": "Exact prior approved sample input; reused for pose consistency"
+    },
+    "hua_ling": {
+      "path": "entities/player/ah_ying/lantern_friends.png",
+      "grid": [
+        3,
+        1
+      ],
+      "index": 0,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a chibi girl gardener in a green flower hood holding a pink flower-bud lantern",
+      "pose": "standing in place",
+      "source_sha256": "4ea3fa194454d1008b71f4469bb57ecc4cc4cb07fa08da7d5f096b9fac3c729b"
+    },
+    "xing_chuan": {
+      "path": "entities/player/ah_ying/lantern_friends.png",
+      "grid": [
+        3,
+        1
+      ],
+      "index": 1,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a chibi silver-haired boy in a blue star-patterned pointed hat holding an armillary lantern",
+      "pose": "standing in place",
+      "source_sha256": "4ea3fa194454d1008b71f4469bb57ecc4cc4cb07fa08da7d5f096b9fac3c729b"
+    },
+    "tong_hu": {
+      "path": "entities/player/ah_ying/lantern_friends.png",
+      "grid": [
+        3,
+        1
+      ],
+      "index": 2,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a small friendly brass robot with a glowing lantern head, red scarf and apron",
+      "pose": "standing in place",
+      "source_sha256": "4ea3fa194454d1008b71f4469bb57ecc4cc4cb07fa08da7d5f096b9fac3c729b"
+    },
+    "shadow": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 0,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a round purple shadow blob with two cream glowing eyes",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "bat": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 1,
+      "flipped_to_face_right": false,
+      "direction": "south",
+      "subject": "a round purple bat shadow with two spread wings and cream eyes",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "moth": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 2,
+      "flipped_to_face_right": false,
+      "direction": "south",
+      "subject": "a fluffy cream and lavender moth shadow with four wings and two glowing eyes",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "worm": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 3,
+      "flipped_to_face_right": true,
+      "direction": "south-east",
+      "subject": "a purple segmented caterpillar with mint leaf antennae and glowing eyes",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "mist": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 4,
+      "flipped_to_face_right": false,
+      "direction": "south",
+      "subject": "a swirling purple mist creature with two cream glowing eyes",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "shield": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 5,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a small purple armored shadow knight carrying a bronze shield and short sword",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "eye": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 6,
+      "flipped_to_face_right": false,
+      "direction": "south",
+      "subject": "one large amber slit-pupil eye surrounded by a round purple cloud body",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "witch": {
+      "path": "entities/enemies/shadows/shadows_clean.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 7,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a small faceless purple mist witch in a star-decorated hat with glowing eyes",
+      "pose": "resting in the pose shown in the input",
+      "source_sha256": "44d21d29c3a59157a539e222f7b530f2259e4ba59630b60d92595215f9b06f5b"
+    },
+    "street_lamp": {
+      "path": "stages/meadow/world_props.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 4,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a standing brass street lantern on a small stone base",
+      "pose": "stationary on the ground",
+      "source_sha256": "473413b8d699db124a175437489f3400a4e49523abc8a9b44a513b3866ce8437"
+    },
+    "crystal": {
+      "path": "stages/meadow/world_props.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 5,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a stationary cluster of cyan crystals on dark stones",
+      "pose": "stationary on the ground",
+      "source_sha256": "473413b8d699db124a175437489f3400a4e49523abc8a9b44a513b3866ce8437"
+    },
+    "chest": {
+      "path": "stages/meadow/world_props.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 7,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a closed rounded wooden treasure chest with brass bands",
+      "pose": "stationary on the ground",
+      "source_sha256": "473413b8d699db124a175437489f3400a4e49523abc8a9b44a513b3866ce8437"
+    },
+    "firefly": {
+      "path": "assets/vfx/ability_icons.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 0,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a honey-gold flame sprite with two small translucent wings and a friendly face",
+      "pose": "floating in place",
+      "source_sha256": "6d293b79c3231061364bfc570f9fa2156a32066e4686065f57feeb792fa3def4"
+    },
+    "dandelion": {
+      "path": "assets/vfx/ability_icons.png",
+      "grid": [
+        4,
+        2
+      ],
+      "index": 7,
+      "flipped_to_face_right": false,
+      "direction": "south-east",
+      "subject": "a pale dandelion seed tuft with a curving mint stem",
+      "pose": "floating in place",
+      "source_sha256": "6d293b79c3231061364bfc570f9fa2156a32066e4686065f57feeb792fa3def4"
+    },
+    "elite": {
+      "direction": "south-east",
+      "subject": "a small floating purple shadow lantern-snuffer, oversized bell-shaped hood, two worried cream glowing eyes, carrying a short unlit candle extinguisher, no armor or shield",
+      "pose": "hovering in place facing slightly toward viewer right",
+      "generated_base": true
+    },
+    "scissors": {
+      "direction": "south-east",
+      "subject": "a small purple shadow tailor, two glowing cream eyes, hood shaped like folded fabric, holding one oversized blunt brass pair of scissors, no armor or sword",
+      "pose": "hovering in place facing slightly toward viewer right",
+      "generated_base": true
+    }
+  },
+  "jobs": [
+    {
+      "name": "ah_ying_walk",
+      "actor": "ah_ying",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Walk briskly IN PLACE facing toward viewer right at the original three-quarter angle. Alternate the feet with small steps, body bob gentle, held lantern and clothing sway with delayed motion. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi girl in an indigo hooded cloak with glowing antennae holding a golden flame lantern",
+        "initial_pose": "standing in place",
+        "seed": 171100
+      }
+    },
+    {
+      "name": "ah_ying_cast",
+      "actor": "ah_ying",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "One brief casting gesture: lean forward slightly, lift the leading hand or lantern, make a small outward thrust, then return to rest. Feet stay planted. No large magic effect obscures the body. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi girl in an indigo hooded cloak with glowing antennae holding a golden flame lantern",
+        "initial_pose": "standing in place",
+        "seed": 171101
+      }
+    },
+    {
+      "name": "hua_ling_idle",
+      "actor": "hua_ling",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Very gentle idle breathing. Feet planted, accessories sway slightly. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi girl gardener in a green flower hood holding a pink flower-bud lantern",
+        "initial_pose": "standing in place",
+        "seed": 171102
+      }
+    },
+    {
+      "name": "hua_ling_walk",
+      "actor": "hua_ling",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Walk briskly IN PLACE facing toward viewer right at the original three-quarter angle. Alternate the feet with small steps, body bob gentle, held lantern and clothing sway with delayed motion. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi girl gardener in a green flower hood holding a pink flower-bud lantern",
+        "initial_pose": "standing in place",
+        "seed": 171103
+      }
+    },
+    {
+      "name": "hua_ling_cast",
+      "actor": "hua_ling",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "One brief casting gesture: lean forward slightly, lift the leading hand or lantern, make a small outward thrust, then return to rest. Feet stay planted. No large magic effect obscures the body. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi girl gardener in a green flower hood holding a pink flower-bud lantern",
+        "initial_pose": "standing in place",
+        "seed": 171104
+      }
+    },
+    {
+      "name": "xing_chuan_idle",
+      "actor": "xing_chuan",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Very gentle idle breathing. Feet planted, accessories sway slightly. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi silver-haired boy in a blue star-patterned pointed hat holding an armillary lantern",
+        "initial_pose": "standing in place",
+        "seed": 171105
+      }
+    },
+    {
+      "name": "xing_chuan_walk",
+      "actor": "xing_chuan",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Walk briskly IN PLACE facing toward viewer right at the original three-quarter angle. Alternate the feet with small steps, body bob gentle, held lantern and clothing sway with delayed motion. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi silver-haired boy in a blue star-patterned pointed hat holding an armillary lantern",
+        "initial_pose": "standing in place",
+        "seed": 171106
+      }
+    },
+    {
+      "name": "xing_chuan_cast",
+      "actor": "xing_chuan",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "One brief casting gesture: lean forward slightly, lift the leading hand or lantern, make a small outward thrust, then return to rest. Feet stay planted. No large magic effect obscures the body. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi silver-haired boy in a blue star-patterned pointed hat holding an armillary lantern",
+        "initial_pose": "standing in place",
+        "seed": 171107
+      }
+    },
+    {
+      "name": "tong_hu_idle",
+      "actor": "tong_hu",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Very gentle idle breathing. Feet planted, accessories sway slightly. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small friendly brass robot with a glowing lantern head, red scarf and apron",
+        "initial_pose": "standing in place",
+        "seed": 171108
+      }
+    },
+    {
+      "name": "tong_hu_walk",
+      "actor": "tong_hu",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Walk briskly IN PLACE facing toward viewer right at the original three-quarter angle. Alternate the feet with small steps, body bob gentle, held lantern and clothing sway with delayed motion. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small friendly brass robot with a glowing lantern head, red scarf and apron",
+        "initial_pose": "standing in place",
+        "seed": 171109
+      }
+    },
+    {
+      "name": "tong_hu_cast",
+      "actor": "tong_hu",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "One brief casting gesture: lean forward slightly, lift the leading hand or lantern, make a small outward thrust, then return to rest. Feet stay planted. No large magic effect obscures the body. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small friendly brass robot with a glowing lantern head, red scarf and apron",
+        "initial_pose": "standing in place",
+        "seed": 171110
+      }
+    },
+    {
+      "name": "shadow_move",
+      "actor": "shadow",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Small soft squash-and-stretch hopping cycle in place, preserve round body and two eyes. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a round purple shadow blob with two cream glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171111
+      }
+    },
+    {
+      "name": "bat_move",
+      "actor": "bat",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Flap both wings in a small rhythmic cycle while hovering in place, body steady. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south",
+        "subject_description": "a round purple bat shadow with two spread wings and cream eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171112
+      }
+    },
+    {
+      "name": "moth_move",
+      "actor": "moth",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Gently flutter all wings while hovering in place, antennae lag slightly. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south",
+        "subject_description": "a fluffy cream and lavender moth shadow with four wings and two glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171113
+      }
+    },
+    {
+      "name": "worm_move",
+      "actor": "worm",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Crawl IN PLACE toward viewer right, a gentle wave passes through body segments and little feet alternate. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a purple segmented caterpillar with mint leaf antennae and glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171114
+      }
+    },
+    {
+      "name": "mist_move",
+      "actor": "mist",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Swirl the outer wisps slowly around the steady face, subtle hover with no net drift. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south",
+        "subject_description": "a swirling purple mist creature with two cream glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171115
+      }
+    },
+    {
+      "name": "shield_move",
+      "actor": "shield",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "March IN PLACE toward viewer right, keep the shield and sword on their original sides. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small purple armored shadow knight carrying a bronze shield and short sword",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171116
+      }
+    },
+    {
+      "name": "eye_move",
+      "actor": "eye",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Slow hovering breath, outer purple cloud wisps curl gently, keep the large eye open and centered. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south",
+        "subject_description": "one large amber slit-pupil eye surrounded by a round purple cloud body",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171117
+      }
+    },
+    {
+      "name": "witch_move",
+      "actor": "witch",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Hover gently in place, hat tip and cape sway with delayed motion, face orientation remains fixed. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small faceless purple mist witch in a star-decorated hat with glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171118
+      }
+    },
+    {
+      "name": "eye_blink",
+      "actor": "eye",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "The large eye slowly closes completely, holds briefly, then opens again. Purple body stays centered. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south",
+        "subject_description": "one large amber slit-pupil eye surrounded by a round purple cloud body",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171119
+      }
+    },
+    {
+      "name": "witch_cast",
+      "actor": "witch",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "One short spell gesture: cape lifts slightly, body leans forward, a few purple wisps curl outward then settle. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small faceless purple mist witch in a star-decorated hat with glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171120
+      }
+    },
+    {
+      "name": "street_lamp_flicker",
+      "actor": "street_lamp",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "The flame inside the glass flickers gently. Keep the metal pole, glass and stone base completely still. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a standing brass street lantern on a small stone base",
+        "initial_pose": "stationary on the ground",
+        "seed": 171121
+      }
+    },
+    {
+      "name": "crystal_shimmer",
+      "actor": "crystal",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "A small light shimmer travels over the crystal facets. Crystal geometry and base remain completely stationary. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a stationary cluster of cyan crystals on dark stones",
+        "initial_pose": "stationary on the ground",
+        "seed": 171122
+      }
+    },
+    {
+      "name": "chest_open",
+      "actor": "chest",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "The closed chest lid hinges backward and opens, revealing a soft warm glow. Base stays still. End with the lid open. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a closed rounded wooden treasure chest with brass bands",
+        "initial_pose": "stationary on the ground",
+        "seed": 171123
+      }
+    },
+    {
+      "name": "firefly_flutter",
+      "actor": "firefly",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Tiny wings flutter while the flame tip gently flickers. Stay centered with no translation. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a honey-gold flame sprite with two small translucent wings and a friendly face",
+        "initial_pose": "floating in place",
+        "seed": 171124
+      }
+    },
+    {
+      "name": "dandelion_float",
+      "actor": "dandelion",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Seed filaments and the curving stem gently sway in place as if in a light breeze. Keep the original orientation. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a pale dandelion seed tuft with a curving mint stem",
+        "initial_pose": "floating in place",
+        "seed": 171125
+      }
+    },
+    {
+      "name": "elite_base",
+      "actor": "elite",
+      "kind": "image",
+      "tool": "create_image_pro",
+      "style_actor": "shield",
+      "arguments": {
+        "description": "a small floating purple shadow lantern-snuffer, oversized bell-shaped hood, two worried cream glowing eyes, carrying a short unlit candle extinguisher, no armor or shield. Full body isolated game sprite, friendly cozy nocturnal fantasy. Low top-down three-quarter front view facing viewer RIGHT, same camera angle and outline style as reference. Indigo violet body, warm cream eyes, restrained bronze details. Large clear silhouette, generous transparent margin. One character, no letters, no ground or scene.",
+        "width": 256,
+        "height": 256,
+        "no_background": true,
+        "seed": 171226
+      }
+    },
+    {
+      "name": "elite_move",
+      "actor": "elite",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Hover slowly in place, cloak hem and held tool sway subtly. Keep both eyes visible and the tool shape stable. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small floating purple shadow lantern-snuffer, oversized bell-shaped hood, two worried cream glowing eyes, carrying a short unlit candle extinguisher, no armor or shield",
+        "initial_pose": "hovering in place facing slightly toward viewer right",
+        "seed": 171127
+      }
+    },
+    {
+      "name": "scissors_base",
+      "actor": "scissors",
+      "kind": "image",
+      "tool": "create_image_pro",
+      "style_actor": "shield",
+      "arguments": {
+        "description": "a small purple shadow tailor, two glowing cream eyes, hood shaped like folded fabric, holding one oversized blunt brass pair of scissors, no armor or sword. Full body isolated game sprite, friendly cozy nocturnal fantasy. Low top-down three-quarter front view facing viewer RIGHT, same camera angle and outline style as reference. Indigo violet body, warm cream eyes, restrained bronze details. Large clear silhouette, generous transparent margin. One character, no letters, no ground or scene.",
+        "width": 256,
+        "height": 256,
+        "no_background": true,
+        "seed": 171228
+      }
+    },
+    {
+      "name": "scissors_move",
+      "actor": "scissors",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Hover slowly in place, cloak hem and held tool sway subtly. Keep both eyes visible and the tool shape stable. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+        "frame_count": 16,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small purple shadow tailor, two glowing cream eyes, hood shaped like folded fabric, holding one oversized blunt brass pair of scissors, no armor or sword",
+        "initial_pose": "hovering in place facing slightly toward viewer right",
+        "seed": 171129
+      }
+    },
+    {
+      "name": "ah_ying_cast_fixed",
+      "actor": "ah_ying",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "A tiny hand gesture while standing absolutely still in the SAME three-quarter front pose. The face stays visible at all times. Keep the head, torso, hips and feet orientation frozen. Only lift the lantern-holding forearm slightly, then lower it back. No body rotation, no turn, no back view, no camera motion, no new effects. Preserve the input silhouette and exact equipment.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a chibi girl in an indigo hooded cloak with glowing antennae holding a golden flame lantern",
+        "initial_pose": "three-quarter FRONT view toward viewer right, both eyes and the front of the cloak visible, feet planted",
+        "seed": 171301
+      },
+      "pin_end": true
+    },
+    {
+      "name": "moth_move_fixed",
+      "actor": "moth",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "The moth holds exactly its original FRONT VIEW. Its two eyes remain visible in exactly the same position in every frame. Only the outer wing edges tremble slightly. Head, torso, antennae stay motionless. Never rotate the body, wings, head or camera. No side or back view.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south",
+        "subject_description": "a fluffy cream and lavender moth shadow with four wings and two glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171431
+      },
+      "pin_end": true
+    },
+    {
+      "name": "eye_move_fixed",
+      "actor": "eye",
+      "kind": "animation",
+      "loop_intended": true,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "A single amber eye faces the viewer continuously. Preserve the open amber iris and vertical pupil fully visible at the image center in EVERY frame. Only the outer purple wisps breathe slightly. Do not blink, close the eye, turn around or rotate.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south",
+        "subject_description": "one large amber slit-pupil eye surrounded by a round purple cloud body",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171432
+      },
+      "pin_end": true
+    },
+    {
+      "name": "witch_cast_fixed",
+      "actor": "witch",
+      "kind": "animation",
+      "loop_intended": false,
+      "tool": "animate_image_pixminimax",
+      "arguments": {
+        "description": "Exactly fixed original three-quarter front view, two glowing eyes ALWAYS visible. Torso, head, hat and feet keep their original orientation and position. Only the cloak tips lift gently and a tiny purple light pulses at her hands, then fade. No turning, no back view, no body rotation.",
+        "frame_count": 8,
+        "no_background": true,
+        "enhance_prompt": false,
+        "view": "low top-down",
+        "direction": "south-east",
+        "subject_description": "a small faceless purple mist witch in a star-decorated hat with glowing eyes",
+        "initial_pose": "resting in the pose shown in the input",
+        "seed": 171433
+      },
+      "pin_end": true
+    }
+  ]
+}

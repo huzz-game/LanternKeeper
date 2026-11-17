@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: bf1d6a59-3126-45a2-886a-b4c2a0bb01b9\njob_id: bf1d6a59-3126-45a2-886a-b4c2a0bb01b9\ndescription: The flame inside the glass flickers gently. Keep the metal pole, glass and stone base completely still. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.\nframes: 8\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171121\ncost: 1 generation\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"bf1d6a59-3126-45a2-886a-b4c2a0bb01b9\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/bf1d6a59-3126-45a2-886a-b4c2a0bb01b9/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 71e1c967-84fd-50f6-a3f9-323235460ab5\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

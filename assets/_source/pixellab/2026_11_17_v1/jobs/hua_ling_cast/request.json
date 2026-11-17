@@ -1,0 +1,18 @@
+{
+  "name": "hua_ling_cast",
+  "actor": "hua_ling",
+  "kind": "animation",
+  "loop_intended": false,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "One brief casting gesture: lean forward slightly, lift the leading hand or lantern, make a small outward thrust, then return to rest. Feet stay planted. No large magic effect obscures the body. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text.",
+    "frame_count": 8,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a chibi girl gardener in a green flower hood holding a pink flower-bud lantern",
+    "initial_pose": "standing in place",
+    "seed": 171104
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "bat_move",
+  "actor": "bat",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Flap both wings in a small rhythmic cycle while hovering in place, body steady. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 16,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south",
+    "subject_description": "a round purple bat shadow with two spread wings and cream eyes",
+    "initial_pose": "resting in the pose shown in the input",
+    "seed": 171112
+  }
+}

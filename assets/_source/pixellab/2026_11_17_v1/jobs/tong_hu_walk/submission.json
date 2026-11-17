@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 20,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: d9593a5a-0d38-4fd2-a177-98145c15930e\njob_id: d9593a5a-0d38-4fd2-a177-98145c15930e\ndescription: Walk briskly IN PLACE facing toward viewer right at the original three-quarter angle. Alternate the feet with small steps, body bob gentle, held lantern and clothing sway with delayed motion. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.\nframes: 16\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171109\ncost: 2 generations\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"d9593a5a-0d38-4fd2-a177-98145c15930e\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/d9593a5a-0d38-4fd2-a177-98145c15930e/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: af09e94f-5c34-53e0-ad70-40fdab58416e\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

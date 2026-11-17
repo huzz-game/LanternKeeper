@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://entities/projectiles/dandelion/animations/float.png" id="1_lpffc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x20ml"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huc8x"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0hgi"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvplj"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owei6"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s715"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmpu8"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq4ln"]
+atlas = ExtResource("1_lpffc")
+region = Rect2(768, 256, 256, 256)
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x20ml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huc8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0hgi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvplj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owei6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8s715")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmpu8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq4ln")
+}],
+"loop": 1,
+"name": &"float",
+"speed": 12.0
+}]

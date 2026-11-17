@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 61cf02a0-489d-4c01-b4e2-3f75145b0f7a\njob_id: 61cf02a0-489d-4c01-b4e2-3f75145b0f7a\ndescription: Hover slowly in place, cloak hem and held tool sway subtly. Keep both eyes visible and the tool shape stable. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.\nframes: 16\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171127\ncost: 2 generations\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"61cf02a0-489d-4c01-b4e2-3f75145b0f7a\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/61cf02a0-489d-4c01-b4e2-3f75145b0f7a/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 93332251-5cdf-558b-91bb-07749242e51d\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

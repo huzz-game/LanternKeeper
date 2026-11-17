@@ -1,0 +1,19 @@
+{
+  "name": "moth_move_fixed",
+  "actor": "moth",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "The moth holds exactly its original FRONT VIEW. Its two eyes remain visible in exactly the same position in every frame. Only the outer wing edges tremble slightly. Head, torso, antennae stay motionless. Never rotate the body, wings, head or camera. No side or back view.",
+    "frame_count": 8,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south",
+    "subject_description": "a fluffy cream and lavender moth shadow with four wings and two glowing eyes",
+    "initial_pose": "resting in the pose shown in the input",
+    "seed": 171431
+  },
+  "pin_end": true
+}

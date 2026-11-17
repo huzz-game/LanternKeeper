@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: b544c9b3-2f6b-442a-b6ff-143347d94db5\njob_id: b544c9b3-2f6b-442a-b6ff-143347d94db5\ndescription: Swirl the outer wisps slowly around the steady face, subtle hover with no net drift. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.\nframes: 16\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171115\ncost: 2 generations\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"b544c9b3-2f6b-442a-b6ff-143347d94db5\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/b544c9b3-2f6b-442a-b6ff-143347d94db5/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 81cc8655-fbf4-5af6-81bc-33be2ec2738c\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

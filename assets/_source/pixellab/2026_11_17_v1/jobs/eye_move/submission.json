@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 36,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 1eda6efe-d413-4d49-9621-a14152267ed2\njob_id: 1eda6efe-d413-4d49-9621-a14152267ed2\ndescription: Slow hovering breath, outer purple cloud wisps curl gently, keep the large eye open and centered. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.\nframes: 16\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171117\ncost: 2 generations\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"1eda6efe-d413-4d49-9621-a14152267ed2\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/1eda6efe-d413-4d49-9621-a14152267ed2/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: b71dcac2-76e2-57bb-99b8-f60007926525\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

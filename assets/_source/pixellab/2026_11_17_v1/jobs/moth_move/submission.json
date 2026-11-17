@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: d83fc03d-4bd1-46fe-870f-576be572667d\njob_id: d83fc03d-4bd1-46fe-870f-576be572667d\ndescription: Gently flutter all wings while hovering in place, antennae lag slightly. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.\nframes: 16\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171113\ncost: 2 generations\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"d83fc03d-4bd1-46fe-870f-576be572667d\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/d83fc03d-4bd1-46fe-870f-576be572667d/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: e7d64d3c-276b-5d58-b8b2-f5a4d88dd0cc\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "witch_move",
+  "actor": "witch",
+  "kind": "animation",
+  "loop_intended": true,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "Hover gently in place, hat tip and cape sway with delayed motion, face orientation remains fixed. Fixed camera and fixed facing exactly as the input, no turns or back view. Keep the character centered, original proportions and equipment. No camera zoom, no new scenery, no text. Complete one small repeatable cycle returning to the starting pose.",
+    "frame_count": 16,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a small faceless purple mist witch in a star-decorated hat with glowing eyes",
+    "initial_pose": "resting in the pose shown in the input",
+    "seed": 171118
+  }
+}

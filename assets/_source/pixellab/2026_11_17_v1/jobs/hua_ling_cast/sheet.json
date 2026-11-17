@@ -1,0 +1,12 @@
+{
+  "cell_size": [
+    256,
+    256
+  ],
+  "columns": 4,
+  "frame_count": 9,
+  "includes_original_input_at_index_0": true,
+  "recommended_runtime_mirror": "flip_h",
+  "preview_fps": 12,
+  "loop_intended": false
+}

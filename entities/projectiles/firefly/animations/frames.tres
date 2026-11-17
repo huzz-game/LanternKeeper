@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://entities/projectiles/firefly/animations/flutter.png" id="1_x484c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msdnb"]
+atlas = ExtResource("1_x484c")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lmcf"]
+atlas = ExtResource("1_x484c")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wrgf"]
+atlas = ExtResource("1_x484c")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33l4q"]
+atlas = ExtResource("1_x484c")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38xhk"]
+atlas = ExtResource("1_x484c")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g42i0"]
+atlas = ExtResource("1_x484c")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cg17"]
+atlas = ExtResource("1_x484c")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crbgb"]
+atlas = ExtResource("1_x484c")
+region = Rect2(768, 256, 256, 256)
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msdnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lmcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wrgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33l4q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38xhk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g42i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cg17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crbgb")
+}],
+"loop": 1,
+"name": &"flutter",
+"speed": 12.0
+}]

@@ -1,0 +1,19 @@
+{
+  "name": "ah_ying_cast_fixed",
+  "actor": "ah_ying",
+  "kind": "animation",
+  "loop_intended": false,
+  "tool": "animate_image_pixminimax",
+  "arguments": {
+    "description": "A tiny hand gesture while standing absolutely still in the SAME three-quarter front pose. The face stays visible at all times. Keep the head, torso, hips and feet orientation frozen. Only lift the lantern-holding forearm slightly, then lower it back. No body rotation, no turn, no back view, no camera motion, no new effects. Preserve the input silhouette and exact equipment.",
+    "frame_count": 8,
+    "no_background": true,
+    "enhance_prompt": false,
+    "view": "low top-down",
+    "direction": "south-east",
+    "subject_description": "a chibi girl in an indigo hooded cloak with glowing antennae holding a golden flame lantern",
+    "initial_pose": "three-quarter FRONT view toward viewer right, both eyes and the front of the cloak visible, feet planted",
+    "seed": 171301
+  },
+  "pin_end": true
+}

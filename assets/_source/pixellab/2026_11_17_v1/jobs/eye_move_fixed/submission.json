@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 91cbfbef-5997-4d00-946e-f15ca370b199\njob_id: 91cbfbef-5997-4d00-946e-f15ca370b199\ndescription: A single amber eye faces the viewer continuously. Preserve the open amber iris and vertical pupil fully visible at the image center in EVERY frame. Only the outer purple wisps breathe slightly. Do not blink, close the eye, turn around or rotate.\nframes: 8\nsize: 256x256px\ntransparent: True\nlast_frame: yes (animating toward it)\nseed: 171432\ncost: 1 generation\nstatus: processing (~1-5 min)\n\nhint: get_image(job_id=\"91cbfbef-5997-4d00-946e-f15ca370b199\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/91cbfbef-5997-4d00-946e-f15ca370b199/download (423 + Retry-After until ready; ?index=N for the Nth of several images)\nasset_id: 69695e25-ffde-5109-a9cb-05ec2155b64a\nasset_status: pending (saved to your gallery when generation completes)"
+      }
+    ],
+    "isError": false
+  }
+}

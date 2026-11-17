@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://entities/pickups/crystal/animations/shimmer.png" id="1_vfw32"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77ed3"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irxx7"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcbl0"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wvad"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1drg"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mjyd"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52xbh"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ke3w2"]
+atlas = ExtResource("1_vfw32")
+region = Rect2(768, 256, 256, 256)
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77ed3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irxx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcbl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wvad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1drg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mjyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52xbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ke3w2")
+}],
+"loop": 1,
+"name": &"shimmer",
+"speed": 12.0
+}]

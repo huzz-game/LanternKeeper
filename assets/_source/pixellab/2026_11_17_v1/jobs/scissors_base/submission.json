@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 579d8ac4-f2ae-481c-85c5-acbdba8e2ee5\njob_id: 579d8ac4-f2ae-481c-85c5-acbdba8e2ee5\nmodel: pro\ndescription: a small purple shadow tailor, two glowing cream eyes, hood shaped like folded fabric, holding one oversized blunt brass pair of scissors, no armor or sword. Full body isolated game sprite, friendly cozy nocturnal fantasy. Low top-down three-quarter front view facing viewer RIGHT, same camera angle and outline style as reference. Indigo violet body, warm cream eyes, restrained bronze details. Large clear silhouette, generous transparent margin. One character, no letters, no ground or scene.\nsize: 256x256px\ntransparent: True\ncandidates: 1\nstyle_image: yes (color_palette, outline, detail, shading)\nseed: 171228\nasset_id: 9e7cd22b-66a0-5c4f-950f-a45ac998fe7e\nasset_status: pending (saved when generation completes)\ncost: 10 generations\nstatus: processing (~1-10 min)\n\nhint: get_image(job_id=\"579d8ac4-f2ae-481c-85c5-acbdba8e2ee5\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/579d8ac4-f2ae-481c-85c5-acbdba8e2ee5/download (423 + Retry-After until ready; ?index=N for the Nth of several images)"
+      }
+    ],
+    "isError": false
+  }
+}
