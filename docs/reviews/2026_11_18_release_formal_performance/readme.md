@@ -44,11 +44,11 @@ These are **arithmetic means of the three per-run statistics**, with their per-r
 
 Against 16.67 ms: normal mean and P95 are below the budget, but P99 is 17.502–17.770 ms and about 1.900–2.019% of frames exceed it. Stress mean is below budget, but P95 is 26.539–26.832 ms, P99 is 32.330–32.739 ms, and 21.577–23.141% of frames exceed the budget. Worst observed stress frames span 47.692–52.288 ms. Reporting average FPS alone would conceal these tails; this is not a stable-60-FPS pass.
 
-## Observer, render CPU and GPU counters
+## Probe and input overhead, render CPU and GPU counters
 
-The observer value includes the elapsed time of sampling/bookkeeping and input driving, including occasional 4 Hz population snapshots. It is not isolated CPU busy time and can include scheduling delays. It remains in measured frame intervals; it is not subtracted to manufacture a faster result. Render CPU is the engine viewport timing counter, not total script/physics CPU or an exclusive decomposition of the wall frame.
+The original field `probe_and_input_overhead_ms` measures elapsed time from the sampling timestamp through bookkeeping, occasional 4 Hz population snapshots, and `_drive()`. The latter includes the input policy and may synchronously trigger real gameplay actions such as upgrade selection, active skills or ultimate skills. Therefore this is combined probe-and-input/game-action time, not pure observation or instrumentation overhead. In particular, the stress single-frame peaks of 16.431–16.852 ms must not be attributed solely to the observer. The measurement is also not isolated CPU busy time and can include scheduling delays. All original raw values and statistics remain unchanged, and none of this time is subtracted from measured frame intervals. Render CPU is the engine viewport timing counter, not total script/physics CPU or an exclusive decomposition of the wall frame.
 
-| Run | Observer mean ms | Observer P95 ms | Observer max ms | Render CPU mean ms | Render CPU P95 ms | GPU validity |
+| Run | Probe + input mean ms | Probe + input P95 ms | Probe + input max ms | Render CPU mean ms | Render CPU P95 ms | GPU validity |
 |---|---:|---:|---:|---:|---:|---|
 | 01 | 0.030772 | 0.051 | 0.655 | 2.862841 | 5.297 | zero_only_unavailable |
 | 02 | 0.076423 | 0.193 | 16.852 | 7.507812 | 12.765 | zero_only_unavailable |
@@ -57,8 +57,8 @@ The observer value includes the elapsed time of sampling/bookkeeping and input d
 | 05 | 0.031050 | 0.051 | 0.603 | 2.890653 | 5.218 | invalid_unavailable |
 | 06 | 0.077203 | 0.199 | 16.490 | 7.581571 | 12.695 | invalid_unavailable |
 
-- Normal observer run means range 0.030772–0.031050 ms (mean 0.030900); render CPU run means range 2.862841–2.890653 ms (mean 2.874133).
-- Stress observer run means range 0.076019–0.077203 ms (mean 0.076548); render CPU run means range 7.507812–7.581571 ms (mean 7.535350).
+- Normal `probe_and_input_overhead_ms` run means range 0.030772–0.031050 ms (mean 0.030900); render CPU run means range 2.862841–2.890653 ms (mean 2.874133).
+- Stress `probe_and_input_overhead_ms` run means range 0.076019–0.077203 ms (mean 0.076548); render CPU run means range 7.507812–7.581571 ms (mean 7.535350).
 
 Render CPU counters were available in all six runs. GPU timing is **unavailable for analysis in all six**: runs 01/02/04 are zero-only; runs 03/05/06 contain impossible values. A reported single GPU frame exceeds that run's complete process wall time, so its **entire GPU sequence** is invalidated without selecting seemingly normal points. Original raw data and the probe's erroneous `available=true` metadata remain unchanged; the corrected validity decision is a separate analysis layer.
 
@@ -77,3 +77,5 @@ Every stress initialization and all 234 stress population rows preserve 180 acti
 All six actual 1280x720 screenshots passed PNG CRC/scanline checks and visual inspection of gameplay or the disclosed fixture. They are not approved-reference visual comparisons, and visual acceptance remains unresolved. Sampling intervals include engine/scripts/physics/render-driver waiting; they are not isolated CPU busy measurements. Three 20-second repeats on this Windows machine do not prove other hardware, mobile release performance, later-game workloads or a full ten-depth chain.
 
 `summary.json` retains per-run and grouped analysis plus every GPU validity decision. Per-run folders preserve raw report JSON, complete stdout/stderr and file logs, request/argv, exact external scene/script/config, final isolated save and actual PNG. Both log channels retain duplicate marker events independently; never concatenate them for nonce counting. `frozen_tools/` preserves the executed helper/probe versions; `run_next.py` is the orchestration used. The manifest covers exact archived bytes with Git text conversion disabled. No game production file was changed. All engine processes exited; the exclusive window was released before report archiving.
+
+The derived `observer_*` keys in `summary.json` are legacy shorthand for the original `probe_and_input_overhead_ms` statistics with the complete combined meaning above. They do not denote pure observer cost; no raw field or numeric summary was recomputed for this terminology clarification.
