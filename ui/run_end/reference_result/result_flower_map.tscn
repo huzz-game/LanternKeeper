@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://ui/run_end/reference_result/map_display_clip.tres" id="1_x55hj"]
 [ext_resource type="Shader" path="res://assets/shaders/living_meadow.gdshader" id="3_48jy7"]
 [ext_resource type="Texture2D" path="res://stages/meadow/ground_atlas.png" id="4_x55hj"]
 [ext_resource type="Texture2D" path="res://stages/meadow/ground_cover/low_leaves_atlas.png" id="5_jr2nf"]
@@ -13,7 +14,7 @@
 [sub_resource type="ViewportTexture" id="MapTexture"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_poppd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jr2nf"]
 resource_local_to_scene = true
 shader = ExtResource("3_48jy7")
 shader_parameter/ground_atlas = ExtResource("4_x55hj")
@@ -26,6 +27,7 @@ shader_parameter/cave = null
 shader_parameter/boundary_fade = null
 
 [node name="ResultFlowerMap" type="TextureRect" unique_id=479795335]
+material = ExtResource("1_x55hj")
 custom_minimum_size = Vector2(220, 220)
 mouse_filter = 2
 texture = SubResource("MapTexture")
@@ -35,23 +37,23 @@ script = ExtResource("Script")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=2145806477]
 handle_input_locally = false
-size = Vector2i(896, 480)
+size = Vector2i(776, 480)
 render_target_update_mode = 1
 
 [node name="TerrainContext" parent="SubViewport" unique_id=740935737 instance=ExtResource("Field")]
 z_index = -3
-position = Vector2(448, 240)
+position = Vector2(388, 240)
 scale = Vector2(0.234375, 0.234375)
 draw_half_extent = Vector2i(34, 34)
 flower_stride = 7
 
 [node name="Ground" parent="SubViewport/TerrainContext" index="0" unique_id=1160358515]
-material = SubResource("ShaderMaterial_poppd")
+material = SubResource("ShaderMaterial_jr2nf")
 polygon = PackedVector2Array(-1920, -1024, 1920, -1024, 1920, 1024, -1920, 1024)
 
 [node name="BloomField" parent="SubViewport" unique_id=549819333 instance=ExtResource("Field")]
 z_index = -3
-position = Vector2(448, 240)
+position = Vector2(388, 240)
 scale = Vector2(0.234375, 0.234375)
 script = ExtResource("Overview")
 draw_half_extent = Vector2i(34, 34)
@@ -60,7 +62,7 @@ flower_base_size = 80.0
 flower_size_variation = 20.0
 
 [node name="MeadowScenery" parent="SubViewport" unique_id=1220544261 instance=ExtResource("8_3yl7h")]
-position = Vector2(448, 240)
+position = Vector2(388, 240)
 scale = Vector2(0.234375, 0.234375)
 script = ExtResource("9_ckqt3")
 

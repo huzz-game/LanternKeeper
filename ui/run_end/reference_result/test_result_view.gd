@@ -243,7 +243,7 @@ func test_meadow_scenery_preserves_authored_landmarks_and_isolates_world() -> vo
 		as ResultMeadowScenery
 	assert_true(scenery.visible)
 	assert_false(scenery.is_processing())
-	assert_eq(scenery.light_position, Vector2(448.0, 240.0))
+	assert_eq(scenery.light_position, Vector2(first_viewport.size) * 0.5)
 	assert_eq(scenery.light_radius, 56.25)
 	var original: Node2D = add_scene("res://stages/meadow/meadow_scenery.tscn") as Node2D
 	original.set_process(false)

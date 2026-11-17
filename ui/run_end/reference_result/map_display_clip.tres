@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/run_end/reference_result/map_display_clip.gdshader" id="Clip"]
+
+[resource]
+shader = ExtResource("Clip")
+shader_parameter/corner_radius_texels = 17.0
