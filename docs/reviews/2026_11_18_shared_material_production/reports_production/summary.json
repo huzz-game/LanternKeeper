@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "scope": "actual production repository checks after shared-material-only merge",
+  "started": 1794937945.7844515,
+  "tests": {
+    "scripts": 17,
+    "tests": 98,
+    "passed": 98,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "ai_unchanged_except_four_render_calls": true,
+  "ended": 1794938003.4881077
+}

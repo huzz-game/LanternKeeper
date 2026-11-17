@@ -1,0 +1,8 @@
+{
+  "head_before": "5115e079bb7f1812d4bdff2efe127b0d3d162bc8",
+  "scope": "five-file production shared-material merge; no batch component",
+  "before_files": {
+    "entities/enemies/shadows/shadow_enemy.gd": "073699dcbdd980526efe45db25586e50ecd2d3cb185020e4906b4d6f6ab7c513",
+    "entities/enemies/shadows/shadow_enemy.tscn": "d780f69dd90f5513e74bb867c04e6826ec89af96e07b75853089bf52e6db9555"
+  }
+}

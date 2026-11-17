@@ -1,0 +1,81 @@
+{
+  "checker_sha256": "30fecb9adaa3fd2dd608c5afe35839e2c7c1f849d2e861483f93aa9136b942ec",
+  "scope": "latest strict verifier rechecks existing raw logs; no repeated performance samples",
+  "logs": [
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\1_baseline.log",
+      "sha256": "53cec7fdc2e5898ca233907e5f7e3199578983b8e92fb2da3f1ed394386d73bd",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\1_batched.log",
+      "sha256": "baf50440c6f2cb057934984102284b713c117c78ffbe6b3f072108d94b03ee0e",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\1_shared.log",
+      "sha256": "d078d8add1fc17106af84dd3f2843227d489dd3db8ce591cf9606b8b72d427ef",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\2_baseline.log",
+      "sha256": "cb63b165e506f170072a3f7c3774eca3e23d3179f6d41d2d0dc8eaf9c30d4077",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\2_batched.log",
+      "sha256": "531bd45f998e8ed4c5e1c658c806e7d2f450557d8e37b5da4eff5c87c0a16b5b",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\2_shared.log",
+      "sha256": "3e85a4b4d79bd1ff530c88d3fef0a1f80f029857a18670649a04857796b0e53a",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\3_baseline.log",
+      "sha256": "8687e6d7f1e0eb8e66e50fc2e6777e0261d72839ccd5be956b2a0aa8fe2a89ee",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\3_batched.log",
+      "sha256": "5e432ec943130199567d93679df5ad5edd40b61175cc04bf849d994606c6b302",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_three_way_render_20261118\\reports_samples\\3_shared.log",
+      "sha256": "f1aad90f6c13d8993ff74032a7d7443864faa70b991c8d5871550e431fd47dd7",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shared_merge_20261118\\reports_production\\production_import.log",
+      "sha256": "6ae0e27c99edadb1f8ab3e09f43af177d8f1d4b473345120fdf6e4ceb60e3717",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shared_merge_20261118\\reports_production\\production_inspect_enemy.log",
+      "sha256": "90ba3e964169b52f3f8819663b615ad182cdfe5c66180522dd6d9ea25d4ceb6e",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shared_merge_20261118\\reports_production\\production_lint.log",
+      "sha256": "8d1854c1c0e5df0bd0f7e7c172fa4eb37e978c4e1624435314afef28fd0e5b3a",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shared_merge_20261118\\reports_production\\production_root_tests.log",
+      "sha256": "236b322c96a08cbe7e854b56d8d5933fc58b6706f8abf1f0e8fbbe4bee836ac7",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shared_merge_20261118\\reports_production\\production_scene_binding.log",
+      "sha256": "9ef77ed58c6eedf743b6f80fab694c50a4c751cbce5e1a9e8f1f7311374d42f9",
+      "passed": true
+    },
+    {
+      "file": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shared_merge_20261118\\reports_production\\production_validate.log",
+      "sha256": "0da708bffc53b3c8d2681b95fcd24bd3f0b8257cf4af0849cd4867e0f9dd4a88",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Accessibility: AccessKit driver loaded.
+Accessibility: window 0 adapter created.
+EGL: EGL_ANGLE_surface_orientation is supported.
+EGL: Using optimal surface orientation: Invert Y
+SDL: Init OK!
+Using "winink" pen tablet driver...
+godot: ENABLING GL DEBUG
+Shader 'CanvasSdfShaderGLES3' SHA256: e33316c379c2b1b42b91c2f5b3e87543c5aa4b49da1b5af2a784c1b37e575eb5
+Shader 'SkeletonShaderGLES3' SHA256: 67362cd90c1e2834408bf3d7f14ca881ceb3d5aff3cf4f249fdca29ee1bb0188
+Shader 'ParticlesShaderGLES3' SHA256: d6d8202394ac1db97fd61161b34076fcf8fa51310cd68be1caa6aae6b767b9c4
+Shader 'ParticlesCopyShaderGLES3' SHA256: 634ebe92929ab3799ba4881c016758678e931be49e4196c3465225eb5b184cd1
+Shader 'CopyShaderGLES3' SHA256: f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b
+Shader 'CubemapFilterShaderGLES3' SHA256: 5818289b8c04ee67fe7692afdbee95ec476fdb8615fafd410c4ecf4cbe7785ef
+Shader 'GlowShaderGLES3' SHA256: 39ea1192a880a942b5a3eda0a0e2b6044414fac39a30b68575b06e7b08681b4a
+Shader 'PostShaderGLES3' SHA256: 6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793
+Shader 'FeedShaderGLES3' SHA256: 28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c
+Shader 'CanvasShaderGLES3' SHA256: 1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd
+Shader 'CanvasOcclusionShaderGLES3' SHA256: 666a95ff2e1790fc4d82f0e5e0e6c18fc7bd4471d6d0a004702136fffb55f25c
+Shader 'SceneShaderGLES3' SHA256: 83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74
+Shader 'SkyShaderGLES3' SHA256: 082b9ea8d33c8c1b6fb656655e8e25d91773cbd3ccacb5b8c919909b28a07c91
+Shader 'TexBlitShaderGLES3' SHA256: 86abd733df0894d211b9c047848fc9dd84a05576d5f0252d3a9aba267291842b
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://ui/theme/main_theme.tres remapped: res://ui/theme/main_theme.tres
+Completed load for: 'res://ui/theme/main_theme.tres' remapped 'res://ui/theme/main_theme.tres' at thread -1
+Loading resource: res://default_bus_layout.tres remapped: res://default_bus_layout.tres
+Completed load for: 'res://default_bus_layout.tres' remapped 'res://default_bus_layout.tres' at thread -1
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://tools/shadow_batch_probe/integration.gd remapped: res://tools/shadow_batch_probe/integration.gd
+Completed load for: 'res://tools/shadow_batch_probe/integration.gd' remapped 'res://tools/shadow_batch_probe/integration.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://autoloads/event_bus.gd remapped: res://autoloads/event_bus.gd
+Completed load for: 'res://autoloads/event_bus.gd' remapped 'res://autoloads/event_bus.gd' at thread -1
+Loading resource: res://autoloads/settings.gd remapped: res://autoloads/settings.gd
+Completed load for: 'res://autoloads/settings.gd' remapped 'res://autoloads/settings.gd' at thread -1
+Loading resource: res://autoloads/save_service.gd remapped: res://autoloads/save_service.gd
+Loading resource: res://upgrades/upgrade_lantern_wick.tres remapped: res://upgrades/upgrade_lantern_wick.tres
+Completed load for: 'res://upgrades/upgrade_lantern_wick.tres' remapped 'res://upgrades/upgrade_lantern_wick.tres' at thread -1
+Loading resource: res://upgrades/upgrade_oil_flask.tres remapped: res://upgrades/upgrade_oil_flask.tres
+Completed load for: 'res://upgrades/upgrade_oil_flask.tres' remapped 'res://upgrades/upgrade_oil_flask.tres' at thread -1
+Loading resource: res://upgrades/upgrade_searing_bolt.tres remapped: res://upgrades/upgrade_searing_bolt.tres
+Completed load for: 'res://upgrades/upgrade_searing_bolt.tres' remapped 'res://upgrades/upgrade_searing_bolt.tres' at thread -1
+Loading resource: res://upgrades/upgrade_rapid_chant.tres remapped: res://upgrades/upgrade_rapid_chant.tres
+Completed load for: 'res://upgrades/upgrade_rapid_chant.tres' remapped 'res://upgrades/upgrade_rapid_chant.tres' at thread -1
+Loading resource: res://upgrades/upgrade_fleet_boots.tres remapped: res://upgrades/upgrade_fleet_boots.tres
+Completed load for: 'res://upgrades/upgrade_fleet_boots.tres' remapped 'res://upgrades/upgrade_fleet_boots.tres' at thread -1
+Loading resource: res://upgrades/upgrade_cinder_orbit.tres remapped: res://upgrades/upgrade_cinder_orbit.tres
+Completed load for: 'res://upgrades/upgrade_cinder_orbit.tres' remapped 'res://upgrades/upgrade_cinder_orbit.tres' at thread -1
+Loading resource: res://upgrades/upgrade_sanctuary_nova.tres remapped: res://upgrades/upgrade_sanctuary_nova.tres
+Completed load for: 'res://upgrades/upgrade_sanctuary_nova.tres' remapped 'res://upgrades/upgrade_sanctuary_nova.tres' at thread -1
+Loading resource: res://upgrades/upgrade_solar_cross.tres remapped: res://upgrades/upgrade_solar_cross.tres
+Completed load for: 'res://upgrades/upgrade_solar_cross.tres' remapped 'res://upgrades/upgrade_solar_cross.tres' at thread -1
+Loading resource: res://upgrades/upgrade_bolt_mastery.tres remapped: res://upgrades/upgrade_bolt_mastery.tres
+Completed load for: 'res://upgrades/upgrade_bolt_mastery.tres' remapped 'res://upgrades/upgrade_bolt_mastery.tres' at thread -1
+Loading resource: res://upgrades/upgrade_iron_ward.tres remapped: res://upgrades/upgrade_iron_ward.tres
+Completed load for: 'res://upgrades/upgrade_iron_ward.tres' remapped 'res://upgrades/upgrade_iron_ward.tres' at thread -1
+Loading resource: res://upgrades/upgrade_soul_siphon.tres remapped: res://upgrades/upgrade_soul_siphon.tres
+Completed load for: 'res://upgrades/upgrade_soul_siphon.tres' remapped 'res://upgrades/upgrade_soul_siphon.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_radiance.tres remapped: res://upgrades/meta/meta_radiance.tres
+Loading resource: res://core/data/meta_talent_data.gd remapped: res://core/data/meta_talent_data.gd
+Completed load for: 'res://core/data/meta_talent_data.gd' remapped 'res://core/data/meta_talent_data.gd' at thread -1
+Completed load for: 'res://upgrades/meta/meta_radiance.tres' remapped 'res://upgrades/meta/meta_radiance.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_vitality.tres remapped: res://upgrades/meta/meta_vitality.tres
+Completed load for: 'res://upgrades/meta/meta_vitality.tres' remapped 'res://upgrades/meta/meta_vitality.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_might.tres remapped: res://upgrades/meta/meta_might.tres
+Completed load for: 'res://upgrades/meta/meta_might.tres' remapped 'res://upgrades/meta/meta_might.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_greed.tres remapped: res://upgrades/meta/meta_greed.tres
+Completed load for: 'res://upgrades/meta/meta_greed.tres' remapped 'res://upgrades/meta/meta_greed.tres' at thread -1
+Loading resource: res://entities/player/player_data.tres remapped: res://entities/player/player_data.tres
+Loading resource: res://core/data/character_data.gd remapped: res://core/data/character_data.gd
+Completed load for: 'res://core/data/character_data.gd' remapped 'res://core/data/character_data.gd' at thread -1
+Loading resource: res://entities/player/keeper_sprite.png remapped: res://entities/player/keeper_sprite.png
+Loading resource: res://.godot/imported/keeper_sprite.png-aeb4c7fbd79325b125d3cc1c7965c907.ctex remapped: res://.godot/imported/keeper_sprite.png-aeb4c7fbd79325b125d3cc1c7965c907.ctex
+Completed load for: 'res://entities/player/keeper_sprite.png' remapped 'res://entities/player/keeper_sprite.png' at thread -1
+Loading resource: res://entities/player/keeper_frames.tres remapped: res://entities/player/keeper_frames.tres
+Loading resource: res://entities/player/keeper_sheet.png remapped: res://entities/player/keeper_sheet.png
+Loading resource: res://.godot/imported/keeper_sheet.png-6e1bb8121079f30c31ba75181c51fe1f.ctex remapped: res://.godot/imported/keeper_sheet.png-6e1bb8121079f30c31ba75181c51fe1f.ctex
+Completed load for: 'res://entities/player/keeper_sheet.png' remapped 'res://entities/player/keeper_sheet.png' at thread -1
+Completed load for: 'res://entities/player/keeper_frames.tres' remapped 'res://entities/player/keeper_frames.tres' at thread -1
+Completed load for: 'res://entities/player/player_data.tres' remapped 'res://entities/player/player_data.tres' at thread -1
+Loading resource: res://entities/player/char_pyromancer.tres remapped: res://entities/player/char_pyromancer.tres
+Loading resource: res://entities/player/pyromancer_sprite.png remapped: res://entities/player/pyromancer_sprite.png
+Loading resource: res://.godot/imported/pyromancer_sprite.png-b1f8fc5b58927ad5ff602045ddaeec17.ctex remapped: res://.godot/imported/pyromancer_sprite.png-b1f8fc5b58927ad5ff602045ddaeec17.ctex
+Completed load for: 'res://entities/player/pyromancer_sprite.png' remapped 'res://entities/player/pyromancer_sprite.png' at thread -1
+Loading resource: res://entities/player/pyromancer_frames.tres remapped: res://entities/player/pyromancer_frames.tres
+Loading resource: res://entities/player/pyromancer_sheet.png remapped: res://entities/player/pyromancer_sheet.png
+Loading resource: res://.godot/imported/pyromancer_sheet.png-b202d363de5938a75d99c539b358ec19.ctex remapped: res://.godot/imported/pyromancer_sheet.png-b202d363de5938a75d99c539b358ec19.ctex
+Completed load for: 'res://entities/player/pyromancer_sheet.png' remapped 'res://entities/player/pyromancer_sheet.png' at thread -1
+Completed load for: 'res://entities/player/pyromancer_frames.tres' remapped 'res://entities/player/pyromancer_frames.tres' at thread -1
+Completed load for: 'res://entities/player/char_pyromancer.tres' remapped 'res://entities/player/char_pyromancer.tres' at thread -1
+Loading resource: res://entities/player/char_templar.tres remapped: res://entities/player/char_templar.tres
+Loading resource: res://entities/player/templar_sprite.png remapped: res://entities/player/templar_sprite.png
+Loading resource: res://.godot/imported/templar_sprite.png-72ed81ed8a6689f8b666b0457c4367ad.ctex remapped: res://.godot/imported/templar_sprite.png-72ed81ed8a6689f8b666b0457c4367ad.ctex
+Completed load for: 'res://entities/player/templar_sprite.png' remapped 'res://entities/player/templar_sprite.png' at thread -1
+Loading resource: res://entities/player/templar_frames.tres remapped: res://entities/player/templar_frames.tres
+Loading resource: res://entities/player/templar_sheet.png remapped: res://entities/player/templar_sheet.png
+Loading resource: res://.godot/imported/templar_sheet.png-6899f363f155180c998b5db0a0efa5aa.ctex remapped: res://.godot/imported/templar_sheet.png-6899f363f155180c998b5db0a0efa5aa.ctex
+Completed load for: 'res://entities/player/templar_sheet.png' remapped 'res://entities/player/templar_sheet.png' at thread -1
+Completed load for: 'res://entities/player/templar_frames.tres' remapped 'res://entities/player/templar_frames.tres' at thread -1
+Completed load for: 'res://entities/player/char_templar.tres' remapped 'res://entities/player/char_templar.tres' at thread -1
+Loading resource: res://stages/graveyard/graveyard_data.tres remapped: res://stages/graveyard/graveyard_data.tres
+Loading resource: res://core/data/stage_data.gd remapped: res://core/data/stage_data.gd
+Completed load for: 'res://core/data/stage_data.gd' remapped 'res://core/data/stage_data.gd' at thread -1
+Completed load for: 'res://stages/graveyard/graveyard_data.tres' remapped 'res://stages/graveyard/graveyard_data.tres' at thread -1
+Loading resource: res://stages/abyssal_ruins/abyssal_ruins_data.tres remapped: res://stages/abyssal_ruins/abyssal_ruins_data.tres
+Completed load for: 'res://stages/abyssal_ruins/abyssal_ruins_data.tres' remapped 'res://stages/abyssal_ruins/abyssal_ruins_data.tres' at thread -1
+Completed load for: 'res://autoloads/save_service.gd' remapped 'res://autoloads/save_service.gd' at thread -1
+Loading resource: res://autoloads/audio_manager.tscn remapped: res://autoloads/audio_manager.tscn
+Loading resource: res://autoloads/audio_manager.gd remapped: res://autoloads/audio_manager.gd
+Loading resource: res://assets/audio/music/flowers_at_dawn.wav remapped: res://assets/audio/music/flowers_at_dawn.wav
+Loading resource: res://.godot/imported/flowers_at_dawn.wav-41b7d3965519611b93612de5512d4d0a.sample remapped: res://.godot/imported/flowers_at_dawn.wav-41b7d3965519611b93612de5512d4d0a.sample
+Completed load for: 'res://assets/audio/music/flowers_at_dawn.wav' remapped 'res://assets/audio/music/flowers_at_dawn.wav' at thread -1
+Loading resource: res://assets/audio/music/sanctuary_theme.wav remapped: res://assets/audio/music/sanctuary_theme.wav
+Loading resource: res://.godot/imported/sanctuary_theme.wav-5d4951d16e4d8a5fbb4fc10f33c75e3d.sample remapped: res://.godot/imported/sanctuary_theme.wav-5d4951d16e4d8a5fbb4fc10f33c75e3d.sample
+Completed load for: 'res://assets/audio/music/sanctuary_theme.wav' remapped 'res://assets/audio/music/sanctuary_theme.wav' at thread -1
+Loading resource: res://assets/audio/music/abyss_battle_theme.wav remapped: res://assets/audio/music/abyss_battle_theme.wav
+Loading resource: res://.godot/imported/abyss_battle_theme.wav-a7545f895eb463899a6f1ccbd3790e9e.sample remapped: res://.godot/imported/abyss_battle_theme.wav-a7545f895eb463899a6f1ccbd3790e9e.sample
+Completed load for: 'res://assets/audio/music/abyss_battle_theme.wav' remapped 'res://assets/audio/music/abyss_battle_theme.wav' at thread -1
+Loading resource: res://assets/audio/sfx/shoot.wav remapped: res://assets/audio/sfx/shoot.wav
+Loading resource: res://.godot/imported/shoot.wav-f3ce9b4ae60220ecd3cf78df7278a10f.sample remapped: res://.godot/imported/shoot.wav-f3ce9b4ae60220ecd3cf78df7278a10f.sample
+Completed load for: 'res://assets/audio/sfx/shoot.wav' remapped 'res://assets/audio/sfx/shoot.wav' at thread -1
+Loading resource: res://assets/audio/sfx/hit.wav remapped: res://assets/audio/sfx/hit.wav
+Loading resource: res://.godot/imported/hit.wav-27e178036f6cee6545e9f025a3865a36.sample remapped: res://.godot/imported/hit.wav-27e178036f6cee6545e9f025a3865a36.sample
+Completed load for: 'res://assets/audio/sfx/hit.wav' remapped 'res://assets/audio/sfx/hit.wav' at thread -1
+Loading resource: res://assets/audio/sfx/pickup.wav remapped: res://assets/audio/sfx/pickup.wav
+Loading resource: res://.godot/imported/pickup.wav-ab250a1f66a2a1fa9405a9d94b827447.sample remapped: res://.godot/imported/pickup.wav-ab250a1f66a2a1fa9405a9d94b827447.sample
+Completed load for: 'res://assets/audio/sfx/pickup.wav' remapped 'res://assets/audio/sfx/pickup.wav' at thread -1
+Loading resource: res://assets/audio/sfx/level_up.wav remapped: res://assets/audio/sfx/level_up.wav
+Loading resource: res://.godot/imported/level_up.wav-60e30bfe8ab247d27e7615e99e00b8f1.sample remapped: res://.godot/imported/level_up.wav-60e30bfe8ab247d27e7615e99e00b8f1.sample
+Completed load for: 'res://assets/audio/sfx/level_up.wav' remapped 'res://assets/audio/sfx/level_up.wav' at thread -1
+Loading resource: res://assets/audio/sfx/flare.wav remapped: res://assets/audio/sfx/flare.wav
+Loading resource: res://.godot/imported/flare.wav-2b46ecd8ab3df69a0fe84e827c400f9f.sample remapped: res://.godot/imported/flare.wav-2b46ecd8ab3df69a0fe84e827c400f9f.sample
+Completed load for: 'res://assets/audio/sfx/flare.wav' remapped 'res://assets/audio/sfx/flare.wav' at thread -1
+Loading resource: res://assets/audio/sfx/boss_alert.wav remapped: res://assets/audio/sfx/boss_alert.wav
+Loading resource: res://.godot/imported/boss_alert.wav-059e153fb66ef2ea0339db3668c77ddb.sample remapped: res://.godot/imported/boss_alert.wav-059e153fb66ef2ea0339db3668c77ddb.sample
+Completed load for: 'res://assets/audio/sfx/boss_alert.wav' remapped 'res://assets/audio/sfx/boss_alert.wav' at thread -1
+Completed load for: 'res://autoloads/audio_manager.gd' remapped 'res://autoloads/audio_manager.gd' at thread -1
+Completed load for: 'res://autoloads/audio_manager.tscn' remapped 'res://autoloads/audio_manager.tscn' at thread -1
+Loading resource: res://autoloads/night_profile.gd remapped: res://autoloads/night_profile.gd
+Loading resource: res://core/data/night_content.tres remapped: res://core/data/night_content.tres
+Loading resource: res://core/data/night_content.gd remapped: res://core/data/night_content.gd
+Completed load for: 'res://core/data/night_content.gd' remapped 'res://core/data/night_content.gd' at thread -1
+Completed load for: 'res://core/data/night_content.tres' remapped 'res://core/data/night_content.tres' at thread -1
+Completed load for: 'res://autoloads/night_profile.gd' remapped 'res://autoloads/night_profile.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://game/night/lantern_keeper.tscn remapped: res://game/night/lantern_keeper.tscn
+Loading resource: res://game/night/lantern_keeper.gd remapped: res://game/night/lantern_keeper.gd
+Loading resource: res://assets/vfx/ability_icons.png remapped: res://assets/vfx/ability_icons.png
+Loading resource: res://.godot/imported/ability_icons.png-85a24a1acd982bf38ad4f44ab485feb0.ctex remapped: res://.godot/imported/ability_icons.png-85a24a1acd982bf38ad4f44ab485feb0.ctex
+Completed load for: 'res://assets/vfx/ability_icons.png' remapped 'res://assets/vfx/ability_icons.png' at thread -1
+Loading resource: res://stages/meadow/ground_atlas.png remapped: res://stages/meadow/ground_atlas.png
+Loading resource: res://.godot/imported/ground_atlas.png-c02d118d94cf5bef0bd3aafa1c92cba3.ctex remapped: res://.godot/imported/ground_atlas.png-c02d118d94cf5bef0bd3aafa1c92cba3.ctex
+Completed load for: 'res://stages/meadow/ground_atlas.png' remapped 'res://stages/meadow/ground_atlas.png' at thread -1
+Loading resource: res://entities/player/ah_ying/animations/frames.tres remapped: res://entities/player/ah_ying/animations/frames.tres
+Loading resource: res://entities/player/ah_ying/animations/cast.png remapped: res://entities/player/ah_ying/animations/cast.png
+Loading resource: res://.godot/imported/cast.png-19af474ef13d7449604a6755e3c1d694.ctex remapped: res://.godot/imported/cast.png-19af474ef13d7449604a6755e3c1d694.ctex
+Completed load for: 'res://entities/player/ah_ying/animations/cast.png' remapped 'res://entities/player/ah_ying/animations/cast.png' at thread -1
+Loading resource: res://entities/player/ah_ying/animations/idle.png remapped: res://entities/player/ah_ying/animations/idle.png
+Loading resource: res://.godot/imported/idle.png-313beee3f6efa2ed1c853ca735d0ac8c.ctex remapped: res://.godot/imported/idle.png-313beee3f6efa2ed1c853ca735d0ac8c.ctex
+Completed load for: 'res://entities/player/ah_ying/animations/idle.png' remapped 'res://entities/player/ah_ying/animations/idle.png' at thread -1
+Loading resource: res://entities/player/ah_ying/animations/walk.png remapped: res://entities/player/ah_ying/animations/walk.png
+Loading resource: res://.godot/imported/walk.png-7b8a31812cc723cb88febe6cd7fa7e71.ctex remapped: res://.godot/imported/walk.png-7b8a31812cc723cb88febe6cd7fa7e71.ctex
+Completed load for: 'res://entities/player/ah_ying/animations/walk.png' remapped 'res://entities/player/ah_ying/animations/walk.png' at thread -1
+Completed load for: 'res://entities/player/ah_ying/animations/frames.tres' remapped 'res://entities/player/ah_ying/animations/frames.tres' at thread -1
+Loading resource: res://entities/player/hua_ling/animations/frames.tres remapped: res://entities/player/hua_ling/animations/frames.tres
+Loading resource: res://entities/player/hua_ling/animations/cast.png remapped: res://entities/player/hua_ling/animations/cast.png
+Loading resource: res://.godot/imported/cast.png-3388ccb1ae8007ad7163a34f750382ac.ctex remapped: res://.godot/imported/cast.png-3388ccb1ae8007ad7163a34f750382ac.ctex
+Completed load for: 'res://entities/player/hua_ling/animations/cast.png' remapped 'res://entities/player/hua_ling/animations/cast.png' at thread -1
+Loading resource: res://entities/player/hua_ling/animations/idle.png remapped: res://entities/player/hua_ling/animations/idle.png
+Loading resource: res://.godot/imported/idle.png-c0a32f2e693de808569f122ba86f69cf.ctex remapped: res://.godot/imported/idle.png-c0a32f2e693de808569f122ba86f69cf.ctex
+Completed load for: 'res://entities/player/hua_ling/animations/idle.png' remapped 'res://entities/player/hua_ling/animations/idle.png' at thread -1
+Loading resource: res://entities/player/hua_ling/animations/walk.png remapped: res://entities/player/hua_ling/animations/walk.png
+Loading resource: res://.godot/imported/walk.png-73726124a06c5c24cf1731c6c37faf06.ctex remapped: res://.godot/imported/walk.png-73726124a06c5c24cf1731c6c37faf06.ctex
+Completed load for: 'res://entities/player/hua_ling/animations/walk.png' remapped 'res://entities/player/hua_ling/animations/walk.png' at thread -1
+Completed load for: 'res://entities/player/hua_ling/animations/frames.tres' remapped 'res://entities/player/hua_ling/animations/frames.tres' at thread -1
+Loading resource: res://entities/player/xing_chuan/animations/frames.tres remapped: res://entities/player/xing_chuan/animations/frames.tres
+Loading resource: res://entities/player/xing_chuan/animations/cast.png remapped: res://entities/player/xing_chuan/animations/cast.png
+Loading resource: res://.godot/imported/cast.png-2598ca17faddce5fbf0e72757e3868db.ctex remapped: res://.godot/imported/cast.png-2598ca17faddce5fbf0e72757e3868db.ctex
+Completed load for: 'res://entities/player/xing_chuan/animations/cast.png' remapped 'res://entities/player/xing_chuan/animations/cast.png' at thread -1
+Loading resource: res://entities/player/xing_chuan/animations/idle.png remapped: res://entities/player/xing_chuan/animations/idle.png
+Loading resource: res://.godot/imported/idle.png-36491f448e8b214d2e0ecf31b5548169.ctex remapped: res://.godot/imported/idle.png-36491f448e8b214d2e0ecf31b5548169.ctex
+Completed load for: 'res://entities/player/xing_chuan/animations/idle.png' remapped 'res://entities/player/xing_chuan/animations/idle.png' at thread -1
+Loading resource: res://entities/player/xing_chuan/animations/walk.png remapped: res://entities/player/xing_chuan/animations/walk.png
+Loading resource: res://.godot/imported/walk.png-e99b0c94d0e1e4e2be5577e0548af467.ctex remapped: res://.godot/imported/walk.png-e99b0c94d0e1e4e2be5577e0548af467.ctex
+Completed load for: 'res://entities/player/xing_chuan/animations/walk.png' remapped 'res://entities/player/xing_chuan/animations/walk.png' at thread -1
+Completed load for: 'res://entities/player/xing_chuan/animations/frames.tres' remapped 'res://entities/player/xing_chuan/animations/frames.tres' at thread -1
+Loading resource: res://entities/player/tong_hu/animations/frames.tres remapped: res://entities/player/tong_hu/animations/frames.tres
+Loading resource: res://entities/player/tong_hu/animations/cast.png remapped: res://entities/player/tong_hu/animations/cast.png
+Loading resource: res://.godot/imported/cast.png-9c44bdd5c46a94d7539f3a5278ae9e32.ctex remapped: res://.godot/imported/cast.png-9c44bdd5c46a94d7539f3a5278ae9e32.ctex
+Completed load for: 'res://entities/player/tong_hu/animations/cast.png' remapped 'res://entities/player/tong_hu/animations/cast.png' at thread -1
+Loading resource: res://entities/player/tong_hu/animations/idle.png remapped: res://entities/player/tong_hu/animations/idle.png
+Loading resource: res://.godot/imported/idle.png-d6aa38c5d761eb4a59af03090cf8141f.ctex remapped: res://.godot/imported/idle.png-d6aa38c5d761eb4a59af03090cf8141f.ctex
+Completed load for: 'res://entities/player/tong_hu/animations/idle.png' remapped 'res://entities/player/tong_hu/animations/idle.png' at thread -1
+Loading resource: res://entities/player/tong_hu/animations/walk.png remapped: res://entities/player/tong_hu/animations/walk.png
+Loading resource: res://.godot/imported/walk.png-8513f301e88b3e38060e0b131da0f7fa.ctex remapped: res://.godot/imported/walk.png-8513f301e88b3e38060e0b131da0f7fa.ctex
+Completed load for: 'res://entities/player/tong_hu/animations/walk.png' remapped 'res://entities/player/tong_hu/animations/walk.png' at thread -1
+Completed load for: 'res://entities/player/tong_hu/animations/frames.tres' remapped 'res://entities/player/tong_hu/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/shadow/animations/frames.tres remapped: res://entities/enemies/shadow/animations/frames.tres
+Loading resource: res://entities/enemies/shadow/animations/move.png remapped: res://entities/enemies/shadow/animations/move.png
+Loading resource: res://.godot/imported/move.png-b531ddf0dc574a44e8f6868f56ad41eb.ctex remapped: res://.godot/imported/move.png-b531ddf0dc574a44e8f6868f56ad41eb.ctex
+Completed load for: 'res://entities/enemies/shadow/animations/move.png' remapped 'res://entities/enemies/shadow/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/shadow/animations/frames.tres' remapped 'res://entities/enemies/shadow/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/bat/animations/frames.tres remapped: res://entities/enemies/bat/animations/frames.tres
+Loading resource: res://entities/enemies/bat/animations/move.png remapped: res://entities/enemies/bat/animations/move.png
+Loading resource: res://.godot/imported/move.png-062a8566c4792cca73ebf85623fa65ea.ctex remapped: res://.godot/imported/move.png-062a8566c4792cca73ebf85623fa65ea.ctex
+Completed load for: 'res://entities/enemies/bat/animations/move.png' remapped 'res://entities/enemies/bat/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/bat/animations/frames.tres' remapped 'res://entities/enemies/bat/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/moth/animations/frames.tres remapped: res://entities/enemies/moth/animations/frames.tres
+Loading resource: res://entities/enemies/moth/animations/move.png remapped: res://entities/enemies/moth/animations/move.png
+Loading resource: res://.godot/imported/move.png-109f0ebaaaa1c73c7bd64819369a38f2.ctex remapped: res://.godot/imported/move.png-109f0ebaaaa1c73c7bd64819369a38f2.ctex
+Completed load for: 'res://entities/enemies/moth/animations/move.png' remapped 'res://entities/enemies/moth/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/moth/animations/frames.tres' remapped 'res://entities/enemies/moth/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/worm/animations/frames.tres remapped: res://entities/enemies/worm/animations/frames.tres
+Loading resource: res://entities/enemies/worm/animations/move.png remapped: res://entities/enemies/worm/animations/move.png
+Loading resource: res://.godot/imported/move.png-0b35639cf9d20ca91b3b5ada2579379d.ctex remapped: res://.godot/imported/move.png-0b35639cf9d20ca91b3b5ada2579379d.ctex
+Completed load for: 'res://entities/enemies/worm/animations/move.png' remapped 'res://entities/enemies/worm/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/worm/animations/frames.tres' remapped 'res://entities/enemies/worm/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/mist/animations/frames.tres remapped: res://entities/enemies/mist/animations/frames.tres
+Loading resource: res://entities/enemies/mist/animations/move.png remapped: res://entities/enemies/mist/animations/move.png
+Loading resource: res://.godot/imported/move.png-94b3eae8086534826f9612be60dc62aa.ctex remapped: res://.godot/imported/move.png-94b3eae8086534826f9612be60dc62aa.ctex
+Completed load for: 'res://entities/enemies/mist/animations/move.png' remapped 'res://entities/enemies/mist/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/mist/animations/frames.tres' remapped 'res://entities/enemies/mist/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/elite/animations/frames.tres remapped: res://entities/enemies/elite/animations/frames.tres
+Loading resource: res://entities/enemies/elite/animations/move.png remapped: res://entities/enemies/elite/animations/move.png
+Loading resource: res://.godot/imported/move.png-9dd608b6e9ee1100ba6a573eb7785f4d.ctex remapped: res://.godot/imported/move.png-9dd608b6e9ee1100ba6a573eb7785f4d.ctex
+Completed load for: 'res://entities/enemies/elite/animations/move.png' remapped 'res://entities/enemies/elite/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/elite/animations/frames.tres' remapped 'res://entities/enemies/elite/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/eye/animations/frames.tres remapped: res://entities/enemies/eye/animations/frames.tres
+Loading resource: res://entities/enemies/eye/animations/blink.png remapped: res://entities/enemies/eye/animations/blink.png
+Loading resource: res://.godot/imported/blink.png-136bab510b2206c31f38ab9e009164c2.ctex remapped: res://.godot/imported/blink.png-136bab510b2206c31f38ab9e009164c2.ctex
+Completed load for: 'res://entities/enemies/eye/animations/blink.png' remapped 'res://entities/enemies/eye/animations/blink.png' at thread -1
+Loading resource: res://entities/enemies/eye/animations/move.png remapped: res://entities/enemies/eye/animations/move.png
+Loading resource: res://.godot/imported/move.png-3c7ca80d9726c88151a4dbc584b3e018.ctex remapped: res://.godot/imported/move.png-3c7ca80d9726c88151a4dbc584b3e018.ctex
+Completed load for: 'res://entities/enemies/eye/animations/move.png' remapped 'res://entities/enemies/eye/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/eye/animations/frames.tres' remapped 'res://entities/enemies/eye/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/witch/animations/frames.tres remapped: res://entities/enemies/witch/animations/frames.tres
+Loading resource: res://entities/enemies/witch/animations/cast.png remapped: res://entities/enemies/witch/animations/cast.png
+Loading resource: res://.godot/imported/cast.png-2006f62392483e16400c6ba1a1c11456.ctex remapped: res://.godot/imported/cast.png-2006f62392483e16400c6ba1a1c11456.ctex
+Completed load for: 'res://entities/enemies/witch/animations/cast.png' remapped 'res://entities/enemies/witch/animations/cast.png' at thread -1
+Loading resource: res://entities/enemies/witch/animations/move.png remapped: res://entities/enemies/witch/animations/move.png
+Loading resource: res://.godot/imported/move.png-c9040b5aeaa0cafe336bc3207d5b9daf.ctex remapped: res://.godot/imported/move.png-c9040b5aeaa0cafe336bc3207d5b9daf.ctex
+Completed load for: 'res://entities/enemies/witch/animations/move.png' remapped 'res://entities/enemies/witch/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/witch/animations/frames.tres' remapped 'res://entities/enemies/witch/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/shield/animations/frames.tres remapped: res://entities/enemies/shield/animations/frames.tres
+Loading resource: res://entities/enemies/shield/animations/move.png remapped: res://entities/enemies/shield/animations/move.png
+Loading resource: res://.godot/imported/move.png-e8c0815b4759203924f6bd3cfba7a727.ctex remapped: res://.godot/imported/move.png-e8c0815b4759203924f6bd3cfba7a727.ctex
+Completed load for: 'res://entities/enemies/shield/animations/move.png' remapped 'res://entities/enemies/shield/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/shield/animations/frames.tres' remapped 'res://entities/enemies/shield/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/scissors/animations/frames.tres remapped: res://entities/enemies/scissors/animations/frames.tres
+Loading resource: res://entities/enemies/scissors/animations/move.png remapped: res://entities/enemies/scissors/animations/move.png
+Loading resource: res://.godot/imported/move.png-207d1f42854ac6a75dc39fffbfed9f55.ctex remapped: res://.godot/imported/move.png-207d1f42854ac6a75dc39fffbfed9f55.ctex
+Completed load for: 'res://entities/enemies/scissors/animations/move.png' remapped 'res://entities/enemies/scissors/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/scissors/animations/frames.tres' remapped 'res://entities/enemies/scissors/animations/frames.tres' at thread -1
+Loading resource: res://entities/projectiles/firefly/animations/frames.tres remapped: res://entities/projectiles/firefly/animations/frames.tres
+Loading resource: res://entities/projectiles/firefly/animations/flutter.png remapped: res://entities/projectiles/firefly/animations/flutter.png
+Loading resource: res://.godot/imported/flutter.png-84ec3e37a45e1129b471b4cc85d5631f.ctex remapped: res://.godot/imported/flutter.png-84ec3e37a45e1129b471b4cc85d5631f.ctex
+Completed load for: 'res://entities/projectiles/firefly/animations/flutter.png' remapped 'res://entities/projectiles/firefly/animations/flutter.png' at thread -1
+Completed load for: 'res://entities/projectiles/firefly/animations/frames.tres' remapped 'res://entities/projectiles/firefly/animations/frames.tres' at thread -1
+Loading resource: res://entities/projectiles/dandelion/animations/frames.tres remapped: res://entities/projectiles/dandelion/animations/frames.tres
+Loading resource: res://entities/projectiles/dandelion/animations/float.png remapped: res://entities/projectiles/dandelion/animations/float.png
+Loading resource: res://.godot/imported/float.png-a8251080c3aba1505e3dd6bc11da971e.ctex remapped: res://.godot/imported/float.png-a8251080c3aba1505e3dd6bc11da971e.ctex
+Completed load for: 'res://entities/projectiles/dandelion/animations/float.png' remapped 'res://entities/projectiles/dandelion/animations/float.png' at thread -1
+Completed load for: 'res://entities/projectiles/dandelion/animations/frames.tres' remapped 'res://entities/projectiles/dandelion/animations/frames.tres' at thread -1
+Loading resource: res://ui/night/night_card.tscn remapped: res://ui/night/night_card.tscn
+Loading resource: res://ui/night/night_card.gd remapped: res://ui/night/night_card.gd
+Loading resource: res://entities/player/ah_ying/ah_ying.png remapped: res://entities/player/ah_ying/ah_ying.png
+Loading resource: res://.godot/imported/ah_ying.png-50a6eff7fdf60e1aa1af2e86abe9eca2.ctex remapped: res://.godot/imported/ah_ying.png-50a6eff7fdf60e1aa1af2e86abe9eca2.ctex
+Completed load for: 'res://entities/player/ah_ying/ah_ying.png' remapped 'res://entities/player/ah_ying/ah_ying.png' at thread -1
+Loading resource: res://entities/player/ah_ying/hua_ling_portrait.tres remapped: res://entities/player/ah_ying/hua_ling_portrait.tres
+Loading resource: res://entities/player/ah_ying/lantern_friends.png remapped: res://entities/player/ah_ying/lantern_friends.png
+Loading resource: res://.godot/imported/lantern_friends.png-bbc76a3d19325ded35c04354f9a81014.ctex remapped: res://.godot/imported/lantern_friends.png-bbc76a3d19325ded35c04354f9a81014.ctex
+Completed load for: 'res://entities/player/ah_ying/lantern_friends.png' remapped 'res://entities/player/ah_ying/lantern_friends.png' at thread -1
+Completed load for: 'res://entities/player/ah_ying/hua_ling_portrait.tres' remapped 'res://entities/player/ah_ying/hua_ling_portrait.tres' at thread -1
+Loading resource: res://entities/player/ah_ying/xing_chuan_portrait.tres remapped: res://entities/player/ah_ying/xing_chuan_portrait.tres
+Completed load for: 'res://entities/player/ah_ying/xing_chuan_portrait.tres' remapped 'res://entities/player/ah_ying/xing_chuan_portrait.tres' at thread -1
+Loading resource: res://entities/player/ah_ying/tong_hu_portrait.tres remapped: res://entities/player/ah_ying/tong_hu_portrait.tres
+Completed load for: 'res://entities/player/ah_ying/tong_hu_portrait.tres' remapped 'res://entities/player/ah_ying/tong_hu_portrait.tres' at thread -1
+Loading resource: res://assets/vfx/icons/long_wick.tres remapped: res://assets/vfx/icons/long_wick.tres
+Loading resource: res://assets/vfx/wick_icons.png remapped: res://assets/vfx/wick_icons.png
+Loading resource: res://.godot/imported/wick_icons.png-86421714d1c8513259649d86f2f0f6ff.ctex remapped: res://.godot/imported/wick_icons.png-86421714d1c8513259649d86f2f0f6ff.ctex
+Completed load for: 'res://assets/vfx/wick_icons.png' remapped 'res://assets/vfx/wick_icons.png' at thread -1
+Completed load for: 'res://assets/vfx/icons/long_wick.tres' remapped 'res://assets/vfx/icons/long_wick.tres' at thread -1
+Loading resource: res://assets/vfx/icons/glass.tres remapped: res://assets/vfx/icons/glass.tres
+Completed load for: 'res://assets/vfx/icons/glass.tres' remapped 'res://assets/vfx/icons/glass.tres' at thread -1
+Loading resource: res://assets/vfx/icons/oil.tres remapped: res://assets/vfx/icons/oil.tres
+Completed load for: 'res://assets/vfx/icons/oil.tres' remapped 'res://assets/vfx/icons/oil.tres' at thread -1
+Loading resource: res://assets/vfx/icons/bottle.tres remapped: res://assets/vfx/icons/bottle.tres
+Completed load for: 'res://assets/vfx/icons/bottle.tres' remapped 'res://assets/vfx/icons/bottle.tres' at thread -1
+Loading resource: res://assets/vfx/icons/bell.tres remapped: res://assets/vfx/icons/bell.tres
+Completed load for: 'res://assets/vfx/icons/bell.tres' remapped 'res://assets/vfx/icons/bell.tres' at thread -1
+Loading resource: res://assets/vfx/icons/chart.tres remapped: res://assets/vfx/icons/chart.tres
+Completed load for: 'res://assets/vfx/icons/chart.tres' remapped 'res://assets/vfx/icons/chart.tres' at thread -1
+Loading resource: res://assets/vfx/icons/shears.tres remapped: res://assets/vfx/icons/shears.tres
+Completed load for: 'res://assets/vfx/icons/shears.tres' remapped 'res://assets/vfx/icons/shears.tres' at thread -1
+Loading resource: res://assets/vfx/icons/wind.tres remapped: res://assets/vfx/icons/wind.tres
+Completed load for: 'res://assets/vfx/icons/wind.tres' remapped 'res://assets/vfx/icons/wind.tres' at thread -1
+Loading resource: res://assets/vfx/icons/ribbon.tres remapped: res://assets/vfx/icons/ribbon.tres
+Completed load for: 'res://assets/vfx/icons/ribbon.tres' remapped 'res://assets/vfx/icons/ribbon.tres' at thread -1
+Loading resource: res://assets/vfx/icons/hearth.tres remapped: res://assets/vfx/icons/hearth.tres
+Completed load for: 'res://assets/vfx/icons/hearth.tres' remapped 'res://assets/vfx/icons/hearth.tres' at thread -1
+Loading resource: res://assets/vfx/icons/firefly.tres remapped: res://assets/vfx/icons/firefly.tres
+Completed load for: 'res://assets/vfx/icons/firefly.tres' remapped 'res://assets/vfx/icons/firefly.tres' at thread -1
+Loading resource: res://assets/vfx/icons/orbit.tres remapped: res://assets/vfx/icons/orbit.tres
+Completed load for: 'res://assets/vfx/icons/orbit.tres' remapped 'res://assets/vfx/icons/orbit.tres' at thread -1
+Loading resource: res://assets/vfx/icons/pulse.tres remapped: res://assets/vfx/icons/pulse.tres
+Completed load for: 'res://assets/vfx/icons/pulse.tres' remapped 'res://assets/vfx/icons/pulse.tres' at thread -1
+Loading resource: res://assets/vfx/icons/star.tres remapped: res://assets/vfx/icons/star.tres
+Completed load for: 'res://assets/vfx/icons/star.tres' remapped 'res://assets/vfx/icons/star.tres' at thread -1
+Loading resource: res://assets/vfx/icons/prism.tres remapped: res://assets/vfx/icons/prism.tres
+Completed load for: 'res://assets/vfx/icons/prism.tres' remapped 'res://assets/vfx/icons/prism.tres' at thread -1
+Loading resource: res://assets/vfx/icons/thorn.tres remapped: res://assets/vfx/icons/thorn.tres
+Completed load for: 'res://assets/vfx/icons/thorn.tres' remapped 'res://assets/vfx/icons/thorn.tres' at thread -1
+Loading resource: res://assets/vfx/icons/lantern.tres remapped: res://assets/vfx/icons/lantern.tres
+Completed load for: 'res://assets/vfx/icons/lantern.tres' remapped 'res://assets/vfx/icons/lantern.tres' at thread -1
+Loading resource: res://assets/vfx/icons/dandelion.tres remapped: res://assets/vfx/icons/dandelion.tres
+Completed load for: 'res://assets/vfx/icons/dandelion.tres' remapped 'res://assets/vfx/icons/dandelion.tres' at thread -1
+Completed load for: 'res://ui/night/night_card.gd' remapped 'res://ui/night/night_card.gd' at thread -1
+Loading resource: res://ui/theme/reference_dialog/reference_dialog.tres remapped: res://ui/theme/reference_dialog/reference_dialog.tres
+Loading resource: res://ui/theme/night_font.tres remapped: res://ui/theme/night_font.tres
+Loading resource: res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf remapped: res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf
+Loading resource: res://.godot/imported/noto_sans_sc.ttf-ee5b8a824b6104efd49941f339843f96.fontdata remapped: res://.godot/imported/noto_sans_sc.ttf-ee5b8a824b6104efd49941f339843f96.fontdata
+Completed load for: 'res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf' remapped 'res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf' at thread -1
+Completed load for: 'res://ui/theme/night_font.tres' remapped 'res://ui/theme/night_font.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/art/prepare_elements.png remapped: res://ui/menus/reference_prepare/art/prepare_elements.png
+Loading resource: res://.godot/imported/prepare_elements.png-0b5c417b0a9e8ba205f760e90f33a438.ctex remapped: res://.godot/imported/prepare_elements.png-0b5c417b0a9e8ba205f760e90f33a438.ctex
+Completed load for: 'res://ui/menus/reference_prepare/art/prepare_elements.png' remapped 'res://ui/menus/reference_prepare/art/prepare_elements.png' at thread -1
+Completed load for: 'res://ui/theme/reference_dialog/reference_dialog.tres' remapped 'res://ui/theme/reference_dialog/reference_dialog.tres' at thread -1
+Completed load for: 'res://ui/night/night_card.tscn' remapped 'res://ui/night/night_card.tscn' at thread -1
+Loading resource: res://ui/night/upgrade_card.tscn remapped: res://ui/night/upgrade_card.tscn
+Completed load for: 'res://ui/night/upgrade_card.tscn' remapped 'res://ui/night/upgrade_card.tscn' at thread -1
+Completed load for: 'res://game/night/lantern_keeper.gd' remapped 'res://game/night/lantern_keeper.gd' at thread -1
+Loading resource: res://game/night/night_world.tscn remapped: res://game/night/night_world.tscn
+Loading resource: res://game/bloom/bloom_field.tscn remapped: res://game/bloom/bloom_field.tscn
+Loading resource: res://stages/meadow/flower_clumps_broad.png remapped: res://stages/meadow/flower_clumps_broad.png
+Loading resource: res://.godot/imported/flower_clumps_broad.png-2001b8a3542d571b2ac38857c00e6ef2.ctex remapped: res://.godot/imported/flower_clumps_broad.png-2001b8a3542d571b2ac38857c00e6ef2.ctex
+Completed load for: 'res://stages/meadow/flower_clumps_broad.png' remapped 'res://stages/meadow/flower_clumps_broad.png' at thread -1
+Loading resource: res://assets/shaders/living_meadow.gdshader remapped: res://assets/shaders/living_meadow.gdshader
+Completed load for: 'res://assets/shaders/living_meadow.gdshader' remapped 'res://assets/shaders/living_meadow.gdshader' at thread -1
+Loading resource: res://stages/meadow/ground_cover/low_leaves_atlas.png remapped: res://stages/meadow/ground_cover/low_leaves_atlas.png
+Loading resource: res://.godot/imported/low_leaves_atlas.png-b5a476e0f69acc06e17d6bd80944c93b.ctex remapped: res://.godot/imported/low_leaves_atlas.png-b5a476e0f69acc06e17d6bd80944c93b.ctex
+Completed load for: 'res://stages/meadow/ground_cover/low_leaves_atlas.png' remapped 'res://stages/meadow/ground_cover/low_leaves_atlas.png' at thread -1
+Loading resource: res://stages/meadow/props/art/pixellab_soil.png remapped: res://stages/meadow/props/art/pixellab_soil.png
+Loading resource: res://.godot/imported/pixellab_soil.png-e55e5809f2c1ecde64f68dce508a459b.ctex remapped: res://.godot/imported/pixellab_soil.png-e55e5809f2c1ecde64f68dce508a459b.ctex
+Completed load for: 'res://stages/meadow/props/art/pixellab_soil.png' remapped 'res://stages/meadow/props/art/pixellab_soil.png' at thread -1
+Completed load for: 'res://game/bloom/bloom_field.tscn' remapped 'res://game/bloom/bloom_field.tscn' at thread -1
+Loading resource: res://game/bloom/trail_recorder.tscn remapped: res://game/bloom/trail_recorder.tscn
+Loading resource: res://assets/shaders/trail_additive.tres remapped: res://assets/shaders/trail_additive.tres
+Completed load for: 'res://assets/shaders/trail_additive.tres' remapped 'res://assets/shaders/trail_additive.tres' at thread -1
+Loading resource: res://assets/shaders/trail_feather.tres remapped: res://assets/shaders/trail_feather.tres
+Completed load for: 'res://assets/shaders/trail_feather.tres' remapped 'res://assets/shaders/trail_feather.tres' at thread -1
+Completed load for: 'res://game/bloom/trail_recorder.tscn' remapped 'res://game/bloom/trail_recorder.tscn' at thread -1
+Loading resource: res://entities/player/ah_ying/lantern_hero.tscn remapped: res://entities/player/ah_ying/lantern_hero.tscn
+Loading resource: res://assets/shaders/lantern_aura.gdshader remapped: res://assets/shaders/lantern_aura.gdshader
+Completed load for: 'res://assets/shaders/lantern_aura.gdshader' remapped 'res://assets/shaders/lantern_aura.gdshader' at thread -1
+Loading resource: res://assets/shaders/actor_flash.gdshader remapped: res://assets/shaders/actor_flash.gdshader
+Completed load for: 'res://assets/shaders/actor_flash.gdshader' remapped 'res://assets/shaders/actor_flash.gdshader' at thread -1
+Loading resource: res://entities/player/ah_ying/animations/rest_pose.tres remapped: res://entities/player/ah_ying/animations/rest_pose.tres
+Completed load for: 'res://entities/player/ah_ying/animations/rest_pose.tres' remapped 'res://entities/player/ah_ying/animations/rest_pose.tres' at thread -1
+Loading resource: res://components/sprite_frame_animator/sprite_frame_animator.tscn remapped: res://components/sprite_frame_animator/sprite_frame_animator.tscn
+Completed load for: 'res://components/sprite_frame_animator/sprite_frame_animator.tscn' remapped 'res://components/sprite_frame_animator/sprite_frame_animator.tscn' at thread -1
+Loading resource: res://components/world_mover/world_mover.tscn remapped: res://components/world_mover/world_mover.tscn
+Completed load for: 'res://components/world_mover/world_mover.tscn' remapped 'res://components/world_mover/world_mover.tscn' at thread -1
+Completed load for: 'res://entities/player/ah_ying/lantern_hero.tscn' remapped 'res://entities/player/ah_ying/lantern_hero.tscn' at thread -1
+Loading resource: res://stages/meadow/meadow_scenery.tscn remapped: res://stages/meadow/meadow_scenery.tscn
+Loading resource: res://stages/meadow/props/rock_cluster.tscn remapped: res://stages/meadow/props/rock_cluster.tscn
+Loading resource: res://stages/meadow/props/art/rock_cluster.png remapped: res://stages/meadow/props/art/rock_cluster.png
+Loading resource: res://.godot/imported/rock_cluster.png-65e4368fd611dc758225848680e7364f.ctex remapped: res://.godot/imported/rock_cluster.png-65e4368fd611dc758225848680e7364f.ctex
+Completed load for: 'res://stages/meadow/props/art/rock_cluster.png' remapped 'res://stages/meadow/props/art/rock_cluster.png' at thread -1
+Completed load for: 'res://stages/meadow/props/rock_cluster.tscn' remapped 'res://stages/meadow/props/rock_cluster.tscn' at thread -1
+Loading resource: res://stages/meadow/props/purple_tree.tscn remapped: res://stages/meadow/props/purple_tree.tscn
+Loading resource: res://stages/meadow/props/art/purple_tree.png remapped: res://stages/meadow/props/art/purple_tree.png
+Loading resource: res://.godot/imported/purple_tree.png-f21163171db1593d30cac116f7681bf6.ctex remapped: res://.godot/imported/purple_tree.png-f21163171db1593d30cac116f7681bf6.ctex
+Completed load for: 'res://stages/meadow/props/art/purple_tree.png' remapped 'res://stages/meadow/props/art/purple_tree.png' at thread -1
+Completed load for: 'res://stages/meadow/props/purple_tree.tscn' remapped 'res://stages/meadow/props/purple_tree.tscn' at thread -1
+Loading resource: res://stages/meadow/props/low_rock.tscn remapped: res://stages/meadow/props/low_rock.tscn
+Loading resource: res://stages/meadow/props/art/low_rock.png remapped: res://stages/meadow/props/art/low_rock.png
+Loading resource: res://.godot/imported/low_rock.png-88f973e7ad39425b140d56c8187272a8.ctex remapped: res://.godot/imported/low_rock.png-88f973e7ad39425b140d56c8187272a8.ctex
+Completed load for: 'res://stages/meadow/props/art/low_rock.png' remapped 'res://stages/meadow/props/art/low_rock.png' at thread -1
+Completed load for: 'res://stages/meadow/props/low_rock.tscn' remapped 'res://stages/meadow/props/low_rock.tscn' at thread -1
+Loading resource: res://stages/meadow/props/pixellab_rock.tscn remapped: res://stages/meadow/props/pixellab_rock.tscn
+Loading resource: res://stages/meadow/props/art/pixellab_rock.png remapped: res://stages/meadow/props/art/pixellab_rock.png
+Loading resource: res://.godot/imported/pixellab_rock.png-967962448033dafc377de0965f981223.ctex remapped: res://.godot/imported/pixellab_rock.png-967962448033dafc377de0965f981223.ctex
+Completed load for: 'res://stages/meadow/props/art/pixellab_rock.png' remapped 'res://stages/meadow/props/art/pixellab_rock.png' at thread -1
+Completed load for: 'res://stages/meadow/props/pixellab_rock.tscn' remapped 'res://stages/meadow/props/pixellab_rock.tscn' at thread -1
+Loading resource: res://stages/meadow/props/blue_shrub.tscn remapped: res://stages/meadow/props/blue_shrub.tscn
+Loading resource: res://stages/meadow/props/art/blue_shrub.png remapped: res://stages/meadow/props/art/blue_shrub.png
+Loading resource: res://.godot/imported/blue_shrub.png-70d126ea04bb838a88f9b73b7c7303db.ctex remapped: res://.godot/imported/blue_shrub.png-70d126ea04bb838a88f9b73b7c7303db.ctex
+Completed load for: 'res://stages/meadow/props/art/blue_shrub.png' remapped 'res://stages/meadow/props/art/blue_shrub.png' at thread -1
+Completed load for: 'res://stages/meadow/props/blue_shrub.tscn' remapped 'res://stages/meadow/props/blue_shrub.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_0.tscn remapped: res://stages/meadow/props/flat_stone_0.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_0.png remapped: res://stages/meadow/props/art/flat_stone_0.png
+Loading resource: res://.godot/imported/flat_stone_0.png-cea6e50494335e01404fab9072292943.ctex remapped: res://.godot/imported/flat_stone_0.png-cea6e50494335e01404fab9072292943.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_0.png' remapped 'res://stages/meadow/props/art/flat_stone_0.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_0.tscn' remapped 'res://stages/meadow/props/flat_stone_0.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_3.tscn remapped: res://stages/meadow/props/flat_stone_3.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_3.png remapped: res://stages/meadow/props/art/flat_stone_3.png
+Loading resource: res://.godot/imported/flat_stone_3.png-a333f3487f5c3447a594b4d49de25e9f.ctex remapped: res://.godot/imported/flat_stone_3.png-a333f3487f5c3447a594b4d49de25e9f.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_3.png' remapped 'res://stages/meadow/props/art/flat_stone_3.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_3.tscn' remapped 'res://stages/meadow/props/flat_stone_3.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_1.tscn remapped: res://stages/meadow/props/flat_stone_1.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_1.png remapped: res://stages/meadow/props/art/flat_stone_1.png
+Loading resource: res://.godot/imported/flat_stone_1.png-4d9d88b3cfc4e77203aef4d9c9f23c92.ctex remapped: res://.godot/imported/flat_stone_1.png-4d9d88b3cfc4e77203aef4d9c9f23c92.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_1.png' remapped 'res://stages/meadow/props/art/flat_stone_1.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_1.tscn' remapped 'res://stages/meadow/props/flat_stone_1.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_5.tscn remapped: res://stages/meadow/props/flat_stone_5.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_5.png remapped: res://stages/meadow/props/art/flat_stone_5.png
+Loading resource: res://.godot/imported/flat_stone_5.png-f9f1cc3dd5adaa071657ef19c28fe378.ctex remapped: res://.godot/imported/flat_stone_5.png-f9f1cc3dd5adaa071657ef19c28fe378.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_5.png' remapped 'res://stages/meadow/props/art/flat_stone_5.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_5.tscn' remapped 'res://stages/meadow/props/flat_stone_5.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_2.tscn remapped: res://stages/meadow/props/flat_stone_2.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_2.png remapped: res://stages/meadow/props/art/flat_stone_2.png
+Loading resource: res://.godot/imported/flat_stone_2.png-d42c10dce2bf8ea538b83d55f50b4b34.ctex remapped: res://.godot/imported/flat_stone_2.png-d42c10dce2bf8ea538b83d55f50b4b34.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_2.png' remapped 'res://stages/meadow/props/art/flat_stone_2.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_2.tscn' remapped 'res://stages/meadow/props/flat_stone_2.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_4.tscn remapped: res://stages/meadow/props/flat_stone_4.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_4.png remapped: res://stages/meadow/props/art/flat_stone_4.png
+Loading resource: res://.godot/imported/flat_stone_4.png-0da62822b14897b1b7407c4f21ce6543.ctex remapped: res://.godot/imported/flat_stone_4.png-0da62822b14897b1b7407c4f21ce6543.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_4.png' remapped 'res://stages/meadow/props/art/flat_stone_4.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_4.tscn' remapped 'res://stages/meadow/props/flat_stone_4.tscn' at thread -1
+Completed load for: 'res://stages/meadow/meadow_scenery.tscn' remapped 'res://stages/meadow/meadow_scenery.tscn' at thread -1
+Loading resource: res://entities/enemies/shadows/shadow_enemy.tscn remapped: res://entities/enemies/shadows/shadow_enemy.tscn
+Loading resource: res://entities/enemies/shadows/enemy_instance_flash.tres remapped: res://entities/enemies/shadows/enemy_instance_flash.tres
+Loading resource: res://entities/enemies/shadows/enemy_instance_flash.gdshader remapped: res://entities/enemies/shadows/enemy_instance_flash.gdshader
+Completed load for: 'res://entities/enemies/shadows/enemy_instance_flash.gdshader' remapped 'res://entities/enemies/shadows/enemy_instance_flash.gdshader' at thread -1
+Completed load for: 'res://entities/enemies/shadows/enemy_instance_flash.tres' remapped 'res://entities/enemies/shadows/enemy_instance_flash.tres' at thread -1
+Loading resource: res://entities/enemies/shadow/animations/rest_pose.tres remapped: res://entities/enemies/shadow/animations/rest_pose.tres
+Completed load for: 'res://entities/enemies/shadow/animations/rest_pose.tres' remapped 'res://entities/enemies/shadow/animations/rest_pose.tres' at thread -1
+Completed load for: 'res://entities/enemies/shadows/shadow_enemy.tscn' remapped 'res://entities/enemies/shadows/shadow_enemy.tscn' at thread -1
+Loading resource: res://entities/projectiles/glimmer_shot/glimmer_shot.tscn remapped: res://entities/projectiles/glimmer_shot/glimmer_shot.tscn
+Loading resource: res://entities/projectiles/firefly/animations/rest_pose.tres remapped: res://entities/projectiles/firefly/animations/rest_pose.tres
+Completed load for: 'res://entities/projectiles/firefly/animations/rest_pose.tres' remapped 'res://entities/projectiles/firefly/animations/rest_pose.tres' at thread -1
+Completed load for: 'res://entities/projectiles/glimmer_shot/glimmer_shot.tscn' remapped 'res://entities/projectiles/glimmer_shot/glimmer_shot.tscn' at thread -1
+Loading resource: res://entities/pickups/glimmer/glimmer.tscn remapped: res://entities/pickups/glimmer/glimmer.tscn
+Completed load for: 'res://entities/pickups/glimmer/glimmer.tscn' remapped 'res://entities/pickups/glimmer/glimmer.tscn' at thread -1
+Loading resource: res://assets/vfx/bloom_burst.tscn remapped: res://assets/vfx/bloom_burst.tscn
+Completed load for: 'res://assets/vfx/bloom_burst.tscn' remapped 'res://assets/vfx/bloom_burst.tscn' at thread -1
+Loading resource: res://entities/pickups/street_lamp/street_lamp.tscn remapped: res://entities/pickups/street_lamp/street_lamp.tscn
+Loading resource: res://entities/pickups/street_lamp/animations/rest_pose.tres remapped: res://entities/pickups/street_lamp/animations/rest_pose.tres
+Loading resource: res://entities/pickups/street_lamp/animations/flicker.png remapped: res://entities/pickups/street_lamp/animations/flicker.png
+Loading resource: res://.godot/imported/flicker.png-888a41b6db940f2496fd0c9cb3b92ce6.ctex remapped: res://.godot/imported/flicker.png-888a41b6db940f2496fd0c9cb3b92ce6.ctex
+Completed load for: 'res://entities/pickups/street_lamp/animations/flicker.png' remapped 'res://entities/pickups/street_lamp/animations/flicker.png' at thread -1
+Completed load for: 'res://entities/pickups/street_lamp/animations/rest_pose.tres' remapped 'res://entities/pickups/street_lamp/animations/rest_pose.tres' at thread -1
+Loading resource: res://entities/pickups/street_lamp/animations/frames.tres remapped: res://entities/pickups/street_lamp/animations/frames.tres
+Completed load for: 'res://entities/pickups/street_lamp/animations/frames.tres' remapped 'res://entities/pickups/street_lamp/animations/frames.tres' at thread -1
+Completed load for: 'res://entities/pickups/street_lamp/street_lamp.tscn' remapped 'res://entities/pickups/street_lamp/street_lamp.tscn' at thread -1
+Loading resource: res://stages/meadow/world_props.png remapped: res://stages/meadow/world_props.png
+Loading resource: res://.godot/imported/world_props.png-ce10575eb08f14aba8e8f47c7adfc7eb.ctex remapped: res://.godot/imported/world_props.png-ce10575eb08f14aba8e8f47c7adfc7eb.ctex
+Completed load for: 'res://stages/meadow/world_props.png' remapped 'res://stages/meadow/world_props.png' at thread -1
+Completed load for: 'res://game/night/night_world.tscn' remapped 'res://game/night/night_world.tscn' at thread -1
+Loading resource: res://ui/night/night_shell.tscn remapped: res://ui/night/night_shell.tscn
+Loading resource: res://ui/theme/night_theme.tres remapped: res://ui/theme/night_theme.tres
+Completed load for: 'res://ui/theme/night_theme.tres' remapped 'res://ui/theme/night_theme.tres' at thread -1
+Loading resource: res://ui/menus/village/village.png remapped: res://ui/menus/village/village.png
+Loading resource: res://.godot/imported/village.png-60505afc7155bccad2a9848eb55bd124.ctex remapped: res://.godot/imported/village.png-60505afc7155bccad2a9848eb55bd124.ctex
+Completed load for: 'res://ui/menus/village/village.png' remapped 'res://ui/menus/village/village.png' at thread -1
+Loading resource: res://ui/menus/reference_main_menu/reference_main_menu.tscn remapped: res://ui/menus/reference_main_menu/reference_main_menu.tscn
+Loading resource: res://ui/menus/reference_main_menu/reference_main_menu.gd remapped: res://ui/menus/reference_main_menu/reference_main_menu.gd
+Completed load for: 'res://ui/menus/reference_main_menu/reference_main_menu.gd' remapped 'res://ui/menus/reference_main_menu/reference_main_menu.gd' at thread -1
+Loading resource: res://ui/menus/reference_main_menu/art/background.png remapped: res://ui/menus/reference_main_menu/art/background.png
+Loading resource: res://.godot/imported/background.png-1d0f3c60d3cbc391992eb2d12ad69648.ctex remapped: res://.godot/imported/background.png-1d0f3c60d3cbc391992eb2d12ad69648.ctex
+Completed load for: 'res://ui/menus/reference_main_menu/art/background.png' remapped 'res://ui/menus/reference_main_menu/art/background.png' at thread -1
+Loading resource: res://ui/menus/reference_main_menu/art/menu_elements.png remapped: res://ui/menus/reference_main_menu/art/menu_elements.png
+Loading resource: res://.godot/imported/menu_elements.png-10ba979f1c140b5f7cdce1c602172ec0.ctex remapped: res://.godot/imported/menu_elements.png-10ba979f1c140b5f7cdce1c602172ec0.ctex
+Completed load for: 'res://ui/menus/reference_main_menu/art/menu_elements.png' remapped 'res://ui/menus/reference_main_menu/art/menu_elements.png' at thread -1
+Completed load for: 'res://ui/menus/reference_main_menu/reference_main_menu.tscn' remapped 'res://ui/menus/reference_main_menu/reference_main_menu.tscn' at thread -1
+Loading resource: res://ui/theme/hud_track.tres remapped: res://ui/theme/hud_track.tres
+Completed load for: 'res://ui/theme/hud_track.tres' remapped 'res://ui/theme/hud_track.tres' at thread -1
+Loading resource: res://ui/night/ability_slot.tscn remapped: res://ui/night/ability_slot.tscn
+Completed load for: 'res://ui/night/ability_slot.tscn' remapped 'res://ui/night/ability_slot.tscn' at thread -1
+Loading resource: res://ui/theme/hud_health.tres remapped: res://ui/theme/hud_health.tres
+Completed load for: 'res://ui/theme/hud_health.tres' remapped 'res://ui/theme/hud_health.tres' at thread -1
+Loading resource: res://ui/theme/hud_fuel.tres remapped: res://ui/theme/hud_fuel.tres
+Completed load for: 'res://ui/theme/hud_fuel.tres' remapped 'res://ui/theme/hud_fuel.tres' at thread -1
+Loading resource: res://ui/theme/hud_xp.tres remapped: res://ui/theme/hud_xp.tres
+Completed load for: 'res://ui/theme/hud_xp.tres' remapped 'res://ui/theme/hud_xp.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/reference_prepare.tscn remapped: res://ui/menus/reference_prepare/reference_prepare.tscn
+Loading resource: res://ui/menus/reference_prepare/reference_prepare.gd remapped: res://ui/menus/reference_prepare/reference_prepare.gd
+Loading resource: res://ui/menus/reference_prepare/hua_ling.tres remapped: res://ui/menus/reference_prepare/hua_ling.tres
+Completed load for: 'res://ui/menus/reference_prepare/hua_ling.tres' remapped 'res://ui/menus/reference_prepare/hua_ling.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/xing_chuan.tres remapped: res://ui/menus/reference_prepare/xing_chuan.tres
+Completed load for: 'res://ui/menus/reference_prepare/xing_chuan.tres' remapped 'res://ui/menus/reference_prepare/xing_chuan.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/tong_hu.tres remapped: res://ui/menus/reference_prepare/tong_hu.tres
+Completed load for: 'res://ui/menus/reference_prepare/tong_hu.tres' remapped 'res://ui/menus/reference_prepare/tong_hu.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/face_ah_ying.tres remapped: res://ui/menus/reference_prepare/face_ah_ying.tres
+Completed load for: 'res://ui/menus/reference_prepare/face_ah_ying.tres' remapped 'res://ui/menus/reference_prepare/face_ah_ying.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/face_hua_ling.tres remapped: res://ui/menus/reference_prepare/face_hua_ling.tres
+Completed load for: 'res://ui/menus/reference_prepare/face_hua_ling.tres' remapped 'res://ui/menus/reference_prepare/face_hua_ling.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/face_xing_chuan.tres remapped: res://ui/menus/reference_prepare/face_xing_chuan.tres
+Completed load for: 'res://ui/menus/reference_prepare/face_xing_chuan.tres' remapped 'res://ui/menus/reference_prepare/face_xing_chuan.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/face_tong_hu.tres remapped: res://ui/menus/reference_prepare/face_tong_hu.tres
+Completed load for: 'res://ui/menus/reference_prepare/face_tong_hu.tres' remapped 'res://ui/menus/reference_prepare/face_tong_hu.tres' at thread -1
+Completed load for: 'res://ui/menus/reference_prepare/reference_prepare.gd' remapped 'res://ui/menus/reference_prepare/reference_prepare.gd' at thread -1
+Loading resource: res://ui/menus/reference_prepare/art/background.png remapped: res://ui/menus/reference_prepare/art/background.png
+Loading resource: res://.godot/imported/background.png-ed70b93513ca6e97a7dbac295ea582fc.ctex remapped: res://.godot/imported/background.png-ed70b93513ca6e97a7dbac295ea582fc.ctex
+Completed load for: 'res://ui/menus/reference_prepare/art/background.png' remapped 'res://ui/menus/reference_prepare/art/background.png' at thread -1
+Loading resource: res://ui/menus/reference_prepare/hero_portrait.tscn remapped: res://ui/menus/reference_prepare/hero_portrait.tscn
+Loading resource: res://ui/menus/reference_prepare/portrait_clip.tres remapped: res://ui/menus/reference_prepare/portrait_clip.tres
+Loading resource: res://ui/menus/reference_prepare/portrait_clip.gdshader remapped: res://ui/menus/reference_prepare/portrait_clip.gdshader
+Completed load for: 'res://ui/menus/reference_prepare/portrait_clip.gdshader' remapped 'res://ui/menus/reference_prepare/portrait_clip.gdshader' at thread -1
+Completed load for: 'res://ui/menus/reference_prepare/portrait_clip.tres' remapped 'res://ui/menus/reference_prepare/portrait_clip.tres' at thread -1
+Loading resource: res://ui/menus/reference_prepare/portrait_lock.svg remapped: res://ui/menus/reference_prepare/portrait_lock.svg
+Loading resource: res://.godot/imported/portrait_lock.svg-9351eea152ced54e1f6f0f41de71c6fc.ctex remapped: res://.godot/imported/portrait_lock.svg-9351eea152ced54e1f6f0f41de71c6fc.ctex
+Completed load for: 'res://ui/menus/reference_prepare/portrait_lock.svg' remapped 'res://ui/menus/reference_prepare/portrait_lock.svg' at thread -1
+Completed load for: 'res://ui/menus/reference_prepare/hero_portrait.tscn' remapped 'res://ui/menus/reference_prepare/hero_portrait.tscn' at thread -1
+Loading resource: res://ui/common/window_close/window_close.tscn remapped: res://ui/common/window_close/window_close.tscn
+Loading resource: res://ui/common/window_close/window_close.svg remapped: res://ui/common/window_close/window_close.svg
+Loading resource: res://.godot/imported/window_close.svg-f3f0b13905b5a0d9b7f554a7952706d2.ctex remapped: res://.godot/imported/window_close.svg-f3f0b13905b5a0d9b7f554a7952706d2.ctex
+Completed load for: 'res://ui/common/window_close/window_close.svg' remapped 'res://ui/common/window_close/window_close.svg' at thread -1
+Completed load for: 'res://ui/common/window_close/window_close.tscn' remapped 'res://ui/common/window_close/window_close.tscn' at thread -1
+Loading resource: res://ui/menus/reference_prepare/depart_focus.tscn remapped: res://ui/menus/reference_prepare/depart_focus.tscn
+Completed load for: 'res://ui/menus/reference_prepare/depart_focus.tscn' remapped 'res://ui/menus/reference_prepare/depart_focus.tscn' at thread -1
+Completed load for: 'res://ui/menus/reference_prepare/reference_prepare.tscn' remapped 'res://ui/menus/reference_prepare/reference_prepare.tscn' at thread -1
+Loading resource: res://ui/theme/hud_dawn.tres remapped: res://ui/theme/hud_dawn.tres
+Completed load for: 'res://ui/theme/hud_dawn.tres' remapped 'res://ui/theme/hud_dawn.tres' at thread -1
+Loading resource: res://assets/shaders/reference_hud.gdshader remapped: res://assets/shaders/reference_hud.gdshader
+Completed load for: 'res://assets/shaders/reference_hud.gdshader' remapped 'res://assets/shaders/reference_hud.gdshader' at thread -1
+Loading resource: res://ui/night/art/reference_hud.png remapped: res://ui/night/art/reference_hud.png
+Loading resource: res://.godot/imported/reference_hud.png-236cbce7dd080f8405d36d9790236cea.ctex remapped: res://.godot/imported/reference_hud.png-236cbce7dd080f8405d36d9790236cea.ctex
+Completed load for: 'res://ui/night/art/reference_hud.png' remapped 'res://ui/night/art/reference_hud.png' at thread -1
+Loading resource: res://ui/level_up/reference_upgrade/reference_upgrade.tscn remapped: res://ui/level_up/reference_upgrade/reference_upgrade.tscn
+Loading resource: res://ui/level_up/reference_upgrade/reference_upgrade.gd remapped: res://ui/level_up/reference_upgrade/reference_upgrade.gd
+Completed load for: 'res://ui/level_up/reference_upgrade/reference_upgrade.gd' remapped 'res://ui/level_up/reference_upgrade/reference_upgrade.gd' at thread -1
+Loading resource: res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn remapped: res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn
+Loading resource: res://ui/level_up/reference_upgrade/reference_upgrade_card.gd remapped: res://ui/level_up/reference_upgrade/reference_upgrade_card.gd
+Loading resource: res://ui/level_up/reference_upgrade/art/blue.tres remapped: res://ui/level_up/reference_upgrade/art/blue.tres
+Loading resource: res://ui/level_up/reference_upgrade/art/upgrade_parts.png remapped: res://ui/level_up/reference_upgrade/art/upgrade_parts.png
+Loading resource: res://.godot/imported/upgrade_parts.png-2a530a7bbca1645e5d7f6634484fc80f.ctex remapped: res://.godot/imported/upgrade_parts.png-2a530a7bbca1645e5d7f6634484fc80f.ctex
+Completed load for: 'res://ui/level_up/reference_upgrade/art/upgrade_parts.png' remapped 'res://ui/level_up/reference_upgrade/art/upgrade_parts.png' at thread -1
+Completed load for: 'res://ui/level_up/reference_upgrade/art/blue.tres' remapped 'res://ui/level_up/reference_upgrade/art/blue.tres' at thread -1
+Loading resource: res://ui/level_up/reference_upgrade/art/gold.tres remapped: res://ui/level_up/reference_upgrade/art/gold.tres
+Completed load for: 'res://ui/level_up/reference_upgrade/art/gold.tres' remapped 'res://ui/level_up/reference_upgrade/art/gold.tres' at thread -1
+Loading resource: res://ui/level_up/reference_upgrade/art/purple.tres remapped: res://ui/level_up/reference_upgrade/art/purple.tres
+Completed load for: 'res://ui/level_up/reference_upgrade/art/purple.tres' remapped 'res://ui/level_up/reference_upgrade/art/purple.tres' at thread -1
+Loading resource: res://ui/level_up/reference_upgrade/art/rank_filled.tres remapped: res://ui/level_up/reference_upgrade/art/rank_filled.tres
+Loading resource: res://ui/level_up/reference_upgrade/art/rank_pips.png remapped: res://ui/level_up/reference_upgrade/art/rank_pips.png
+Loading resource: res://.godot/imported/rank_pips.png-f7da4342064d83624f9786a5fff91fa9.ctex remapped: res://.godot/imported/rank_pips.png-f7da4342064d83624f9786a5fff91fa9.ctex
+Completed load for: 'res://ui/level_up/reference_upgrade/art/rank_pips.png' remapped 'res://ui/level_up/reference_upgrade/art/rank_pips.png' at thread -1
+Completed load for: 'res://ui/level_up/reference_upgrade/art/rank_filled.tres' remapped 'res://ui/level_up/reference_upgrade/art/rank_filled.tres' at thread -1
+Loading resource: res://ui/level_up/reference_upgrade/art/rank_empty.tres remapped: res://ui/level_up/reference_upgrade/art/rank_empty.tres
+Completed load for: 'res://ui/level_up/reference_upgrade/art/rank_empty.tres' remapped 'res://ui/level_up/reference_upgrade/art/rank_empty.tres' at thread -1
+Completed load for: 'res://ui/level_up/reference_upgrade/reference_upgrade_card.gd' remapped 'res://ui/level_up/reference_upgrade/reference_upgrade_card.gd' at thread -1
+Loading resource: res://ui/level_up/reference_upgrade/rank_pips.tscn remapped: res://ui/level_up/reference_upgrade/rank_pips.tscn
+Completed load for: 'res://ui/level_up/reference_upgrade/rank_pips.tscn' remapped 'res://ui/level_up/reference_upgrade/rank_pips.tscn' at thread -1
+Completed load for: 'res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn' remapped 'res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn' at thread -1
+Completed load for: 'res://ui/level_up/reference_upgrade/reference_upgrade.tscn' remapped 'res://ui/level_up/reference_upgrade/reference_upgrade.tscn' at thread -1
+Loading resource: res://ui/theme/empty_style.tres remapped: res://ui/theme/empty_style.tres
+Completed load for: 'res://ui/theme/empty_style.tres' remapped 'res://ui/theme/empty_style.tres' at thread -1
+Loading resource: res://ui/touch_controls/night_touch_controls/touch_actions.tscn remapped: res://ui/touch_controls/night_touch_controls/touch_actions.tscn
+Completed load for: 'res://ui/touch_controls/night_touch_controls/touch_actions.tscn' remapped 'res://ui/touch_controls/night_touch_controls/touch_actions.tscn' at thread -1
+Loading resource: res://ui/menus/reference_options/reference_options.tscn remapped: res://ui/menus/reference_options/reference_options.tscn
+Loading resource: res://ui/menus/reference_options/settings_frame_surface.tres remapped: res://ui/menus/reference_options/settings_frame_surface.tres
+Loading resource: res://ui/menus/reference_options/settings_frame_surface.gdshader remapped: res://ui/menus/reference_options/settings_frame_surface.gdshader
+Completed load for: 'res://ui/menus/reference_options/settings_frame_surface.gdshader' remapped 'res://ui/menus/reference_options/settings_frame_surface.gdshader' at thread -1
+Loading resource: res://ui/menus/reference_options/art/settings_parts.png remapped: res://ui/menus/reference_options/art/settings_parts.png
+Loading resource: res://.godot/imported/settings_parts.png-f7d0cc3ad07e9477b5dafc4db3a66f42.ctex remapped: res://.godot/imported/settings_parts.png-f7d0cc3ad07e9477b5dafc4db3a66f42.ctex
+Completed load for: 'res://ui/menus/reference_options/art/settings_parts.png' remapped 'res://ui/menus/reference_options/art/settings_parts.png' at thread -1
+Completed load for: 'res://ui/menus/reference_options/settings_frame_surface.tres' remapped 'res://ui/menus/reference_options/settings_frame_surface.tres' at thread -1
+Loading resource: res://ui/menus/reference_options/settings_card_surface.tres remapped: res://ui/menus/reference_options/settings_card_surface.tres
+Loading resource: res://ui/menus/reference_options/settings_card_surface.gdshader remapped: res://ui/menus/reference_options/settings_card_surface.gdshader
+Completed load for: 'res://ui/menus/reference_options/settings_card_surface.gdshader' remapped 'res://ui/menus/reference_options/settings_card_surface.gdshader' at thread -1
+Completed load for: 'res://ui/menus/reference_options/settings_card_surface.tres' remapped 'res://ui/menus/reference_options/settings_card_surface.tres' at thread -1
+Loading resource: res://ui/menus/reference_options/settings_switch_surface.tres remapped: res://ui/menus/reference_options/settings_switch_surface.tres
+Completed load for: 'res://ui/menus/reference_options/settings_switch_surface.tres' remapped 'res://ui/menus/reference_options/settings_switch_surface.tres' at thread -1
+Loading resource: res://ui/menus/reference_options/art/settings_components.png remapped: res://ui/menus/reference_options/art/settings_components.png
+Loading resource: res://.godot/imported/settings_components.png-11cae7e72484632221ffcf2933bc21a1.ctex remapped: res://.godot/imported/settings_components.png-11cae7e72484632221ffcf2933bc21a1.ctex
+Completed load for: 'res://ui/menus/reference_options/art/settings_components.png' remapped 'res://ui/menus/reference_options/art/settings_components.png' at thread -1
+Loading resource: res://ui/menus/reference_options/settings_slider_row.gd remapped: res://ui/menus/reference_options/settings_slider_row.gd
+Completed load for: 'res://ui/menus/reference_options/settings_slider_row.gd' remapped 'res://ui/menus/reference_options/settings_slider_row.gd' at thread -1
+Loading resource: res://ui/menus/reference_options/settings_toggle_row.gd remapped: res://ui/menus/reference_options/settings_toggle_row.gd
+Completed load for: 'res://ui/menus/reference_options/settings_toggle_row.gd' remapped 'res://ui/menus/reference_options/settings_toggle_row.gd' at thread -1
+Loading resource: res://ui/menus/reference_options/icons/keyboard.svg remapped: res://ui/menus/reference_options/icons/keyboard.svg
+Loading resource: res://.godot/imported/keyboard.svg-4dc3a5e159d9adcba85b23b815aa7d1a.ctex remapped: res://.godot/imported/keyboard.svg-4dc3a5e159d9adcba85b23b815aa7d1a.ctex
+Completed load for: 'res://ui/menus/reference_options/icons/keyboard.svg' remapped 'res://ui/menus/reference_options/icons/keyboard.svg' at thread -1
+Loading resource: res://ui/menus/reference_options/art/settings_parts_revision.png remapped: res://ui/menus/reference_options/art/settings_parts_revision.png
+Loading resource: res://.godot/imported/settings_parts_revision.png-f6718a42a246e56d4cd7b57094cf96ad.ctex remapped: res://.godot/imported/settings_parts_revision.png-f6718a42a246e56d4cd7b57094cf96ad.ctex
+Completed load for: 'res://ui/menus/reference_options/art/settings_parts_revision.png' remapped 'res://ui/menus/reference_options/art/settings_parts_revision.png' at thread -1
+Loading resource: res://ui/menus/reference_options/reference_options.gd remapped: res://ui/menus/reference_options/reference_options.gd
+Completed load for: 'res://ui/menus/reference_options/reference_options.gd' remapped 'res://ui/menus/reference_options/reference_options.gd' at thread -1
+Loading resource: res://ui/menus/reference_options/settings_slider_row.tscn remapped: res://ui/menus/reference_options/settings_slider_row.tscn
+Loading resource: res://ui/menus/reference_options/settings_caption.tscn remapped: res://ui/menus/reference_options/settings_caption.tscn
+Completed load for: 'res://ui/menus/reference_options/settings_caption.tscn' remapped 'res://ui/menus/reference_options/settings_caption.tscn' at thread -1
+Loading resource: res://ui/menus/reference_options/settings_track.gd remapped: res://ui/menus/reference_options/settings_track.gd
+Completed load for: 'res://ui/menus/reference_options/settings_track.gd' remapped 'res://ui/menus/reference_options/settings_track.gd' at thread -1
+Loading resource: res://ui/menus/reference_options/icons/volume.svg remapped: res://ui/menus/reference_options/icons/volume.svg
+Loading resource: res://.godot/imported/volume.svg-2cee6a9f24e92f77c33f78d3a757d075.ctex remapped: res://.godot/imported/volume.svg-2cee6a9f24e92f77c33f78d3a757d075.ctex
+Completed load for: 'res://ui/menus/reference_options/icons/volume.svg' remapped 'res://ui/menus/reference_options/icons/volume.svg' at thread -1
+Loading resource: res://ui/menus/reference_options/icons/grabber.svg remapped: res://ui/menus/reference_options/icons/grabber.svg
+Loading resource: res://.godot/imported/grabber.svg-5e0b2bddf451b826070852da7145ba02.ctex remapped: res://.godot/imported/grabber.svg-5e0b2bddf451b826070852da7145ba02.ctex
+Completed load for: 'res://ui/menus/reference_options/icons/grabber.svg' remapped 'res://ui/menus/reference_options/icons/grabber.svg' at thread -1
+Completed load for: 'res://ui/menus/reference_options/settings_slider_row.tscn' remapped 'res://ui/menus/reference_options/settings_slider_row.tscn' at thread -1
+Loading resource: res://ui/menus/reference_options/reference_options.tres remapped: res://ui/menus/reference_options/reference_options.tres
+Loading resource: res://ui/menus/reference_options/art/settings_wood_button.png remapped: res://ui/menus/reference_options/art/settings_wood_button.png
+Loading resource: res://.godot/imported/settings_wood_button.png-b2a1ee5ad0c1a1871418242cfc732dba.ctex remapped: res://.godot/imported/settings_wood_button.png-b2a1ee5ad0c1a1871418242cfc732dba.ctex
+Completed load for: 'res://ui/menus/reference_options/art/settings_wood_button.png' remapped 'res://ui/menus/reference_options/art/settings_wood_button.png' at thread -1
+Completed load for: 'res://ui/menus/reference_options/reference_options.tres' remapped 'res://ui/menus/reference_options/reference_options.tres' at thread -1
+Loading resource: res://ui/menus/reference_options/settings_toggle_row.tscn remapped: res://ui/menus/reference_options/settings_toggle_row.tscn
+Loading resource: res://ui/menus/reference_options/icons/flash.svg remapped: res://ui/menus/reference_options/icons/flash.svg
+Loading resource: res://.godot/imported/flash.svg-4a42fb684040a58f754c48a5f223331c.ctex remapped: res://.godot/imported/flash.svg-4a42fb684040a58f754c48a5f223331c.ctex
+Completed load for: 'res://ui/menus/reference_options/icons/flash.svg' remapped 'res://ui/menus/reference_options/icons/flash.svg' at thread -1
+Loading resource: res://ui/menus/reference_options/icons/toggle_off.svg remapped: res://ui/menus/reference_options/icons/toggle_off.svg
+Loading resource: res://.godot/imported/toggle_off.svg-02a3d9f230531758c07cda5ef17a6441.ctex remapped: res://.godot/imported/toggle_off.svg-02a3d9f230531758c07cda5ef17a6441.ctex
+Completed load for: 'res://ui/menus/reference_options/icons/toggle_off.svg' remapped 'res://ui/menus/reference_options/icons/toggle_off.svg' at thread -1
+Loading resource: res://ui/menus/reference_options/icons/toggle_on.svg remapped: res://ui/menus/reference_options/icons/toggle_on.svg
+Loading resource: res://.godot/imported/toggle_on.svg-9cb7b8273d131793112bcc0c54a1f47a.ctex remapped: res://.godot/imported/toggle_on.svg-9cb7b8273d131793112bcc0c54a1f47a.ctex
+Completed load for: 'res://ui/menus/reference_options/icons/toggle_on.svg' remapped 'res://ui/menus/reference_options/icons/toggle_on.svg' at thread -1
+Loading resource: res://ui/menus/reference_options/icons/toggle_glow.svg remapped: res://ui/menus/reference_options/icons/toggle_glow.svg
+Loading resource: res://.godot/imported/toggle_glow.svg-f9440076a0de448af4bdba22a38efd3d.ctex remapped: res://.godot/imported/toggle_glow.svg-f9440076a0de448af4bdba22a38efd3d.ctex
+Completed load for: 'res://ui/menus/reference_options/icons/toggle_glow.svg' remapped 'res://ui/menus/reference_options/icons/toggle_glow.svg' at thread -1
+Completed load for: 'res://ui/menus/reference_options/settings_toggle_row.tscn' remapped 'res://ui/menus/reference_options/settings_toggle_row.tscn' at thread -1
+Completed load for: 'res://ui/menus/reference_options/reference_options.tscn' remapped 'res://ui/menus/reference_options/reference_options.tscn' at thread -1
+Loading resource: res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn remapped: res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn
+Loading resource: res://ui/touch_controls/night_touch_controls/night_touch_controls.gd remapped: res://ui/touch_controls/night_touch_controls/night_touch_controls.gd
+Completed load for: 'res://ui/touch_controls/night_touch_controls/night_touch_controls.gd' remapped 'res://ui/touch_controls/night_touch_controls/night_touch_controls.gd' at thread -1
+Loading resource: res://ui/touch_controls/virtual_joystick.tscn remapped: res://ui/touch_controls/virtual_joystick.tscn
+Completed load for: 'res://ui/touch_controls/virtual_joystick.tscn' remapped 'res://ui/touch_controls/virtual_joystick.tscn' at thread -1
+Completed load for: 'res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn' remapped 'res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn' at thread -1
+Loading resource: res://ui/run_end/reference_result/reference_result.tscn remapped: res://ui/run_end/reference_result/reference_result.tscn
+Loading resource: res://ui/run_end/reference_result/result_theme.tres remapped: res://ui/run_end/reference_result/result_theme.tres
+Loading resource: res://ui/run_end/reference_result/art/result_parts.png remapped: res://ui/run_end/reference_result/art/result_parts.png
+Loading resource: res://.godot/imported/result_parts.png-a9b4eb87e9586fa3b8e12341b0a23050.ctex remapped: res://.godot/imported/result_parts.png-a9b4eb87e9586fa3b8e12341b0a23050.ctex
+Completed load for: 'res://ui/run_end/reference_result/art/result_parts.png' remapped 'res://ui/run_end/reference_result/art/result_parts.png' at thread -1
+Loading resource: res://ui/run_end/reference_result/title_victory.tres remapped: res://ui/run_end/reference_result/title_victory.tres
+Loading resource: res://ui/run_end/reference_result/art/title_plates_v2.png remapped: res://ui/run_end/reference_result/art/title_plates_v2.png
+Loading resource: res://.godot/imported/title_plates_v2.png-912fc6e201c96a316d570422db627a3f.ctex remapped: res://.godot/imported/title_plates_v2.png-912fc6e201c96a316d570422db627a3f.ctex
+Completed load for: 'res://ui/run_end/reference_result/art/title_plates_v2.png' remapped 'res://ui/run_end/reference_result/art/title_plates_v2.png' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/title_victory.tres' remapped 'res://ui/run_end/reference_result/title_victory.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/title_defeat.tres remapped: res://ui/run_end/reference_result/title_defeat.tres
+Completed load for: 'res://ui/run_end/reference_result/title_defeat.tres' remapped 'res://ui/run_end/reference_result/title_defeat.tres' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/result_theme.tres' remapped 'res://ui/run_end/reference_result/result_theme.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/title_font.tres remapped: res://ui/run_end/reference_result/title_font.tres
+Loading resource: res://ui/run_end/reference_result/fonts/result_title_serif.ttf remapped: res://ui/run_end/reference_result/fonts/result_title_serif.ttf
+Loading resource: res://.godot/imported/result_title_serif.ttf-71614f4c6d5904857474f101bba3ac6e.fontdata remapped: res://.godot/imported/result_title_serif.ttf-71614f4c6d5904857474f101bba3ac6e.fontdata
+Completed load for: 'res://ui/run_end/reference_result/fonts/result_title_serif.ttf' remapped 'res://ui/run_end/reference_result/fonts/result_title_serif.ttf' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/title_font.tres' remapped 'res://ui/run_end/reference_result/title_font.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/title_backdrop.tres remapped: res://ui/run_end/reference_result/title_backdrop.tres
+Completed load for: 'res://ui/run_end/reference_result/title_backdrop.tres' remapped 'res://ui/run_end/reference_result/title_backdrop.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/title_defeat_material.tres remapped: res://ui/run_end/reference_result/title_defeat_material.tres
+Loading resource: res://ui/run_end/reference_result/title_glaze.gdshader remapped: res://ui/run_end/reference_result/title_glaze.gdshader
+Completed load for: 'res://ui/run_end/reference_result/title_glaze.gdshader' remapped 'res://ui/run_end/reference_result/title_glaze.gdshader' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/title_defeat_material.tres' remapped 'res://ui/run_end/reference_result/title_defeat_material.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/stat_icons.png remapped: res://ui/run_end/reference_result/art/stat_icons.png
+Loading resource: res://.godot/imported/stat_icons.png-b2e6693928e9decdda3ac0fcb7e4384a.ctex remapped: res://.godot/imported/stat_icons.png-b2e6693928e9decdda3ac0fcb7e4384a.ctex
+Completed load for: 'res://ui/run_end/reference_result/art/stat_icons.png' remapped 'res://ui/run_end/reference_result/art/stat_icons.png' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/slot_outline.png remapped: res://ui/run_end/reference_result/art/slot_outline.png
+Loading resource: res://.godot/imported/slot_outline.png-15012ea19b769aaf78b8cc0c24b6ef2b.ctex remapped: res://.godot/imported/slot_outline.png-15012ea19b769aaf78b8cc0c24b6ef2b.ctex
+Completed load for: 'res://ui/run_end/reference_result/art/slot_outline.png' remapped 'res://ui/run_end/reference_result/art/slot_outline.png' at thread -1
+Loading resource: res://ui/run_end/reference_result/stat_card.tres remapped: res://ui/run_end/reference_result/stat_card.tres
+Completed load for: 'res://ui/run_end/reference_result/stat_card.tres' remapped 'res://ui/run_end/reference_result/stat_card.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_leaf.tres remapped: res://ui/run_end/reference_result/art/footer_leaf.tres
+Loading resource: res://ui/run_end/reference_result/art/footer_icons.png remapped: res://ui/run_end/reference_result/art/footer_icons.png
+Loading resource: res://.godot/imported/footer_icons.png-648b5cf32a7d4042cadcb201070ea708.ctex remapped: res://.godot/imported/footer_icons.png-648b5cf32a7d4042cadcb201070ea708.ctex
+Completed load for: 'res://ui/run_end/reference_result/art/footer_icons.png' remapped 'res://ui/run_end/reference_result/art/footer_icons.png' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/art/footer_leaf.tres' remapped 'res://ui/run_end/reference_result/art/footer_leaf.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/footer_actions_theme.tres remapped: res://ui/run_end/reference_result/footer_actions_theme.tres
+Completed load for: 'res://ui/run_end/reference_result/footer_actions_theme.tres' remapped 'res://ui/run_end/reference_result/footer_actions_theme.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_lantern.tres remapped: res://ui/run_end/reference_result/art/footer_lantern.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_lantern.tres' remapped 'res://ui/run_end/reference_result/art/footer_lantern.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_retry.tres remapped: res://ui/run_end/reference_result/art/footer_retry.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_retry.tres' remapped 'res://ui/run_end/reference_result/art/footer_retry.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_home.tres remapped: res://ui/run_end/reference_result/art/footer_home.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_home.tres' remapped 'res://ui/run_end/reference_result/art/footer_home.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/footer_caption_theme.tres remapped: res://ui/run_end/reference_result/footer_caption_theme.tres
+Completed load for: 'res://ui/run_end/reference_result/footer_caption_theme.tres' remapped 'res://ui/run_end/reference_result/footer_caption_theme.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_discard.tres remapped: res://ui/run_end/reference_result/art/footer_discard.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_discard.tres' remapped 'res://ui/run_end/reference_result/art/footer_discard.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/result_flower_map.tscn remapped: res://ui/run_end/reference_result/result_flower_map.tscn
+Loading resource: res://ui/run_end/reference_result/result_meadow_scenery.gd remapped: res://ui/run_end/reference_result/result_meadow_scenery.gd
+Completed load for: 'res://ui/run_end/reference_result/result_meadow_scenery.gd' remapped 'res://ui/run_end/reference_result/result_meadow_scenery.gd' at thread -1
+Loading resource: res://ui/run_end/reference_result/result_bloom_field.gd remapped: res://ui/run_end/reference_result/result_bloom_field.gd
+Completed load for: 'res://ui/run_end/reference_result/result_bloom_field.gd' remapped 'res://ui/run_end/reference_result/result_bloom_field.gd' at thread -1
+Loading resource: res://ui/run_end/reference_result/result_flower_map.gd remapped: res://ui/run_end/reference_result/result_flower_map.gd
+Completed load for: 'res://ui/run_end/reference_result/result_flower_map.gd' remapped 'res://ui/run_end/reference_result/result_flower_map.gd' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/result_flower_map.tscn' remapped 'res://ui/run_end/reference_result/result_flower_map.tscn' at thread -1
+Loading resource: res://ui/run_end/reference_result/reference_result.gd remapped: res://ui/run_end/reference_result/reference_result.gd
+Loading resource: res://ui/run_end/reference_result/title_victory_material.tres remapped: res://ui/run_end/reference_result/title_victory_material.tres
+Completed load for: 'res://ui/run_end/reference_result/title_victory_material.tres' remapped 'res://ui/run_end/reference_result/title_victory_material.tres' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/reference_result.gd' remapped 'res://ui/run_end/reference_result/reference_result.gd' at thread -1
+Loading resource: res://ui/common/equipment_slot/equipment_slot.tscn remapped: res://ui/common/equipment_slot/equipment_slot.tscn
+Loading resource: res://ui/common/equipment_slot/equipment_slot.gd remapped: res://ui/common/equipment_slot/equipment_slot.gd
+Completed load for: 'res://ui/common/equipment_slot/equipment_slot.gd' remapped 'res://ui/common/equipment_slot/equipment_slot.gd' at thread -1
+Completed load for: 'res://ui/common/equipment_slot/equipment_slot.tscn' remapped 'res://ui/common/equipment_slot/equipment_slot.tscn' at thread -1
+Loading resource: res://ui/run_end/reference_result/slot_inset.tres remapped: res://ui/run_end/reference_result/slot_inset.tres
+Completed load for: 'res://ui/run_end/reference_result/slot_inset.tres' remapped 'res://ui/run_end/reference_result/slot_inset.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/wick_inset.tres remapped: res://ui/run_end/reference_result/wick_inset.tres
+Completed load for: 'res://ui/run_end/reference_result/wick_inset.tres' remapped 'res://ui/run_end/reference_result/wick_inset.tres' at thread -1
+Completed load for: 'res://ui/run_end/reference_result/reference_result.tscn' remapped 'res://ui/run_end/reference_result/reference_result.tscn' at thread -1
+Completed load for: 'res://ui/night/night_shell.tscn' remapped 'res://ui/night/night_shell.tscn' at thread -1
+Loading resource: res://ui/input_settings/input_settings.tscn remapped: res://ui/input_settings/input_settings.tscn
+Loading resource: res://ui/input_settings/input_settings.gd remapped: res://ui/input_settings/input_settings.gd
+Completed load for: 'res://ui/input_settings/input_settings.gd' remapped 'res://ui/input_settings/input_settings.gd' at thread -1
+Completed load for: 'res://ui/input_settings/input_settings.tscn' remapped 'res://ui/input_settings/input_settings.tscn' at thread -1
+Completed load for: 'res://game/night/lantern_keeper.tscn' remapped 'res://game/night/lantern_keeper.tscn' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_check.tres remapped: res://ui/run_end/reference_result/art/footer_check.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_check.tres' remapped 'res://ui/run_end/reference_result/art/footer_check.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_check.tres remapped: res://ui/run_end/reference_result/art/footer_check.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_check.tres' remapped 'res://ui/run_end/reference_result/art/footer_check.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_warning.tres remapped: res://ui/run_end/reference_result/art/footer_warning.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_warning.tres' remapped 'res://ui/run_end/reference_result/art/footer_warning.tres' at thread -1
+Loading resource: res://ui/run_end/reference_result/art/footer_warning.tres remapped: res://ui/run_end/reference_result/art/footer_warning.tres
+Completed load for: 'res://ui/run_end/reference_result/art/footer_warning.tres' remapped 'res://ui/run_end/reference_result/art/footer_warning.tres' at thread -1
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Accessibility: window 0 adapter destroyed.

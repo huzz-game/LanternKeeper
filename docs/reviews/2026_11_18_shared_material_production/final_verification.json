@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "owned": {
+    "entities/enemies/shadows/shadow_enemy.gd": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+    "entities/enemies/shadows/shadow_enemy.tscn": "56a482ff0add2450520cd999888fed6104a2c37889746ae96ab5b72051f114a3",
+    "entities/enemies/shadows/enemy_instance_flash.gdshader": "17935732091aa6ce7c1679699f826cb45ca9e9cee2f14452e219c6395e124c38",
+    "entities/enemies/shadows/enemy_instance_flash.gdshader.uid": "8c3556e8859e89b888caf688f10b74894cfd21683e6275919ba5685a99329e25",
+    "entities/enemies/shadows/enemy_instance_flash.tres": "2ad9e6c2aa301f01d007ac3c4b261863d4f8bfd282d952d79ac780abf94cc393"
+  },
+  "lifecycle": {
+    "baseline": {
+      "cycles": 10,
+      "same_pool_ids": true,
+      "instantiated": 184,
+      "active": 180,
+      "menu_active": 0,
+      "source_unchanged": true
+    },
+    "candidate": {
+      "cycles": 10,
+      "same_pool_ids": true,
+      "instantiated": 184,
+      "active": 180,
+      "menu_active": 0,
+      "source_unchanged": true
+    }
+  },
+  "images": [
+    {
+      "file": "reports_visual\\baseline\\world_cycle_0_candidate.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "fa430ea84c5d00894288fa41aa4c3c1f102001f905bdbc3fe93dc723de1e18d2"
+    },
+    {
+      "file": "reports_visual\\baseline\\world_cycle_0_reference.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "fa430ea84c5d00894288fa41aa4c3c1f102001f905bdbc3fe93dc723de1e18d2"
+    },
+    {
+      "file": "reports_visual\\baseline\\world_cycle_9_candidate.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "da9199d07025437603d8579a0bf5c3e2c1d20e14a6864068d891d8db9034d3ae"
+    },
+    {
+      "file": "reports_visual\\baseline\\world_cycle_9_reference.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "da9199d07025437603d8579a0bf5c3e2c1d20e14a6864068d891d8db9034d3ae"
+    },
+    {
+      "file": "reports_visual\\candidate\\world_cycle_0_candidate.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "fa430ea84c5d00894288fa41aa4c3c1f102001f905bdbc3fe93dc723de1e18d2"
+    },
+    {
+      "file": "reports_visual\\candidate\\world_cycle_0_reference.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "fa430ea84c5d00894288fa41aa4c3c1f102001f905bdbc3fe93dc723de1e18d2"
+    },
+    {
+      "file": "reports_visual\\candidate\\world_cycle_9_candidate.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "da9199d07025437603d8579a0bf5c3e2c1d20e14a6864068d891d8db9034d3ae"
+    },
+    {
+      "file": "reports_visual\\candidate\\world_cycle_9_reference.png",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "da9199d07025437603d8579a0bf5c3e2c1d20e14a6864068d891d8db9034d3ae"
+    }
+  ],
+  "strict_logs": [
+    {
+      "file": "reports_production\\production_import.log",
+      "sha256": "6ae0e27c99edadb1f8ab3e09f43af177d8f1d4b473345120fdf6e4ceb60e3717",
+      "passed": true
+    },
+    {
+      "file": "reports_production\\production_inspect_enemy.log",
+      "sha256": "90ba3e964169b52f3f8819663b615ad182cdfe5c66180522dd6d9ea25d4ceb6e",
+      "passed": true
+    },
+    {
+      "file": "reports_production\\production_lint.log",
+      "sha256": "8d1854c1c0e5df0bd0f7e7c172fa4eb37e978c4e1624435314afef28fd0e5b3a",
+      "passed": true
+    },
+    {
+      "file": "reports_production\\production_root_tests.log",
+      "sha256": "236b322c96a08cbe7e854b56d8d5933fc58b6706f8abf1f0e8fbbe4bee836ac7",
+      "passed": true
+    },
+    {
+      "file": "reports_production\\production_scene_binding.log",
+      "sha256": "9ef77ed58c6eedf743b6f80fab694c50a4c751cbce5e1a9e8f1f7311374d42f9",
+      "passed": true
+    },
+    {
+      "file": "reports_production\\production_validate.log",
+      "sha256": "0da708bffc53b3c8d2681b95fcd24bd3f0b8257cf4af0849cd4867e0f9dd4a88",
+      "passed": true
+    },
+    {
+      "file": "reports_pair_prepare\\baseline_import.log",
+      "sha256": "c64c9864a2ee9b06fd9ff1934824a93f6f3a7de394990dbb96285777aced9888",
+      "passed": true
+    },
+    {
+      "file": "reports_pair_prepare\\candidate_import.log",
+      "sha256": "c64c9864a2ee9b06fd9ff1934824a93f6f3a7de394990dbb96285777aced9888",
+      "passed": true
+    },
+    {
+      "file": "reports_visual\\baseline\\engine.log",
+      "sha256": "0d7edd45f1244d780d4ca7357a93cedeb99f367a7f9a9cd51434b9f2af168a75",
+      "passed": true
+    },
+    {
+      "file": "reports_visual\\candidate\\engine.log",
+      "sha256": "c09928c133cf82bc8940b7a113e18ab50128fc68a2df2ce79e129f7ed7df4ebb",
+      "passed": true
+    }
+  ],
+  "mover_and_shadow_unchanged": {
+    "collision_layer": 0,
+    "collision_mask": 1,
+    "disable_mode": 2,
+    "motion_mode": 1,
+    "shadow_color": "(0.025, 0.02, 0.07, 0.5)",
+    "shadow_points": "[(-17.0, 0.0), (-12.0, -4.0), (0.0, -6.0), (12.0, -4.0), (17.0, 0.0), (12.0, 4.0), (0.0, 6.0), (-12.0, 4.0)]",
+    "shadow_relative": false,
+    "shadow_z": -1,
+    "shape_class": "CircleShape2D",
+    "shape_radius": 10.0
+  },
+  "checker_sha256": "30fecb9adaa3fd2dd608c5afe35839e2c7c1f849d2e861483f93aa9136b942ec",
+  "rgba_zero_pairs": 6
+}
