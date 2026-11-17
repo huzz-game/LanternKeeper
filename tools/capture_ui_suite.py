@@ -43,14 +43,16 @@ def main() -> int:
     folder = ROOT / "build/reports/ui_suite" / (time.strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}")
     folder.mkdir(parents=True)
     snapshot = Path(tempfile.mkdtemp(prefix="lantern_ui_frozen_"))
+    userdata_workspace = Path(tempfile.mkdtemp(prefix="lantern_ui_userdata_"))
     report = {"ok": False, "snapshot": str(snapshot), "source_manifest": "source_manifest.json",
+              "userdata_workspace": str(userdata_workspace),
               "commands": [], "sizes": [], "visual_acceptance_passed": False}
     try:
         manifest = make_snapshot(ROOT, snapshot)
         (folder / "source_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         report["source_manifest_sha256"] = hashlib.sha256(
             (folder / "source_manifest.json").read_bytes()).hexdigest()
-        env = isolated_environment(folder / "import", godot)
+        env = isolated_environment(userdata_workspace / "import", godot)
         command = [str(godot), "--headless", "--path", str(snapshot), "--import"]
         report["commands"].append(command)
         run(command, env, folder / "import.log", 120)
@@ -59,7 +61,7 @@ def main() -> int:
         for size in ("1280x720", "1920x1080"):
             output = folder / size
             output.mkdir()
-            env = isolated_environment(output, godot)
+            env = isolated_environment(userdata_workspace / size, godot)
             env["LANTERN_UI_CAPTURE_OUT"] = str(output)
             command = [str(godot), "--path", str(snapshot), "--resolution", size,
                        "--fixed-fps", "60", "--debug", "--ignore-error-breaks", "--verbose",
@@ -67,7 +69,7 @@ def main() -> int:
             report["commands"].append(command)
             run(command, env, output / "engine.log", 90)
             data = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
-            if not Path(data["user_data_dir"]).resolve().is_relative_to((output / "userdata").resolve()):
+            if not Path(data["user_data_dir"]).resolve().is_relative_to(Path(env["APPDATA"]).resolve()):
                 raise RuntimeError("Capture escaped isolated user data")
             if len(data["captures"]) != 6:
                 raise RuntimeError("Missing page captures")
