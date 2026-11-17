@@ -1,0 +1,53 @@
+{
+  "name": "lint",
+  "seconds": 1.431,
+  "command": [
+    "D:\\software\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "E:\\code\\huzz-game\\LanternKeeper\\.agents\\skills\\godot\\scripts\\debug\\lint_project.py",
+    "E:\\code\\huzz-game\\LanternKeeper",
+    "--warnings-as-errors"
+  ],
+  "cwd": "E:\\code\\huzz-game\\LanternKeeper",
+  "report": {
+    "ok": true,
+    "project_path": "E:\\code\\huzz-game\\LanternKeeper",
+    "counts": {
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "parse_errors": 0
+    },
+    "categories": {
+      "godot3_api": 0,
+      "godot3_shader": 0,
+      "inference": 0,
+      "node_ref": 0,
+      "unique_name": 0,
+      "signal_target": 0,
+      "missing_resource": 0,
+      "input_action": 0,
+      "group_ref": 0,
+      "res_path": 0,
+      "animation_ref": 0
+    },
+    "scan_summary": {
+      "gd": 118,
+      "tscn": 95,
+      "tres": 161,
+      "shader": 10,
+      "project_godot": 1,
+      "scene_script_pairs": 80,
+      "node_paths_checked": 185,
+      "skipped_dynamic_paths": 0,
+      "skipped_gdignore_dirs": 5
+    },
+    "suppressions": {
+      "total": 0,
+      "used": 0,
+      "unused": []
+    },
+    "diagnostics": []
+  }
+}

@@ -1,0 +1,118 @@
+{
+	"checks": [
+		{
+			"check": "insufficient_funds_keeps_locked",
+			"passed": true
+		},
+		{
+			"after": 28.0,
+			"before": 36,
+			"check": "mouse_purchase",
+			"cost": 8,
+			"id": "hua_ling",
+			"passed": true,
+			"persisted": true
+		},
+		{
+			"after": 16.0,
+			"before": 28,
+			"check": "mouse_purchase",
+			"cost": 12,
+			"id": "xing_chuan",
+			"passed": true,
+			"persisted": true
+		},
+		{
+			"after": 0.0,
+			"before": 16,
+			"check": "mouse_purchase",
+			"cost": 16,
+			"id": "tong_hu",
+			"passed": true,
+			"persisted": true
+		},
+		{
+			"check": "owned_selection_does_not_charge_again",
+			"passed": true
+		},
+		{
+			"check": "rounded_corner_matches_background",
+			"passed": true,
+			"pixel": [
+				71,
+				235
+			]
+		},
+		{
+			"check": "rounded_corner_matches_background",
+			"passed": true,
+			"pixel": [
+				189,
+				235
+			]
+		},
+		{
+			"check": "rounded_corner_matches_background",
+			"passed": true,
+			"pixel": [
+				189,
+				357
+			]
+		},
+		{
+			"check": "rounded_corner_matches_background",
+			"passed": true,
+			"pixel": [
+				71,
+				357
+			]
+		},
+		{
+			"check": "clip_preserves_portrait_center",
+			"passed": true
+		}
+	],
+	"fixture": "Fresh isolated profile; explicitly set 36 shards after insufficient-funds check",
+	"not_natural_progression": true,
+	"profile": {
+		"best_bloom": 0.0,
+		"best_bloom_ratio_per_map": {
+			"crystal": 0.0,
+			"meadow": 0.0
+		},
+		"buildings": {
+			"clinic": 0,
+			"clock": 0,
+			"flower": 0,
+			"glass": 0,
+			"lamp": 0,
+			"observatory": 0,
+			"oil": 0,
+			"workshop": 0
+		},
+		"depths": {
+			"crystal": 1,
+			"meadow": 1
+		},
+		"discoveries": [],
+		"runs": 0,
+		"shards": 0,
+		"stardust": 0,
+		"total_loops": 0,
+		"unlocked": [
+			"ah_ying",
+			"hua_ling",
+			"xing_chuan",
+			"tong_hu"
+		],
+		"version": 3,
+		"wins": 0
+	},
+	"resolution": [
+		1280,
+		720
+	],
+	"seed": null,
+	"source": "Godot Compatibility renderer, real application menu",
+	"user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_portrait_fj_3g0lz/updated_1280_1794938580808156400/userdata/Godot/app_userdata/Lantern Keeper"
+}

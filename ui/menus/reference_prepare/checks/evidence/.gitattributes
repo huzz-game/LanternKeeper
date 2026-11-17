@@ -1,0 +1,2 @@
+# Preserve raw evidence and keep generated logs out of diffs.
+** -text -diff

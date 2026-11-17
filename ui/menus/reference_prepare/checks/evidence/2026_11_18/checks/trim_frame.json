@@ -1,0 +1,1 @@
+{"scene_path": "ui/menus/reference_prepare/hero_portrait.tscn", "actions": [{"type": "configure_node", "node_path": "root", "indexed_properties": {"theme_override_styles/normal:texture:region": {"__type": "Rect2", "x": 52, "y": 272, "width": 200, "height": 204}, "theme_override_styles/normal:texture:margin": {"__type": "Rect2", "x": 0, "y": 0, "width": 10, "height": 0}}}]}

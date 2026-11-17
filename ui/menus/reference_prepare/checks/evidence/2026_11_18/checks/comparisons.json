@@ -1,0 +1,114 @@
+[
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.7335192418981482,
+    "ssim": 0.9675916702558666,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_locked\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.6745442708333333,
+    "ssim": 0.9687213653399489,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_locked_focus\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.4083984375,
+    "ssim": 0.9735420442111066,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_hua_ling\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.0863661024305555,
+    "ssim": 0.97996638451605,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_xing_chuan\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 0.7804260706018519,
+    "ssim": 0.9860056251657933,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_tong_hu\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 0.796615306712963,
+    "ssim": 0.9855184930196796,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_owned_selected_focus\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 33.49499674479166,
+    "ssim": 0.4998399057218151,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\original_to_new_1280\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.723319508744856,
+    "ssim": 0.9712147518432563,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1920_locked\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.6643520126028806,
+    "ssim": 0.9721595855715067,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1920_locked_focus\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.4006836741255144,
+    "ssim": 0.9763606533709851,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1920_unlocked_hua_ling\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 1.0786492091049382,
+    "ssim": 0.9819568595607819,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1920_unlocked_xing_chuan\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 0.7731103716563786,
+    "ssim": 0.9871316017609144,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1920_unlocked_tong_hu\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 0.7910186792695473,
+    "ssim": 0.9867428627095136,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1920_owned_selected_focus\\report.json"
+  },
+  {
+    "passed": false,
+    "classification": "mismatch",
+    "mae": 33.39141026877572,
+    "ssim": 0.5445990321422791,
+    "coverage": 1.0,
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\original_to_new_1920\\report.json"
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "task": "Portrait rounded clipping and locked-state icon; no main scene/model or economy changes",
+  "reference": {
+    "path": "docs/gdd/images/ui_02_hero_select.jpg",
+    "sha256": "0f8fb237098e0e16d61b5920c8dbfd090463a23c984592bd8ed450d6817cb564"
+  },
+  "source_comparison": "Final baseline and updated frozen manifests differ only in hero_portrait.gd/.tscn. Added resources are present but unused in the final baseline snapshot; the original hero source bytes and both tested manifests are retained.",
+  "change": [
+    "Rounded local-coordinate alpha mask preserves atlas UVs and portrait centers.",
+    "Explicit gold lock icon plus existing diamond shard symbol and model-provided price.",
+    "Narrower price badge stays inside frame. Atlas right edge excludes adjacent frame glow; transparent margin retains original texture dimensions.",
+    "Original four characters, portrait texture assets, selected/focus theme, selection intent and actual costs remain unchanged."
+  ],
+  "asset": {
+    "path": "ui/menus/reference_prepare/portrait_lock.svg",
+    "origin": "Original AI-authored local SVG code following the approved gold padlock motif; no external download or image generation service.",
+    "sha256": "404ea98e776d97a5936a081558a57680a0716065907ee1344c0d16b0cad128c1",
+    "central_license_registration": "Handed off to coordinator because docs/asset_licenses.md is outside this task ownership."
+  },
+  "runtime": {
+    "renderer": "Godot 4.7.2 Compatibility / ANGLE Intel UHD Graphics 630",
+    "resolutions": [
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "seed": null,
+    "state_source": "Actual application prepare menu, fresh isolated profile; explicit 36-shard fixture after zero-funds rejection. Not natural gameplay or earned progression.",
+    "audio": "Dummy audio driver for reproducible visual/input validation; audio hardware is not covered.",
+    "checks": [
+      "locked / owned / selected / focus screenshots",
+      "real viewport mouse clicks",
+      "insufficient funds rejection",
+      "real purchases at 8/12/16 with persisted deduction",
+      "owned selection never charges again",
+      "all four rounded corners equal hidden-background pixels",
+      "solid portrait center survives clipping"
+    ]
+  },
+  "verification": {
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "validate_errors": 0,
+    "validate_warnings": 0,
+    "component_tests_passed": 5,
+    "component_assertions": 50,
+    "smoke_scenes_passed": 2,
+    "main_and_standalone": "No SCRIPT ERROR or warning",
+    "inspect_scene": "Five correctly nested nodes; both static signal connections resolve."
+  },
+  "outside_portrait_regression": [
+    {
+      "width": 1280,
+      "state": "locked",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1280,
+      "state": "locked_focus",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1280,
+      "state": "unlocked_hua_ling",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1280,
+      "state": "unlocked_xing_chuan",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1280,
+      "state": "unlocked_tong_hu",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1280,
+      "state": "owned_selected_focus",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1920,
+      "state": "locked",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1920,
+      "state": "locked_focus",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1920,
+      "state": "unlocked_hua_ling",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1920,
+      "state": "unlocked_xing_chuan",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1920,
+      "state": "unlocked_tong_hu",
+      "changed_pixels_outside_portraits": 0
+    },
+    {
+      "width": 1920,
+      "state": "owned_selected_focus",
+      "changed_pixels_outside_portraits": 0
+    }
+  ],
+  "visual_acceptance": {
+    "entire_page_passed": false,
+    "original_reference_comparison": "Mismatch retained at both resolutions. Explicit uniform letterbox only; full coverage, no masks or relaxed thresholds.",
+    "old_version_comparison": "Intentional mismatch from the local correction; all pixels outside the disclosed portrait region are exactly identical in all 12 same-state pairs.",
+    "remaining_design_gaps": [
+      "Original has five old portraits; approved current content has four replacement characters.",
+      "Existing background reconstruction, map cards, text/stat representation and overall composition retain differences from the original; these were not edited.",
+      "New local lock is vector artwork following the motif, not a pixel-identical extraction from the original."
+    ]
+  },
+  "failed_attempts": [
+    "First capture helper preloaded the application before autoload registration and used mismatched slash conventions in the isolation assertion; external timeout preserved.",
+    "Second capture completed input checks but WASAPI initialization diagnostics failed the run. Final captures explicitly use Dummy audio.",
+    "First scene_batch was atomically rejected before save because the new SVG was not yet imported; import then structured edit succeeded."
+  ],
+  "evidence_note": "Only complete final screenshots are final evidence. Diagnostic solid/hidden texture images prove the mask and are labeled fixtures. No concept image or controlled battle is represented as natural gameplay."
+}

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/menus/reference_prepare/portrait_clip.gdshader" id="1"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/rect_size = Vector2(120, 124)
+shader_parameter/corner_radius = 22.0

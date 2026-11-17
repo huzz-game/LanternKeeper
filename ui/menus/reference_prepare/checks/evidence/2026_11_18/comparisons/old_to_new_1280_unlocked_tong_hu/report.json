@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "classification": "mismatch",
+  "reference": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\baseline_1280\\unlocked_tong_hu.png",
+    "sha256": "05fab322917cc54e01a070ce5e953ee98a81cd7c1146b4a582097ed02077cff8",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\updated_1280\\unlocked_tong_hu.png",
+    "sha256": "268ef34177223a58947aeb681603e77ed2ff8b137b6e6f46b2716cfc0c9d49c6",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "transform": {
+    "kind": "none"
+  },
+  "thresholds": {
+    "max_mae": 0.25,
+    "max_rmse": 1.0,
+    "min_ssim": 0.999,
+    "pixel_tolerance": 2,
+    "max_changed_fraction": 0.001,
+    "max_tile_mae": 1.0,
+    "max_tile_changed_fraction": 0.01
+  },
+  "thresholds_changed_from_default": false,
+  "excluded_fraction": 0.0,
+  "unmasked_coverage": 1.0,
+  "exclusions": [],
+  "global": {
+    "mae": 0.7804260706018519,
+    "rmse": 7.877229714470503,
+    "psnr_db": 30.20333339912192,
+    "psnr_infinite": false,
+    "alpha_mae": 0.0,
+    "max_channel_error": 244.0,
+    "exact_equal": false,
+    "changed_pixels": 24531,
+    "changed_fraction": 0.026617838541666668,
+    "compared_pixels": 921600,
+    "coverage": 1.0,
+    "ssim": {
+      "mean": 0.9860056251657933,
+      "minimum": -0.6924976361080475,
+      "p05": 0.9990735086526072,
+      "window_size": 7,
+      "valid_windows": 909636,
+      "total_windows": 909636,
+      "method": "uniform local luminance SSIM, population moments, valid windows only"
+    },
+    "max_tile_mae": 41.074869791666664,
+    "max_tile_changed_fraction": 0.818359375,
+    "tile_size": 32,
+    "worst_tiles": [
+      {
+        "rect": [
+          160,
+          224,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 22.0732421875,
+        "changed_fraction": 0.818359375
+      },
+      {
+        "rect": [
+          320,
+          352,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 16.954427083333332,
+        "changed_fraction": 0.767578125
+      },
+      {
+        "rect": [
+          320,
+          64,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 16.7353515625,
+        "changed_fraction": 0.7529296875
+      },
+      {
+        "rect": [
+          160,
+          256,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 14.436197916666666,
+        "changed_fraction": 0.6064453125
+      },
+      {
+        "rect": [
+          352,
+          384,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 41.074869791666664,
+        "changed_fraction": 0.59375
+      },
+      {
+        "rect": [
+          352,
+          96,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 40.2841796875,
+        "changed_fraction": 0.59375
+      },
+      {
+        "rect": [
+          352,
+          416,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 39.775065104166664,
+        "changed_fraction": 0.59375
+      },
+      {
+        "rect": [
+          352,
+          128,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 38.7841796875,
+        "changed_fraction": 0.59375
+      },
+      {
+        "rect": [
+          352,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 36.756184895833336,
+        "changed_fraction": 0.587890625
+      },
+      {
+        "rect": [
+          352,
+          160,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 33.6162109375,
+        "changed_fraction": 0.587890625
+      },
+      {
+        "rect": [
+          320,
+          384,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 7.227864583333333,
+        "changed_fraction": 0.564453125
+      },
+      {
+        "rect": [
+          352,
+          64,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 29.149739583333332,
+        "changed_fraction": 0.5576171875
+      }
+    ],
+    "failures": [
+      "mae=0.78042607 > max_mae=0.25",
+      "rmse=7.8772297 > max_rmse=1.0",
+      "changed_fraction=0.026617839 > max_changed_fraction=0.001",
+      "max_tile_mae=41.07487 > max_tile_mae=1.0",
+      "max_tile_changed_fraction=0.81835938 > max_tile_changed_fraction=0.01",
+      "ssim=0.98600563 < min_ssim=0.999"
+    ],
+    "passed": false
+  },
+  "regions": [
+    {
+      "mae": 3.4678913532626163,
+      "rmse": 16.605056875966014,
+      "psnr_db": 23.725996258860775,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 244.0,
+      "exact_equal": false,
+      "changed_pixels": 24531,
+      "changed_fraction": 0.11827868852459017,
+      "compared_pixels": 207400,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.9368987828406922,
+        "minimum": -0.69249763610753,
+        "p05": 0.3667981874855073,
+        "window_size": 7,
+        "valid_windows": 201736,
+        "total_windows": 201736,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 40.371875,
+      "max_tile_changed_fraction": 0.9345703125,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            128,
+            192,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 31.118489583333332,
+          "changed_fraction": 0.9345703125
+        },
+        {
+          "rect": [
+            288,
+            32,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 23.908854166666668,
+          "changed_fraction": 0.8486328125
+        },
+        {
+          "rect": [
+            288,
+            320,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 24.239908854166668,
+          "changed_fraction": 0.841796875
+        },
+        {
+          "rect": [
+            288,
+            64,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 22.6123046875,
+          "changed_fraction": 0.7431640625
+        },
+        {
+          "rect": [
+            128,
+            288,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 25.913411458333332,
+          "changed_fraction": 0.732421875
+        },
+        {
+          "rect": [
+            288,
+            96,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 21.404622395833332,
+          "changed_fraction": 0.70703125
+        },
+        {
+          "rect": [
+            288,
+            128,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 20.7099609375,
+          "changed_fraction": 0.705078125
+        },
+        {
+          "rect": [
+            128,
+            224,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 28.963216145833332,
+          "changed_fraction": 0.685546875
+        },
+        {
+          "rect": [
+            288,
+            352,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 22.397135416666668,
+          "changed_fraction": 0.6806640625
+        },
+        {
+          "rect": [
+            288,
+            416,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 20.460286458333332,
+          "changed_fraction": 0.6728515625
+        },
+        {
+          "rect": [
+            128,
+            160,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 22.6826171875,
+          "changed_fraction": 0.61328125
+        },
+        {
+          "rect": [
+            288,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 19.932291666666668,
+          "changed_fraction": 0.6005859375
+        }
+      ],
+      "name": "portraits",
+      "rect": [
+        40,
+        50,
+        340,
+        610
+      ],
+      "failures": [
+        "mae=3.4678914 > max_mae=0.25",
+        "rmse=16.605057 > max_rmse=1.0",
+        "changed_fraction=0.11827869 > max_changed_fraction=0.001",
+        "max_tile_mae=40.371875 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=0.93457031 > max_tile_changed_fraction=0.01",
+        "ssim=0.93689878 < min_ssim=0.999"
+      ],
+      "passed": false
+    },
+    {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr_db": null,
+      "psnr_infinite": true,
+      "alpha_mae": 0.0,
+      "max_channel_error": 0.0,
+      "exact_equal": true,
+      "changed_pixels": 0,
+      "changed_fraction": 0.0,
+      "compared_pixels": 633600,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 1.0,
+        "minimum": 1.0,
+        "p05": 1.0,
+        "window_size": 7,
+        "valid_windows": 624036,
+        "total_windows": 624036,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 0.0,
+      "max_tile_changed_fraction": 0.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            128,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            160,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            192,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            224,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            256,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            288,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            320,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        },
+        {
+          "rect": [
+            352,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 0.0,
+          "changed_fraction": 0.0
+        }
+      ],
+      "name": "central_and_maps",
+      "rect": [
+        400,
+        0,
+        880,
+        720
+      ],
+      "failures": [],
+      "passed": true
+    }
+  ],
+  "runtime": {
+    "python": "3.14.8",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "policy": {
+    "max_excluded_fraction": 0.2,
+    "automatic_alignment": false,
+    "automatic_cropping": false,
+    "pixel_units": "unmanaged sRGB-like 0..255 encoded RGB; alpha checked separately",
+    "semantic_equivalence_proven": false,
+    "same_game_state_verified_by_tool": false
+  },
+  "command": [
+    "D:\\software\\Python314\\python.exe",
+    "E:\\code\\huzz-game\\LanternKeeper\\tools\\visual_compare.py",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\baseline_1280\\unlocked_tong_hu.png",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\updated_1280\\unlocked_tong_hu.png",
+    "--out",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_tong_hu",
+    "--config",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\compare_1280.json"
+  ],
+  "config": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\compare_1280.json",
+    "sha256": "cd0efc93fa0a8c3b0843e4a49d247de8dce334dd7661b8bf66b3dd9ce24843b9"
+  },
+  "artifacts": {
+    "overlay": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_tong_hu\\overlay.png",
+      "sha256": "01b7a8614cbe4d05fe814fbbf0ca6f2c7349d4e366aab14bf733594eee88a490"
+    },
+    "difference": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_tong_hu\\difference.png",
+      "sha256": "e4ffbd4d4afd739cd37f06fde8609dd81addf298852ada674b2e6454c4e60b5d"
+    },
+    "heatmap": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_tong_hu\\heatmap.png",
+      "sha256": "d2df86d952047036d94eaa5f979c286f691c4303527f74c6080e162e1b3799ba"
+    },
+    "coverage_mask": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\portrait_fix\\comparisons\\old_to_new_1280_unlocked_tong_hu\\coverage_mask.png",
+      "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449"
+    }
+  },
+  "heatmap_legend": {
+    "red": "max RGBA channel difference multiplied by 8, capped at 255",
+    "blue": "explicitly excluded; raw difference.png still includes these pixels"
+  }
+}
