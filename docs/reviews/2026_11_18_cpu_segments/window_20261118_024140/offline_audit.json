@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "files": [
+    {
+      "variant": "baseline",
+      "path": "tools/cpu_segments.gd",
+      "sha256": "8c7eebff64206eda2bf8a50a1cf6b4b3c4bfd9c8814ab84c69317d94b8962e59"
+    },
+    {
+      "variant": "baseline",
+      "path": "tools/profile_cpu_segments.gd",
+      "sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+    },
+    {
+      "variant": "baseline",
+      "path": "tools/cpu_behavior_check.gd",
+      "sha256": "1e10fa43bfe26ac28fd7de42705991264a758b6675fbfdc4d915c5c5e30698c0"
+    },
+    {
+      "variant": "baseline",
+      "path": "tools/cpu_clock_calibration.gd",
+      "sha256": "47dc199800ed06a192e09a38302a71c8a79b58678ace31894a62f2770d46c980"
+    },
+    {
+      "variant": "count_only",
+      "path": "tools/cpu_segments.gd",
+      "sha256": "8c7eebff64206eda2bf8a50a1cf6b4b3c4bfd9c8814ab84c69317d94b8962e59"
+    },
+    {
+      "variant": "count_only",
+      "path": "tools/profile_cpu_segments.gd",
+      "sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+    },
+    {
+      "variant": "count_only",
+      "path": "tools/cpu_behavior_check.gd",
+      "sha256": "1e10fa43bfe26ac28fd7de42705991264a758b6675fbfdc4d915c5c5e30698c0"
+    },
+    {
+      "variant": "count_only",
+      "path": "tools/cpu_clock_calibration.gd",
+      "sha256": "47dc199800ed06a192e09a38302a71c8a79b58678ace31894a62f2770d46c980"
+    },
+    {
+      "variant": "count_only",
+      "path": "components/world_mover/world_mover.gd",
+      "sha256": "e9598624955e3094b34e3f29dd5770957ec2a5f27fc4ec05085adc58c24d6bd5"
+    },
+    {
+      "variant": "count_only",
+      "path": "entities/enemies/shadows/shadow_enemy.gd",
+      "sha256": "b30f852811075c756b21a2863946d3ac3b3c92f9b11f4d480df485aacb6a0273"
+    },
+    {
+      "variant": "count_only",
+      "path": "entities/player/ah_ying/lantern_hero.gd",
+      "sha256": "a10c82a85d94fe7950c7cc74d33d849dc99880494b8a50e132e6cb56b8e4d4bf"
+    },
+    {
+      "variant": "count_only",
+      "path": "entities/projectiles/glimmer_shot/glimmer_shot.gd",
+      "sha256": "0fe4f9369f27bfc4620c767ffff1e38496c5b4ba64fda5a83da5d9787255fe79"
+    },
+    {
+      "variant": "count_only",
+      "path": "game/bloom/bloom_field.gd",
+      "sha256": "e9469ebb9407f7fd1af1277690225397f7d1c15715898c44207e526992193989"
+    },
+    {
+      "variant": "count_only",
+      "path": "game/night/night_world.gd",
+      "sha256": "2e8999c9b5d78b67f5d6e4edb4b3c71926cbe8244506b20d857361b297b9d925"
+    },
+    {
+      "variant": "timed",
+      "path": "tools/cpu_segments.gd",
+      "sha256": "8c7eebff64206eda2bf8a50a1cf6b4b3c4bfd9c8814ab84c69317d94b8962e59"
+    },
+    {
+      "variant": "timed",
+      "path": "tools/profile_cpu_segments.gd",
+      "sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+    },
+    {
+      "variant": "timed",
+      "path": "tools/cpu_behavior_check.gd",
+      "sha256": "1e10fa43bfe26ac28fd7de42705991264a758b6675fbfdc4d915c5c5e30698c0"
+    },
+    {
+      "variant": "timed",
+      "path": "tools/cpu_clock_calibration.gd",
+      "sha256": "47dc199800ed06a192e09a38302a71c8a79b58678ace31894a62f2770d46c980"
+    },
+    {
+      "variant": "timed",
+      "path": "components/world_mover/world_mover.gd",
+      "sha256": "e9598624955e3094b34e3f29dd5770957ec2a5f27fc4ec05085adc58c24d6bd5"
+    },
+    {
+      "variant": "timed",
+      "path": "entities/enemies/shadows/shadow_enemy.gd",
+      "sha256": "b30f852811075c756b21a2863946d3ac3b3c92f9b11f4d480df485aacb6a0273"
+    },
+    {
+      "variant": "timed",
+      "path": "entities/player/ah_ying/lantern_hero.gd",
+      "sha256": "a10c82a85d94fe7950c7cc74d33d849dc99880494b8a50e132e6cb56b8e4d4bf"
+    },
+    {
+      "variant": "timed",
+      "path": "entities/projectiles/glimmer_shot/glimmer_shot.gd",
+      "sha256": "0fe4f9369f27bfc4620c767ffff1e38496c5b4ba64fda5a83da5d9787255fe79"
+    },
+    {
+      "variant": "timed",
+      "path": "game/bloom/bloom_field.gd",
+      "sha256": "e9469ebb9407f7fd1af1277690225397f7d1c15715898c44207e526992193989"
+    },
+    {
+      "variant": "timed",
+      "path": "game/night/night_world.gd",
+      "sha256": "2e8999c9b5d78b67f5d6e4edb4b3c71926cbe8244506b20d857361b297b9d925"
+    }
+  ],
+  "baseline_committed_files_verified": 1249,
+  "instrumented_bodies_reconstructed_identically": [
+    "components/world_mover/world_mover.gd",
+    "entities/enemies/shadows/shadow_enemy.gd",
+    "entities/player/ah_ying/lantern_hero.gd",
+    "entities/projectiles/glimmer_shot/glimmer_shot.gd",
+    "game/bloom/bloom_field.gd",
+    "game/night/night_world.gd"
+  ],
+  "count_only_timed_identical": true
+}

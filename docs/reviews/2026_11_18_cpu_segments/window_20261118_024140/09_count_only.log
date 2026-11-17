@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)
+
+RENDERED_NIGHT_RESULT {"case":"stress_180_fixture","frames":1039,"ok":true,"path":"E:\\code\\huzz-game\\LanternKeeper\\build\\cpu_profile_prepare_4ae891e\\window_20261118_024140\\09_count_only.json"}

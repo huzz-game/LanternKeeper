@@ -1,0 +1,24 @@
+{
+  "status": "prepared_offline_not_engine_validated",
+  "engine_started": false,
+  "performance_sampled": false,
+  "commit": "4ae891ee2e76a0320d8e5b3a92f6f7a2839758c7",
+  "workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_cpu_4ae891e_sixtu52t",
+  "variants": [
+    "baseline",
+    "count_only",
+    "timed"
+  ],
+  "segments": 28,
+  "committed_files": 1249,
+  "exclusions": "Archived evidence/reviews/source packs/caches excluded; all included bytes verified against commit blob OIDs.",
+  "production_changed": false,
+  "candidate_optimization": false,
+  "validation_pending": [
+    "import",
+    "parse/check-only",
+    "behavioral equivalence check",
+    "clock overhead calibration",
+    "exclusive rendered samples"
+  ]
+}

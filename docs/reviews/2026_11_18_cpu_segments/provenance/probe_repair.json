@@ -1,0 +1,60 @@
+{
+  "changed": [
+    {
+      "variant": "baseline",
+      "path": "tools/cpu_segments.gd",
+      "old_sha256": "d7b8c0b72ec61cbbf237078a6afc59fc8bc8d1653aaf9a9c2e05ce8317597cea",
+      "new_sha256": "d7bb6e0f9c977dc8b197c05f70141321266dfcad88248e333dd51d7c9a584bf7"
+    },
+    {
+      "variant": "baseline",
+      "path": "tools/profile_cpu_segments.gd",
+      "old_sha256": "116dc784e25893be6326355681d0dc550c34358b1c1759f47e474bf60f6b5c0b",
+      "new_sha256": "e14f2d2902ef46dc67eab72bb9ff9294fa65b1351786da2df969c38cf16d61d9"
+    },
+    {
+      "variant": "baseline",
+      "path": "tools/cpu_behavior_check.gd",
+      "old_sha256": "f10c4bfb23c37c01229e86e22a017d34a22f994d10eb4085f073d24400cb6559",
+      "new_sha256": "d08edf2b5ef96f16dedbde76ac51fa618412764117b25c45f48a0b4d389a88b8"
+    },
+    {
+      "variant": "count_only",
+      "path": "tools/cpu_segments.gd",
+      "old_sha256": "d7b8c0b72ec61cbbf237078a6afc59fc8bc8d1653aaf9a9c2e05ce8317597cea",
+      "new_sha256": "d7bb6e0f9c977dc8b197c05f70141321266dfcad88248e333dd51d7c9a584bf7"
+    },
+    {
+      "variant": "count_only",
+      "path": "tools/profile_cpu_segments.gd",
+      "old_sha256": "116dc784e25893be6326355681d0dc550c34358b1c1759f47e474bf60f6b5c0b",
+      "new_sha256": "e14f2d2902ef46dc67eab72bb9ff9294fa65b1351786da2df969c38cf16d61d9"
+    },
+    {
+      "variant": "count_only",
+      "path": "tools/cpu_behavior_check.gd",
+      "old_sha256": "f10c4bfb23c37c01229e86e22a017d34a22f994d10eb4085f073d24400cb6559",
+      "new_sha256": "d08edf2b5ef96f16dedbde76ac51fa618412764117b25c45f48a0b4d389a88b8"
+    },
+    {
+      "variant": "timed",
+      "path": "tools/cpu_segments.gd",
+      "old_sha256": "d7b8c0b72ec61cbbf237078a6afc59fc8bc8d1653aaf9a9c2e05ce8317597cea",
+      "new_sha256": "d7bb6e0f9c977dc8b197c05f70141321266dfcad88248e333dd51d7c9a584bf7"
+    },
+    {
+      "variant": "timed",
+      "path": "tools/profile_cpu_segments.gd",
+      "old_sha256": "116dc784e25893be6326355681d0dc550c34358b1c1759f47e474bf60f6b5c0b",
+      "new_sha256": "e14f2d2902ef46dc67eab72bb9ff9294fa65b1351786da2df969c38cf16d61d9"
+    },
+    {
+      "variant": "timed",
+      "path": "tools/cpu_behavior_check.gd",
+      "old_sha256": "f10c4bfb23c37c01229e86e22a017d34a22f994d10eb4085f073d24400cb6559",
+      "new_sha256": "d08edf2b5ef96f16dedbde76ac51fa618412764117b25c45f48a0b4d389a88b8"
+    }
+  ],
+  "external_probe_assignments": [],
+  "production_changes": false
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "E:\code\huzz-game\LanternKeeper\build\cpu_profile_prepare_4ae891e\run_window.py", line 98, in <module>
+    run_check(variant+'_'+script+'_parse',[str(GODOT),'--headless','--path',str(root),'--script','res://tools/'+script+'.gd','--check-only'],env,root,REPORT,timeout=30,structured=False)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wps\AppData\Local\Temp\lantern_cpu_4ae891e_sixtu52t\baseline\tools\release_gate.py", line 353, in run_check
+    report = verify_output(output, process.returncode, structured)
+  File "C:\Users\wps\AppData\Local\Temp\lantern_cpu_4ae891e_sixtu52t\baseline\tools\release_gate.py", line 169, in verify_output
+    raise RuntimeError(f"Process exited {code}")
+RuntimeError: Process exited 1

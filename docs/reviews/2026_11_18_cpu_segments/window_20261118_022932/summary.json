@@ -1,0 +1,32 @@
+{
+  "ok": false,
+  "status": "failed",
+  "commit": "4ae891ee2e76a0320d8e5b3a92f6f7a2839758c7",
+  "runs": [],
+  "preflight": [
+    {
+      "variant": "baseline",
+      "import_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    }
+  ],
+  "production_changes": false,
+  "window_started": 1794940172.106168,
+  "measurement": "Inclusive wall elapsed timings, not CPU busy time; nested spans overlap. No exclusive times inferred. GPU zero samples mean unavailable.",
+  "order": [
+    "baseline",
+    "count_only",
+    "timed",
+    "count_only",
+    "timed",
+    "baseline",
+    "timed",
+    "baseline",
+    "count_only"
+  ],
+  "error": "RuntimeError: Process exited 1",
+  "wall_seconds": 50.12251806259155
+}

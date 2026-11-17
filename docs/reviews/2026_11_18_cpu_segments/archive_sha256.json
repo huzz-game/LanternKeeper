@@ -1,0 +1,766 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "readme.md": {
+    "bytes": 9636,
+    "sha256": "1259db5bbe12e2f834fd9da59ef45d003e1e26134461baa8988692dcf3badd7f"
+  },
+  "provenance/baseline_offline_lint.json": {
+    "bytes": 667,
+    "sha256": "c6b9392bd26a5d5dd39450b6ec9cd538dd6b02b7915f9ef99ee0436d81b5ec4f"
+  },
+  "provenance/baseline_prepared_manifest.json": {
+    "bytes": 200436,
+    "sha256": "0ee5070ab96744a50c7b2545d59e6124c1151e7ebe9e70aad06f5136d4744773"
+  },
+  "provenance/commit_source_manifest.json": {
+    "bytes": 276341,
+    "sha256": "c97af9b71f468c88678387648b704a881b89d7609b75b54db08054dc03116969"
+  },
+  "provenance/count_only_offline_lint.json": {
+    "bytes": 669,
+    "sha256": "f0c2b50a1b5dbab344c6f2a196034368508f2b01473b7b16117794e6eb5e4f15"
+  },
+  "provenance/count_only_prepared_manifest.json": {
+    "bytes": 200436,
+    "sha256": "6bffd1a25646e61e16d4f205121a9be9e7e38b6204b17453ccdfa835115b3570"
+  },
+  "provenance/excluded_paths.json": {
+    "bytes": 289120,
+    "sha256": "e59bce536e6a5e3ff89d1d4dfb4539f345c60c78415b37cd8344956a42676a08"
+  },
+  "provenance/historical_pool_observer.gd": {
+    "bytes": 13537,
+    "sha256": "0305d1d69e200374dad721106e8816e0bd7fe70cafab0b1cb794854177000056"
+  },
+  "provenance/pool_contract_correction.json": {
+    "bytes": 1816,
+    "sha256": "b5417c34f568bff7a8e4bce55b84df2e3c4bc13490eeaa7ae0856da744f2074d"
+  },
+  "provenance/prepare_summary.json": {
+    "bytes": 757,
+    "sha256": "ea7a17200cfc4d7595789c76a281a6261ad3128213c96f1e71ea5ce063952b4b"
+  },
+  "provenance/probe_repair.json": {
+    "bytes": 2490,
+    "sha256": "713a37d7be5e10135ac5219b21c6c247f8875516e5844f23ff99f7259a1109f5"
+  },
+  "provenance/segments.json": {
+    "bytes": 4140,
+    "sha256": "5d414f1e3ebcbef8030f17aadb04b266219c4979231131df7396af37450d215f"
+  },
+  "provenance/timed_offline_lint.json": {
+    "bytes": 664,
+    "sha256": "88a10a2b6844803644241b45b93c17d5f82acc2e7d25b5f2b66eb082707354aa"
+  },
+  "provenance/timed_prepared_manifest.json": {
+    "bytes": 200436,
+    "sha256": "6bffd1a25646e61e16d4f205121a9be9e7e38b6204b17453ccdfa835115b3570"
+  },
+  "tools/analyze.py": {
+    "bytes": 6913,
+    "sha256": "dc529cb51fd04423928df72826bf5134aff3a9ae444f6a22bc0a4aec09f21e83"
+  },
+  "tools/archive.py": {
+    "bytes": 2549,
+    "sha256": "8fbf413593826784bdd4cebab9537bd8e895b2e388714398284806bf27da63ad"
+  },
+  "tools/offline_audit.py": {
+    "bytes": 3552,
+    "sha256": "112e0f86576a480ef7f9ccba7ec882cf9ab181a40f29b8104f34334b2bdd394d"
+  },
+  "tools/pool_contract.py": {
+    "bytes": 3112,
+    "sha256": "2f0cf09fbbe952d53ef4fccc80db8684836df07a14bd2b2f24e7148d04e7e774"
+  },
+  "tools/prepare.py": {
+    "bytes": 10133,
+    "sha256": "afc5b0d489b741dc3e1f7f28c627d7f34412f1a58082b5903d3f9b30cef83e67"
+  },
+  "tools/run_window.py": {
+    "bytes": 10928,
+    "sha256": "770c59233c4738fe7f541e528e94dbbd04eda5eeaaf80e0f6e1e5e9e73a2de0b"
+  },
+  "window_20261118_022932/baseline_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "b0e1b159d864678fcd8bfc2e33c7bedd2b6d2a008460e0a41df70d3a7d5856a7"
+  },
+  "window_20261118_022932/baseline_import.log": {
+    "bytes": 36086,
+    "sha256": "4863675f67713caea56367b10a6ecdb70a9e36d80402995e33fedc5abca6e7f5"
+  },
+  "window_20261118_022932/baseline_profile_cpu_segments_parse.log": {
+    "bytes": 370,
+    "sha256": "f1bb7d1234d98396f917ac43c95a7268ba584a27f82c6e248f6eac335be701ab"
+  },
+  "window_20261118_022932/failure.txt": {
+    "bytes": 928,
+    "sha256": "633adcfa43ab45b5026c2c02613b6b429b8d5d0aa25220d5f3571ce211e0d573"
+  },
+  "window_20261118_022932/readme.md": {
+    "bytes": 1655,
+    "sha256": "c5200c4bbfca4fc9f9ef72601646739464ab4cf7991a18008889a923bbf81067"
+  },
+  "window_20261118_022932/summary.json": {
+    "bytes": 770,
+    "sha256": "af1cbb2d4013f4cb80234bb7c76a3a5e9731d8b12e64665702b10afcfe7ddcd8"
+  },
+  "window_20261118_023233/baseline_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "e8fa0e92505dca5e36572015243cf64302bcda5486f2f10af32375a055f7c030"
+  },
+  "window_20261118_023233/baseline_import.log": {
+    "bytes": 1089,
+    "sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+  },
+  "window_20261118_023233/baseline_profile_cpu_segments_parse.log": {
+    "bytes": 376,
+    "sha256": "f99d6ffe725c6f290fa3c6f10c54a55edeb9a9e1a927374b167b32dc41060c6a"
+  },
+  "window_20261118_023233/failing_profile_cpu_segments.gd": {
+    "bytes": 13503,
+    "sha256": "e14f2d2902ef46dc67eab72bb9ff9294fa65b1351786da2df969c38cf16d61d9"
+  },
+  "window_20261118_023233/failure.txt": {
+    "bytes": 928,
+    "sha256": "633adcfa43ab45b5026c2c02613b6b429b8d5d0aa25220d5f3571ce211e0d573"
+  },
+  "window_20261118_023233/summary.json": {
+    "bytes": 772,
+    "sha256": "0a5d2a150c113c932e6a321461047288e09c2765a8d7d7b6f2b3674ac2e57c9b"
+  },
+  "window_20261118_023506/01_baseline.json": {
+    "bytes": 217301,
+    "sha256": "795d6edf237c4ea009e197bdc6228d21ee440bcce38fe2048fb759fc276bf219"
+  },
+  "window_20261118_023506/01_baseline.log": {
+    "bytes": 492,
+    "sha256": "a232f0e462beeeb0ade1b291d28c288f2c9baa3da28051233f7b65e50b043c77"
+  },
+  "window_20261118_023506/01_baseline.png": {
+    "bytes": 2050818,
+    "sha256": "69b46a855c70d554b23dad8b42cadd5140ed9bd3d7d157cf1869552c4a8325dc"
+  },
+  "window_20261118_023506/baseline_behavior.json": {
+    "bytes": 29213,
+    "sha256": "34c22d9a4287841e9b5ca46ff451c65492948500253fa7e206fc70a664766d53"
+  },
+  "window_20261118_023506/baseline_behavior.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_023506/baseline_cpu_behavior_check_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/baseline_cpu_clock_calibration_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/baseline_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "f247c241358027d16f93090d40925dc609ca1e05e8ae1b62c6e304eb18f413e8"
+  },
+  "window_20261118_023506/baseline_import.log": {
+    "bytes": 1089,
+    "sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+  },
+  "window_20261118_023506/baseline_profile_cpu_segments_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/begin_samples": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "window_20261118_023506/clock_calibration.json": {
+    "bytes": 2553,
+    "sha256": "0477189b62d96ac20c1590970f3e33a45f73df77c9ff7342599e942d469dfee1"
+  },
+  "window_20261118_023506/clock_calibration.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_023506/count_only_behavior.json": {
+    "bytes": 29213,
+    "sha256": "34c22d9a4287841e9b5ca46ff451c65492948500253fa7e206fc70a664766d53"
+  },
+  "window_20261118_023506/count_only_behavior.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_023506/count_only_cpu_behavior_check_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/count_only_cpu_clock_calibration_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/count_only_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "505d68121f91b4b433bbe12b6b1df64ea74d9c2566e9a72123a96b2f24e8c4b4"
+  },
+  "window_20261118_023506/count_only_import.log": {
+    "bytes": 36086,
+    "sha256": "4863675f67713caea56367b10a6ecdb70a9e36d80402995e33fedc5abca6e7f5"
+  },
+  "window_20261118_023506/count_only_profile_cpu_segments_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/evidence_manifest.json": {
+    "bytes": 4813,
+    "sha256": "8d674def3297b9e8c9b4c5ca2851ad26d0014912b67a51c9507dc70edae526a3"
+  },
+  "window_20261118_023506/failure.txt": {
+    "bytes": 405,
+    "sha256": "01ab79241ba55fa8b564318913c31b3e776f381f0143e72dda2f186db5b7f553"
+  },
+  "window_20261118_023506/offline_audit.json": {
+    "bytes": 4743,
+    "sha256": "de3a17a59402e80d90f6c107962d0d2f659fe19a41dc31960ce367a62bec3b15"
+  },
+  "window_20261118_023506/readme.md": {
+    "bytes": 4457,
+    "sha256": "fc248b7ef976d7c6e3ab38192d9f271796a60c5605f02f77f58f1cc7923408ac"
+  },
+  "window_20261118_023506/summary.json": {
+    "bytes": 2649,
+    "sha256": "3fa930326a225a11fb8fbcdbbe6b8b480a7a683f02249c400f99b7e2365fc313"
+  },
+  "window_20261118_023506/timed_behavior.json": {
+    "bytes": 29213,
+    "sha256": "34c22d9a4287841e9b5ca46ff451c65492948500253fa7e206fc70a664766d53"
+  },
+  "window_20261118_023506/timed_behavior.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_023506/timed_cpu_behavior_check_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/timed_cpu_clock_calibration_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/timed_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "505d68121f91b4b433bbe12b6b1df64ea74d9c2566e9a72123a96b2f24e8c4b4"
+  },
+  "window_20261118_023506/timed_import.log": {
+    "bytes": 36086,
+    "sha256": "4863675f67713caea56367b10a6ecdb70a9e36d80402995e33fedc5abca6e7f5"
+  },
+  "window_20261118_023506/timed_profile_cpu_segments_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/01_baseline.json": {
+    "bytes": 266734,
+    "sha256": "0021a4709ac05b91aaae3bdec8de490c8e5f48ec8fad4fd2323075dc5618aa18"
+  },
+  "window_20261118_024140/01_baseline.log": {
+    "bytes": 492,
+    "sha256": "4f674d82e53df7cbd8278293cd97c421755c48ef998eb7f2fc0210edf3bb6e1f"
+  },
+  "window_20261118_024140/01_baseline.png": {
+    "bytes": 2039804,
+    "sha256": "56ef76951ffaa9375657cefa39c3f000771c16c76be1458a88357edcb36c2d29"
+  },
+  "window_20261118_024140/02_count_only.json": {
+    "bytes": 313761,
+    "sha256": "e4db60930279d1d439d0bbcb0f2882b8a540b7bceed9972fae3da9361e501de7"
+  },
+  "window_20261118_024140/02_count_only.log": {
+    "bytes": 494,
+    "sha256": "655e81957d964454d94da1479a59ad90b51833e11bf857686195db195accdbca"
+  },
+  "window_20261118_024140/02_count_only.png": {
+    "bytes": 2057039,
+    "sha256": "d2f0a0f5066b74477af1b09e970dd2f832c38d1dea1a106f9f2fc775592579bc"
+  },
+  "window_20261118_024140/03_timed.json": {
+    "bytes": 427052,
+    "sha256": "514e8df27c60f0dd9a6154d0263334840f92347aadf6503b9f116cf0b47928d3"
+  },
+  "window_20261118_024140/03_timed.log": {
+    "bytes": 489,
+    "sha256": "d382426a6e8c21162967e556430fe867950b09ee5b7880c4cd9e04d36dfe9170"
+  },
+  "window_20261118_024140/03_timed.png": {
+    "bytes": 2044324,
+    "sha256": "69dbf6b216595259ad0eed60006797ac964cbcefa55c6325eb51dbd2504b3aa7"
+  },
+  "window_20261118_024140/04_count_only.json": {
+    "bytes": 324532,
+    "sha256": "c2c6bbfdd134db2eb4cf7d0d65b19095d2baa9383300a8915a8495f10ca49863"
+  },
+  "window_20261118_024140/04_count_only.log": {
+    "bytes": 494,
+    "sha256": "f8c57c33ee4bedc8c0e22ab81eaf76eb82bffcb595fd4bf23f3b0abe264ccdc0"
+  },
+  "window_20261118_024140/04_count_only.png": {
+    "bytes": 2045254,
+    "sha256": "f6efe5c5c74224da9c519de1a89bfe54c2613c596d76232b40fbfabf9d7d601e"
+  },
+  "window_20261118_024140/05_timed.json": {
+    "bytes": 429675,
+    "sha256": "17eca4f6a24caadf10626c18be7b2d77322c59582d59e60417899fd1495740a3"
+  },
+  "window_20261118_024140/05_timed.log": {
+    "bytes": 489,
+    "sha256": "2510bce1efbeaf468a42c6391ce4905e0004acefa40a910a5c4e432fee711ff8"
+  },
+  "window_20261118_024140/05_timed.png": {
+    "bytes": 2052485,
+    "sha256": "a901599bf6cf00baffa277881b2118e4d85a66d895afb13dd5567423cf4b229c"
+  },
+  "window_20261118_024140/06_baseline.json": {
+    "bytes": 269283,
+    "sha256": "1e9b1ba53b022d7d3effb3e48f7dd50e5e35de590cf2920a5a7e0b211159b9fe"
+  },
+  "window_20261118_024140/06_baseline.log": {
+    "bytes": 492,
+    "sha256": "a059a5fabbac5645b0b55086ac03950ed448435af45048bb1b2854f5ac95d33c"
+  },
+  "window_20261118_024140/06_baseline.png": {
+    "bytes": 2037035,
+    "sha256": "f989c920b1c205420aaddfc6e44b2afd4adf889629c7d8641b35b9bc69d52da6"
+  },
+  "window_20261118_024140/07_timed.json": {
+    "bytes": 427931,
+    "sha256": "dba8b539253372eee296f2f09d75bbcda411943e0d18dba614e7c0e41cad4699"
+  },
+  "window_20261118_024140/07_timed.log": {
+    "bytes": 489,
+    "sha256": "3e351df8571208402ffae1c060326e6b15cf7c9905033469ce905354579a9ce0"
+  },
+  "window_20261118_024140/07_timed.png": {
+    "bytes": 2039178,
+    "sha256": "d8f21a3aa3b52a2ed9301f5453e48fe0b7536e94b59fdd2213bffa4491ecfd68"
+  },
+  "window_20261118_024140/08_baseline.json": {
+    "bytes": 271414,
+    "sha256": "55684f4cf9f96dfb953ee2eacd322c3745d303e0955c0799d9c59ded5c1756ce"
+  },
+  "window_20261118_024140/08_baseline.log": {
+    "bytes": 492,
+    "sha256": "593856f19dc439ad299cb333f0cc3e33d8d6125770caf3adcb556ddd4512482f"
+  },
+  "window_20261118_024140/08_baseline.png": {
+    "bytes": 2057092,
+    "sha256": "fe181c739ae531cc5c9d349f48cdaa490525af00428600e58a09446b8e89816e"
+  },
+  "window_20261118_024140/09_count_only.json": {
+    "bytes": 320034,
+    "sha256": "e31aa9a852a1fc59126ddeaafa8bd5c8b6f87a40799a0139d9823cea36a2354c"
+  },
+  "window_20261118_024140/09_count_only.log": {
+    "bytes": 494,
+    "sha256": "d829490d577176f1c84b8dc086b54bc999417105067d3f24d879bb14a0835ec0"
+  },
+  "window_20261118_024140/09_count_only.png": {
+    "bytes": 2042362,
+    "sha256": "de99803e355f209623c97c0d8161166d104bebdf700e1f7e5472411271663d0d"
+  },
+  "window_20261118_024140/aggregate.json": {
+    "bytes": 231876,
+    "sha256": "39f98d7d03612c4335c815f4af64832cf3f6af40047c27c82f3cf9b95967e114"
+  },
+  "window_20261118_024140/baseline_behavior.json": {
+    "bytes": 31813,
+    "sha256": "ca161d2120cfc7fe5a3f303c2dca86a2e9172e3ba95a92ebbad9423366da0b4f"
+  },
+  "window_20261118_024140/baseline_behavior.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_024140/baseline_cpu_behavior_check_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/baseline_cpu_clock_calibration_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/baseline_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "5600b588304a8561da7192d80fc8980d2daf4b87fa4ca8048b13f142f501cd11"
+  },
+  "window_20261118_024140/baseline_import.log": {
+    "bytes": 1089,
+    "sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+  },
+  "window_20261118_024140/baseline_profile_cpu_segments_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/begin_samples": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "window_20261118_024140/clock_calibration.json": {
+    "bytes": 2553,
+    "sha256": "25d03245d5260207f0e913c93fa4b50089350bd26dd883886cd7150723d0f138"
+  },
+  "window_20261118_024140/clock_calibration.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_024140/count_only_behavior.json": {
+    "bytes": 31813,
+    "sha256": "ca161d2120cfc7fe5a3f303c2dca86a2e9172e3ba95a92ebbad9423366da0b4f"
+  },
+  "window_20261118_024140/count_only_behavior.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_024140/count_only_cpu_behavior_check_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/count_only_cpu_clock_calibration_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/count_only_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "e3ac8b898112174d24ac93d9a21d3ed9e04f8a7521a0427d057dc28b8b3e6773"
+  },
+  "window_20261118_024140/count_only_import.log": {
+    "bytes": 1089,
+    "sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+  },
+  "window_20261118_024140/count_only_profile_cpu_segments_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/evidence_manifest.json": {
+    "bytes": 7585,
+    "sha256": "560fc7863314af7bbec6a2d37c5fa6115add08f6e6a0024bc0ecae1287ee9b16"
+  },
+  "window_20261118_024140/offline_audit.json": {
+    "bytes": 4743,
+    "sha256": "4be09f5dc0e2cd374de8a15fea6ecfc334a9c474558f02ddb7eef14b9d830c63"
+  },
+  "window_20261118_024140/readme.md": {
+    "bytes": 3389,
+    "sha256": "b263288bedb8001580ebdf727207e175d94c2870291adbd96e82b8ce66e90d4f"
+  },
+  "window_20261118_024140/summary.json": {
+    "bytes": 19208,
+    "sha256": "50796972575794f7586542d99d68a032364d0d81be525f2bbf5585dd6782f4d7"
+  },
+  "window_20261118_024140/timed_behavior.json": {
+    "bytes": 31813,
+    "sha256": "ca161d2120cfc7fe5a3f303c2dca86a2e9172e3ba95a92ebbad9423366da0b4f"
+  },
+  "window_20261118_024140/timed_behavior.log": {
+    "bytes": 75,
+    "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+  },
+  "window_20261118_024140/timed_cpu_behavior_check_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/timed_cpu_clock_calibration_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_024140/timed_frozen_manifest.json": {
+    "bytes": 200596,
+    "sha256": "e3ac8b898112174d24ac93d9a21d3ed9e04f8a7521a0427d057dc28b8b3e6773"
+  },
+  "window_20261118_024140/timed_import.log": {
+    "bytes": 1089,
+    "sha256": "64322d49d1978e41921965b02027fd28f04f1560bef4ca315ee308556aa1b930"
+  },
+  "window_20261118_024140/timed_profile_cpu_segments_parse.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "window_20261118_023506/tool_sources/baseline_profile_cpu_segments.gd": {
+    "bytes": 12951,
+    "sha256": "7ac7243e98168a30921ef7607929a35a39d7a47f4b039166cb0c72924a3a51f2"
+  },
+  "window_20261118_023506/tool_sources/count_only_profile_cpu_segments.gd": {
+    "bytes": 12951,
+    "sha256": "7ac7243e98168a30921ef7607929a35a39d7a47f4b039166cb0c72924a3a51f2"
+  },
+  "window_20261118_023506/tool_sources/offline_audit.py": {
+    "bytes": 3552,
+    "sha256": "112e0f86576a480ef7f9ccba7ec882cf9ab181a40f29b8104f34334b2bdd394d"
+  },
+  "window_20261118_023506/tool_sources/prepare.py": {
+    "bytes": 10133,
+    "sha256": "afc5b0d489b741dc3e1f7f28c627d7f34412f1a58082b5903d3f9b30cef83e67"
+  },
+  "window_20261118_023506/tool_sources/run_window.py": {
+    "bytes": 9908,
+    "sha256": "baff65e96d64f6b5cbecb83fdaed440a6c1b6a9c908d251ee56ca70be79db887"
+  },
+  "window_20261118_023506/tool_sources/segments.json": {
+    "bytes": 4140,
+    "sha256": "5d414f1e3ebcbef8030f17aadb04b266219c4979231131df7396af37450d215f"
+  },
+  "window_20261118_023506/tool_sources/timed_profile_cpu_segments.gd": {
+    "bytes": 12951,
+    "sha256": "7ac7243e98168a30921ef7607929a35a39d7a47f4b039166cb0c72924a3a51f2"
+  },
+  "window_20261118_022932/failing_tools/baseline_cpu_behavior_check.gd": {
+    "bytes": 8138,
+    "sha256": "f10c4bfb23c37c01229e86e22a017d34a22f994d10eb4085f073d24400cb6559"
+  },
+  "window_20261118_022932/failing_tools/baseline_cpu_segments.gd": {
+    "bytes": 745,
+    "sha256": "d7b8c0b72ec61cbbf237078a6afc59fc8bc8d1653aaf9a9c2e05ce8317597cea"
+  },
+  "window_20261118_022932/failing_tools/baseline_profile_cpu_segments.gd": {
+    "bytes": 13236,
+    "sha256": "116dc784e25893be6326355681d0dc550c34358b1c1759f47e474bf60f6b5c0b"
+  },
+  "window_20261118_022932/failing_tools/count_only_cpu_behavior_check.gd": {
+    "bytes": 8138,
+    "sha256": "f10c4bfb23c37c01229e86e22a017d34a22f994d10eb4085f073d24400cb6559"
+  },
+  "window_20261118_022932/failing_tools/count_only_cpu_segments.gd": {
+    "bytes": 745,
+    "sha256": "d7b8c0b72ec61cbbf237078a6afc59fc8bc8d1653aaf9a9c2e05ce8317597cea"
+  },
+  "window_20261118_022932/failing_tools/count_only_profile_cpu_segments.gd": {
+    "bytes": 13236,
+    "sha256": "116dc784e25893be6326355681d0dc550c34358b1c1759f47e474bf60f6b5c0b"
+  },
+  "window_20261118_022932/failing_tools/timed_cpu_behavior_check.gd": {
+    "bytes": 8138,
+    "sha256": "f10c4bfb23c37c01229e86e22a017d34a22f994d10eb4085f073d24400cb6559"
+  },
+  "window_20261118_022932/failing_tools/timed_cpu_segments.gd": {
+    "bytes": 745,
+    "sha256": "d7b8c0b72ec61cbbf237078a6afc59fc8bc8d1653aaf9a9c2e05ce8317597cea"
+  },
+  "window_20261118_022932/failing_tools/timed_profile_cpu_segments.gd": {
+    "bytes": 13236,
+    "sha256": "116dc784e25893be6326355681d0dc550c34358b1c1759f47e474bf60f6b5c0b"
+  },
+  "sources/timed/tools/cpu_behavior_check.gd": {
+    "bytes": 8514,
+    "sha256": "1e10fa43bfe26ac28fd7de42705991264a758b6675fbfdc4d915c5c5e30698c0"
+  },
+  "sources/timed/tools/cpu_clock_calibration.gd": {
+    "bytes": 963,
+    "sha256": "47dc199800ed06a192e09a38302a71c8a79b58678ace31894a62f2770d46c980"
+  },
+  "sources/timed/tools/cpu_segments.gd": {
+    "bytes": 762,
+    "sha256": "8c7eebff64206eda2bf8a50a1cf6b4b3c4bfd9c8814ab84c69317d94b8962e59"
+  },
+  "sources/timed/tools/profile_cpu_segments.gd": {
+    "bytes": 13448,
+    "sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+  },
+  "sources/timed/game/bloom/bloom_field.gd": {
+    "bytes": 11767,
+    "sha256": "e9469ebb9407f7fd1af1277690225397f7d1c15715898c44207e526992193989"
+  },
+  "sources/timed/game/night/night_world.gd": {
+    "bytes": 38138,
+    "sha256": "2e8999c9b5d78b67f5d6e4edb4b3c71926cbe8244506b20d857361b297b9d925"
+  },
+  "sources/timed/entities/projectiles/glimmer_shot/glimmer_shot.gd": {
+    "bytes": 2894,
+    "sha256": "0fe4f9369f27bfc4620c767ffff1e38496c5b4ba64fda5a83da5d9787255fe79"
+  },
+  "sources/timed/entities/player/ah_ying/lantern_hero.gd": {
+    "bytes": 3967,
+    "sha256": "a10c82a85d94fe7950c7cc74d33d849dc99880494b8a50e132e6cb56b8e4d4bf"
+  },
+  "sources/timed/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7756,
+    "sha256": "b30f852811075c756b21a2863946d3ac3b3c92f9b11f4d480df485aacb6a0273"
+  },
+  "sources/timed/components/world_mover/world_mover.gd": {
+    "bytes": 2516,
+    "sha256": "e9598624955e3094b34e3f29dd5770957ec2a5f27fc4ec05085adc58c24d6bd5"
+  },
+  "sources/count_only/tools/cpu_behavior_check.gd": {
+    "bytes": 8514,
+    "sha256": "1e10fa43bfe26ac28fd7de42705991264a758b6675fbfdc4d915c5c5e30698c0"
+  },
+  "sources/count_only/tools/cpu_clock_calibration.gd": {
+    "bytes": 963,
+    "sha256": "47dc199800ed06a192e09a38302a71c8a79b58678ace31894a62f2770d46c980"
+  },
+  "sources/count_only/tools/cpu_segments.gd": {
+    "bytes": 762,
+    "sha256": "8c7eebff64206eda2bf8a50a1cf6b4b3c4bfd9c8814ab84c69317d94b8962e59"
+  },
+  "sources/count_only/tools/profile_cpu_segments.gd": {
+    "bytes": 13448,
+    "sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+  },
+  "sources/count_only/game/bloom/bloom_field.gd": {
+    "bytes": 11767,
+    "sha256": "e9469ebb9407f7fd1af1277690225397f7d1c15715898c44207e526992193989"
+  },
+  "sources/count_only/game/night/night_world.gd": {
+    "bytes": 38138,
+    "sha256": "2e8999c9b5d78b67f5d6e4edb4b3c71926cbe8244506b20d857361b297b9d925"
+  },
+  "sources/count_only/entities/projectiles/glimmer_shot/glimmer_shot.gd": {
+    "bytes": 2894,
+    "sha256": "0fe4f9369f27bfc4620c767ffff1e38496c5b4ba64fda5a83da5d9787255fe79"
+  },
+  "sources/count_only/entities/player/ah_ying/lantern_hero.gd": {
+    "bytes": 3967,
+    "sha256": "a10c82a85d94fe7950c7cc74d33d849dc99880494b8a50e132e6cb56b8e4d4bf"
+  },
+  "sources/count_only/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7756,
+    "sha256": "b30f852811075c756b21a2863946d3ac3b3c92f9b11f4d480df485aacb6a0273"
+  },
+  "sources/count_only/components/world_mover/world_mover.gd": {
+    "bytes": 2516,
+    "sha256": "e9598624955e3094b34e3f29dd5770957ec2a5f27fc4ec05085adc58c24d6bd5"
+  },
+  "sources/baseline/tools/cpu_behavior_check.gd": {
+    "bytes": 8514,
+    "sha256": "1e10fa43bfe26ac28fd7de42705991264a758b6675fbfdc4d915c5c5e30698c0"
+  },
+  "sources/baseline/tools/cpu_clock_calibration.gd": {
+    "bytes": 963,
+    "sha256": "47dc199800ed06a192e09a38302a71c8a79b58678ace31894a62f2770d46c980"
+  },
+  "sources/baseline/tools/cpu_segments.gd": {
+    "bytes": 762,
+    "sha256": "8c7eebff64206eda2bf8a50a1cf6b4b3c4bfd9c8814ab84c69317d94b8962e59"
+  },
+  "sources/baseline/tools/profile_cpu_segments.gd": {
+    "bytes": 13448,
+    "sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+  },
+  "sources/baseline/game/bloom/bloom_field.gd": {
+    "bytes": 10295,
+    "sha256": "a0abaddfc0a9e5e3075587e60cce21989a1a6421940a0caa3a406d9db69c7ec2"
+  },
+  "sources/baseline/game/night/night_world.gd": {
+    "bytes": 35755,
+    "sha256": "eb11906436b387aeb41c1830155229f2ebe6d9058971f56e9b4690bda906c4de"
+  },
+  "sources/baseline/entities/projectiles/glimmer_shot/glimmer_shot.gd": {
+    "bytes": 2652,
+    "sha256": "7a8541b6627f3362ddf6fec6f902ca45c1c0c98433943812931c84981c2ac93e"
+  },
+  "sources/baseline/entities/player/ah_ying/lantern_hero.gd": {
+    "bytes": 3687,
+    "sha256": "35c94abd74ee8cdb72a353a9a18d7b073b14086ff7cb34f072b3a6366c108fa1"
+  },
+  "sources/baseline/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7348,
+    "sha256": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778"
+  },
+  "sources/baseline/components/world_mover/world_mover.gd": {
+    "bytes": 1927,
+    "sha256": "f2d3919deaeb2d5e862eaf605b9ce61f27c377edf4332826ece0e2e0c162d48b"
+  },
+  "newline_repair_originals/timed/tools/cpu_behavior_check.gd": {
+    "bytes": 8467,
+    "sha256": "25b7c0ff719c62bcc1f59256f334b38a03651824097a2d2644c09b863d8ee96d"
+  },
+  "newline_repair_originals/timed/tools/cpu_clock_calibration.gd": {
+    "bytes": 987,
+    "sha256": "b1905cc27fb7dd8ed392c209180a5af698017ea8981807ec79ed4e651cc515f5"
+  },
+  "newline_repair_originals/timed/tools/cpu_segments.gd": {
+    "bytes": 826,
+    "sha256": "d7bb6e0f9c977dc8b197c05f70141321266dfcad88248e333dd51d7c9a584bf7"
+  },
+  "newline_repair_originals/timed/tools/profile_cpu_segments.gd": {
+    "bytes": 13503,
+    "sha256": "e14f2d2902ef46dc67eab72bb9ff9294fa65b1351786da2df969c38cf16d61d9"
+  },
+  "newline_repair_originals/timed/game/bloom/bloom_field.gd": {
+    "bytes": 12100,
+    "sha256": "5dd4335c8d2f1e7bab5bdf64c81d0e8b7f53b15f3b6fe7fb72a4a9cc1cd0beca"
+  },
+  "newline_repair_originals/timed/game/night/night_world.gd": {
+    "bytes": 39174,
+    "sha256": "c5d52f00d14019f87aea57a6328ad5ba1e412d62c5012b4322e5da9085118894"
+  },
+  "newline_repair_originals/timed/entities/projectiles/glimmer_shot/glimmer_shot.gd": {
+    "bytes": 2994,
+    "sha256": "2502d40ae9d233f769952a7d16d3aa3bef5b69a487376979329c39eb1439013a"
+  },
+  "newline_repair_originals/timed/entities/player/ah_ying/lantern_hero.gd": {
+    "bytes": 4074,
+    "sha256": "a4fd97d6031a3c9200b6cde35a216c9f8ce9dde284e56b0fda31309124e19ed7"
+  },
+  "newline_repair_originals/timed/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7976,
+    "sha256": "9409343cec05cd03edfee760c3e5a1d5c80163a78f58638da9c8021cc5ae7fd4"
+  },
+  "newline_repair_originals/timed/components/world_mover/world_mover.gd": {
+    "bytes": 2590,
+    "sha256": "0c57c254abc1ff5bd149adce328e9ee6902f83b10a5f3520507c1926a2cbcbc5"
+  },
+  "newline_repair_originals/count_only/tools/cpu_behavior_check.gd": {
+    "bytes": 8467,
+    "sha256": "25b7c0ff719c62bcc1f59256f334b38a03651824097a2d2644c09b863d8ee96d"
+  },
+  "newline_repair_originals/count_only/tools/cpu_clock_calibration.gd": {
+    "bytes": 987,
+    "sha256": "b1905cc27fb7dd8ed392c209180a5af698017ea8981807ec79ed4e651cc515f5"
+  },
+  "newline_repair_originals/count_only/tools/cpu_segments.gd": {
+    "bytes": 826,
+    "sha256": "d7bb6e0f9c977dc8b197c05f70141321266dfcad88248e333dd51d7c9a584bf7"
+  },
+  "newline_repair_originals/count_only/tools/profile_cpu_segments.gd": {
+    "bytes": 13503,
+    "sha256": "e14f2d2902ef46dc67eab72bb9ff9294fa65b1351786da2df969c38cf16d61d9"
+  },
+  "newline_repair_originals/count_only/game/bloom/bloom_field.gd": {
+    "bytes": 12100,
+    "sha256": "5dd4335c8d2f1e7bab5bdf64c81d0e8b7f53b15f3b6fe7fb72a4a9cc1cd0beca"
+  },
+  "newline_repair_originals/count_only/game/night/night_world.gd": {
+    "bytes": 39174,
+    "sha256": "c5d52f00d14019f87aea57a6328ad5ba1e412d62c5012b4322e5da9085118894"
+  },
+  "newline_repair_originals/count_only/entities/projectiles/glimmer_shot/glimmer_shot.gd": {
+    "bytes": 2994,
+    "sha256": "2502d40ae9d233f769952a7d16d3aa3bef5b69a487376979329c39eb1439013a"
+  },
+  "newline_repair_originals/count_only/entities/player/ah_ying/lantern_hero.gd": {
+    "bytes": 4074,
+    "sha256": "a4fd97d6031a3c9200b6cde35a216c9f8ce9dde284e56b0fda31309124e19ed7"
+  },
+  "newline_repair_originals/count_only/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7976,
+    "sha256": "9409343cec05cd03edfee760c3e5a1d5c80163a78f58638da9c8021cc5ae7fd4"
+  },
+  "newline_repair_originals/count_only/components/world_mover/world_mover.gd": {
+    "bytes": 2590,
+    "sha256": "0c57c254abc1ff5bd149adce328e9ee6902f83b10a5f3520507c1926a2cbcbc5"
+  },
+  "newline_repair_originals/baseline/tools/cpu_behavior_check.gd": {
+    "bytes": 8467,
+    "sha256": "25b7c0ff719c62bcc1f59256f334b38a03651824097a2d2644c09b863d8ee96d"
+  },
+  "newline_repair_originals/baseline/tools/cpu_clock_calibration.gd": {
+    "bytes": 987,
+    "sha256": "b1905cc27fb7dd8ed392c209180a5af698017ea8981807ec79ed4e651cc515f5"
+  },
+  "newline_repair_originals/baseline/tools/cpu_segments.gd": {
+    "bytes": 826,
+    "sha256": "d7bb6e0f9c977dc8b197c05f70141321266dfcad88248e333dd51d7c9a584bf7"
+  },
+  "newline_repair_originals/baseline/tools/profile_cpu_segments.gd": {
+    "bytes": 13503,
+    "sha256": "e14f2d2902ef46dc67eab72bb9ff9294fa65b1351786da2df969c38cf16d61d9"
+  }
+}

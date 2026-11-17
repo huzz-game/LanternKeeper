@@ -1,0 +1,170 @@
+[
+  {
+    "id": 0,
+    "path": "game/night/night_world.gd",
+    "function": "_physics_process",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 1,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_field",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 2,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_spawning",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 3,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_enemies",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 4,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_weapons",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 5,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_character_effects",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 6,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_shots",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 7,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_glimmers",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 8,
+    "path": "game/night/night_world.gd",
+    "function": "_tick_events",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 9,
+    "path": "game/night/night_world.gd",
+    "function": "nearest_enemy",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 10,
+    "path": "game/night/night_world.gd",
+    "function": "area_damage",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 11,
+    "path": "game/night/night_world.gd",
+    "function": "_draw",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 12,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "_process",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 13,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "_draw",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 14,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "tick",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 15,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "illuminate",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 16,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "nearest_flower",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 17,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "fill_polygon",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 18,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "erode",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 19,
+    "path": "entities/enemies/shadows/shadow_enemy.gd",
+    "function": "tick",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 20,
+    "path": "entities/enemies/shadows/shadow_enemy.gd",
+    "function": "_draw",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 21,
+    "path": "components/world_mover/world_mover.gd",
+    "function": "resolve_motion",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 22,
+    "path": "components/world_mover/world_mover.gd",
+    "function": "can_reach",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 23,
+    "path": "entities/projectiles/glimmer_shot/glimmer_shot.gd",
+    "function": "tick",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 24,
+    "path": "entities/player/ah_ying/lantern_hero.gd",
+    "function": "step",
+    "kind": "inclusive_function_wall_usec"
+  },
+  {
+    "id": 25,
+    "path": "components/world_mover/world_mover.gd",
+    "function": "native_move_and_collide",
+    "kind": "inclusive_block_wall_usec"
+  },
+  {
+    "id": 26,
+    "path": "game/bloom/bloom_field.gd",
+    "function": "native_mask_texture_update",
+    "kind": "inclusive_block_wall_usec"
+  },
+  {
+    "id": 27,
+    "path": "game/night/night_world.gd",
+    "function": "shot_enemy_collision_loop",
+    "kind": "inclusive_block_wall_usec"
+  }
+]

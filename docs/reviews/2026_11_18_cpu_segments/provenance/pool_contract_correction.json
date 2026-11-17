@@ -1,0 +1,28 @@
+{
+  "reason": "Observer field semantic error; not a production pool ordering defect",
+  "old_contract_source": "docs/reviews/2026_11_18_three_way_render_prepare/sources/baseline/tools/profile_rendered_night.gd:223",
+  "old_contract_expression": "_world._enemy_pool.get_child(0).get_index()",
+  "rejected_expression": "_world.enemies[0].get_index()",
+  "corrected_first_enemy_index": "First pool child sibling index, retains old meaning and expected zero",
+  "new_first_active_enemy_pool_index": "Sibling index of first active enemy, distinct quantity",
+  "sequence_derivation": "Frozen night_world.tscn prewarms 184; ObjectPool.prewarm appends in tree order; acquire pops back; 180 stress spawns therefore acquire indices 183..4. Moth replacement releases and immediately reacquires the same last free node. No production order changed.",
+  "validation": "Record initial active sequence; compare all three behavior states at 120/360/600 to baseline and expected LIFO sequence; each 4Hz rendered observation must retain initial sequence and 180 active/184 resident, first pool child index zero.",
+  "rejected_samples_reused": false,
+  "changes": [
+    {
+      "variant": "baseline",
+      "before_sha256": "7ac7243e98168a30921ef7607929a35a39d7a47f4b039166cb0c72924a3a51f2",
+      "after_sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+    },
+    {
+      "variant": "count_only",
+      "before_sha256": "7ac7243e98168a30921ef7607929a35a39d7a47f4b039166cb0c72924a3a51f2",
+      "after_sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+    },
+    {
+      "variant": "timed",
+      "before_sha256": "7ac7243e98168a30921ef7607929a35a39d7a47f4b039166cb0c72924a3a51f2",
+      "after_sha256": "50fc6727d0b02a454ba9d3e5a15442fb346df7f76ce300679f4da88f2c8806ef"
+    }
+  ]
+}

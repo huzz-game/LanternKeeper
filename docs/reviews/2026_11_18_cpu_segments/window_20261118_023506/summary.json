@@ -1,0 +1,86 @@
+{
+  "ok": false,
+  "status": "failed",
+  "commit": "4ae891ee2e76a0320d8e5b3a92f6f7a2839758c7",
+  "runs": [
+    {
+      "variant": "baseline",
+      "ok": false,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_cpu_4ae891e_sixtu52t\\baseline",
+        "--resolution",
+        "1280x720",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--disable-vsync",
+        "--max-fps",
+        "0",
+        "--script",
+        "res://tools/profile_cpu_segments.gd",
+        "--",
+        "{\"case\": \"stress_180_fixture\", \"seed\": 1117, \"cpu_timed\": false, \"warmup_seconds\": 10.0, \"sample_seconds\": 20.0, \"report_path\": \"E:\\\\code\\\\huzz-game\\\\LanternKeeper\\\\build\\\\cpu_profile_prepare_4ae891e\\\\window_20261118_023506\\\\01_baseline.json\", \"screenshot_path\": \"E:\\\\code\\\\huzz-game\\\\LanternKeeper\\\\build\\\\cpu_profile_prepare_4ae891e\\\\window_20261118_023506\\\\01_baseline.png\"}"
+      ],
+      "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\cpu_profile_prepare_4ae891e\\window_20261118_023506\\01_baseline.json"
+    }
+  ],
+  "preflight": [
+    {
+      "variant": "baseline",
+      "import_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    },
+    {
+      "variant": "count_only",
+      "import_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    },
+    {
+      "variant": "timed",
+      "import_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    }
+  ],
+  "production_changes": false,
+  "window_started": 1794940506.2863278,
+  "measurement": "Inclusive wall elapsed timings, not CPU busy time; nested spans overlap. No exclusive times inferred. GPU zero samples mean unavailable.",
+  "order": [
+    "baseline",
+    "count_only",
+    "timed",
+    "count_only",
+    "timed",
+    "baseline",
+    "timed",
+    "baseline",
+    "count_only"
+  ],
+  "behavior_equivalence": {
+    "ok": true,
+    "physics_steps": 600,
+    "checkpoints": [
+      120,
+      360,
+      600
+    ],
+    "exact_fields": "hero/enemy/shot positions, enemy HP/alive, bloom ratio, elapsed/health/fuel/kills/level/page",
+    "scope": "Fixed-step headless validation only; not performance evidence"
+  },
+  "calibration_passed": true,
+  "error": "AssertionError: ",
+  "wall_seconds": 206.47869896888733
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "E:\code\huzz-game\LanternKeeper\build\cpu_profile_prepare_4ae891e\run_window.py", line 137, in <module>
+    assert all(p['instantiated_enemies']==184 and p['first_enemy_index']==0 for p in result['population_samples_4hz'])
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
