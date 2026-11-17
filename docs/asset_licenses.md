@@ -135,3 +135,15 @@ PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.p
   两个 AtlasTexture 仅引用各自区域，不修改 PNG 像素。完整提示、原稿/输出 SHA、
   透明度和图集坐标保存在同目录 `rank_pips_manifest.json`。
   这是预生成 AI 界面素材，按项目已有 AI 内容披露规则登记。
+
+### 2026-11-18 头像锁与结算小牌匾
+
+- `ui/menus/reference_prepare/portrait_lock.svg`：项目内原创、AI 编写的矢量锁图标，
+  无外部素材下载或生图服务调用。SHA256
+  `404ea98e776d97a5936a081558a57680a0716065907ee1344c0d16b0cad128c1`；
+  来源记录在该目录 `checks/evidence/2026_11_18/summary.json`。
+- `ui/run_end/reference_result/art/map_title_plaque.png`：OpenAI built-in image_gen，
+  参考已批准胜利稿生成的无字透明“本夜花海”牌匾；原输出
+  `exec-e23208e2-83fe-4abc-a87f-b042260444d8.png`。
+  原稿/输出SHA、完整提示和图集区域见同目录 `section_ornaments_manifest.json`。
+  灯术/灯芯叶片分隔装饰复用此前已登记的 `result_parts.png`。
