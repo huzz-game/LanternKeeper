@@ -65,6 +65,30 @@ func test_key_settings_preserve_paused_run_and_close_to_options() -> void:
 	assert_false(get_tree().paused)
 
 
+func test_gamepad_accept_toggles_focused_setting_through_real_input() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	app._on_command_requested("settings", "")
+	await get_tree().process_frame
+	var row: Node = app.ui.options_view.get_node("%Guidance")
+	var toggle: CheckButton = row.get_node("Toggle") as CheckButton
+	toggle.grab_focus()
+	var before: bool = Settings.first_night_guidance
+	for device: int in [0, 3]:
+		for pressed: bool in [true, false]:
+			var event: InputEventJoypadButton = InputEventJoypadButton.new()
+			event.device = device
+			event.button_index = JOY_BUTTON_A
+			event.pressed = pressed
+			assert_true(event.is_action("ui_accept"))
+			get_viewport().push_input(event, true)
+			Input.flush_buffered_events()
+		await get_tree().process_frame
+		before = not before
+		assert_eq(Settings.first_night_guidance, before)
+		assert_eq(toggle.button_pressed, before)
+		assert_eq(app.page, "settings")
+
+
 func test_recipes_are_available_before_first_discovery() -> void:
 	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
 	NightProfile.discoveries.clear()
