@@ -1,0 +1,155 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "active_ledger": "E:\\code\\huzz-game\\LanternKeeper\\build\\strict_earned_chain\\20261118_041809_6464\\ledger.json",
+  "status_at_batch_end": "ready",
+  "archived_ledger_is_read_only_evidence": true,
+  "chain_complete": false,
+  "natural_victory_depths": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "next_depth": 5,
+  "next_seed": 1121,
+  "batch_runs": [
+    {
+      "depth": 3,
+      "seed": 1119,
+      "hero": "ah_ying",
+      "victory": true,
+      "technical_ok": true,
+      "earned_stardust": 277,
+      "earned_shards": 7,
+      "profile_after": {
+        "best_bloom": 0.2685546875,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.2685546875
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 4
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken",
+          "orbit",
+          "orbit_awaken",
+          "dandelion",
+          "dandelion_awaken"
+        ],
+        "runs": 3,
+        "shards": 10,
+        "stardust": 712,
+        "total_loops": 197,
+        "unlocked": [
+          "ah_ying",
+          "hua_ling"
+        ],
+        "version": 3,
+        "wins": 3
+      },
+      "profile_sha256": "f15e727bfeaa2365a4a5e1ba82d6f33e4612742f6f2453318350538ef8fff1c7",
+      "run_and_readback_wall_seconds": 141.28,
+      "game_seconds": 417.03,
+      "character_purchase": {
+        "already_owned": true,
+        "attempted": false,
+        "cost": 8,
+        "requested": "hua_ling"
+      }
+    },
+    {
+      "depth": 4,
+      "seed": 1120,
+      "hero": "ah_ying",
+      "victory": true,
+      "technical_ok": true,
+      "earned_stardust": 311,
+      "earned_shards": 8,
+      "profile_after": {
+        "best_bloom": 0.2685546875,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.2685546875
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 5
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken",
+          "orbit",
+          "orbit_awaken",
+          "dandelion",
+          "dandelion_awaken",
+          "lantern",
+          "lantern_awaken"
+        ],
+        "runs": 4,
+        "shards": 18,
+        "stardust": 1023,
+        "total_loops": 282,
+        "unlocked": [
+          "ah_ying",
+          "hua_ling"
+        ],
+        "version": 3,
+        "wins": 4
+      },
+      "profile_sha256": "2fa71f53d43e456ddb4c889f91b5bae0d16160bc603b045789e094ed6f032787",
+      "run_and_readback_wall_seconds": 141.332,
+      "game_seconds": 405.8,
+      "character_purchase": {
+        "already_owned": true,
+        "attempted": false,
+        "cost": 8,
+        "requested": "hua_ling"
+      }
+    }
+  ],
+  "final_save_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_strict_earned_7i5xq07l\\users\\earned\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+  "final_save_sha256": "2fa71f53d43e456ddb4c889f91b5bae0d16160bc603b045789e094ed6f032787",
+  "source_and_final_save_verified": true,
+  "limits": {
+    "run_external_seconds": 150,
+    "driver_seconds": 140,
+    "restart_seconds": 45,
+    "batch_seconds": 540,
+    "maximum_attempts_per_batch": 2
+  },
+  "prior_batch_archive": "docs/reviews/2026_11_18_strict_earned_batch_01",
+  "scope": "Headless fixed-60 rule progression; not full ten-depth completion, both-map completion, rendered FPS or human difficulty"
+}
