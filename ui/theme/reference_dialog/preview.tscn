@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="Theme"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_main_menu/art/background.png" id="Background"]
+
+[node name="DialogPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("Theme")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("Background")
+expand_mode = 1
+stretch_mode = 6
+modulate = Color(0.48, 0.48, 0.6, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 68
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 68
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Pause" type="PanelContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Columns/Pause"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Columns/Pause/Content"]
+layout_mode = 2
+theme_type_variation = &"DialogTitle"
+text = "歇一会儿"
+
+[node name="Details" type="Label" parent="Margin/Columns/Pause/Content"]
+layout_mode = 2
+text = "光域 200 · 亮度 100%\n\n萤弹 3 · 蒲公英 2\n灯芯 · 聚萤瓶\n\n种子 1117"
+
+[node name="Spacer" type="Control" parent="Margin/Columns/Pause/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Resume" type="Button" parent="Margin/Columns/Pause/Content"]
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "继续这一夜"
+
+[node name="Settings" type="Button" parent="Margin/Columns/Pause/Content"]
+layout_mode = 2
+text = "设置"
+
+[node name="Finish" type="Button" parent="Margin/Columns/Pause/Content"]
+layout_mode = 2
+text = "结束并结算"
+
+[node name="Options" type="PanelContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Columns/Options"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+theme_type_variation = &"DialogTitle"
+text = "设置"
+
+[node name="VolumeLabel" type="Label" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+text = "总音量"
+
+[node name="Volume" type="HSlider" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+value = 80.0
+
+[node name="MusicLabel" type="Label" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+text = "音乐"
+
+[node name="Music" type="HSlider" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+value = 65.0
+
+[node name="Flashing" type="CheckButton" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+text = "减弱闪光"
+button_pressed = true
+
+[node name="Fullscreen" type="CheckButton" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+text = "全屏"
+
+[node name="Spacer" type="Control" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Keys" type="Button" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+text = "键位设置"
+
+[node name="Back" type="Button" parent="Margin/Columns/Options/Content"]
+layout_mode = 2
+text = "返回"
+
+[node name="Result" type="PanelContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Columns/Result"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+theme_type_variation = &"DialogTitle"
+text = "黎明降临"
+
+[node name="Details" type="Label" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+text = "今晚的花，记得你的光。\n\n08:32 · 花开 83%\n净化 412 · 星砂 86"
+
+[node name="ProgressLabel" type="Label" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+text = "花海记录"
+
+[node name="Progress" type="ProgressBar" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+value = 83.0
+show_percentage = false
+
+[node name="Spacer" type="Control" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Save" type="Button" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+text = "保存花海图"
+disabled = true
+
+[node name="Retry" type="Button" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "再来一夜"
+
+[node name="Home" type="Button" parent="Margin/Columns/Result/Content"]
+layout_mode = 2
+text = "回萤乡"
