@@ -21,6 +21,7 @@ for key, sub in (("TEMP", "temp"), ("TMP", "temp"), ("APPDATA", "roaming"),
     env[key] = str(folder)
 env["GODOT_BIN"] = "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe"
 env["PYTHONUTF8"] = "1"
+env["LANTERN_RESULT_CAPTURE_DIR"] = str(OUT.resolve())
 engine = env["GODOT_BIN"]
 dispatcher = str(ROOT / ".agents/skills/godot/scripts/core/dispatcher.gd")
 mode = sys.argv[1]

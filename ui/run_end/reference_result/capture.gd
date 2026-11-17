@@ -4,7 +4,9 @@ extends SceneTree
 
 const PAGE: PackedScene = preload("res://ui/run_end/reference_result/reference_result.tscn")
 const WORLD: String = "res://game/night/night_world.tscn"
-const OUTPUT: String = "res://build/result_landscape/"
+const DEFAULT_OUTPUT: String = "user://result_landscape"
+
+var _output_directory: String = ""
 
 
 func _initialize() -> void:
@@ -12,6 +14,18 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	var requested_output: String = OS.get_environment("LANTERN_RESULT_CAPTURE_DIR")
+	if not requested_output.is_empty() and not requested_output.is_absolute_path():
+		push_error("LANTERN_RESULT_CAPTURE_DIR must be an absolute path")
+		quit(1)
+		return
+	_output_directory = requested_output if not requested_output.is_empty() \
+		else ProjectSettings.globalize_path(DEFAULT_OUTPUT)
+	var directory_error: Error = DirAccess.make_dir_recursive_absolute(_output_directory)
+	if directory_error != OK:
+		push_error("Cannot create capture output: " + error_string(directory_error))
+		quit(1)
+		return
 	var world: Node = load(WORLD).instantiate()
 	root.add_child(world)
 	for frame: int in range(360):
@@ -67,8 +81,10 @@ func _run() -> void:
 		"evidence_kind": "short real stationary run; result flags injected, not a victory proof",
 		"controlled_full": "3400 actual BloomField illuminated cells; example statistics and equipment",
 		"elapsed": data.elapsed, "kills": data.kills, "bloom_ratio": data.bloom_ratio,
-		"reward": data.reward, "user_data_dir": OS.get_user_data_dir(), "captures": captures}
-	var output: FileAccess = FileAccess.open(OUTPUT + "capture_manifest.json", FileAccess.WRITE)
+		"reward": data.reward, "user_data_dir": OS.get_user_data_dir(),
+		"output_directory": _output_directory, "captures": captures}
+	var output: FileAccess = FileAccess.open(
+		_output_directory.path_join("capture_manifest.json"), FileAccess.WRITE)
 	output.store_string(JSON.stringify(report, "\t"))
 	output.close()
 	page.queue_free()
@@ -95,7 +111,7 @@ func _capture_states(page: Control, data: Dictionary, prefix: String) -> Array[D
 				await process_frame
 			await RenderingServer.frame_post_draw
 			var filename: String = "%s%s_%d.png" % [prefix, state, viewport_size.x]
-			root.get_texture().get_image().save_png(OUTPUT + filename)
+			root.get_texture().get_image().save_png(_output_directory.path_join(filename))
 			var bounds: Dictionary = {}
 			for node_name: String in ["Title", "Photo", "MapEmpty", "TimeValue", "ArtOne",
 					"WickFour", "Status", "Retry", "Return", "Revive", "Discard"]:

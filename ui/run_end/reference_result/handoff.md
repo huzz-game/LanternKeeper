@@ -165,3 +165,16 @@ alpha>16只用于描述主内容/微弱光晕的尺寸差别，绝不用于改�
 
 最终胜利页原阈值比较保存在 `final/compare_victory/`：MAE37.6006、SSIM0.38223，覆盖率100%，
 严格门禁仍FAIL。该轮未重新声称另外两种状态视觉通过；此前三态FAIL证据继续保留。
+
+## 捕获输出路径契约
+
+`capture.gd` 默认写入 `user://result_landscape/`，不依赖源码中存在build目录。
+`LANTERN_RESULT_CAPTURE_DIR` 可覆盖为绝对路径；相对路径会明确失败，开始前创建输出目录。
+`verify.py` 显式传入自身源码根下 `build/result_landscape` 的绝对路径；两个冻结封装通过
+冻结副本的verify.py继承同一契约。输出位置记入capture_manifest.json，发布干净源无需预建
+空build目录来满足lint。
+
+本次干净副本lint前后均不存在build目录，结果0错误0警告；引擎验证默认用户目录和显式
+绝对目录创建成功，相对目录按预期退出1。该路径检查运行生产初始化代码后直接退出，未
+启动世界/截图；日志见 `build/result_landscape/clean_output_contract/`。全项目validate另为
+0错误0警告。此次只改辅助捕获输出契约，没有改生产界面或重拍视觉证据。
