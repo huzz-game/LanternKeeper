@@ -27,9 +27,11 @@ void fragment() {
 	float meadow = smoothstep(0.2, 0.85, growth + grain * 0.055);
 	vec2 tile = fract(p / 512.0) * 0.496 + vec2(0.002, cave * 0.5 + 0.002);
 	vec3 source = texture(ground_atlas, tile).rgb;
-	float light = 1.0 - smoothstep(lamp_radius * 0.55, lamp_radius * 1.08,
+	float light = 1.0 - smoothstep(lamp_radius * 0.45, lamp_radius * 1.18,
 		length(p - lamp_position));
-	vec3 night = mix(vec3(0.035, 0.055, 0.16), vec3(0.075, 0.12, 0.22),
+	vec3 night_low = mix(vec3(0.105, 0.11, 0.27), vec3(0.035, 0.055, 0.16), cave);
+	vec3 night_high = mix(vec3(0.145, 0.165, 0.34), vec3(0.075, 0.12, 0.22), cave);
+	vec3 night = mix(night_low, night_high,
 		clamp(dot(source, vec3(0.333)) * 2.5, 0.0, 1.0));
 	vec3 grass = mix(vec3(0.13, 0.30, 0.29), vec3(0.20, 0.41, 0.35),
 		clamp(source.g * 1.7 + grain * 0.12, 0.0, 1.0));
@@ -46,7 +48,15 @@ void fragment() {
 		length((local - vec2(4.0, 3.0)) / vec2(4.5, 2.0))));
 	leaf *= step(0.8, seed);
 	surface = mix(surface, mix(vec3(0.12, 0.24, 0.26), grass, meadow), leaf * 0.18);
-	surface += light * mix(vec3(0.23, 0.17, 0.07), vec3(0.15, 0.17, 0.05), meadow);
+	vec3 soil_light = mix(vec3(0.53, 0.34, 0.06), vec3(0.23, 0.17, 0.07), cave);
+	vec3 leaf_light = mix(vec3(0.23, 0.20, 0.07), vec3(0.15, 0.17, 0.05), cave);
+	surface += light * mix(soil_light, leaf_light, meadow);
+	// A soft lamp-facing core adds warmth without shifting the gameplay light boundary.
+	vec2 core_offset = (p - lamp_position - lamp_radius * vec2(0.24, -0.18))
+		/ max(lamp_radius, 1.0) / vec2(0.30, 0.19);
+	float lamp_core = exp(-dot(core_offset, core_offset));
+	surface += lamp_core * light * vec3(0.42, 0.31, 0.07) * (1.0 - cave)
+		* mix(1.0, 0.4, meadow);
 	float boundary = 1.0 - smoothstep(world_size * 0.48, world_size * 0.5,
 		max(abs(p.x), abs(p.y)));
 	COLOR = vec4(surface * mix(0.4, 1.0, boundary), 1.0);

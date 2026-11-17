@@ -6,6 +6,7 @@ extends Node2D
 signal flowers_opened(count: int)
 
 const GROUND: Texture2D = preload("res://stages/meadow/ground_atlas.png")
+const FLOWER_FRAMES: Array[int] = [0, 1, 4, 5, 0, 1, 4, 5, 2, 3, 6]
 
 @export var grid_width: int = 64
 @export var cell_size: float = 32.0
@@ -253,17 +254,24 @@ func _draw() -> void:
 			if drawn >= 600:
 				break
 			var hash_value: int = absi((x * 73856093) ^ (y * 19349663))
-			if hash_value % 3 != 0:
+			if not cave:
+				hash_value = ((hash_value ^ (hash_value >> 13)) * 1274126177) & 0x7fffffff
+			if (cave and hash_value % 3 != 0) or (not cave and hash_value % 5 >= 2):
 				continue
 			var jitter: Vector2 = Vector2(hash_value % 23 - 11,
 				floori(hash_value / 23.0) % 23 - 11)
 			var pos: Vector2 = center(Vector2i(x, y)) + jitter
 			var amount: float = smoothstep(0.18, 1.0, visual_growth[index])
-			var size: float = (108.0 + float(hash_value % 29)) * amount
-			var frame: int = hash_value % 7 if not cave else 7
+			var variation: int = absi((x * 83492791) ^ (y * 2971215073))
+			var size_roll: int = floori(variation / 17.0)
+			var frame_roll: int = floori(variation / 97.0) % FLOWER_FRAMES.size()
+			var size: float = (108.0 + float(hash_value % 29) if cave \
+				else 86.0 + float(size_roll % 22)) * amount
+			var frame: int = 7 if cave else FLOWER_FRAMES[frame_roll]
 			var lit: float = 1.0 - smoothstep(light_radius * 0.7, light_radius * 1.1,
 				pos.distance_to(light_position))
-			var tint: Color = Color(0.65, 0.80, 0.90).lerp(Color(1.0, 0.98, 0.81), lit)
+			var shade: Color = Color(0.65, 0.80, 0.90) if cave else Color(0.75, 0.88, 0.96)
+			var tint: Color = shade.lerp(Color(1.0, 0.98, 0.81), lit)
 			tint.a = amount
 			var sway: float = sin(_visual_clock * 5.0 + float(hash_value % 31)) * 0.045
 			draw_set_transform(pos, sway + float(hash_value % 15 - 7) * 0.018)
