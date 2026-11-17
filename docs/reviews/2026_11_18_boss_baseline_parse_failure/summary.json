@@ -1,0 +1,19 @@
+{
+  "status": "stopped_technical_precondition",
+  "expected_tests": 8,
+  "executed_tests": 0,
+  "import": "passed",
+  "candidate_parse": "failed",
+  "inspect_placement_probe_world": "not_executed",
+  "inspect_obstacle_world": "not_executed",
+  "eight_tests": "not_executed",
+  "engine_processes_after": 0,
+  "input_files_verified": 1276,
+  "input_files_changed_after_import": [],
+  "new_non_cache_source_files": [],
+  "added_python_cache": "tools/__pycache__/release_gate.cpython-314.pyc",
+  "candidate_commit": "0fb6798",
+  "production_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "retry_count": 0,
+  "diagnosis": "Direct --script --check-only fails to resolve project autoload NightProfile; project declares it and mini runner defers test loading until autoload initialization. No behavioral assertion executed."
+}

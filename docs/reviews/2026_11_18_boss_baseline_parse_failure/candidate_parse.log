@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+SCRIPT ERROR: Compile Error: Identifier not found: NightProfile
+   at: GDScript::reload (res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd:11)
+ERROR: Failed to load script "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

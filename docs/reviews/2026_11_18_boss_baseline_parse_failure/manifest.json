@@ -1,0 +1,34 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "candidate_parse.log": {
+    "bytes": 451,
+    "sha256": "93d93b9eedac685b9b69f5ee2b56917ed0db88282b8e86028ebf126a6bf11c0a"
+  },
+  "execution_plan.json": {
+    "bytes": 4619,
+    "sha256": "87f5337b628e41671300aa205423a4d1bd7f557978fb9621d4b725253ccc1bb0"
+  },
+  "execution_state.json": {
+    "bytes": 5687,
+    "sha256": "fb5c3f6c1deba6a5b37e518e9b36505433ca02bf46b14fcb10f168bf1b9e8257"
+  },
+  "import.log": {
+    "bytes": 36366,
+    "sha256": "80dac2beb574858deae5fa095a8eaccada2872554857e53cbaf0250e75bb09bc"
+  },
+  "input_manifest.json": {
+    "bytes": 199618,
+    "sha256": "d74eb117e4ff9e118519280ac6a63c3805a996130c2b20fa5d596e332c85ff7f"
+  },
+  "readme.md": {
+    "bytes": 2407,
+    "sha256": "42360a6121f32fabcf2f01d9884f1d9f7f5187009fd068cf1153613280602619"
+  },
+  "summary.json": {
+    "bytes": 846,
+    "sha256": "25ae5a609b4ba6cc70f36d30d5e216fc19ba1e97e13412dac8fc6cc64a14cb5b"
+  }
+}
