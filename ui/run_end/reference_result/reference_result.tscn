@@ -10,6 +10,8 @@
 
 [ext_resource type="StyleBoxFlat" path="res://ui/run_end/reference_result/slot_inset.tres" id="SlotInset"]
 
+[ext_resource type="StyleBoxFlat" path="res://ui/run_end/reference_result/wick_inset.tres" id="WickInset"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_c03ss"]
 atlas = ExtResource("3_f4ana")
 region = Rect2(0, 0, 1672, 164)
@@ -394,7 +396,7 @@ theme_override_styles/panel = ExtResource("SlotInset")
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtOne/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtOne" unique_id=1887684919]
 layout_mode = 1
@@ -419,7 +421,7 @@ theme_override_styles/panel = ExtResource("SlotInset")
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtTwo/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtTwo" unique_id=131748996]
 layout_mode = 1
@@ -444,7 +446,7 @@ theme_override_styles/panel = ExtResource("SlotInset")
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtThree/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtThree" unique_id=703405297]
 layout_mode = 1
@@ -469,7 +471,7 @@ theme_override_styles/panel = ExtResource("SlotInset")
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtFour/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtFour" unique_id=1416179606]
 layout_mode = 1
@@ -500,12 +502,17 @@ size_flags_horizontal = 3
 focus_neighbor_top = NodePath("../../Arts/ArtOne")
 
 [node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne" index="0"]
-theme_override_styles/panel = ExtResource("SlotInset")
+theme_override_styles/panel = ExtResource("WickInset")
 offset_bottom = 0.0
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne/Visual" index="2"]
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+z_index = 1
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne" unique_id=928993735]
 layout_mode = 1
@@ -525,12 +532,17 @@ size_flags_horizontal = 3
 focus_neighbor_top = NodePath("../../Arts/ArtTwo")
 
 [node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo" index="0"]
-theme_override_styles/panel = ExtResource("SlotInset")
+theme_override_styles/panel = ExtResource("WickInset")
 offset_bottom = 0.0
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo/Visual" index="2"]
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+z_index = 1
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo" unique_id=48499292]
 layout_mode = 1
@@ -550,12 +562,17 @@ size_flags_horizontal = 3
 focus_neighbor_top = NodePath("../../Arts/ArtThree")
 
 [node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree" index="0"]
-theme_override_styles/panel = ExtResource("SlotInset")
+theme_override_styles/panel = ExtResource("WickInset")
 offset_bottom = 0.0
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree/Visual" index="2"]
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+z_index = 1
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree" unique_id=2029049153]
 layout_mode = 1
@@ -575,12 +592,17 @@ size_flags_horizontal = 3
 focus_neighbor_top = NodePath("../../Arts/ArtFour")
 
 [node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour" index="0"]
-theme_override_styles/panel = ExtResource("SlotInset")
+theme_override_styles/panel = ExtResource("WickInset")
 offset_bottom = 0.0
 
 [node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour/Visual" index="0"]
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_scale = Vector2(1, 1)
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour/Visual" index="2"]
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+z_index = 1
 
 [node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour" unique_id=146807584]
 layout_mode = 1
