@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://tools/tests/boss_coverage_candidate/obstacle_world.tscn" id="base"]
+[ext_resource type="Script" path="res://tools/tests/boss_warning_candidate/warning_capture_world.gd" id="capture"]
+
+[node name="WarningCaptureWorld" instance=ExtResource("base")]
+script = ExtResource("capture")

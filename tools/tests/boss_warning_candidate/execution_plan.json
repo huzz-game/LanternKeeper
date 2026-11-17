@@ -1,0 +1,24 @@
+{
+  "status": "offline_prepared_not_executed",
+  "production_base": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "original_test_candidate": "0fb6798",
+  "original_baseline_results": "0c2a18e",
+  "workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_repair_1x4hgne_",
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_repair_1x4hgne_\\source",
+  "expected_new_tests": 8,
+  "engine_executions": 0,
+  "modified_production_paths": [
+    "game/night/night_world.gd",
+    "entities/enemies/shadows/shadow_enemy.gd",
+    "components/world_mover/world_mover.gd"
+  ],
+  "requirements": [
+    "New exclusive engine window",
+    "Import bounded 120s",
+    "Inspect new inherited capture scene and config warnings; raw dispatcher object",
+    "Mini runner new suite in initialized project; bounded 150 outer /120 inner /20 per test",
+    "Retain all old baseline artifacts and old suite assertions unchanged",
+    "Validate project zero error/warning and related runtime diagnostics before integration",
+    "Rendered warning screenshot acceptance remains separate"
+  ]
+}

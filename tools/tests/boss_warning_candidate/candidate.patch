@@ -1,0 +1,173 @@
+--- a/game/night/night_world.gd
++++ b/game/night/night_world.gd
+@@ -308,16 +308,58 @@
+ 
+ func _place_enemy(enemy: ShadowEnemy, desired: Vector2) -> bool:
+ 	for attempt: int in range(65):
+-		var candidate: Vector2 = desired
+-		if attempt > 0:
+-			var ring: int = floori(float(attempt - 1) / 16.0) + 1
+-			candidate += Vector2.from_angle(float(attempt - 1) * TAU / 16.0) * ring * 45.0
+-		candidate = candidate.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
++		var candidate: Vector2 = _enemy_placement_candidate(desired, attempt)
+ 		if enemy.mover.is_clear_at(to_global(candidate)):
+ 			enemy.position = candidate
+ 			enemy.mover.force_update_transform()
+ 			return true
+ 	return false
++
++
++func _enemy_placement_candidate(desired: Vector2, attempt: int) -> Vector2:
++	var candidate: Vector2 = desired
++	if attempt > 0:
++		var ring: int = floori(float(attempt - 1) / 16.0) + 1
++		candidate += Vector2.from_angle(float(attempt - 1) * TAU / 16.0) * ring * 45.0
++	return candidate.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
++
++
++func _plan_boss_ring(enemy: ShadowEnemy) -> void:
++	enemy.boss_ring_positions.clear()
++	enemy.boss_ring_kinds.clear()
++	if enemy.boss_phase < 2:
++		return
++	for index: int in range(CONTENT.boss_ring_count):
++		var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
++			and index < CONTENT.boss_third_phase_worms
++		var kind: int = 3 if worm_slot else 0
++		var radius: float = ShadowEnemy.collision_radius_for(CONTENT.enemies[kind])
++		var desired: Vector2 = enemy.boss_target + Vector2.from_angle(
++			index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
++		for attempt: int in range(65):
++			var point: Vector2 = _enemy_placement_candidate(desired, attempt)
++			# All shadow enemies use the same prefab mover mask and margin.
++			if enemy.mover.is_circle_clear_at(to_global(point), radius):
++				enemy.boss_ring_positions.append(point)
++				enemy.boss_ring_kinds.append(kind)
++				break
++
++
++func _spawn_boss_ring_slot(kind: int, point: Vector2) -> void:
++	if enemies.size() >= CONTENT.max_enemies:
++		return
++	var summoned: ShadowEnemy = _enemy_pool.acquire() as ShadowEnemy
++	if summoned == null:
++		return
++	# Preserve the old per-acquisition random draw; it no longer chooses a fallback.
++	session.rng.randf_range(0.0, TAU)
++	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
++	summoned.setup(CONTENT.enemies[kind], point, multiplier)
++	if not summoned.mover.is_clear_at(to_global(point)):
++		_enemy_pool.release(summoned)
++		return
++	summoned.mover.force_update_transform()
++	enemies.append(summoned)
+ 
+ 
+ func _tick_enemies(delta: float, radius: float) -> void:
+@@ -406,6 +448,7 @@
+ 	if session.depth >= CONTENT.boss_third_phase_depth \
+ 			and enemy.hp < enemy.maximum_hp * CONTENT.boss_third_phase_ratio:
+ 		enemy.boss_phase = 3
++	_plan_boss_ring(enemy)
+ 	var phase_label: String = "三阶段 · " if enemy.boss_phase == 3 else ""
+ 	if str(enemy.data.id) == "witch":
+ 		if enemy.boss_phase == 3:
+@@ -431,14 +474,10 @@
+ 		_fog_center = enemy.boss_target
+ 		_fog_has_lamp = enemy.boss_has_secondary
+ 		_fog_lamp_center = enemy.boss_secondary_target
+-	if enemy.boss_phase >= 2:
+-		for index: int in range(CONTENT.boss_ring_count):
+-			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
+-				and index < CONTENT.boss_third_phase_worms
+-			var ring_enemy: ShadowEnemy = spawn_enemy(3 if worm_slot else 0)
+-			if ring_enemy != null:
+-				_place_enemy(ring_enemy, enemy.boss_target + Vector2.from_angle(
+-					index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius)
++	for index: int in range(enemy.boss_ring_positions.size()):
++		_spawn_boss_ring_slot(enemy.boss_ring_kinds[index], enemy.boss_ring_positions[index])
++	enemy.boss_ring_positions.clear()
++	enemy.boss_ring_kinds.clear()
+ 	burst(enemy.position, 150.0, Color(0.7, 0.45, 1.0))
+ 	queue_redraw()
+ 
+@@ -843,14 +882,10 @@
+ 	else:
+ 		_draw_warning_circle(enemy.position, float(enemy.data.size) * 0.65,
+ 			progress, Color(1.0, 0.78, 0.34))
+-	if enemy.boss_phase >= 2:
+-		for index: int in range(CONTENT.boss_ring_count):
+-			var point: Vector2 = enemy.boss_target + Vector2.from_angle(
+-				index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
+-			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
+-				and index < CONTENT.boss_third_phase_worms
+-			_draw_warning_circle(point, 24.0, progress,
+-				Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
++	for index: int in range(enemy.boss_ring_positions.size()):
++		var worm_slot: bool = enemy.boss_ring_kinds[index] == 3
++		_draw_warning_circle(enemy.boss_ring_positions[index], 24.0, progress,
++			Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
+ 
+ 
+ func _draw_warning_circle(center: Vector2, radius: float, progress: float, tint: Color) -> void:
+--- a/entities/enemies/shadows/shadow_enemy.gd
++++ b/entities/enemies/shadows/shadow_enemy.gd
+@@ -32,6 +32,8 @@
+ var boss_target: Vector2 = Vector2.ZERO
+ var boss_secondary_target: Vector2 = Vector2.ZERO
+ var boss_has_secondary: bool = false
++var boss_ring_positions: PackedVector2Array = PackedVector2Array()
++var boss_ring_kinds: PackedInt32Array = PackedInt32Array()
+ var _reveal: float = 0.0
+ var _was_lit: bool = false
+ var _rest_scale: float = 1.0
+@@ -77,7 +79,7 @@
+ 	sprite.offset = Vector2(128.0 - bounds.get_center().x, 128.0 - bounds.end.y)
+ 	sprite.position = Vector2.ZERO
+ 	sprite.flip_h = false
+-	mover.set_radius(clampf(float(data.size) * 0.16, 7.0, 22.0))
++	mover.set_radius(collision_radius_for(data))
+ 	shadow.scale = Vector2.ONE * float(data.size) / 48.0
+ 	sprite.scale = Vector2.ONE * _rest_scale
+ 	sprite.rotation = 0.0
+@@ -85,6 +87,10 @@
+ 	sprite.set_instance_shader_parameter("flash_amount", 0.0)
+ 	sprite.set_instance_shader_parameter("edge_light", 0.0)
+ 	visible = true
++
++
++static func collision_radius_for(entry: Dictionary) -> float:
++	return clampf(float(entry.size) * 0.16, 7.0, 22.0)
+ 
+ 
+ func is_boss() -> bool:
+@@ -204,3 +210,5 @@
+ 	boss_target = Vector2.ZERO
+ 	boss_secondary_target = Vector2.ZERO
+ 	boss_has_secondary = false
++	boss_ring_positions.clear()
++	boss_ring_kinds.clear()
+--- a/components/world_mover/world_mover.gd
++++ b/components/world_mover/world_mover.gd
+@@ -40,10 +40,20 @@
+ 
+ 
+ func is_clear_at(world_position: Vector2) -> bool:
++	return _is_shape_clear_at(world_position, footprint.shape)
++
++
++func is_circle_clear_at(world_position: Vector2, radius: float) -> bool:
++	var shape: CircleShape2D = CircleShape2D.new()
++	shape.radius = maxf(1.0, radius)
++	return _is_shape_clear_at(world_position, shape)
++
++
++func _is_shape_clear_at(world_position: Vector2, shape: Shape2D) -> bool:
+ 	# Pool activation is deferred. Query the world directly even while this body's
+ 	# process mode is still disabled and its RID has not rejoined the space.
+ 	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+-	query.shape = footprint.shape
++	query.shape = shape
+ 	query.transform = Transform2D(0.0, world_position)
+ 	query.collision_mask = collision_mask
+ 	query.margin = collision_margin

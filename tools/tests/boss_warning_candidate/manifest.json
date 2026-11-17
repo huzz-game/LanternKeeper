@@ -1,0 +1,62 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "base_manifest.json": {
+    "bytes": 459,
+    "sha256": "61e82421655874195e88ea82b930d4c114b5d7374a016be604527e7ac7a22d04"
+  },
+  "candidate.patch": {
+    "bytes": 7113,
+    "sha256": "d5561310458020cf25c8df30c06ba032c38df4035e653610bef8feb55f6e4337"
+  },
+  "execution_plan.json": {
+    "bytes": 1102,
+    "sha256": "0a83654ad9903487f0258e1be7439a8545e2ca81c4676b118fa368e12b88b783"
+  },
+  "input_manifest.json": {
+    "bytes": 205254,
+    "sha256": "e3b894c41528c975b4941e24af9910f993cf668e24b97e8a3911b49d55f44873"
+  },
+  "offline_lint.json": {
+    "bytes": 2133,
+    "sha256": "91f174fd69d3e859e68e0755041ec942354a6a3da66454bbbe2c3933923c1fd3"
+  },
+  "overlay/components/world_mover/world_mover.gd": {
+    "bytes": 2260,
+    "sha256": "acb868e3f83a7423ca8915d32831057aebf14f375092e6eecd5e3150bf59fba8"
+  },
+  "overlay/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7628,
+    "sha256": "6af10fe0f1b76219d6d3ca8da791c352a04d436d105e682dc713a89d1e147af1"
+  },
+  "overlay/game/night/night_world.gd": {
+    "bytes": 37031,
+    "sha256": "1afbe597b5441c62dfbc595c4846eb391d3acaae5f1de6531419b14b73327d91"
+  },
+  "readme.md": {
+    "bytes": 5732,
+    "sha256": "f86d52cfef1d7f52871e3d7f5fbdf251c2a0ea667970a2161c376c6e26e79a44"
+  },
+  "status.json": {
+    "bytes": 459,
+    "sha256": "de0866daf791883c8a8ae3a4b65d74169191168de9381727b52bb3ade18618dd"
+  },
+  "test_boss_warning_slots.gd": {
+    "bytes": 7461,
+    "sha256": "fb6d6e97c88a7adeaaa930803cbb7107f9f623e49123297eda80297cd0bd2842"
+  },
+  "warning_capture_world.gd": {
+    "bytes": 324,
+    "sha256": "4953bb2a773676a5a38e95b54583878bf2d3154c53f63e8ba318ee9dd7a9d41c"
+  },
+  "warning_capture_world.tscn": {
+    "bytes": 345,
+    "sha256": "fdaaba7a72231e6cac863807cadc0ef29612aa3a16e3355d50599659d846dcd2"
+  },
+  "worm_failure_analysis.md": {
+    "bytes": 3283,
+    "sha256": "1e267feadf2ffaf9ae9c4853cc954d0e231d255eff9b16f27e908cadb0e50767"
+  }
+}

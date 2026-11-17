@@ -1,0 +1,12 @@
+{
+  "status": "offline_prepared_not_executed",
+  "new_tests": 8,
+  "tests_executed": 0,
+  "engine_runs": 0,
+  "production_modified": false,
+  "full_snapshot_lint": "passed_zero_error_warning",
+  "targeted_new_test_lint": "passed_zero_error_warning",
+  "reverse_patch_check": "passed",
+  "base_candidate_test_failure": "0c2a18e",
+  "uid_policy": "existing production UID companions retained; tools scripts under .gdignore have no fabricated UID"
+}
