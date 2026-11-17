@@ -1,0 +1,273 @@
+{
+  "schema": "lantern_crystal_earned_child_v1",
+  "mode": "earned",
+  "map": "crystal",
+  "target_depth": 10,
+  "status": "ready",
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "runs": [
+    {
+      "index": 0,
+      "depth": 1,
+      "seed": 1127,
+      "map": "crystal",
+      "technical_ok": true,
+      "victory": true,
+      "report_dir": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_000_depth_1",
+      "outcome": "victory",
+      "game_seconds": 441.6,
+      "profile_after": {
+        "best_bloom": 0.279541015625,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.16650390625,
+          "meadow": 0.279541015625
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 2,
+          "meadow": 10
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken",
+          "orbit",
+          "orbit_awaken",
+          "dandelion",
+          "dandelion_awaken",
+          "lantern",
+          "lantern_awaken",
+          "pulse_awaken",
+          "star",
+          "star_awaken"
+        ],
+        "runs": 11,
+        "shards": 92,
+        "stardust": 3929,
+        "total_loops": 653,
+        "unlocked": [
+          "ah_ying",
+          "hua_ling"
+        ],
+        "version": 3,
+        "wins": 11
+      },
+      "profile_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_yxh5fi75\\users\\earned\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+      "profile_sha256": "0fcee3443361a4c3a01c480be2e0dbcb00a2ac148e8f8c1888dd72d01eb571d9",
+      "wall_seconds": 157.598
+    },
+    {
+      "index": 1,
+      "depth": 2,
+      "seed": 1128,
+      "map": "crystal",
+      "technical_ok": true,
+      "victory": true,
+      "report_dir": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_001_depth_2",
+      "outcome": "victory",
+      "game_seconds": 446.07,
+      "profile_after": {
+        "best_bloom": 0.279541015625,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.1669921875,
+          "meadow": 0.279541015625
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 3,
+          "meadow": 10
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken",
+          "orbit",
+          "orbit_awaken",
+          "dandelion",
+          "dandelion_awaken",
+          "lantern",
+          "lantern_awaken",
+          "pulse_awaken",
+          "star",
+          "star_awaken"
+        ],
+        "runs": 12,
+        "shards": 98,
+        "stardust": 4116,
+        "total_loops": 663,
+        "unlocked": [
+          "ah_ying",
+          "hua_ling"
+        ],
+        "version": 3,
+        "wins": 12
+      },
+      "profile_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_yxh5fi75\\users\\earned\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+      "profile_sha256": "7292630386b1ba35aeda679e8d3f949a5445a3b28988b4bd29e37048e30e6601",
+      "wall_seconds": 159.98
+    }
+  ],
+  "seeds": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136
+  ],
+  "limits": {
+    "run_external_seconds": 150,
+    "driver_seconds": 140,
+    "restart_seconds": 45,
+    "batch_seconds": 540,
+    "maximum_attempts_per_batch": 2
+  },
+  "chain_complete": false,
+  "natural_victory_depths": [
+    1,
+    2
+  ],
+  "import_verified": true,
+  "parent_chain_id": "20261118_041809_6464",
+  "parent_archive_commit": "2cfc3d7",
+  "parent_ledger_sha256": "d99e2f06844778bc904dd38987011f1bc9024d8009ad390fdb1c0f4d2309d3d1",
+  "parent_save_sha256": "8c87390cd906b01e67060741dfd65531cc96abbd28eda22d4ba17e3b8d33a9eb",
+  "parent_ledger_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\strict_earned_chain\\20261118_041809_6464\\ledger.json",
+  "parent_profile_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_strict_earned_7i5xq07l\\users\\earned\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+  "workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_yxh5fi75",
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_yxh5fi75\\source",
+  "baseline_profile": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 10,
+    "shards": 87,
+    "stardust": 3798,
+    "total_loops": 643,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 10
+  },
+  "earned_profile": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.1669921875,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 3,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 12,
+    "shards": 98,
+    "stardust": 4116,
+    "total_loops": 663,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 12
+  },
+  "profile_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_yxh5fi75\\users\\earned\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+  "import_changes": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  }
+}
