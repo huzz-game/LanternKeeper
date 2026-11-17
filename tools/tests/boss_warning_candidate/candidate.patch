@@ -1,7 +1,22 @@
 --- a/game/night/night_world.gd
 +++ b/game/night/night_world.gd
-@@ -308,16 +308,58 @@
+@@ -297,7 +297,7 @@
+ 	var angle: float = session.rng.randf_range(0.0, TAU)
+ 	var pos: Vector2 = hero.position + Vector2.from_angle(angle) * 560.0
+ 	pos = pos.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
+-	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
++	var multiplier: float = _enemy_health_multiplier()
+ 	enemy.setup(CONTENT.enemies[index], pos, multiplier)
+ 	if not _place_enemy(enemy, pos):
+ 		_enemy_pool.release(enemy)
+@@ -306,18 +306,64 @@
+ 	return enemy
  
+ 
++func _enemy_health_multiplier() -> float:
++	return 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
++
++
  func _place_enemy(enemy: ShadowEnemy, desired: Vector2) -> bool:
  	for attempt: int in range(65):
 -		var candidate: Vector2 = desired
@@ -54,7 +69,7 @@
 +		return
 +	# Preserve the old per-acquisition random draw; it no longer chooses a fallback.
 +	session.rng.randf_range(0.0, TAU)
-+	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
++	var multiplier: float = _enemy_health_multiplier()
 +	summoned.setup(CONTENT.enemies[kind], point, multiplier)
 +	if not summoned.mover.is_clear_at(to_global(point)):
 +		_enemy_pool.release(summoned)
@@ -64,7 +79,7 @@
  
  
  func _tick_enemies(delta: float, radius: float) -> void:
-@@ -406,6 +448,7 @@
+@@ -406,6 +452,7 @@
  	if session.depth >= CONTENT.boss_third_phase_depth \
  			and enemy.hp < enemy.maximum_hp * CONTENT.boss_third_phase_ratio:
  		enemy.boss_phase = 3
@@ -72,7 +87,7 @@
  	var phase_label: String = "三阶段 · " if enemy.boss_phase == 3 else ""
  	if str(enemy.data.id) == "witch":
  		if enemy.boss_phase == 3:
-@@ -431,14 +474,10 @@
+@@ -431,14 +478,10 @@
  		_fog_center = enemy.boss_target
  		_fog_has_lamp = enemy.boss_has_secondary
  		_fog_lamp_center = enemy.boss_secondary_target
@@ -91,7 +106,7 @@
  	burst(enemy.position, 150.0, Color(0.7, 0.45, 1.0))
  	queue_redraw()
  
-@@ -843,14 +882,10 @@
+@@ -843,14 +886,10 @@
  	else:
  		_draw_warning_circle(enemy.position, float(enemy.data.size) * 0.65,
  			progress, Color(1.0, 0.78, 0.34))
@@ -149,7 +164,15 @@
 +	boss_ring_kinds.clear()
 --- a/components/world_mover/world_mover.gd
 +++ b/components/world_mover/world_mover.gd
-@@ -40,10 +40,20 @@
+@@ -8,6 +8,7 @@
+ 
+ var blocked: bool = false
+ var wall_normal: Vector2 = Vector2.ZERO
++var _query_circle: CircleShape2D = CircleShape2D.new()
+ 
+ @onready var footprint: CollisionShape2D = $Footprint
+ 
+@@ -40,10 +41,19 @@
  
  
  func is_clear_at(world_position: Vector2) -> bool:
@@ -157,9 +180,8 @@
 +
 +
 +func is_circle_clear_at(world_position: Vector2, radius: float) -> bool:
-+	var shape: CircleShape2D = CircleShape2D.new()
-+	shape.radius = maxf(1.0, radius)
-+	return _is_shape_clear_at(world_position, shape)
++	_query_circle.radius = maxf(1.0, radius)
++	return _is_shape_clear_at(world_position, _query_circle)
 +
 +
 +func _is_shape_clear_at(world_position: Vector2, shape: Shape2D) -> bool:

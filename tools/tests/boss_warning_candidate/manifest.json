@@ -8,36 +8,36 @@
     "sha256": "61e82421655874195e88ea82b930d4c114b5d7374a016be604527e7ac7a22d04"
   },
   "candidate.patch": {
-    "bytes": 7113,
-    "sha256": "d5561310458020cf25c8df30c06ba032c38df4035e653610bef8feb55f6e4337"
+    "bytes": 7841,
+    "sha256": "73a12220802bc99d10e0b632f16ad101a8f81a85ad07fed4e295ecb7bf9cea2c"
   },
   "execution_plan.json": {
-    "bytes": 1102,
-    "sha256": "0a83654ad9903487f0258e1be7439a8545e2ca81c4676b118fa368e12b88b783"
+    "bytes": 1194,
+    "sha256": "d9ab83d124b5607da050a195f0f646959de2618cd5010e06249b7cd4d0363c16"
   },
   "input_manifest.json": {
     "bytes": 205254,
-    "sha256": "e3b894c41528c975b4941e24af9910f993cf668e24b97e8a3911b49d55f44873"
+    "sha256": "869251b1fac512308317f5244c99ecd9b0cce4373818645468083c9cb61ee1bc"
   },
   "offline_lint.json": {
     "bytes": 2133,
     "sha256": "91f174fd69d3e859e68e0755041ec942354a6a3da66454bbbe2c3933923c1fd3"
   },
   "overlay/components/world_mover/world_mover.gd": {
-    "bytes": 2260,
-    "sha256": "acb868e3f83a7423ca8915d32831057aebf14f375092e6eecd5e3150bf59fba8"
+    "bytes": 2283,
+    "sha256": "5eec93bba81a5d0843968906c041953b860e809462558cd2996dda163add6d09"
   },
   "overlay/entities/enemies/shadows/shadow_enemy.gd": {
     "bytes": 7628,
     "sha256": "6af10fe0f1b76219d6d3ca8da791c352a04d436d105e682dc713a89d1e147af1"
   },
   "overlay/game/night/night_world.gd": {
-    "bytes": 37031,
-    "sha256": "1afbe597b5441c62dfbc595c4846eb391d3acaae5f1de6531419b14b73327d91"
+    "bytes": 37083,
+    "sha256": "2dc3b0ad588d12dd2363db81b0c9450d4b60d16357cdaca7db052c31f518315b"
   },
   "readme.md": {
-    "bytes": 5732,
-    "sha256": "f86d52cfef1d7f52871e3d7f5fbdf251c2a0ea667970a2161c376c6e26e79a44"
+    "bytes": 6106,
+    "sha256": "c0a15d742e8e06cb530c83eb82e27c5f2f6d15701c3292872be16c1c39158f70"
   },
   "status.json": {
     "bytes": 459,

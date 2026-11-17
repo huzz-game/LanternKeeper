@@ -297,13 +297,17 @@ func spawn_enemy(index: int, required: bool = false) -> ShadowEnemy:
 	var angle: float = session.rng.randf_range(0.0, TAU)
 	var pos: Vector2 = hero.position + Vector2.from_angle(angle) * 560.0
 	pos = pos.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
-	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
+	var multiplier: float = _enemy_health_multiplier()
 	enemy.setup(CONTENT.enemies[index], pos, multiplier)
 	if not _place_enemy(enemy, pos):
 		_enemy_pool.release(enemy)
 		return null
 	enemies.append(enemy)
 	return enemy
+
+
+func _enemy_health_multiplier() -> float:
+	return 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
 
 
 func _place_enemy(enemy: ShadowEnemy, desired: Vector2) -> bool:
@@ -353,7 +357,7 @@ func _spawn_boss_ring_slot(kind: int, point: Vector2) -> void:
 		return
 	# Preserve the old per-acquisition random draw; it no longer chooses a fallback.
 	session.rng.randf_range(0.0, TAU)
-	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
+	var multiplier: float = _enemy_health_multiplier()
 	summoned.setup(CONTENT.enemies[kind], point, multiplier)
 	if not summoned.mover.is_clear_at(to_global(point)):
 		_enemy_pool.release(summoned)

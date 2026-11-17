@@ -1580,8 +1580,8 @@
     "sha256": "cda2e9cdc8f7c623819d05743eccbd9e9f63c1ecc5931874e8a650f02fb8ab98"
   },
   "components/world_mover/world_mover.gd": {
-    "bytes": 2260,
-    "sha256": "acb868e3f83a7423ca8915d32831057aebf14f375092e6eecd5e3150bf59fba8"
+    "bytes": 2283,
+    "sha256": "5eec93bba81a5d0843968906c041953b860e809462558cd2996dda163add6d09"
   },
   "components/world_mover/world_mover.gd.uid": {
     "bytes": 20,
@@ -3000,8 +3000,8 @@
     "sha256": "8c43d062907815554c54994b46b748c6ddf129a3f23e28ace6e7a6e0b66e7391"
   },
   "game/night/night_world.gd": {
-    "bytes": 37031,
-    "sha256": "1afbe597b5441c62dfbc595c4846eb391d3acaae5f1de6531419b14b73327d91"
+    "bytes": 37083,
+    "sha256": "2dc3b0ad588d12dd2363db81b0c9450d4b60d16357cdaca7db052c31f518315b"
   },
   "game/night/night_world.gd.uid": {
     "bytes": 20,

@@ -11,7 +11,7 @@ Base production: `cca4deefa219392ba9c75681fb4ea1a5775775ee`. The three proposed 
 - Store planned positions and kinds on the casting enemy. Warning draw calls and resolution read that exact list. The 1-second windup, phase thresholds, 6-second cycle, ring count/types and effects remain unchanged.
 - At resolution, check capacity without evicting an existing enemy, acquire from the existing pool, set up at the exact stored point and recheck it with the acquired enemy's actual mover. If newly blocked, release immediately. No new search, relocation, random fallback or late retry occurs.
 - Clear slot arrays on new planning, resolution and the existing setup/release reset path. World stop/start already releases the pool, so it uses the same reset path. Already active fog/eclipse death semantics are unchanged.
-- Ordinary `spawn_enemy()` remains unchanged. `_place_enemy()` only extracts its candidate-position arithmetic into a shared helper; its ordered search and query remain the same.
+- Ordinary `spawn_enemy()` only replaces its HP multiplier expression with a shared helper also used by slot spawning. The expression, evaluation point and RNG ordering remain unchanged. `_place_enemy()` only extracts its candidate-position arithmetic into a shared helper; its ordered search and query remain the same.
 
 Scope is three existing scripts: world coordination, enemy cast state/shared radius calculation and the existing mover query. No scenes, assets, tuning resources, save logic, AI movement, damage, worm erosion or old tests are changed by the patch.
 
@@ -19,7 +19,7 @@ Scope is three existing scripts: world coordination, enemy cast state/shared rad
 
 Planning consumes no RNG. Resolution preserves the old one-angle draw after each successful pool acquisition, although that angle no longer places a temporary random spawn. On common unobstructed/capacity-available paths, this preserves that draw count and timing. Invalid-at-plan slots are omitted, and cases where the former random first placement would have failed now differ; consequently RNG consumption and later trajectories are not guaranteed equivalent for every case. The new behavior intentionally removes random fallback and relocation. This candidate must not be presented as identical natural-play evidence or spliced into a frozen earned chain.
 
-The query extension constructs a circle for planning; it does not mutate an active enemy's footprint. The small cast-time query cost is unmeasured. No performance improvement is claimed.
+Each `WorldMover` owns one independent query circle allocated at instance initialization. Planning reuses it by setting its radius, without mutating the active enemy's footprint or allocating a fresh circle for each candidate point. The existing per-query `PhysicsShapeQueryParameters2D` allocation is deliberately unchanged. The small cast-time query cost is unmeasured. No measured performance improvement is claimed.
 
 ## New requirements, separate from old characterization tests
 

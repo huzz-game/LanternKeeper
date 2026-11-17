@@ -20,5 +20,6 @@
     "Retain all old baseline artifacts and old suite assertions unchanged",
     "Validate project zero error/warning and related runtime diagnostics before integration",
     "Rendered warning screenshot acceptance remains separate"
-  ]
+  ],
+  "offline_revision": "reuse per-instance query circle and share unchanged HP multiplier"
 }
