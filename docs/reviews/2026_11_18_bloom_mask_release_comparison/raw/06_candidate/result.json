@@ -1,0 +1,91 @@
+{
+  "index": 6,
+  "variant": "candidate",
+  "status": "passed_pending_image_review",
+  "validation": {
+    "ok": true,
+    "protocol": "original_package_bytes_single_override_v1",
+    "nonce": "bb6e0a5d20154d45a9ad752898a6aabd",
+    "reviewed_override_text": "[application]\nrun/main_scene=\"C:/Users/wps/AppData/Local/Temp/lantern_mask_release_ab_7ri5deet/06_candidate/probe/release_profile.tscn\"\n",
+    "settings_evidence": "actual raw/effective snapshots only; no independent defaults baseline",
+    "resource_evidence": "embedded PCK protected by complete EXE SHA; per-resource provenance not independently established",
+    "supplemental_resource_hash_count": 0,
+    "visual_review_pending": true,
+    "mode": "formal"
+  },
+  "process": {
+    "name": "06_candidate",
+    "seconds": 41.987,
+    "command": [
+      "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_mask_release_ab_7ri5deet\\06_candidate\\package\\LanternKeeper.exe",
+      "--resolution",
+      "1280x720",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--audio-driver",
+      "Dummy",
+      "--disable-vsync",
+      "--max-fps",
+      "0",
+      "--log-file",
+      "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_mask_release_ab_7ri5deet\\06_candidate\\output\\engine.log",
+      "--",
+      "{\"nonce\": \"bb6e0a5d20154d45a9ad752898a6aabd\", \"case\": \"stress_180_fixture\", \"seed\": 1117, \"source_commit\": \"e4acf523afa8e272bf04746d4c6c7ec4b14457e6\", \"exe_sha256\": \"3baea15cca14c4bf9b2e79a1d6b49263c24078d8aaf7bb71fd2ed2c9b6690331\", \"runtime_resource_sha256\": {}, \"warmup_seconds\": 10.0, \"sample_seconds\": 20.0, \"report_path\": \"C:/Users/wps/AppData/Local/Temp/lantern_mask_release_ab_7ri5deet/06_candidate/output/report.json\", \"screenshot_path\": \"C:/Users/wps/AppData/Local/Temp/lantern_mask_release_ab_7ri5deet/06_candidate/output/frame.png\"}"
+    ],
+    "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_mask_release_ab_7ri5deet\\06_candidate\\package",
+    "report": {
+      "ok": true
+    }
+  },
+  "metrics": {
+    "sample_frames": 1335,
+    "sample_actual_seconds": 20.006773,
+    "main_thread_frame_interval_ms": {
+      "count": 1335,
+      "max": 48.035,
+      "mean": 14.986325093633,
+      "min": 6.613,
+      "p50": 14.191,
+      "p95": 27.064,
+      "p99": 32.266,
+      "percentile_method": "nearest_rank"
+    },
+    "probe_and_input_overhead_ms": {
+      "count": 1335,
+      "max": 16.809,
+      "mean": 0.0769790262172289,
+      "min": 0.015,
+      "p50": 0.029,
+      "p95": 0.199,
+      "p99": 0.31,
+      "percentile_method": "nearest_rank"
+    },
+    "render_cpu_ms": {
+      "available": true,
+      "count": 1335,
+      "max": 15.8590002059937,
+      "mean": 7.52950712071822,
+      "min": 3.92499995231628,
+      "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+      "p50": 7.05399990081787,
+      "p95": 12.6789999008179,
+      "p99": 14.0500001907349,
+      "percentile_method": "nearest_rank"
+    },
+    "render_gpu_ms": {
+      "available": false,
+      "count": 1335,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "percentile_method": "nearest_rank"
+    }
+  },
+  "gpu_usable": false
+}

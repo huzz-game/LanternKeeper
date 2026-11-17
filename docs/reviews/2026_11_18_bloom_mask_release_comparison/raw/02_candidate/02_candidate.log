@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)
+
+RELEASE_PROFILE_STARTED {"case":"stress_180_fixture","nonce":"e8e18fbdf64d4a47a261717672552532"}
+RELEASE_PROFILE_RESULT {"case":"stress_180_fixture","frames":1337,"nonce":"e8e18fbdf64d4a47a261717672552532","ok":true,"path":"C:/Users/wps/AppData/Local/Temp/lantern_mask_release_ab_7ri5deet/02_candidate/output/report.json"}
+RELEASE_PROFILE_SHUTDOWN {"case":"stress_180_fixture","nonce":"e8e18fbdf64d4a47a261717672552532","ok":true}
+
