@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf" id="1"]
+
+[resource]
+baseline_offset = -0.075
+base_font = ExtResource("1")
+variation_opentype = {
+"weight": 550.0
+}

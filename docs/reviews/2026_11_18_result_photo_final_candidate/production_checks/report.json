@@ -1,0 +1,34 @@
+{
+  "status": "source_import_inspect_and_exact_tested_bytes_passed",
+  "steps": [
+    {
+      "name": "lint",
+      "exit": 0,
+      "stopped": false,
+      "errors": []
+    },
+    {
+      "name": "source_import",
+      "exit": 0,
+      "stopped": false,
+      "errors": []
+    },
+    {
+      "name": "inspect_host",
+      "exit": 0,
+      "stopped": false,
+      "errors": []
+    },
+    {
+      "name": "inspect_prefab",
+      "exit": 0,
+      "stopped": false,
+      "errors": []
+    },
+    {
+      "name": "source_imported_RGBA",
+      "full_RGBA_exact": true,
+      "changed_pixels": 0
+    }
+  ]
+}

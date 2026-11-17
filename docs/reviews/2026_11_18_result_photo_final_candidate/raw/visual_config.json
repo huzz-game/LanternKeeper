@@ -1,0 +1,31 @@
+{
+  "regions": [
+    {
+      "name": "photo_button",
+      "rect": [
+        337,
+        704,
+        309,
+        63
+      ]
+    },
+    {
+      "name": "photo_icon_canvas",
+      "rect": [
+        375,
+        714,
+        49,
+        42
+      ]
+    },
+    {
+      "name": "photo_caption",
+      "rect": [
+        435,
+        712,
+        171,
+        42
+      ]
+    }
+  ]
+}

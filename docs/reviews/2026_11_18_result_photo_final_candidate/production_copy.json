@@ -1,0 +1,34 @@
+{
+  "status": "copied_exact_tested_bytes_source_import_inspect_passed",
+  "files": {
+    "ui/run_end/reference_result/reference_result.tscn": {
+      "before_sha256": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336",
+      "after_sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+    },
+    "ui/run_end/reference_result/photo_button/photo_button.tscn": {
+      "before_sha256": null,
+      "after_sha256": "ad0013c7352563d71fa8b5a3773a867d4bfb57922cd4c92620aaddcfa2d6ac63"
+    },
+    "ui/run_end/reference_result/photo_button/photo_font.tres": {
+      "before_sha256": null,
+      "after_sha256": "3f8d4d0dd1b6b3e583e26a19c6e7bc73ff977ce7965b850c90e4d351d3325386"
+    },
+    "ui/run_end/reference_result/photo_button/art/photo_icon.png": {
+      "before_sha256": null,
+      "after_sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+    },
+    "ui/run_end/reference_result/photo_button/art/photo_icon.png.import": {
+      "before_sha256": null,
+      "after_sha256": "b09debdb5cc080fb12f54f2955d153b2f21d6f4d9aa7ac37685e40f6ffa6119e"
+    }
+  },
+  "license_before_sha256": "4c81d683f3cf667131d9f787566276c022fa47f713175d7b1e2602beda472777",
+  "license_after_sha256": "72e34fd6297e383ec8bfb6fe4d8f9b5499493d40a4f4be4d349d1c4119351f18",
+  "license_line_endings": "LF per repository gitattributes; semantic diff is appended source entry only",
+  "shared_dependencies_unchanged": {
+    "ui/theme/night_font.tres": "352fc687cc453c50c2138c0ac27bae12e7ef8af5a82df52541e3731ce03a1090",
+    "ui/run_end/reference_result/result_theme.tres": "1da30ff9fa048bbaf32991e831b5503e78ea02dc1ecd64577c07836c1fe59881",
+    "ui/run_end/reference_result/reference_result.gd": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667",
+    "ui/run_end/reference_result/test_result_view.gd": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+  }
+}

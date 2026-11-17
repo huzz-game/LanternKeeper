@@ -1,0 +1,34 @@
+{
+  "status": "normal1672_geometry_data_pixel_gate_passed_pending_visual_review",
+  "production_guard": {
+    "ui/run_end/reference_result/reference_result.tscn": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336",
+    "ui/run_end/reference_result/reference_result.gd": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667",
+    "ui/run_end/reference_result/test_result_view.gd": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+  },
+  "source_scene_sha256": "ad0013c7352563d71fa8b5a3773a867d4bfb57922cd4c92620aaddcfa2d6ac63",
+  "scope": "Full result page font24 margin6 normal state at1672 only; no input/export claim",
+  "command": [
+    "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\baseline_trial\\source",
+    "--audio-driver",
+    "Dummy",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--resolution",
+    "1280x720",
+    "--script",
+    "res://ui/run_end/reference_result/photo_button/capture_photo_states.gd"
+  ],
+  "exit": 0,
+  "stop_reason": null,
+  "duration": 6.14100000000326,
+  "outside_Photo": 0,
+  "photo_rect": [
+    258.0,
+    539.0,
+    236.0,
+    47.0
+  ],
+  "production_unchanged": true
+}

@@ -21,6 +21,7 @@
 [ext_resource type="Theme" path="res://ui/run_end/reference_result/footer_caption_theme.tres" id="14_slugd"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_discard.tres" id="14_tf7f8"]
 [ext_resource type="PackedScene" path="res://ui/run_end/reference_result/map_frame/map_frame.tscn" id="MapFrameDecoration"]
+[ext_resource type="PackedScene" path="res://ui/run_end/reference_result/photo_button/photo_button.tscn" id="PhotoButton"]
 [ext_resource type="PackedScene" path="res://ui/run_end/reference_result/result_flower_map.tscn" id="Map"]
 [ext_resource type="Script" path="res://ui/run_end/reference_result/reference_result.gd" id="Script"]
 [ext_resource type="PackedScene" path="res://ui/common/equipment_slot/equipment_slot.tscn" id="Slot"]
@@ -352,13 +353,12 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.16
 mouse_filter = 2
 
-[node name="Photo" type="Button" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1586910187]
+[node name="Photo" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1586910187 instance=ExtResource("PhotoButton")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(236, 47)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-text = "▧  保存花海图"
 
 [node name="PhotoStatus" type="RichTextLabel" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1007205122]
 unique_name_in_owner = true

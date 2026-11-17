@@ -1,0 +1,11 @@
+{
+  "engine_started": false,
+  "official_source": "https://raw.githubusercontent.com/godotengine/godot/ed1daf0bf/doc/classes/FontVariation.xml",
+  "sha256": "99801d78a794afb61dbd7aac8df9d3af75db355046ef39031732a58180cd56ed",
+  "available": [
+    "baseline_offset: float, fraction of font height",
+    "spacing_top: int pixels",
+    "spacing_bottom: int pixels"
+  ],
+  "decision": "Do not pick sign/value before margin6 full-page capture. Prefer Photo-local FontVariation preserving Noto Sans SC andweight550 if independent vertical offset proves needed; do not move shared margins asymmetrically or change shared font."
+}
