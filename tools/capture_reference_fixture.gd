@@ -61,7 +61,7 @@ func _run() -> void:
 		enemy.tick(0.3, pos, pos.length() < model.radius(), false)
 		enemy._reveal = 1.0 if pos.length() < model.radius() else 0.0
 		assert(enemy.visible and enemy.sprite.visible)
-		assert(enemy.sprite.scale.x * enemy.sprite.texture.get_width() / 4.0 > 40.0,
+		assert(enemy.sprite.scale.x * enemy.sprite.get_rect().size.x > 40.0,
 			"Fixture enemy must have finished its spawn animation and be readable")
 	# An open, curved trail; no fabricated loop closure or gameplay reward.
 	world.trail.duration = 10.0
