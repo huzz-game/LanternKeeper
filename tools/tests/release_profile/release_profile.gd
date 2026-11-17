@@ -326,8 +326,6 @@ func _capture_integrity() -> void:
 func _capture_resource_hashes() -> void:
 	var expected: Dictionary = _options.get("runtime_resource_sha256", {})
 	var actual: Dictionary = {}
-	if expected.is_empty():
-		_failures.append("Missing authoritative exported resource hashes")
 	for path: String in expected:
 		if not path.begins_with("res://"):
 			_failures.append("Resource hash path is outside embedded production PCK")
@@ -337,6 +335,8 @@ func _capture_resource_hashes() -> void:
 		if digest.is_empty() or digest != str(expected[path]):
 			_failures.append("Runtime exported resource hash mismatch: " + path)
 	_integrity["runtime_resource_sha256"] = actual
+	_integrity["resource_hash_scope"] = "provided_entries_only" if not expected.is_empty() \
+		else "not_requested_embedded_pck_protected_by_exe_sha"
 
 
 func _write_preflight_failure() -> void:

@@ -9,13 +9,15 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import uuid
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 CASES = ("normal_new_game", "stress_180_fixture")
+PROTOCOL = "original_package_bytes_single_override_v1"
 AUTOLOADS = {"EventBus", "Settings", "SaveService", "GameState", "PlatformServices",
              "AudioManager", "NightProfile"}
 
@@ -40,39 +42,60 @@ def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def settings_diff(before: dict, after: dict, main_scene: str) -> dict:
-    require(bool(before) and bool(after), "Missing complete settings comparison")
-    changed = {key: {"before": before.get(key), "after": after.get(key)}
-               for key in sorted(before.keys() | after.keys())
-               if before.get(key) != after.get(key)}
-    require(set(changed) == {"application/run/main_scene"},
-            "Unexpected settings differences (only main_scene is permitted)")
-    require(after["application/run/main_scene"] == json.dumps(main_scene, ensure_ascii=False),
-            "Effective diagnostic main scene differs from prepared absolute path")
-    return changed
+def override_text(main_scene: str) -> str:
+    return '[application]\nrun/main_scene=' + json.dumps(main_scene, ensure_ascii=False) + '\n'
+
+
+def delivery_manifest(contract: dict) -> dict[str, str]:
+    """Hash ZIP members directly, without PCK extraction or execution."""
+    archive = Path(contract["delivery_zip"])
+    require(archive.is_file() and sha(archive) == contract["zip_sha256"], "Delivery ZIP hash changed")
+    prefix = contract.get("zip_prefix", "")
+    require(not prefix or (prefix.endswith("/") and not prefix.startswith("/")),
+            "ZIP prefix must be a relative folder ending in slash")
+    result = {}
+    with zipfile.ZipFile(archive) as zipped:
+        for entry in zipped.infolist():
+            if entry.is_dir():
+                continue
+            require(entry.filename.startswith(prefix), "ZIP contains files outside declared package")
+            name = entry.filename[len(prefix):]
+            path = PurePosixPath(name)
+            require(name and not path.is_absolute() and ".." not in path.parts
+                    and "\\" not in name and ":" not in name, "Unsafe ZIP member path")
+            require(name.casefold() not in {key.casefold() for key in result}, "Duplicate ZIP member")
+            with zipped.open(entry) as stream:
+                result[name] = hashlib.file_digest(stream, "sha256").hexdigest()
+    require(bool(result), "Empty delivery archive")
+    require(sha(archive) == contract["zip_sha256"], "Delivery ZIP changed while reading")
+    return result
+
+
+def require_embedded_package(files: dict[str, str]) -> None:
+    """Only executable/dependency bytes and documented license/readme files are loose."""
+    for name in files:
+        path = PurePosixPath(name)
+        documentation = (path.suffix.lower() in {".md", ".txt", ".json"}
+                         and (path.parts[0] == "licenses" or name in {"README.txt", "ASSET_SOURCES.md"}))
+        require(path.suffix.lower() in {".exe", ".dll"} or documentation,
+                "Unreviewed loose file in embedded-PCK package: " + name)
 
 
 def validate_contract(contract: dict, exe_sha: str) -> None:
+    require(contract.get("protocol") == PROTOCOL, "Require explicit byte-integrity protocol")
     require(contract.get("exe_sha256") == exe_sha, "Contract is for a different EXE")
     require(bool(re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}",
                               contract.get("source_commit", ""))), "Require frozen source commit")
-    require(contract.get("resource_coverage") == "all_exported_production_entries",
-            "Require all exported production entries, including remapped binaries")
+    require(bool(contract.get("delivery_zip"))
+            and bool(re.fullmatch(r"[0-9a-f]{64}", contract.get("zip_sha256", ""))),
+            "Require original delivery ZIP and SHA-256")
     resources = contract.get("runtime_resource_sha256", {})
-    require(bool(resources), "Missing exported PCK resource manifest")
     for path, digest in resources.items():
         require(path.startswith("res://") and ".." not in path.split("/"),
                 "Resource path must stay in the embedded PCK")
         require(bool(re.fullmatch(r"[0-9a-f]{64}", digest)), "Invalid resource SHA-256")
-    require(bool(contract.get("settings")) and bool(contract.get("effective_settings")),
-            "Missing complete raw/effective settings baseline")
-    require(bool(contract.get("baseline_provenance")) and bool(contract.get("resource_provenance")),
-            "Missing independently verified settings/export mapping provenance")
-    for key in ("settings", "effective_settings"):
-        require(contract[key].get("application/config/disable_project_settings_override", "false")
-                == "false", "Project disables overrides")
-        require(contract[key].get("application/config/project_settings_override", '""') == '""',
-                "Later custom override file prevents a single-setting comparison")
+    if resources:
+        require(bool(contract.get("resource_provenance")), "Optional resource hashes need provenance")
     require(isinstance(contract.get("stress_pool"), dict), "Missing frozen pool contract")
 
 
@@ -92,6 +115,9 @@ def prepare(package: Path, exe_relative: str, workspace: Path, contract: dict,
                     {"override.cfg", "project.godot", "_sc_", "._sc_"} for name in before),
             "Original package contains override, loose project or portable mode markers")
     validate_contract(contract, sha(executable))
+    contract = dict(contract, delivery_zip=str(Path(contract["delivery_zip"]).resolve()))
+    require_embedded_package(before)
+    require(delivery_manifest(contract) == before, "Extracted package differs from delivery ZIP")
     workspace.mkdir(parents=True)
     copied = workspace / "package"
     shutil.copytree(package, copied)
@@ -109,15 +135,14 @@ def prepare(package: Path, exe_relative: str, workspace: Path, contract: dict,
     main_scene = (probe / "release_profile.tscn").as_posix()
     copied_exe = copied / executable.relative_to(package)
     override = copied_exe.parent / "override.cfg"
-    override.write_text('[application]\nrun/main_scene=' + json.dumps(main_scene) + '\n',
-                        encoding="utf-8")
+    override.write_bytes(override_text(main_scene).encode("utf-8"))
     output = workspace / "output"
     output.mkdir()
     user_root = workspace / "user"
     user_root.mkdir()
     options = {"nonce": uuid.uuid4().hex, "case": case, "seed": 1117,
                "source_commit": contract["source_commit"], "exe_sha256": sha(copied_exe),
-               "runtime_resource_sha256": contract["runtime_resource_sha256"],
+               "runtime_resource_sha256": contract.get("runtime_resource_sha256", {}),
                "warmup_seconds": 10.0 if formal else 2.0,
                "sample_seconds": 20.0 if formal else 5.0,
                "report_path": (output / "report.json").as_posix(),
@@ -126,23 +151,47 @@ def prepare(package: Path, exe_relative: str, workspace: Path, contract: dict,
             "gl_compatibility", "--rendering-driver", "opengl3_angle", "--audio-driver",
             "Dummy", "--disable-vsync", "--max-fps", "0", "--log-file",
             str(output / "engine.log"), "--", json.dumps(options, ensure_ascii=False)]
-    request = {"engine_started": False, "runtime_validated": False,
+    request = {"protocol": PROTOCOL, "engine_started": False, "runtime_validated": False,
                "mode": "formal" if formal else "pilot", "case": case,
                "timeout_seconds": 60 if formal else 30,
                "argv": argv, "cwd": str(copied_exe.parent), "user_root": str(user_root),
                "package": str(copied), "original_package": str(package),
                "package_manifest": before, "prepared_manifest": manifest(copied),
                "probe_manifest": manifest(probe), "probe": str(probe),
+               "probe_source_dir": str(HERE),
+               "probe_source_sha256": {name: sha(HERE / name) for name in
+                                       ("release_profile.gd", "release_profile.tscn")},
+               "override_path": str(override), "override_text": override_text(main_scene),
                "main_scene": main_scene, "options": options, "contract": contract,
-               "required_runner": "Use isolated_environment with this user_root; collect process "
+               "required_runner": "Call verify_prepared_files immediately before launch. "
+               "Use isolated_environment with this user_root; collect process "
                "exit code, complete logs, elapsed wall time and normal shutdown; no retry."}
+    verify_prepared_files(request)
     write_json(workspace / "request.json", request)
     return request
+
+
+def verify_prepared_files(request: dict) -> None:
+    """Read-only integrity gate for immediately before launch and after exit."""
+    require(request.get("protocol") == PROTOCOL, "Wrong byte-integrity protocol")
+    expected_override = override_text(request["main_scene"])
+    require(request["override_text"] == expected_override
+            and Path(request["override_path"]).read_bytes() == expected_override.encode("utf-8"),
+            "Override must contain exactly the reviewed main_scene setting")
+    for root, expected in ((request["package"], request["prepared_manifest"]),
+                           (request["original_package"], request["package_manifest"]),
+                           (request["probe"], request["probe_manifest"])):
+        require(manifest(Path(root)) == expected, "Package or harness changed during run")
+    require(delivery_manifest(request["contract"]) == request["package_manifest"],
+            "Delivery ZIP members changed")
+    for name, digest in request["probe_source_sha256"].items():
+        require(sha(Path(request["probe_source_dir"]) / name) == digest, "Probe source changed")
 
 
 def validate_evidence(request: dict, report: dict, logs: str, *, exit_code: int,
                       elapsed_seconds: float) -> dict:
     """Fail closed. Process exit/shutdown still requires external runner evidence."""
+    require(request.get("protocol") == PROTOCOL, "Wrong byte-integrity protocol")
     require(exit_code == 0 and 0 < elapsed_seconds <= request["timeout_seconds"],
             "Process failed or exceeded its unchanged external limit")
     for marker in ("RELEASE_PROFILE_STARTED ", "RELEASE_PROFILE_RESULT ",
@@ -196,8 +245,8 @@ def validate_evidence(request: dict, report: dict, logs: str, *, exit_code: int,
             "Unexpected executable path")
     require(Path(integrity["user_data_dir"]).resolve().is_relative_to(Path(request["user_root"])),
             "User data escaped isolation")
-    require(integrity["runtime_resource_sha256"] == contract["runtime_resource_sha256"],
-            "Actual PCK resources differ")
+    require(integrity["runtime_resource_sha256"] == contract.get("runtime_resource_sha256", {}),
+            "Supplemental runtime resource hashes differ")
     require(integrity["entry_scene"] == request["main_scene"]
             and integrity["current_scene"] == request["main_scene"], "Wrong entry scene")
     for name in AUTOLOADS:
@@ -210,24 +259,30 @@ def validate_evidence(request: dict, report: dict, logs: str, *, exit_code: int,
             and not profile.get("discoveries")
             and all(value == 0 for value in profile.get("buildings", {}).values()),
             "Initial profile contains earned/injected progress")
-    differences = {key: settings_diff(contract[key], integrity[key], request["main_scene"])
-                   for key in ("settings", "effective_settings")}
+    for key in ("settings", "effective_settings"):
+        observed = integrity.get(key, {})
+        require(bool(observed), "Missing actual settings snapshot")
+        require(observed.get("application/run/main_scene")
+                == json.dumps(request["main_scene"], ensure_ascii=False), "Wrong main_scene setting")
+        require(observed.get("application/config/project_settings_override", '""') == '""',
+                "Unexpected later settings override")
     if request["case"] == "stress_180_fixture":
         require(report.get("initial_pool") == contract["stress_pool"], "Initial pool differs")
         require(bool(report.get("population_samples_4hz")), "No stress population samples")
         for sample in report["population_samples_4hz"]:
             require(sample["active_enemies"] == 180 and sample["pool"] == contract["stress_pool"],
                     "Stress pool population/order drift")
-    for root, expected in ((request["package"], request["prepared_manifest"]),
-                           (request["original_package"], request["package_manifest"]),
-                           (request["probe"], request["probe_manifest"])):
-        require(manifest(Path(root)) == expected, "Package or harness changed during run")
+    verify_prepared_files(request)
     screenshot = Path(request["options"]["screenshot_path"])
     data = screenshot.read_bytes()
     require(data[:8] == b"\x89PNG\r\n\x1a\n"
             and int.from_bytes(data[16:20], "big") == 1280
             and int.from_bytes(data[20:24], "big") == 720, "Missing actual 1280x720 PNG")
-    return {"ok": True, "settings_diff": differences, "nonce": request["options"]["nonce"],
+    return {"ok": True, "protocol": PROTOCOL, "nonce": request["options"]["nonce"],
+            "reviewed_override_text": override_text(request["main_scene"]),
+            "settings_evidence": "actual raw/effective snapshots only; no independent defaults baseline",
+            "resource_evidence": "embedded PCK protected by complete EXE SHA; per-resource provenance not independently established",
+            "supplemental_resource_hash_count": len(contract.get("runtime_resource_sha256", {})),
             "visual_review_pending": True, "mode": request["mode"]}
 
 

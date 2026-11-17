@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 
 import prepare_probe as probe
 
@@ -18,16 +19,20 @@ class ProbeTests(unittest.TestCase):
         self.exe = self.package / "LanternKeeper.exe"
         self.exe.write_bytes(b"offline unit fixture, not an executable")
         (self.package / "libEGL.dll").write_bytes(b"offline dependency")
+        self.archive = self.root / "delivery.zip"
+        self.make_archive()
         self.contract = {
+            "protocol": probe.PROTOCOL, "delivery_zip": str(self.archive),
+            "zip_sha256": probe.sha(self.archive), "zip_prefix": "LanternKeeper/",
             "exe_sha256": probe.sha(self.exe), "source_commit": "a" * 40,
-            "resource_coverage": "all_exported_production_entries",
-            "runtime_resource_sha256": {"res://game.remap": "b" * 64},
-            "settings": {"application/run/main_scene": '"res://game.tscn"', "test": "1"},
-            "effective_settings": {"application/run/main_scene": '"res://game.tscn"', "test": "1"},
-            "baseline_provenance": "synthetic unit fixture only",
-            "resource_provenance": "synthetic unit fixture only",
             "stress_pool": {"resident_enemies": 184, "active_indices": list(range(183, 3, -1)),
                             "first_pool_index": 0, "first_active_index": 183}}
+
+    def make_archive(self):
+        with zipfile.ZipFile(self.archive, "w") as archive:
+            for path in self.package.rglob("*"):
+                if path.is_file():
+                    archive.write(path, "LanternKeeper/" + path.relative_to(self.package).as_posix())
 
     def prepare(self, case="normal_new_game"):
         return probe.prepare(self.package, self.exe.name, self.root / "isolated",
@@ -36,7 +41,7 @@ class ProbeTests(unittest.TestCase):
     def evidence(self, request):
         options = request["options"]
         integrity = {"exe_sha256": probe.sha(self.exe), "exe_path": request["argv"][0],
-                     "runtime_resource_sha256": self.contract["runtime_resource_sha256"],
+                     "runtime_resource_sha256": self.contract.get("runtime_resource_sha256", {}),
                      "entry_scene": request["main_scene"], "current_scene": request["main_scene"],
                      "user_data_dir": str(Path(request["user_root"]) / "fresh"),
                      "autoloads": {"autoload/" + key: True for key in probe.AUTOLOADS},
@@ -44,7 +49,7 @@ class ProbeTests(unittest.TestCase):
                                          "unlocked": ["ah_ying"],
                                          "depths": {"meadow": 1, "crystal": 1}}}
         for key in ("settings", "effective_settings"):
-            integrity[key] = dict(self.contract[key], **{
+            integrity[key] = dict({"test": "1"}, **{
                 "application/run/main_scene": json.dumps(request["main_scene"], ensure_ascii=False)})
         report = {"ok": True, "failures": [], "nonce": options["nonce"], "case": options["case"],
                   "seed": 1117, "artificial_fixture": options["case"] == "stress_180_fixture",
@@ -91,8 +96,8 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.prepare()
 
-    def test_rejects_missing_export_mapping_or_baseline(self):
-        for key in ("runtime_resource_sha256", "effective_settings", "resource_provenance"):
+    def test_rejects_missing_protocol_zip_or_source_identity(self):
+        for key in ("protocol", "delivery_zip", "source_commit"):
             value = copy.deepcopy(self.contract); value.pop(key)
             with self.subTest(key=key), self.assertRaises(ValueError):
                 probe.validate_contract(value, probe.sha(self.exe))
@@ -102,6 +107,9 @@ class ProbeTests(unittest.TestCase):
         result = self.validate(request, report, logs)
         self.assertTrue(result["ok"])
         self.assertTrue(result["visual_review_pending"])
+        self.assertEqual(result["supplemental_resource_hash_count"], 0)
+        self.assertIn("no independent", result["settings_evidence"])
+        self.assertNotIn("settings_diff", result)
 
     def test_stale_missing_or_duplicate_markers_fail(self):
         request = self.prepare(); report, logs = self.evidence(request)
@@ -110,27 +118,71 @@ class ProbeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.validate(request, report, changed)
 
-    def test_unrelated_settings_and_package_drift_fail(self):
+    def test_settings_are_observations_but_entry_and_package_are_gated(self):
         request = self.prepare(); report, logs = self.evidence(request)
         report["integrity"]["effective_settings"]["test"] = "2"
+        self.assertTrue(self.validate(request, report, logs)["ok"])
+        report["integrity"]["effective_settings"]["application/run/main_scene"] = '"wrong"'
         with self.assertRaises(ValueError):
             self.validate(request, report, logs)
-        report["integrity"]["effective_settings"]["test"] = "1"
+        report["integrity"]["effective_settings"]["application/run/main_scene"] = json.dumps(request["main_scene"])
         Path(request["argv"][0]).write_bytes(b"modified")
         with self.assertRaises(ValueError):
             self.validate(request, report, logs)
 
-    def test_debug_build_resource_mismatch_raw_gap_and_save_leak_fail(self):
+    def test_debug_build_raw_gap_and_save_leak_fail(self):
         request = self.prepare(); original, logs = self.evidence(request)
         variants = []
         value = copy.deepcopy(original); value["debug_build"] = True; variants.append(value)
-        value = copy.deepcopy(original); value["integrity"]["runtime_resource_sha256"] = {}; variants.append(value)
+        value = copy.deepcopy(original); value["editor_feature"] = True; variants.append(value)
         value = copy.deepcopy(original); value["raw"]["frame_ms"].pop(); variants.append(value)
         value = copy.deepcopy(original); value["integrity"]["user_data_dir"] = str(self.root); variants.append(value)
         value = copy.deepcopy(original); value["integrity"]["initial_profile"]["wins"] = 1; variants.append(value)
         for value in variants:
             with self.assertRaises(ValueError):
                 self.validate(request, value, logs)
+
+    def test_supplemental_resource_hashes_remain_checked_when_supplied(self):
+        self.contract["runtime_resource_sha256"] = {"res://game.gdc": "b" * 64}
+        self.contract["resource_provenance"] = "independent synthetic export entry fixture"
+        request = self.prepare(); report, logs = self.evidence(request)
+        self.assertEqual(self.validate(request, report, logs)["supplemental_resource_hash_count"], 1)
+        report["integrity"]["runtime_resource_sha256"] = {}
+        with self.assertRaises(ValueError):
+            self.validate(request, report, logs)
+
+    def test_zip_dll_override_and_probe_drift_are_rejected(self):
+        request = self.prepare(); report, logs = self.evidence(request)
+        paths = [self.archive, Path(request["package"]) / "libEGL.dll",
+                 Path(request["override_path"]), Path(request["probe"]) / "release_profile.gd"]
+        for path in paths:
+            original = path.read_bytes()
+            path.write_bytes(original + b"tampered")
+            try:
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    self.validate(request, report, logs)
+            finally:
+                path.write_bytes(original)
+
+    def test_override_extra_setting_fails_even_if_manifest_is_recomputed(self):
+        request = self.prepare(); report, logs = self.evidence(request)
+        path = Path(request["override_path"])
+        path.write_bytes(path.read_bytes() + b'config/name="changed"\n')
+        request["prepared_manifest"] = probe.manifest(Path(request["package"]))
+        with self.assertRaises(ValueError):
+            self.validate(request, report, logs)
+
+    def test_loose_production_resource_rejected_even_when_in_delivery_zip(self):
+        (self.package / "game.gdc").write_bytes(b"loose production")
+        self.make_archive()
+        self.contract["zip_sha256"] = probe.sha(self.archive)
+        with self.assertRaises(ValueError):
+            self.prepare()
+
+    def test_extracted_package_must_match_independent_zip(self):
+        (self.package / "libEGL.dll").write_bytes(b"wrong extraction")
+        with self.assertRaises(ValueError):
+            self.prepare()
 
     def test_stress_full_pool_sequence_is_checked(self):
         request = self.prepare("stress_180_fixture"); report, logs = self.evidence(request)
