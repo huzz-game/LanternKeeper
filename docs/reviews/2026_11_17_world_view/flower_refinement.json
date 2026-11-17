@@ -1,0 +1,13 @@
+{
+  "scene_path": "res://game/bloom/bloom_field.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "root",
+      "properties": {
+        "flower_base_size": 48.0,
+        "flower_size_variation": 22.0
+      }
+    }
+  ]
+}

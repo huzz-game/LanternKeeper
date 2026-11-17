@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "9ad5ed2",
+  "overlaid_production_files": [
+    "assets/shaders/living_meadow.gdshader",
+    "assets/shaders/lantern_aura.gdshader",
+    "game/bloom/bloom_field.gd",
+    "game/bloom/bloom_field.tscn",
+    "stages/meadow/meadow_scenery.tscn"
+  ],
+  "fixture": "Current capture_world_view.gd copied byte-for-byte",
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_world_before_zzfywal1",
+  "note": "Same UI, controlled 32% actual flower cells, 19 positions, real lamp states and guidance off; only the listed world appearance files differ."
+}

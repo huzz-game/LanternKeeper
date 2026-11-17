@@ -1,0 +1,125 @@
+{
+  "before": {
+    "mae": 22.91886981849368,
+    "ssim": 0.5059789369400317,
+    "classification": "mismatch",
+    "coverage": 1.0,
+    "regions": [
+      {
+        "name": "world_playfield",
+        "mae": 25.74481609195402,
+        "ssim": {
+          "mean": 0.44045283634357224,
+          "minimum": -0.936897233439169,
+          "p05": -0.0840438811693896,
+          "window_size": 7,
+          "valid_windows": 713336,
+          "total_windows": 713336,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      },
+      {
+        "name": "hero_and_ground",
+        "mae": 36.160861375661376,
+        "ssim": {
+          "mean": 0.37116409309211085,
+          "minimum": -0.7593292883443417,
+          "p05": -0.1285028777738903,
+          "window_size": 7,
+          "valid_windows": 152736,
+          "total_windows": 152736,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      },
+      {
+        "name": "west_rocks",
+        "mae": 25.570405555555556,
+        "ssim": {
+          "mean": 0.37391656204864543,
+          "minimum": -0.6795170018069145,
+          "p05": -0.08173711438309504,
+          "window_size": 7,
+          "valid_windows": 115836,
+          "total_windows": 115836,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      },
+      {
+        "name": "east_tree",
+        "mae": 22.411635135135135,
+        "ssim": {
+          "mean": 0.4185326341954432,
+          "minimum": -0.739523579607163,
+          "p05": -0.1650116102210728,
+          "window_size": 7,
+          "valid_windows": 143416,
+          "total_windows": 143416,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      }
+    ]
+  },
+  "after": {
+    "mae": 22.841623065489053,
+    "ssim": 0.4976475086238812,
+    "classification": "mismatch",
+    "coverage": 1.0,
+    "regions": [
+      {
+        "name": "world_playfield",
+        "mae": 25.765314022988505,
+        "ssim": {
+          "mean": 0.4294641889850991,
+          "minimum": -0.9368972334400155,
+          "p05": -0.08743853531838372,
+          "window_size": 7,
+          "valid_windows": 713336,
+          "total_windows": 713336,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      },
+      {
+        "name": "hero_and_ground",
+        "mae": 29.679902645502647,
+        "ssim": {
+          "mean": 0.3946598310035933,
+          "minimum": -0.734616256358871,
+          "p05": -0.09090801311518865,
+          "window_size": 7,
+          "valid_windows": 152736,
+          "total_windows": 152736,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      },
+      {
+        "name": "west_rocks",
+        "mae": 26.994269444444445,
+        "ssim": {
+          "mean": 0.360903316204744,
+          "minimum": -0.6870474428303741,
+          "p05": -0.08255282206421782,
+          "window_size": 7,
+          "valid_windows": 115836,
+          "total_windows": 115836,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      },
+      {
+        "name": "east_tree",
+        "mae": 23.287774774774775,
+        "ssim": {
+          "mean": 0.40633688655507005,
+          "minimum": -0.7398320179526376,
+          "p05": -0.16439990900696155,
+          "window_size": 7,
+          "valid_windows": 143416,
+          "total_windows": 143416,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        }
+      }
+    ]
+  },
+  "capture_backend": "Compatibility opengl3_angle / Dummy audio, both actual Godot renders",
+  "state": "seed 1117; 1311/4096 flowers; 4 lit lamps; 19 fixed enemy feet; guidance off; same fixture byte-for-byte",
+  "review": "Collision and Y sorting approved by coordinator. Visual fidelity remains unapproved: low ground foliage continuity, flower-band edges and light/color."
+}

@@ -10,7 +10,8 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "docs/reviews/2026_11_17_world_view"
+OUTPUT = Path(os.environ.get("LANTERN_WORLD_CAPTURE_OUT",
+                            str(ROOT / "docs/reviews/2026_11_17_world_view"))).resolve()
 
 
 def main() -> int:
@@ -23,7 +24,9 @@ def main() -> int:
     isolated = Path(tempfile.mkdtemp(prefix="lantern_world_view_"))
     env["APPDATA"] = str(isolated / "roaming")
     env["XDG_DATA_HOME"] = str(isolated / "data")
+    env["LANTERN_WORLD_CAPTURE_OUT"] = str(OUTPUT)
     command = [str(godot), "--path", str(ROOT), "--resolution", "1672x941",
+               "--rendering-driver", "opengl3_angle", "--audio-driver", "Dummy",
                "--fixed-fps", "60", "--verbose", "--script", "res://tools/capture_world_view.gd"]
     started = time.time()
     process = subprocess.run(command, env=env, capture_output=True, text=True,

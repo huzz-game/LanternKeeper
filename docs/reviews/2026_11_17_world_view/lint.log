@@ -21,12 +21,12 @@
     "animation_ref": 0
   },
   "scan_summary": {
-    "gd": 103,
-    "tscn": 79,
-    "tres": 127,
+    "gd": 109,
+    "tscn": 87,
+    "tres": 128,
     "shader": 4,
     "project_godot": 1,
-    "scene_script_pairs": 74,
+    "scene_script_pairs": 76,
     "node_paths_checked": 163,
     "skipped_dynamic_paths": 0,
     "skipped_gdignore_dirs": 5

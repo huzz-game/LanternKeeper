@@ -16,7 +16,8 @@
       "parse_errors": 0,
       "warnings": 0,
       "info": 2
-    }
+    },
+    "scope": "Collision baseline 9ad5ed2; validate_collision_baseline.log"
   },
   "tests": {
     "ok": true,
@@ -77,5 +78,27 @@
     "report": "comparison/report.json"
   },
   "scope": "World perspective, feet anchoring, scenery collision, Y sorting, spawn clearance; shared UI is independently maintained.",
-  "shutdown_note": "Rendered capture retains a pre-existing SeededRng script reference at process exit; no SCRIPT ERROR. Dispatcher validation classifies its own shutdown references as info."
+  "shutdown_note": "Rendered capture retains a pre-existing SeededRng script reference at process exit; no SCRIPT ERROR. Dispatcher validation classifies its own shutdown references as info.",
+  "visual_refinement": {
+    "lint": {
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "parse_errors": 0
+    },
+    "smoke_stones": {
+      "scenes": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": 0
+    },
+    "capture_before_ok": true,
+    "capture_after_ok": true,
+    "backend": "opengl3_angle / Dummy",
+    "scene_inspections": 7,
+    "global_validation": "Coordinator will run after shared UI integration; last attempt blocked by reference_options texture import, recorded in validation_shared_ui_in_progress.log.",
+    "visual_review": "Not approved: low foliage continuity, flower-band edges, light/color remain different."
+  }
 }

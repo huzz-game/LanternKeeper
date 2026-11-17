@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/meadow/props/art/flat_stone_5.png" id="1_nsmao"]
+
+[node name="FlatStone5" type="Node2D" unique_id=921839832]
+texture_filter = 2
+position = Vector2(640, 500)
+
+[node name="Artwork" type="Sprite2D" parent="." unique_id=952979325]
+scale = Vector2(0.26046512, 0.17937219)
+texture = ExtResource("1_nsmao")

@@ -1,7 +1,7 @@
 {
 	"captures": [
 		{
-			"description": "Seed 1117; controlled flower patch and 20 enemies",
+			"description": "Controlled: seed1117, 1311/4096 flower cells, four lit lamps, fixed 19 enemy feet; guide off",
 			"file": "world_gameplay.png"
 		},
 		{
@@ -23,5 +23,5 @@
 	],
 	"resolution": "(1672, 941)",
 	"seed": 1117,
-	"user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_view_je4xd0vk/roaming/Godot/app_userdata/Lantern Keeper"
+	"user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_view_jjx7rrm_/roaming/Godot/app_userdata/Lantern Keeper"
 }

@@ -6,6 +6,10 @@
     "E:\\code\\huzz-game\\LanternKeeper",
     "--resolution",
     "1672x941",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--audio-driver",
+    "Dummy",
     "--fixed-fps",
     "60",
     "--verbose",
@@ -14,41 +18,38 @@
   ],
   "exit_code": 0,
   "runtime_diagnostics": [],
-  "raw_diagnostics": [
-    "WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
-    "ERROR: 1 resources still in use at exit."
-  ],
-  "known_seeded_rng_shutdown_reference": true,
+  "raw_diagnostics": [],
+  "known_seeded_rng_shutdown_reference": false,
   "manifest": {
     "captures": [
       {
-        "description": "Seed 1117; controlled flower patch and 20 enemies",
+        "description": "Controlled: seed1117, 1311/4096 flower cells, four lit lamps, fixed 19 enemy feet; guide off",
         "file": "world_gameplay.png",
-        "sha256": "22b40e2b8fd531471c8bf0b51496407662c5cabf7466745925ea162381bb5702"
+        "sha256": "624c6eb6d04d30810b2053e6b50fb58e5099a18f8d5b09711761ad3fe199322e"
       },
       {
         "description": "Actual Y sort at foot anchors; no depth overrides",
         "file": "tree_behind.png",
-        "sha256": "ac2b3826644893f2809f9e8c77a85a82b115d10f94adc8523732f1edf14d976b"
+        "sha256": "016ba0465b4ca6b0d244ecb1c2b4fdcb468aa41f944c6c1e03db8015a3b3fa55"
       },
       {
         "description": "Actual Y sort at foot anchors; no depth overrides",
         "file": "tree_front.png",
-        "sha256": "2a7982dbcb0835fb4cad189e802bff43b3a367fa0d83837ccbace421fc9cd15a"
+        "sha256": "ac0bd20082a0e27523088bb782a89c0e28d1c48b7a4c588a987912380c99f4a4"
       },
       {
         "description": "Actual Y sort at foot anchors; no depth overrides",
         "file": "rock_behind.png",
-        "sha256": "1d1d3335ed4713f1f2daf1c4ad38cee3751c6d9955a6a87976953119caa8defd"
+        "sha256": "239333491f6a8ef39502ffb4725b047fc811b51b83dc30d060b658274686f16a"
       },
       {
         "description": "Actual Y sort at foot anchors; no depth overrides",
         "file": "rock_front.png",
-        "sha256": "5bc28fc95e4c43c7aa02d9375936761e0562c24f2300556cc66a58891b141971"
+        "sha256": "327034966ba04a0bd43bff4501685efb00d05c0f71789daab1a664bcad301f66"
       }
     ],
     "resolution": "(1672, 941)",
     "seed": 1117,
-    "user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_view_je4xd0vk/roaming/Godot/app_userdata/Lantern Keeper"
+    "user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_view_jjx7rrm_/roaming/Godot/app_userdata/Lantern Keeper"
   }
 }

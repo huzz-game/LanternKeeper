@@ -3,40 +3,27 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 TextServer: Added interface "Dummy"
 TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
 Accessibility: AccessKit driver loaded.
-Native OpenGL API detected: 3.3: Intel - Intel(R) UHD Graphics 630
 Accessibility: window 0 adapter created.
+EGL: EGL_ANGLE_surface_orientation is supported.
+EGL: Using optimal surface orientation: Invert Y
 SDL: Init OK!
 Using "winink" pen tablet driver...
-Shader 'CanvasSdfShaderGLES3' SHA256: 3232cdf6e1db7eff95f4afdd35e8301e951eadbd8eee9b7d8d607e52902e3317
-Shader 'SkeletonShaderGLES3' SHA256: 782183d2de0c3335e9d4c698e17c974d7976bf5fc4faa1b3e6af8d9bc2a44881
-Shader 'ParticlesShaderGLES3' SHA256: 4bf8500f440e2ba5db1c864c85428bc4953de566c373b5d0348674d24b906c39
-Shader 'ParticlesCopyShaderGLES3' SHA256: 067c53efce48a09dde45c36165efd9afe129ab0ca715c892fefa8083d16fc29f
-Shader 'CopyShaderGLES3' SHA256: 775f73e86cf9124da5bdf7f57c6d826710e662b1d5ab8b2d48a59851ab139485
-Shader 'CubemapFilterShaderGLES3' SHA256: aa9c2b132ae01e8e5e11b521ae66cc07aef294f44e965c6a99e5c6bc25fe3132
-Shader 'GlowShaderGLES3' SHA256: 03b2efa371ff6444bf2d450af6bb7b2d15a4d44254f5f6f17bf1528670302292
-Shader 'PostShaderGLES3' SHA256: ed32c40a96d31ecae6abf667c11e476e082c8cc04d673a3b00c147e53defe92b
-Shader 'FeedShaderGLES3' SHA256: 2c777a7903e4aa77e5baca6e81c6239148d840e101c34498e819b6c06501789e
-Shader 'CanvasShaderGLES3' SHA256: 0fa8a3535f8c06156b15dd98bd891f1240e8935ffd4243eb999df18e32d8201e
-Shader 'CanvasOcclusionShaderGLES3' SHA256: aaacc15aeda17a2290ee3ca47ca2282a6926dc4a5b6324ee6379ccbb8dc55229
-Shader 'SceneShaderGLES3' SHA256: d4fc52c4a342fe463771b309ce3d943e9d7127e144422bb6b70d9a520e0d7063
-Shader 'SkyShaderGLES3' SHA256: 9a2826b786ff677f021534dba67c530f67acf2fd757485be134f4573c87f23a2
-Shader 'TexBlitShaderGLES3' SHA256: e1171ef7987903c0e53a64de62586aa001eeab5b4a9a64ef06301eb0a12576d0
-OpenGL API 3.3.0 - Build 27.20.100.9664 - Compatibility - Using Device: Intel - Intel(R) UHD Graphics 630
-WASAPI: Activated output_device using IAudioClient3 interface
-WASAPI: wFormatTag = 65534
-WASAPI: nChannels = 2
-WASAPI: nSamplesPerSec = 44100
-WASAPI: nAvgBytesPerSec = 352800
-WASAPI: nBlockAlign = 8
-WASAPI: wBitsPerSample = 32
-WASAPI: cbSize = 22
-WASAPI: mix_rate = 44100
-WASAPI: fundamental_period_frames = 441
-WASAPI: min_period_frames = 441
-WASAPI: max_period_frames = 441
-WASAPI: selected a period frame size of 441
-WASAPI: detected 2 channels
-WASAPI: audio buffer frames: 441 calculated latency: 10ms
+godot: ENABLING GL DEBUG
+Shader 'CanvasSdfShaderGLES3' SHA256: e33316c379c2b1b42b91c2f5b3e87543c5aa4b49da1b5af2a784c1b37e575eb5
+Shader 'SkeletonShaderGLES3' SHA256: 67362cd90c1e2834408bf3d7f14ca881ceb3d5aff3cf4f249fdca29ee1bb0188
+Shader 'ParticlesShaderGLES3' SHA256: d6d8202394ac1db97fd61161b34076fcf8fa51310cd68be1caa6aae6b767b9c4
+Shader 'ParticlesCopyShaderGLES3' SHA256: 634ebe92929ab3799ba4881c016758678e931be49e4196c3465225eb5b184cd1
+Shader 'CopyShaderGLES3' SHA256: f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b
+Shader 'CubemapFilterShaderGLES3' SHA256: 5818289b8c04ee67fe7692afdbee95ec476fdb8615fafd410c4ecf4cbe7785ef
+Shader 'GlowShaderGLES3' SHA256: 39ea1192a880a942b5a3eda0a0e2b6044414fac39a30b68575b06e7b08681b4a
+Shader 'PostShaderGLES3' SHA256: 6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793
+Shader 'FeedShaderGLES3' SHA256: 28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c
+Shader 'CanvasShaderGLES3' SHA256: 1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd
+Shader 'CanvasOcclusionShaderGLES3' SHA256: 666a95ff2e1790fc4d82f0e5e0e6c18fc7bd4471d6d0a004702136fffb55f25c
+Shader 'SceneShaderGLES3' SHA256: 83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74
+Shader 'SkyShaderGLES3' SHA256: 082b9ea8d33c8c1b6fb656655e8e25d91773cbd3ccacb5b8c919909b28a07c91
+Shader 'TexBlitShaderGLES3' SHA256: 86abd733df0894d211b9c047848fc9dd84a05576d5f0252d3a9aba267291842b
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)
 
 TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
 Loading resource: res://ui/theme/main_theme.tres remapped: res://ui/theme/main_theme.tres
@@ -403,11 +390,36 @@ Loading resource: res://stages/meadow/props/art/blue_shrub.png remapped: res://s
 Loading resource: res://.godot/imported/blue_shrub.png-70d126ea04bb838a88f9b73b7c7303db.ctex remapped: res://.godot/imported/blue_shrub.png-70d126ea04bb838a88f9b73b7c7303db.ctex
 Completed load for: 'res://stages/meadow/props/art/blue_shrub.png' remapped 'res://stages/meadow/props/art/blue_shrub.png' at thread -1
 Completed load for: 'res://stages/meadow/props/blue_shrub.tscn' remapped 'res://stages/meadow/props/blue_shrub.tscn' at thread -1
-Loading resource: res://stages/meadow/props/flat_stone.tscn remapped: res://stages/meadow/props/flat_stone.tscn
-Loading resource: res://stages/meadow/props/art/flat_stone.png remapped: res://stages/meadow/props/art/flat_stone.png
-Loading resource: res://.godot/imported/flat_stone.png-117dec2bcd0e1a8f2c56e09ca001d7cb.ctex remapped: res://.godot/imported/flat_stone.png-117dec2bcd0e1a8f2c56e09ca001d7cb.ctex
-Completed load for: 'res://stages/meadow/props/art/flat_stone.png' remapped 'res://stages/meadow/props/art/flat_stone.png' at thread -1
-Completed load for: 'res://stages/meadow/props/flat_stone.tscn' remapped 'res://stages/meadow/props/flat_stone.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_0.tscn remapped: res://stages/meadow/props/flat_stone_0.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_0.png remapped: res://stages/meadow/props/art/flat_stone_0.png
+Loading resource: res://.godot/imported/flat_stone_0.png-cea6e50494335e01404fab9072292943.ctex remapped: res://.godot/imported/flat_stone_0.png-cea6e50494335e01404fab9072292943.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_0.png' remapped 'res://stages/meadow/props/art/flat_stone_0.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_0.tscn' remapped 'res://stages/meadow/props/flat_stone_0.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_3.tscn remapped: res://stages/meadow/props/flat_stone_3.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_3.png remapped: res://stages/meadow/props/art/flat_stone_3.png
+Loading resource: res://.godot/imported/flat_stone_3.png-a333f3487f5c3447a594b4d49de25e9f.ctex remapped: res://.godot/imported/flat_stone_3.png-a333f3487f5c3447a594b4d49de25e9f.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_3.png' remapped 'res://stages/meadow/props/art/flat_stone_3.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_3.tscn' remapped 'res://stages/meadow/props/flat_stone_3.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_1.tscn remapped: res://stages/meadow/props/flat_stone_1.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_1.png remapped: res://stages/meadow/props/art/flat_stone_1.png
+Loading resource: res://.godot/imported/flat_stone_1.png-4d9d88b3cfc4e77203aef4d9c9f23c92.ctex remapped: res://.godot/imported/flat_stone_1.png-4d9d88b3cfc4e77203aef4d9c9f23c92.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_1.png' remapped 'res://stages/meadow/props/art/flat_stone_1.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_1.tscn' remapped 'res://stages/meadow/props/flat_stone_1.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_5.tscn remapped: res://stages/meadow/props/flat_stone_5.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_5.png remapped: res://stages/meadow/props/art/flat_stone_5.png
+Loading resource: res://.godot/imported/flat_stone_5.png-f9f1cc3dd5adaa071657ef19c28fe378.ctex remapped: res://.godot/imported/flat_stone_5.png-f9f1cc3dd5adaa071657ef19c28fe378.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_5.png' remapped 'res://stages/meadow/props/art/flat_stone_5.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_5.tscn' remapped 'res://stages/meadow/props/flat_stone_5.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_2.tscn remapped: res://stages/meadow/props/flat_stone_2.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_2.png remapped: res://stages/meadow/props/art/flat_stone_2.png
+Loading resource: res://.godot/imported/flat_stone_2.png-d42c10dce2bf8ea538b83d55f50b4b34.ctex remapped: res://.godot/imported/flat_stone_2.png-d42c10dce2bf8ea538b83d55f50b4b34.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_2.png' remapped 'res://stages/meadow/props/art/flat_stone_2.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_2.tscn' remapped 'res://stages/meadow/props/flat_stone_2.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_4.tscn remapped: res://stages/meadow/props/flat_stone_4.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_4.png remapped: res://stages/meadow/props/art/flat_stone_4.png
+Loading resource: res://.godot/imported/flat_stone_4.png-0da62822b14897b1b7407c4f21ce6543.ctex remapped: res://.godot/imported/flat_stone_4.png-0da62822b14897b1b7407c4f21ce6543.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_4.png' remapped 'res://stages/meadow/props/art/flat_stone_4.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_4.tscn' remapped 'res://stages/meadow/props/flat_stone_4.tscn' at thread -1
 Completed load for: 'res://stages/meadow/meadow_scenery.tscn' remapped 'res://stages/meadow/meadow_scenery.tscn' at thread -1
 Loading resource: res://entities/enemies/shadows/shadow_enemy.tscn remapped: res://entities/enemies/shadows/shadow_enemy.tscn
 Loading resource: res://entities/enemies/shadow/animations/rest_pose.tres remapped: res://entities/enemies/shadow/animations/rest_pose.tres
@@ -514,12 +526,10 @@ Completed load for: 'res://ui/theme/empty_style.tres' remapped 'res://ui/theme/e
 Loading resource: res://ui/touch_controls/night_touch_controls/touch_actions.tscn remapped: res://ui/touch_controls/night_touch_controls/touch_actions.tscn
 Completed load for: 'res://ui/touch_controls/night_touch_controls/touch_actions.tscn' remapped 'res://ui/touch_controls/night_touch_controls/touch_actions.tscn' at thread -1
 Loading resource: res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn remapped: res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn
-Loading resource: res://ui/touch_controls/virtual_joystick.tscn remapped: res://ui/touch_controls/virtual_joystick.tscn
-Loading resource: res://ui/touch_controls/virtual_joystick.gd remapped: res://ui/touch_controls/virtual_joystick.gd
-Completed load for: 'res://ui/touch_controls/virtual_joystick.gd' remapped 'res://ui/touch_controls/virtual_joystick.gd' at thread -1
-Completed load for: 'res://ui/touch_controls/virtual_joystick.tscn' remapped 'res://ui/touch_controls/virtual_joystick.tscn' at thread -1
 Loading resource: res://ui/touch_controls/night_touch_controls/night_touch_controls.gd remapped: res://ui/touch_controls/night_touch_controls/night_touch_controls.gd
 Completed load for: 'res://ui/touch_controls/night_touch_controls/night_touch_controls.gd' remapped 'res://ui/touch_controls/night_touch_controls/night_touch_controls.gd' at thread -1
+Loading resource: res://ui/touch_controls/virtual_joystick.tscn remapped: res://ui/touch_controls/virtual_joystick.tscn
+Completed load for: 'res://ui/touch_controls/virtual_joystick.tscn' remapped 'res://ui/touch_controls/virtual_joystick.tscn' at thread -1
 Completed load for: 'res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn' remapped 'res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn' at thread -1
 Completed load for: 'res://ui/night/night_shell.tscn' remapped 'res://ui/night/night_shell.tscn' at thread -1
 Loading resource: res://ui/input_settings/input_settings.tscn remapped: res://ui/input_settings/input_settings.tscn
@@ -536,32 +546,3 @@ XR: Clearing primary interface
 XR: Removed interface "Native mobile"
 XR: Removed interface "OpenXR"
 Accessibility: window 0 adapter destroyed.
-Leaked instance: GDScriptNativeClass:9223372053615215532 - Reference count: 1
-Leaked instance: GDScriptNativeClass:9223372053699101617 - Reference count: 1
-Leaked instance: GDScript:9223372074368632381 - Reference count: 1
-Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
-Resource still in use: res://core/utils/seeded_rng.gd (GDScript)
-Orphan StringName: _rng (static: 0, total: 3)
-Orphan StringName: RandomNumberGenerator (static: 0, total: 3)
-Orphan StringName: randi_range (static: 0, total: 3)
-Orphan StringName: pick_weighted_index (static: 0, total: 3)
-Orphan StringName: res://core/utils/seeded_rng.gd (static: 0, total: 10)
-Orphan StringName: randf_range (static: 0, total: 3)
-Orphan StringName: compute_effective_radius (static: 0, total: 3)
-Orphan StringName: _init (static: 0, total: 3)
-Orphan StringName: new (static: 4, total: 5)
-Orphan StringName: str (static: 0, total: 1)
-Orphan StringName: init_with_seed (static: 0, total: 5)
-Orphan StringName: hash (static: 0, total: 1)
-Orphan StringName: RefCounted (static: 0, total: 3)
-Orphan StringName: seed (static: 0, total: 2)
-Orphan StringName: derive (static: 0, total: 3)
-Orphan StringName: xp_for_level (static: 0, total: 3)
-Orphan StringName: @implicit_new (static: 0, total: 1)
-Orphan StringName: SeededRng (static: 0, total: 5)
-Orphan StringName: randf (static: 0, total: 3)
-StringName: 19 unclaimed string names at exit.
-WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 1 resources still in use at exit.
-   at: clear (core/io/resource.cpp:817)

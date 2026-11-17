@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_world_before_zzfywal1",
+    "--resolution",
+    "1672x941",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--verbose",
+    "--script",
+    "res://tools/capture_world_view.gd"
+  ],
+  "exit_code": 0,
+  "runtime_diagnostics": [],
+  "raw_diagnostics": [],
+  "known_seeded_rng_shutdown_reference": false,
+  "manifest": {
+    "captures": [
+      {
+        "description": "Controlled: seed1117, 1311/4096 flower cells, four lit lamps, fixed 19 enemy feet; guide off",
+        "file": "world_gameplay.png",
+        "sha256": "8ee11cf8b2bbd4cfe901bc6f28be7035df717a0609f4c73c72bbfbe5744e72f8"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_behind.png",
+        "sha256": "983e66b6dc1494abd66838e43944ab2deac95243de3a0c70ca57b6f012145037"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_front.png",
+        "sha256": "e77c760340bad699c07853133a4c7a62487dc588a070eb45d14537a53cbed412"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_behind.png",
+        "sha256": "1b0b0f6a475f159cb2940bafff557d2f6a94190ce98ffd81db15a5dd8987f1c5"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_front.png",
+        "sha256": "6f22c5026955af598d57fad8c931c5c6e20e8c3b7f3e5cf861a3825c795504b6"
+      }
+    ],
+    "resolution": "(1672, 941)",
+    "seed": 1117,
+    "user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_view_1mkctxrk/roaming/Godot/app_userdata/Lantern Keeper"
+  }
+}

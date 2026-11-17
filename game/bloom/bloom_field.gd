@@ -258,7 +258,7 @@ func _draw() -> void:
 			var hash_value: int = absi((x * 73856093) ^ (y * 19349663))
 			if not cave:
 				hash_value = ((hash_value ^ (hash_value >> 13)) * 1274126177) & 0x7fffffff
-			if (cave and hash_value % 3 != 0) or (not cave and hash_value % 5 >= 3):
+			if (cave and hash_value % 3 != 0) or (not cave and hash_value % 5 >= 4):
 				continue
 			var jitter: Vector2 = Vector2(hash_value % 23 - 11,
 				floori(hash_value / 23.0) % 23 - 11)

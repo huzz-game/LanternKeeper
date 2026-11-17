@@ -28,18 +28,21 @@ void fragment() {
 	float meadow = smoothstep(0.2, 0.85, growth + grain * 0.055);
 	vec2 tile = fract(p / 512.0) * 0.496 + vec2(0.002, cave * 0.5 + 0.002);
 	vec3 source = texture(ground_atlas, tile).rgb;
-	vec3 soil = texture(soil_texture, p / 256.0).rgb;
+	vec3 soil = texture(soil_texture, p / 256.0).rgb
+		* vec3(0.84, 0.80, 0.73) + vec3(0.018, 0.009, 0.004);
 	float light = 1.0 - smoothstep(lamp_radius * 0.45, lamp_radius * 1.18,
 		length(p - lamp_position));
-	vec3 night_low = mix(vec3(0.105, 0.11, 0.27), vec3(0.035, 0.055, 0.16), cave);
-	vec3 night_high = mix(vec3(0.145, 0.165, 0.34), vec3(0.075, 0.12, 0.22), cave);
+	vec3 night_low = mix(vec3(0.105, 0.105, 0.20), vec3(0.035, 0.055, 0.16), cave);
+	vec3 night_high = mix(vec3(0.14, 0.14, 0.235), vec3(0.075, 0.12, 0.22), cave);
 	vec3 night = mix(night_low, night_high,
 		clamp(dot(source, vec3(0.333)) * 2.5, 0.0, 1.0));
-	vec3 grass = mix(vec3(0.13, 0.30, 0.29), vec3(0.20, 0.41, 0.35),
+	vec3 grass = mix(vec3(0.13, 0.18, 0.15), vec3(0.21, 0.27, 0.18),
 		clamp(source.g * 1.7 + grain * 0.12, 0.0, 1.0));
 	grass = mix(grass, vec3(0.15, 0.26, 0.34), cave * 0.35);
-	vec3 surface = mix(night, grass, meadow * 0.85);
-	surface = mix(surface, soil, 0.62 * (1.0 - meadow * 0.65));
+	vec3 surface = mix(night, grass, meadow * 0.48);
+	surface = mix(surface, soil, 0.70 * (1.0 - meadow * 0.20));
+	float grit = scatter_hash(floor(p / 2.0));
+	surface += (grit - 0.5) * vec3(0.030, 0.027, 0.023);
 	vec2 patch = floor(p / 48.0);
 	float seed = scatter_hash(patch);
 	vec2 local = fract(p / 48.0) * 48.0 - vec2(12.0 + seed * 24.0,
@@ -50,7 +53,7 @@ void fragment() {
 	leaf = max(leaf, 1.0 - smoothstep(0.75, 1.05,
 		length((local - vec2(4.0, 3.0)) / vec2(4.5, 2.0))));
 	leaf *= step(0.8, seed);
-	surface = mix(surface, mix(vec3(0.12, 0.24, 0.26), grass, meadow), leaf * 0.18);
+	surface = mix(surface, mix(vec3(0.14, 0.18, 0.15), grass, meadow), leaf * 0.18);
 	vec3 soil_light = mix(vec3(0.26, 0.17, 0.045), vec3(0.16, 0.12, 0.05), cave);
 	vec3 leaf_light = mix(vec3(0.23, 0.20, 0.07), vec3(0.15, 0.17, 0.05), cave);
 	surface += light * mix(soil_light, leaf_light, meadow);
