@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -25,6 +26,34 @@ def snapshot(mode="count_only"):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_import_metadata_only_exempts_generated_uid(self):
+        name = "ui/example.png.import"
+        original = (b'[remap]\nuid="uid://abc"\npath="res://.godot/imported/example.ctex"\n'
+                    b'[deps]\nsource_file="res://ui/example.png"\n'
+                    b'dest_files=["res://.godot/imported/example.ctex"]\n'
+                    b'[params]\nmipmaps/generate=false\n')
+        normalized = original.replace(b'uid="uid://abc"', b'uid="<generated>"')
+        expected = {"ui/example.png": "fixed-png-hash"}
+        templates = {name: {"png_sha256": "fixed-png-hash", "source_file": "res://ui/example.png",
+                           "normalized_import_sha256": hashlib.sha256(normalized).hexdigest()}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "example.png.import"
+            for uid in (b"abc", b"def456"):
+                path.write_bytes(original.replace(b"uid://abc", b"uid://" + uid))
+                runner.validate_generated_import(path, name, expected, templates)
+            for data in (original.replace(b"false", b"true"),
+                         original.replace(b"source_file=", b"changed_source_file="),
+                         original.replace(b"res://.godot/imported/", b"res://outside/"),
+                         original + b'uid="uid://another"\n'):
+                path.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    runner.validate_generated_import(path, name, expected, templates)
+            path.write_bytes(original)
+            with self.assertRaisesRegex(ValueError, "frozen PNG"):
+                runner.validate_generated_import(path, name, {"ui/example.png": "changed"}, templates)
+            with self.assertRaisesRegex(ValueError, "Unknown"):
+                runner.validate_generated_import(path, "ui/unknown.png.import", expected, templates)
+
     def test_valid_instrumentation(self):
         for mode in runner.VARIANTS:
             runner.counters(snapshot(mode), mode, measured=True)

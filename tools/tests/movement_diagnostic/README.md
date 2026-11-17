@@ -1,6 +1,7 @@
 # Movement diagnostic scheduler
 
-Status: implementation prepared offline; **no engine execution or performance result**.
+Status: tools implemented; first v1 baseline import exited cleanly but its metadata
+gate fail-stopped on 16 missing PNG import sidecars. No behavior or performance result.
 This is a separate editor-executable diagnostic, not a release benchmark or art approval.
 The production source and completed six-run release experiment are unchanged.
 
@@ -13,7 +14,7 @@ observer are copied byte-for-byte. The new driver only exists in isolated projec
 ```powershell
 build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/test_scheduler.py
 build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py
-build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --prepare --root E:/m2
+build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --prepare --root E:/m3
 ```
 
 Default invocation prints the schedule and cache-path precheck. `--prepare` requires
@@ -30,9 +31,9 @@ plus a longer shader-class envelope, strictly below 240 characters.
 
 ```powershell
 # One stage per invocation; inspect its retained result before the next invocation.
-build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m2 --preflight-next
+build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m3 --preflight-next
 # Only after all 15 preflight stages pass, and a measurement window is assigned:
-build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m2 --measurement-next
+build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m3 --measurement-next
 ```
 
 Do not run these while another chat owns the engine window. No command loops,
@@ -49,6 +50,13 @@ this with `--script test_file.gd --check-only`. Successful teardown calls and ch
 logs remain hard failures; exit code alone is insufficient.
 Generated script UID sidecars are accepted only for pinned scripts missing a sidecar,
 then their bytes are frozen after each variant's initial import.
+Protocol v2 also admits exactly 16 missing MapFrame PNG `.import` files reviewed in
+`f73529f26b82aa152eb8350b32ae527de064c49b`. Their source PNG hashes must match the
+frozen baseline; `source_file`, cache path, destinations and every import parameter
+must match the committed metadata hash, excluding exactly one generated UID line.
+After first import the complete bytes, including UID, are locked. Unknown new files
+remain rejected. The failed v1 workspace `E:/m2` and its evidence are preserved;
+v2 uses the fresh `E:/m3` workspace, not a reset or retry of the failed batch.
 
 The fixture manually advances 600 steps at 1/60 s with automatic callbacks frozen.
 It exercises native swept movement, zero motion, deterministic obstacle pursuit,

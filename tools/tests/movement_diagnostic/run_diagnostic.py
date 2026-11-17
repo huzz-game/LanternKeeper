@@ -35,8 +35,9 @@ POOL = {"resident_enemies": 184, "active_indices": list(range(183, 3, -1)),
         "first_pool_index": 0, "first_active_index": 183}
 BOOT = "res://diagnostic/bootstrap.tscn"
 OBSERVER = "res://diagnostic/diagnostic_profile.tscn"
-OVERLAYS = ("bootstrap.gd", "bootstrap.tscn", "behavior_driver.gd")
-PROTOCOL = "movement_diagnostic_offline_v1"
+OVERLAYS = ("bootstrap.gd", "bootstrap.gd.uid", "bootstrap.tscn",
+            "behavior_driver.gd", "behavior_driver.gd.uid")
+PROTOCOL = "movement_diagnostic_offline_v2"
 
 
 def require(condition: bool, message: str) -> None:
@@ -110,6 +111,20 @@ def override(scene: str) -> bytes:
     return ('[application]\nrun/main_scene=' + json.dumps(scene) + '\n').encode("utf-8")
 
 
+def validate_generated_import(path: Path, name: str, expected: dict, templates: dict) -> None:
+    require(name in templates, "Unknown generated import: " + name)
+    template = templates[name]
+    png = name.removesuffix(".import")
+    require(name not in expected and expected.get(png) == template["png_sha256"],
+            "Import template does not match frozen PNG: " + name)
+    data = path.read_bytes()
+    require(('source_file="' + template["source_file"] + '"\n').encode() in data,
+            "Wrong import source_file: " + name)
+    normalized, count = re.subn(rb'^uid="uid://[a-z0-9]+"$', b'uid="<generated>"', data, flags=re.M)
+    require(count == 1 and hashlib.sha256(normalized).hexdigest() == template["normalized_import_sha256"],
+            "Import path/parameters differ from reviewed metadata: " + name)
+
+
 def prepare(root: Path) -> dict:
     root = root.resolve()
     require(not root.exists(), "Use a new short root; never overwrite or reuse an earlier batch")
@@ -125,6 +140,7 @@ def prepare(root: Path) -> dict:
     write(root / "path_precheck.json", path_report)
     pins = {str(Path(sys.executable).resolve()): sha(Path(sys.executable))}
     for path in [HERE / "run_diagnostic.py", *(HERE / n for n in OVERLAYS),
+                 HERE / "expected_generated_imports.json",
                  ROOT / "tools/release_gate.py", ROOT / "tools/visual_compare.py",
                  PREPARED / "run_plan.json", PREPARED / "measurement_contract.json",
                  PREPARED / "observer/diagnostic_profile.gd",
@@ -164,7 +180,8 @@ def prepare(root: Path) -> dict:
             "engine_sha256": ENGINE_SHA, "pins": pins, "projects": projects,
             "preflight": stages(), "measurement_order": ORDER, "root": str(root),
             "python": str(Path(sys.executable).resolve()),
-            "numpy": visual.np.__version__, "pillow": visual.pillow_version}
+            "numpy": visual.np.__version__, "pillow": visual.pillow_version,
+            "generated_imports": read(HERE / "expected_generated_imports.json")}
     write(root / "spec.json", spec)
     write(root / "state.json", {"spec_sha256": sha(root / "spec.json"), "status": "ready",
                                "preflight_done": 0, "measurement_done": 0, "completed": []})
@@ -196,13 +213,17 @@ def verify(root: Path, spec: dict, state: dict) -> None:
         generated = {name + ".uid" for name in expected
                      if name.endswith(".gd") and name + ".uid" not in expected}
         for name in set(actual) - set(expected):
-            require(name in generated and re.fullmatch(r"uid://[a-z0-9]+\s*",
-                    (project / name).read_text(encoding="utf-8")), "Unexpected imported file: " + name)
+            if name.endswith(".png.import"):
+                validate_generated_import(project / name, name, expected,
+                                          spec["generated_imports"]["entries"])
+            else:
+                require(name in generated and re.fullmatch(r"uid://[a-z0-9]+\s*",
+                        (project / name).read_text(encoding="utf-8")), "Unexpected imported file: " + name)
         require(set(expected) <= set(actual), "Source file removed")
-        frozen_uids = state.get("import_uids", {}).get(variant)
-        if frozen_uids is not None:
-            require({n: actual[n] for n in set(actual) - set(expected)} == frozen_uids,
-                    "Generated UIDs changed after initial import")
+        frozen_sidecars = state.get("import_sidecars", {}).get(variant)
+        if frozen_sidecars is not None:
+            require({n: actual[n] for n in set(actual) - set(expected)} == frozen_sidecars,
+                    "Generated sidecars changed after initial import")
         for name, digest in expected.items():
             if name != "override.cfg":
                 require(actual[name] == digest, "Project source changed: " + name)
@@ -477,7 +498,9 @@ def next_stage(root: Path, measurement: bool) -> dict:
         if stage["kind"] == "import":
             variant = stage["variant"]
             actual = inventory(root / "p" / SHORT[variant])
-            state.setdefault("import_uids", {})[variant] = {
+            require(set(spec["generated_imports"]["entries"]) <= set(actual),
+                    "Initial import did not generate all reviewed missing sidecars")
+            state.setdefault("import_sidecars", {})[variant] = {
                 name: actual[name] for name in set(actual) - set(spec["projects"][variant])}
         evidence = {p.relative_to(directory).as_posix(): sha(p) for p in directory.rglob("*")
                     if p.is_file() and p.relative_to(directory).parts[0] not in {"a", "l", "t"}}
@@ -499,7 +522,7 @@ def next_stage(root: Path, measurement: bool) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("E:/m2"))
+    parser.add_argument("--root", type=Path, default=Path("E:/m3"))
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--prepare", action="store_true")
     action.add_argument("--preflight-next", action="store_true")
