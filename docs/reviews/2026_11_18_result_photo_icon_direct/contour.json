@@ -1,0 +1,16 @@
+{
+  "status": "offline_unapproved_authored_coverage",
+  "reference": "docs/production/reference/result_victory_landscape_proposal.png",
+  "reference_sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+  "source_rect_xywh": [375,714,49,42],
+  "polygon_local_pixel_edges": [[7,1],[43,1],[46,3],[48,7],[48,35],[46,39],[43,41],[6,41],[2,38],[0,34],[0,8],[2,4]],
+  "coverage": "Authored geometric outer silhouette, 8x supersampled. Not original alpha. Interior fully retained.",
+  "source_rgb": "Exact native reference pixels; no recolor, repaint, warp, background removal or alpha fabrication in source file.",
+  "limitations": [
+    "Flattened RGB mixes the dark local shadow with the original wooden background; original alpha cannot be recovered.",
+    "Boundary coordinates are a visually selected conservative contour, not proven object segmentation.",
+    "The dark interior is deliberately retained. Internal holes are not made transparent.",
+    "Wood seams and mixed edge pixels require actual-button compositing review before acceptance.",
+    "Preserve native aspect ratio. Neither 61x55 crop canvas nor a forced square defines the icon body."
+  ]
+}

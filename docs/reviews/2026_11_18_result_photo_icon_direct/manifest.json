@@ -1,0 +1,28 @@
+{
+  "status": "offline_candidate_not_approved",
+  "reference_unchanged": true,
+  "source_rgb_exact": true,
+  "source_size": [
+    49,
+    42
+  ],
+  "logical_1280_size": [
+    37.51196172248804,
+    32.15311004784689
+  ],
+  "original_alpha_available": false,
+  "coverage_origin": "authored outer contour, interior opaque",
+  "engine_started": false,
+  "production_attached": false,
+  "files": {
+    "authored_coverage_preview.png": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2",
+    "checker_review_10x.png": "fd06814e9b395fb0722cd4bc12cfcca0264e3a3e92b80c523b7be746bac6c77c",
+    "contour.json": "07b17675cd9a55666d77ab90ca1dcb8702c08fb7606b7de33c0d9d3ecacd9ebd",
+    "contour_review_10x.png": "7333fa46c66298363cc320f2d33f7f6de68fe5f5cfde925e74cf581e313aeda3",
+    "geometry_coverage.gdshader": "6381c6d1e70cefc4109f05f542328a153c23e017c570ea063c0054654ad6ddbf",
+    "photo_coverage.png": "030d578ae9c7b1d2807c61037d77b4350f480d52b1d772ab55c2e25042b7a4de",
+    "photo_rgb.png": "6cafd614e6b226b9e6a322ac3b9c7add35aa09951121c97556686d8fc6d21c40",
+    "prepare.py": "c250747fc4e9dcdbcfb8312aac76a7b308fe0ff44aaebb72e1ccb0979693129e",
+    "reference_nearest_10x.png": "355632d14e58d3e4eaeaef1e1021b12e2b801c4d5814fcaddfbd2b12361423a3"
+  }
+}
