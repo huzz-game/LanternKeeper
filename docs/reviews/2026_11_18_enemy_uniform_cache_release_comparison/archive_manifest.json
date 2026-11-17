@@ -1,0 +1,237 @@
+{
+  "copied_files": 38,
+  "copied_bytes": 2143005,
+  "performance_runs": 6,
+  "files": [
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/01_baseline/01_baseline.log",
+      "archive": "evidence/01_baseline/01_baseline.log",
+      "sha256": "126840c8dc49560ac1660f03cfab6e9540a6beb8c17b951ac04e2edd65eae43c",
+      "bytes": 731
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/01_baseline/engine.log",
+      "archive": "evidence/01_baseline/engine.log",
+      "sha256": "a60f911601f32e40a8212d59a255a5d93a1eda891d9c9715eb7be0aa72a7177e",
+      "bytes": 723
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/01_baseline/report.json",
+      "archive": "evidence/01_baseline/report.json",
+      "sha256": "6a238b0e45fc61d44526aad6d857cb3672f80a9834e81d1d3791a3ecf29c697a",
+      "bytes": 321716
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/01_baseline/request.json",
+      "archive": "evidence/01_baseline/request.json",
+      "sha256": "04f6818a9eaa7f674e38c434e8ba03502b833a3f37b82295b10c08aad62e6b64",
+      "bytes": 7131
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/01_baseline/result.json",
+      "archive": "evidence/01_baseline/result.json",
+      "sha256": "0d3333c92776858e6f479695da28c39c196db0f439fdc7f8e6a155a16ae160e3",
+      "bytes": 7419
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/02_candidate/02_candidate.log",
+      "archive": "evidence/02_candidate/02_candidate.log",
+      "sha256": "a6749ef0495463087ce6bde823e5992eeb922ca55d7d7157b889b4547d118190",
+      "bytes": 732
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/02_candidate/engine.log",
+      "archive": "evidence/02_candidate/engine.log",
+      "sha256": "c08f462fa96b4094699b736ba696f7457b4ad63e80e0bde5f522f1c741296fca",
+      "bytes": 724
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/02_candidate/report.json",
+      "archive": "evidence/02_candidate/report.json",
+      "sha256": "771ac0f3b3e88eda48a0dbe7baeb5c5c9021ef0220534378b9c5be025ecddd2d",
+      "bytes": 327503
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/02_candidate/request.json",
+      "archive": "evidence/02_candidate/request.json",
+      "sha256": "aa7f51386af2d2a3ce8b7b744f85bb6683e7e39cdf18bf806e73910cdaa2eb06",
+      "bytes": 7146
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/02_candidate/result.json",
+      "archive": "evidence/02_candidate/result.json",
+      "sha256": "cd5c72bea602b2d7f99c446242bf34c088f43c74a03380fdf1563130ce0d3659",
+      "bytes": 7448
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/03_candidate/03_candidate.log",
+      "archive": "evidence/03_candidate/03_candidate.log",
+      "sha256": "284baa3096fcf9b78be5a1a2116efb80a88fcfaba028e29397f937eba044ab9d",
+      "bytes": 732
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/03_candidate/engine.log",
+      "archive": "evidence/03_candidate/engine.log",
+      "sha256": "1fec3996c8ee1d37eaf44f3217758b065c8d4b54ffedd2632386352a722c0512",
+      "bytes": 724
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/03_candidate/report.json",
+      "archive": "evidence/03_candidate/report.json",
+      "sha256": "2a55e0c0e81b577310b34180767a8124c9739cee6a2f358baa053879eb85b22b",
+      "bytes": 326449
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/03_candidate/request.json",
+      "archive": "evidence/03_candidate/request.json",
+      "sha256": "94a09df4d6cf429a0aeb2ccbb58c320f84157d65179be53d6a85192397c5aeac",
+      "bytes": 7146
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/03_candidate/result.json",
+      "archive": "evidence/03_candidate/result.json",
+      "sha256": "c45d4033e3c94c78822c36b7ce0b61363392b468d84a43032bfad5e1eb22cf8a",
+      "bytes": 7440
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/04_baseline/04_baseline.log",
+      "archive": "evidence/04_baseline/04_baseline.log",
+      "sha256": "b839e26de7bd2a989e2dda6adb9492aee1f133f13450569d4165167daefc2473",
+      "bytes": 731
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/04_baseline/engine.log",
+      "archive": "evidence/04_baseline/engine.log",
+      "sha256": "af00ff94f46b043f167d50b3aa4de66dca18d66ed6f03cc76b7a3d01bce80b74",
+      "bytes": 723
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/04_baseline/report.json",
+      "archive": "evidence/04_baseline/report.json",
+      "sha256": "1e369cbfe0484134363529fdbea7c59c8e4665808c9de43fe2943d1dc7a0e295",
+      "bytes": 327423
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/04_baseline/request.json",
+      "archive": "evidence/04_baseline/request.json",
+      "sha256": "47d521952cea453844281ba1796cce7cf7a0dec5e642764b89e9d8cbaf8debb7",
+      "bytes": 7131
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/04_baseline/result.json",
+      "archive": "evidence/04_baseline/result.json",
+      "sha256": "5f0e45053309b5b248e44014d48ee19a139ade34c992372b01c60fdeebe92493",
+      "bytes": 7439
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/05_baseline/05_baseline.log",
+      "archive": "evidence/05_baseline/05_baseline.log",
+      "sha256": "20907e626444dc61e25832c2083cdac78fd6d83aa68840885456b6932f4d3900",
+      "bytes": 731
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/05_baseline/engine.log",
+      "archive": "evidence/05_baseline/engine.log",
+      "sha256": "eee556c8f51dbdf753e7bc57c924b4b699b257f4d0c3cbb0d2bba7844396c1cf",
+      "bytes": 723
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/05_baseline/report.json",
+      "archive": "evidence/05_baseline/report.json",
+      "sha256": "c6a59522b401a94110d43c2116c63cf4498e566ee44579ea8fd5699a7a744ac0",
+      "bytes": 321468
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/05_baseline/request.json",
+      "archive": "evidence/05_baseline/request.json",
+      "sha256": "a2312301a6579fd7e8f63f937374ac97b03c68e82f178b970f9a0f332baa885d",
+      "bytes": 7131
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/05_baseline/result.json",
+      "archive": "evidence/05_baseline/result.json",
+      "sha256": "ad23ded411bd2d039707d876ebe20a0077bc8f508d531ee4c6e014a03d92a206",
+      "bytes": 7388
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/06_candidate/06_candidate.log",
+      "archive": "evidence/06_candidate/06_candidate.log",
+      "sha256": "ec104056401f70c477c7c515b8b90c13b1b5e78424473d1def0e2654a7d862a9",
+      "bytes": 732
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/06_candidate/engine.log",
+      "archive": "evidence/06_candidate/engine.log",
+      "sha256": "592575b9632c9146ab99fa4d5a6b6fb6c742fda867796bf4262c7fd2987f4898",
+      "bytes": 724
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/06_candidate/report.json",
+      "archive": "evidence/06_candidate/report.json",
+      "sha256": "738a979d07c526539bb97937a7f5d83df043278de309fde598078760cbee7d81",
+      "bytes": 327572
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/06_candidate/request.json",
+      "archive": "evidence/06_candidate/request.json",
+      "sha256": "3a8109c2d00a1fd90dcf898ea0fc8c13d2f444e8ee5b421d771231d348bf0bea",
+      "bytes": 7146
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/06_candidate/result.json",
+      "archive": "evidence/06_candidate/result.json",
+      "sha256": "47161622763c8345bba0e342ba4677b15ccc2d938bf1f6216929456ff6f91b5a",
+      "bytes": 7441
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/analyze_results.py",
+      "archive": "evidence/analyze_results.py",
+      "sha256": "5cb924d25c479ceb2a356f429be97a3de64dff5a604eb5daa5a2f5af368d28d0",
+      "bytes": 7344
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/decision.json",
+      "archive": "evidence/decision.json",
+      "sha256": "1a29cd91b0239bb9bcdee34528e6cf9e3d017657deb4f48bf64315d969a2a4c6",
+      "bytes": 730
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/paired_summary.json",
+      "archive": "evidence/paired_summary.json",
+      "sha256": "a5c3e4bfbedaeac16d53b8b2984dbe3b46ac5af96c5e4cc81bd5c37ae963e070",
+      "bytes": 15237
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/paired_summary.md",
+      "archive": "evidence/paired_summary.md",
+      "sha256": "422a33161e52cf49b26ad358243f68ad5be1248c23a2b755a006b5b19c06358b",
+      "bytes": 1950
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/raw_evidence_manifest.json",
+      "archive": "evidence/raw_evidence_manifest.json",
+      "sha256": "80a04523bb93b71eb8a9ce8018a7cc054e6c18914054070d26c1ad90ddce2403",
+      "bytes": 5844
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/screenshot_review.json",
+      "archive": "evidence/screenshot_review.json",
+      "sha256": "2dd6389cbe271567875e4190149cb9684f682630c9b50cd02c47a0558f9de029",
+      "bytes": 2688
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/state.json",
+      "archive": "evidence/state.json",
+      "sha256": "d03d5c7a02660789347d626407126f89c3580c5df5c48cec30e154871d720eee",
+      "bytes": 60806
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/release_bundle/release_comparison/window_release.json",
+      "archive": "evidence/window_release.json",
+      "sha256": "7f45ee39e25dc08ef025621d2708d704e76c8224209d2af76095ebad6d741f19",
+      "bytes": 139
+    }
+  ],
+  "decision": "rejected_do_not_merge",
+  "excluded": "EXE/DLL/ZIP/package copies and screenshots; screenshot hashes in screenshot_review and raw_evidence_manifest"
+}

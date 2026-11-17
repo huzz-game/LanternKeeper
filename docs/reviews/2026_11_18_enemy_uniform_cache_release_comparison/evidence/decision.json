@@ -1,0 +1,18 @@
+{
+  "decision": "rejected_do_not_merge",
+  "authority": "Coordinator after independent six-run and screenshot review",
+  "production_change": false,
+  "additional_runs_authorized": false,
+  "reasons": [
+    "Approximately 2.2 percent equal-weight mean improvement is not stable across pairs.",
+    "Pair 2 mean, P95 and over-16.67ms ratio regress.",
+    "Pair 3 P99 regresses.",
+    "Only three paired observations; no robust speedup established."
+  ],
+  "gpu_usable": false,
+  "raw_gpu_values_preserved": true,
+  "observation_cost_subtracted": false,
+  "sample_count": 6,
+  "statistics": "paired_summary.json",
+  "production_runtime_sha256": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778"
+}

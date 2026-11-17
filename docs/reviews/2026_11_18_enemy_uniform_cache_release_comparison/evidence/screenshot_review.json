@@ -1,0 +1,60 @@
+{
+  "reviewer": "implementation agent; coordinator independently reviewed all six",
+  "scope": "Screenshot context only, not same-frame equivalence or commercial visual acceptance",
+  "frames": [
+    {
+      "path": "build\\enemy_uniform_cache_candidate\\release_bundle\\release_comparison\\01_baseline\\frame.png",
+      "sha256": "2748251daf46747d45f43cf9933ad60a2d3899e24ff158112318874b49a39da8",
+      "resolution": [
+        1280,
+        720
+      ],
+      "observed": "Gameplay HUD, player, enemies and flower field visible; no missing render or empty scene; dynamic positions differ."
+    },
+    {
+      "path": "build\\enemy_uniform_cache_candidate\\release_bundle\\release_comparison\\02_candidate\\frame.png",
+      "sha256": "2691870495ca6cf13003aaffa8aee2d8173c3d517868f90914611b9bc4735b66",
+      "resolution": [
+        1280,
+        720
+      ],
+      "observed": "Gameplay HUD, player, enemies and flower field visible; no missing render or empty scene; dynamic positions differ."
+    },
+    {
+      "path": "build\\enemy_uniform_cache_candidate\\release_bundle\\release_comparison\\03_candidate\\frame.png",
+      "sha256": "abf6fc66d4c8fa28fa045466fe043dca4487efbc381f982e33ca46720045aa85",
+      "resolution": [
+        1280,
+        720
+      ],
+      "observed": "Gameplay HUD, player, enemies and flower field visible; no missing render or empty scene; dynamic positions differ."
+    },
+    {
+      "path": "build\\enemy_uniform_cache_candidate\\release_bundle\\release_comparison\\04_baseline\\frame.png",
+      "sha256": "0be74473596794b566ff9225dd8ab0f87d2c6a83174569339713433c4fc9e219",
+      "resolution": [
+        1280,
+        720
+      ],
+      "observed": "Gameplay HUD, player, enemies and flower field visible; no missing render or empty scene; dynamic positions differ."
+    },
+    {
+      "path": "build\\enemy_uniform_cache_candidate\\release_bundle\\release_comparison\\05_baseline\\frame.png",
+      "sha256": "ab7a83f84e4ff5ac30a84ec19c3f3d2f1ecadea1ace986f6f5eacb7fea63e953",
+      "resolution": [
+        1280,
+        720
+      ],
+      "observed": "Gameplay HUD, player, enemies and flower field visible; no missing render or empty scene; dynamic positions differ."
+    },
+    {
+      "path": "build\\enemy_uniform_cache_candidate\\release_bundle\\release_comparison\\06_candidate\\frame.png",
+      "sha256": "820ce58fa6610e2aa0feafab7fe49c603a289917bf7eb902608d761a3249bc0b",
+      "resolution": [
+        1280,
+        720
+      ],
+      "observed": "Gameplay HUD, player, enemies and flower field visible; no missing render or empty scene; dynamic positions differ."
+    }
+  ]
+}
