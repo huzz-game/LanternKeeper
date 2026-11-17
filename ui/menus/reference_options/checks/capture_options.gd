@@ -7,6 +7,7 @@ var _page: Control
 var _out: String
 var _commands: Array[Dictionary] = []
 var _focus_chain: Array[String] = []
+var _mapping_checks: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -89,12 +90,14 @@ func _run() -> void:
 		"shake": 0.3, "flash": true, "fullscreen": false, "guidance": true}
 	_page.fill(proposal_values)
 	await _capture("proposal_values_fixture")
+	await _check_mapping(proposal_values)
 	var controls: Array[Dictionary] = []
 	_collect(_page, controls)
 	var report: Dictionary = {"scene": PAGE, "window": [root.size.x, root.size.y],
 		"user_data_dir": OS.get_user_data_dir(), "seed": null, "model_defaults": model,
 		"proposal_values_fixture": proposal_values, "commands": _commands,
 		"focus_chain": _focus_chain, "controls": controls,
+		"mapping_checks": _mapping_checks,
 		"input_checks": ["tab_cycle", "keyboard_slider", "keyboard_toggles",
 			"keyboard_buttons", "standalone_cancel_once", "joypad_navigation",
 			"mouse_slider", "model_unchanged"],
@@ -143,3 +146,78 @@ func _collect(node: Node, result: Array[Dictionary]) -> void:
 
 func _on_command_requested(action: String, value: String) -> void:
 	_commands.append({"action": action, "value": value})
+
+
+func _check_mapping(proposal: Dictionary) -> void:
+	for value: float in [0.0, 0.5, 1.0]:
+		_page.call("fill", {"master": value, "music": value, "effects": value,
+			"shake": value, "flash": true, "fullscreen": false, "guidance": true})
+		root.gui_release_focus()
+		await _capture("endpoint_%03d" % roundi(value * 100.0))
+	for name: String in ["Master", "Music", "Effects", "Shake"]:
+		var slider: HSlider = _page.get_node("%" + name).get_node("Slider") as HSlider
+		var rect: Rect2 = slider.get_global_rect()
+		if slider.offset_transform_enabled:
+			rect.position += slider.offset_transform_position
+		var centered: bool = slider.get_theme_constant("center_grabber") == 1
+		var icon: Texture2D = slider.get_theme_icon("grabber")
+		var inset: float = 0.0 if centered else icon.get_width() * 0.5
+		var start: float = rect.position.x + inset
+		var end: float = rect.end.x - inset
+		for value: float in [0.0, 0.5, 1.0]:
+			slider.set_value_no_signal(0.25)
+			await _mouse(Vector2(lerpf(start, end, value), rect.get_center().y), true)
+			await _mouse(Vector2(lerpf(start, end, value), rect.get_center().y), false)
+			_mapping_checks.append({"row": name, "kind": "mouse_center",
+				"target": value, "actual": slider.value,
+				"passed": is_equal_approx(slider.value, value)})
+		for right: bool in [false, true]:
+			var edge: float = end + 10.0 if right else start - 10.0
+			var target: float = 1.0 if right else 0.0
+			slider.set_value_no_signal(0.5)
+			await _mouse(Vector2(edge, rect.get_center().y), true)
+			await _mouse(Vector2(edge, rect.get_center().y), false)
+			_mapping_checks.append({"row": name, "kind": "mouse_visible_outer_edge",
+				"target": target, "actual": slider.value,
+				"passed": is_equal_approx(slider.value, target)})
+			slider.set_value_no_signal(0.5)
+			await _mouse(Vector2(edge, rect.get_center().y), true)
+			var destination: Vector2 = Vector2(start - 10.0 if right else end + 10.0,
+				rect.get_center().y)
+			var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+			motion.position = destination
+			motion.relative = destination - Vector2(edge, rect.get_center().y)
+			motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+			root.push_input(motion, true)
+			await process_frame
+			await _mouse(destination, false)
+			_mapping_checks.append({"row": name, "kind": "mouse_outer_edge_drag",
+				"target": 1.0 - target, "actual": slider.value,
+				"passed": is_equal_approx(slider.value, 1.0 - target)})
+		slider.grab_focus()
+		for right: bool in [false, true]:
+			slider.set_value_no_signal(0.99 if right else 0.01)
+			for repeat: int in range(2):
+				for pressed: bool in [true, false]:
+					var joy: InputEventJoypadButton = InputEventJoypadButton.new()
+					joy.button_index = JOY_BUTTON_DPAD_RIGHT if right else JOY_BUTTON_DPAD_LEFT
+					joy.pressed = pressed
+					Input.parse_input_event(joy)
+					await process_frame
+			_mapping_checks.append({"row": name, "kind": "joypad_endpoint_clamp",
+				"target": 1.0 if right else 0.0, "actual": slider.value,
+				"passed": is_equal_approx(slider.value, 1.0 if right else 0.0)})
+	for check: Dictionary in _mapping_checks:
+		assert(bool(check.passed), JSON.stringify(check))
+	_page.call("fill", proposal)
+	root.gui_release_focus()
+	await process_frame
+
+
+func _mouse(point: Vector2, pressed: bool) -> void:
+	var event: InputEventMouseButton = InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.position = point
+	event.pressed = pressed
+	root.push_input(event, true)
+	await process_frame
