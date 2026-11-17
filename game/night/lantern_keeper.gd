@@ -14,6 +14,8 @@ var selected_depth: int = 1
 var long_night: bool = false
 var _choices: Array[Dictionary] = []
 var _settings_origin: String = "menu"
+var _settings_opener: Control
+var _bindings_opener: Control
 var _last_victory: bool = false
 var _hud_left: float = 0.0
 var _guide: RefCounted = FIRST_NIGHT_GUIDE.new()
@@ -91,7 +93,8 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if input_settings.visible:
 		return
-	if event.is_action_pressed(&"pause"):
+	if event.is_action_pressed(&"pause") \
+		or (page != "hud" and event.is_action_pressed(&"ui_cancel")):
 		if page == "hud":
 			_pause()
 		elif page == "pause":
@@ -155,6 +158,7 @@ func _on_command_requested(action: String, value: String) -> void:
 		"resume":
 			_resume()
 		"settings":
+			_settings_opener = get_viewport().gui_get_focus_owner()
 			_settings_origin = page
 			page = "settings"
 			ui.fill_settings({"master": Settings.master_volume, "music": Settings.music_volume,
@@ -167,8 +171,10 @@ func _on_command_requested(action: String, value: String) -> void:
 				_pause()
 			else:
 				_show_menu()
+			_restore_focus(_settings_opener)
 		"key_bindings":
 			if page == "settings":
+				_bindings_opener = get_viewport().gui_get_focus_owner()
 				input_settings.call("open")
 		"master":
 			Settings.set_master_volume(float(value))
@@ -448,6 +454,12 @@ func _on_input_settings_closed() -> void:
 	_refresh_profile()
 	_hud_left = 0.0
 	ui.show_page("settings", _settings_origin == "pause")
+	_restore_focus(_bindings_opener)
+
+
+func _restore_focus(control: Control) -> void:
+	if is_instance_valid(control) and control.is_visible_in_tree():
+		control.grab_focus()
 
 
 func _start_guide() -> void:

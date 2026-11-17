@@ -213,3 +213,65 @@ func test_equipment_view_preserves_identity_and_actual_awakened_description() ->
 	assert_false(wicks[0].awakened)
 	assert_eq(wicks[1].recipe_id, "")
 	assert_ne(NightIcons.texture_for(arts[0].id), NightIcons.texture_for(wicks[0].id))
+
+
+func test_cancel_closes_one_layer_and_restores_the_opening_control() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	app.start_run(4176)
+	app._pause()
+	var settings_button: Button = app.ui.get_node("Pause/VBox/SettingsButton") as Button
+	settings_button.grab_focus()
+	settings_button.pressed.emit()
+	assert_eq(app.page, "settings")
+	_send_cancel(false)
+	await get_tree().process_frame
+	assert_eq(app.page, "pause")
+	assert_true(get_tree().paused)
+	assert_eq(get_viewport().gui_get_focus_owner(), settings_button)
+	settings_button.pressed.emit()
+	var binding_button: Button = app.ui.get_node(
+		"Options/VBox/Scroll/Content/KeyBindings") as Button
+	binding_button.grab_focus()
+	binding_button.pressed.emit()
+	app.input_settings.up_button.pressed.emit()
+	_send_cancel(true)
+	await get_tree().process_frame
+	assert_true(app.input_settings.visible, "First cancel only cancels capture")
+	assert_eq(app.input_settings._capturing, &"")
+	_send_cancel(true)
+	await get_tree().process_frame
+	assert_false(app.input_settings.visible)
+	assert_eq(app.page, "settings", "Cancel must not pass through into the next layer")
+	assert_eq(get_viewport().gui_get_focus_owner(), binding_button)
+	_send_cancel(true)
+	await get_tree().process_frame
+	assert_eq(app.page, "pause")
+	assert_true(get_tree().paused)
+	assert_eq(get_viewport().gui_get_focus_owner(), settings_button)
+	_send_cancel(true)
+	await get_tree().process_frame
+	assert_eq(app.page, "hud")
+	assert_false(get_tree().paused)
+	app._show_result(false, true)
+	_send_cancel(true)
+	await get_tree().process_frame
+	assert_eq(app.page, "result", "Cancel cannot discard or settle a run")
+	assert_false(app.session.settled)
+
+
+func _send_cancel(gamepad: bool) -> void:
+	for pressed: bool in [true, false]:
+		var event: InputEvent
+		if gamepad:
+			var button: InputEventJoypadButton = InputEventJoypadButton.new()
+			button.button_index = JOY_BUTTON_B
+			button.pressed = pressed
+			event = button
+		else:
+			var key: InputEventKey = InputEventKey.new()
+			key.keycode = KEY_ESCAPE
+			key.physical_keycode = KEY_ESCAPE
+			key.pressed = pressed
+			event = key
+		get_viewport().push_input(event, true)
+		Input.flush_buffered_events()
