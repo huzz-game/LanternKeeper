@@ -167,7 +167,9 @@ def verify_output(output: str, code: int, structured: bool) -> dict:
     output = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", output)
     if code != 0:
         raise RuntimeError(f"Process exited {code}")
-    if re.search(r"^\s*(?:SCRIPT ERROR:|ERROR:|WARNING:|Parse Error:)", output, re.M):
+    if re.search(r"^\s*(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:|WARNING:|Parse Error:"
+                 r"|Resource still in use:|Leaked instance:|ObjectDB instances leaked)",
+                 output, re.M):
         raise RuntimeError("Engine error despite successful exit")
     if not structured:
         return {"ok": True}

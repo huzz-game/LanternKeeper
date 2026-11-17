@@ -12,7 +12,7 @@ import time
 
 from PIL import Image
 
-from release_gate import make_snapshot, isolated_environment, tree_manifest, import_changes
+from release_gate import make_snapshot, isolated_environment, tree_manifest, import_changes, run_check
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_PAGES = {"menu", "shop", "book", "prepare", "pause", "settings", "input_settings",
@@ -29,15 +29,10 @@ REFERENCES = {
 
 
 def run(command: list[str], env: dict, log: Path, timeout: int) -> str:
-    result = subprocess.run(command, env=env, capture_output=True, text=True,
-                            encoding="utf-8", errors="replace", timeout=timeout)
-    output = result.stdout + result.stderr
-    log.write_text(output, encoding="utf-8")
-    bad = [line for line in output.splitlines()
-           if any(word in line for word in ("SCRIPT ERROR:", "ERROR:", "WARNING:"))]
-    if result.returncode or bad:
-        raise RuntimeError(f"Engine diagnostics invalidate batch: {log}: {bad[:8]}")
-    return output
+    # The common runner preserves partial logs and owns the whole process tree,
+    # including the rendered child launched by the Windows console executable.
+    run_check(log.stem, command, env, ROOT, log.parent, timeout=timeout, structured=False)
+    return log.read_text(encoding="utf-8")
 
 
 def main() -> int:

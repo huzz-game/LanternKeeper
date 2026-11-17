@@ -176,6 +176,8 @@ class ReleaseGateTests(unittest.TestCase):
 
     def test_zero_exit_does_not_hide_failed_tests_or_engine_diagnostics(self):
         for message in ["ERROR: broken", "SCRIPT ERROR: missing function", "WARNING: unsafe",
+                        "SHADER ERROR: invalid shader", "Resource still in use: AudioStreamWAV",
+                        "Leaked instance: Resource:123", "ObjectDB instances leaked at exit",
                         "Parse Error: bad", "\x1b[31mERROR: colored failure\x1b[0m"]:
             with self.assertRaises(RuntimeError):
                 gate.verify_output(message, 0, False)
