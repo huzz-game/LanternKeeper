@@ -107,6 +107,7 @@ func _run() -> void:
 		"gpu": RenderingServer.get_video_adapter_name(),
 		"gpu_vendor": RenderingServer.get_video_adapter_vendor(),
 		"renderer": method, "driver": RenderingServer.get_current_rendering_driver_name(),
+		"audio_driver": AudioServer.get_driver_name(),
 		"display_server": DisplayServer.get_name(), "os": OS.get_name(),
 		"processor": OS.get_processor_name(), "processor_count": OS.get_processor_count(),
 		"vsync": DisplayServer.window_get_vsync_mode(), "max_fps": Engine.max_fps,
@@ -138,12 +139,13 @@ func _run() -> void:
 	file.close()
 	print("RENDERED_NIGHT_RESULT ", JSON.stringify({"ok": report.ok,
 		"case": report.case, "frames": _frames.size(), "path": _options.report_path}))
-	_world.stop()
-	_app.queue_free()
-	await process_frame
-	_app = null
 	_world = null
-	call_deferred("quit", 0 if report.ok else 1)
+	# Sampling has ended. Use the production shutdown so the audio thread drains
+	# before exit; a raw quit can leave active BGM playback referenced at shutdown.
+	await _app.call("_request_quit")
+	_app = null
+	if not report.ok:
+		quit(1)
 
 
 func _setup_stress() -> void:

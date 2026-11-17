@@ -78,6 +78,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--warmup", type=float, default=10.0, help="Real warmup seconds per process")
     parser.add_argument("--seconds", type=float, default=20.0, help="Real sampling seconds per process")
     parser.add_argument("--repeats", type=int, default=3, help="Independent fresh processes (1–3)")
+    parser.add_argument("--rendering-driver", choices=("opengl3", "opengl3_angle"),
+                        help="Explicit Compatibility backend; omitted uses the engine default")
+    parser.add_argument("--audio-driver", choices=("WASAPI", "Dummy"),
+                        help="Dummy excludes real device audio costs; reported explicitly")
     args = parser.parse_args(argv)
     if not 1 <= args.repeats <= 3 or len(set(args.cases)) != len(args.cases):
         parser.error("Use 1–3 repetitions and distinct cases")
@@ -105,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
         "budget_60fps_ms": 1000.0 / 60.0,
         "measurement": "Main-thread wall frame interval; not isolated CPU busy time",
         "build_context": "Editor executable standalone runtime, not an exported release",
+        "requested_rendering_driver": args.rendering_driver or "engine_default",
+        "requested_audio_driver": args.audio_driver or "engine_default",
+        "audio_caveat": "Dummy excludes real device audio mixing/output costs"
+                        if args.audio_driver == "Dummy" else "Real audio output requested",
         "visual_approval": "not_evaluated", "natural_completion_qa": "not_evaluated",
         "source_version": "frozen at invocation after external integration-stable notice",
     }
@@ -141,6 +149,10 @@ def main(argv: list[str] | None = None) -> int:
                                "--rendering-method", "gl_compatibility", "--disable-vsync",
                                "--max-fps", "0", "--script", "res://tools/profile_rendered_night.gd",
                                "--", json.dumps(options)]
+                    if args.rendering_driver:
+                        command[1:1] = ["--rendering-driver", args.rendering_driver]
+                    if args.audio_driver:
+                        command[1:1] = ["--audio-driver", args.audio_driver]
                     entry = {"case": case, "repeat": repeat, "ok": False, "command": command,
                              "log": str(reports / f"{label}.log")}
                     summary["runs"].append(entry)
@@ -156,7 +168,8 @@ def main(argv: list[str] | None = None) -> int:
                     entry.update(ok=True, report=str(result_path),
                                  frame_ms=result["main_thread_frame_interval_ms"],
                                  draw_calls=result["draw_calls"], object_count=result["object_count"],
-                                 gpu=result["gpu"], renderer=result["renderer"])
+                                 gpu=result["gpu"], renderer=result["renderer"], driver=result["driver"],
+                                 audio_driver=result["audio_driver"])
                     entry["p95_within_60fps_budget"] = entry["frame_ms"]["p95"] <= 1000.0 / 60.0
                     save_report(summary_path, summary)
                     print(json.dumps({"case": case, "repeat": repeat,
