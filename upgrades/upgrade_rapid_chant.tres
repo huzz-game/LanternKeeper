@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"rapid_chant"
+title = "疾速咏唱"
+description = "武器攻击频率 +18%"
+weight = 1.0
+stat_key = &"attack_speed_bonus"
+stat_delta = 0.18
+instant_fuel = 0.0
+max_rank = 5

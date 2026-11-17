@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/run.gd" id="1_run"]
+[ext_resource type="Resource" path="res://stages/graveyard/graveyard_data.tres" id="2_stage_data"]
+[ext_resource type="PackedScene" path="res://stages/graveyard/graveyard_stage.tscn" id="3_stage"]
+[ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://game/run_camera.gd" id="5_cam"]
+[ext_resource type="Script" path="res://core/pool/object_pool.gd" id="6_pool"]
+[ext_resource type="PackedScene" path="res://entities/enemies/slime/slime.tscn" id="7_slime"]
+[ext_resource type="PackedScene" path="res://entities/enemies/shadow_bat/shadow_bat.tscn" id="8_bat"]
+[ext_resource type="PackedScene" path="res://entities/projectiles/lantern_bolt/lantern_bolt.tscn" id="9_bolt"]
+[ext_resource type="PackedScene" path="res://entities/pickups/ember/ember.tscn" id="10_ember"]
+[ext_resource type="Script" path="res://game/wave_spawner.gd" id="11_spawner"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls/virtual_joystick.tscn" id="12_joy"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="13_hud"]
+[ext_resource type="PackedScene" path="res://ui/level_up/level_up_panel.tscn" id="14_lvl"]
+[ext_resource type="PackedScene" path="res://ui/pause/pause_menu.tscn" id="15_pause"]
+[ext_resource type="PackedScene" path="res://ui/run_end/run_end_panel.tscn" id="16_end"]
+
+[node name="Run" type="Node2D"]
+script = ExtResource("1_run")
+stage_data = ExtResource("2_stage_data")
+
+[node name="DarknessModulate" type="CanvasModulate" parent="."]
+color = Color(0.1, 0.11, 0.17, 1)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="GraveyardStage" parent="World" instance=ExtResource("3_stage")]
+
+[node name="Pickups" type="Node2D" parent="World"]
+unique_name_in_owner = true
+
+[node name="Enemies" type="Node2D" parent="World"]
+unique_name_in_owner = true
+
+[node name="Projectiles" type="Node2D" parent="World"]
+unique_name_in_owner = true
+
+[node name="Player" parent="World" instance=ExtResource("4_player")]
+unique_name_in_owner = true
+
+[node name="RunCamera" type="Camera2D" parent="World/Player"]
+position_smoothing_enabled = true
+script = ExtResource("5_cam")
+
+[node name="Pools" type="Node" parent="."]
+
+[node name="SlimePool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("7_slime")
+initial_size = 20
+container_path = NodePath("../../World/Enemies")
+
+[node name="BatPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("8_bat")
+initial_size = 15
+container_path = NodePath("../../World/Enemies")
+
+[node name="ProjectilePool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("9_bolt")
+initial_size = 30
+container_path = NodePath("../../World/Projectiles")
+
+[node name="EmberPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("10_ember")
+initial_size = 35
+container_path = NodePath("../../World/Pickups")
+
+[node name="WaveSpawner" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("11_spawner")
+stage_data = ExtResource("2_stage_data")
+
+[node name="TouchLayer" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="VirtualJoystick" parent="TouchLayer" instance=ExtResource("12_joy")]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("13_hud")]
+unique_name_in_owner = true
+
+[node name="LevelUpPanel" parent="." instance=ExtResource("14_lvl")]
+unique_name_in_owner = true
+
+[node name="PauseMenu" parent="." instance=ExtResource("15_pause")]
+unique_name_in_owner = true
+
+[node name="RunEndPanel" parent="." instance=ExtResource("16_end")]
+unique_name_in_owner = true
+
+[connection signal="player_damaged" from="World/Player" to="." method="_on_player_damaged"]
+[connection signal="player_died" from="World/Player" to="." method="_on_player_died"]
+[connection signal="direction_changed" from="TouchLayer/VirtualJoystick" to="." method="_on_virtual_joystick_direction_changed"]
+[connection signal="pause_requested" from="HUD" to="." method="_on_hud_pause_requested"]

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/touch_controls/virtual_joystick.gd" id="1_joy"]
+
+[node name="VirtualJoystick" type="Control"]
+custom_minimum_size = Vector2(160, 160)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -188.0
+offset_right = 188.0
+offset_bottom = -28.0
+grow_vertical = 0
+script = ExtResource("1_joy")
+
+[node name="BaseRing" type="Polygon2D" parent="."]
+position = Vector2(80, 80)
+color = Color(0.92, 0.69, 0.21, 0.22)
+polygon = PackedVector2Array(60, 0, 55.43, 22.96, 42.43, 42.43, 22.96, 55.43, 0, 60, -22.96, 55.43, -42.43, 42.43, -55.43, 22.96, -60, 0, -55.43, -22.96, -42.43, -42.43, -22.96, -55.43, 0, -60, 22.96, -55.43, 42.43, -42.43, 55.43, -22.96)
+
+[node name="TipCircle" type="Polygon2D" parent="."]
+position = Vector2(80, 80)
+color = Color(0.98, 0.82, 0.38, 0.68)
+polygon = PackedVector2Array(24, 0, 20.78, 12, 12, 20.78, 0, 24, -12, 20.78, -20.78, 12, -24, 0, -20.78, -12, -12, -20.78, 0, -24, 12, -20.78, 20.78, -12)

@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="RootMargin"]
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="RootMargin/MainVBox"]
+mouse_filter = 2
+
+[node name="HpBox" type="VBoxContainer" parent="RootMargin/MainVBox/TopBar"]
+mouse_filter = 2
+
+[node name="HpLabel" type="Label" parent="RootMargin/MainVBox/TopBar/HpBox"]
+unique_name_in_owner = true
+text = "生命 100/100"
+
+[node name="HpBar" type="ProgressBar" parent="RootMargin/MainVBox/TopBar/HpBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 18)
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="FuelBox" type="VBoxContainer" parent="RootMargin/MainVBox/TopBar"]
+mouse_filter = 2
+
+[node name="FuelLabel" type="Label" parent="RootMargin/MainVBox/TopBar/FuelBox"]
+unique_name_in_owner = true
+text = "灯油 100% (220m)"
+
+[node name="FuelBar" type="ProgressBar" parent="RootMargin/MainVBox/TopBar/FuelBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 18)
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="CenterInfo" type="VBoxContainer" parent="RootMargin/MainVBox/TopBar"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="RootMargin/MainVBox/TopBar/CenterInfo"]
+unique_name_in_owner = true
+text = "守夜倒计时 03:00"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="RootMargin/MainVBox/TopBar/CenterInfo"]
+unique_name_in_owner = true
+text = "Lv.1  击杀: 0"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="RootMargin/MainVBox/TopBar"]
+size_flags_vertical = 4
+text = "暂停 [Esc]"
+
+[node name="XpBar" type="ProgressBar" parent="RootMargin/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+mouse_filter = 2
+show_percentage = false
+
+[connection signal="pressed" from="RootMargin/MainVBox/TopBar/PauseButton" to="." method="_on_pause_button_pressed"]

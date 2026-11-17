@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://entities/player/player_data.tres" id="2_data"]
+[ext_resource type="PackedScene" path="res://components/health/health.tscn" id="3_health"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="4_hurtbox"]
+[ext_resource type="PackedScene" path="res://components/light_radius/light_radius.tscn" id="5_light"]
+[ext_resource type="PackedScene" path="res://components/pickup_magnet/pickup_magnet.tscn" id="6_magnet"]
+[ext_resource type="PackedScene" path="res://weapons/lantern_bolt/lantern_bolt_weapon.tscn" id="7_weapon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 11.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+character_data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="BodyPolygon" type="Polygon2D" parent="Visuals"]
+color = Color(0.28, 0.44, 0.72, 1)
+polygon = PackedVector2Array(0, -14, 10, -9, 13, 0, 10, 11, 0, 14, -10, 11, -13, 0, -10, -9)
+
+[node name="LanternCore" type="Polygon2D" parent="Visuals"]
+position = Vector2(7, -2)
+color = Color(1, 0.85, 0.35, 1)
+polygon = PackedVector2Array(0, -5, 4, 0, 0, 5, -4, 0)
+
+[node name="Health" parent="." instance=ExtResource("3_health")]
+invulnerability_time = 0.5
+
+[node name="Hurtbox" parent="." instance=ExtResource("4_hurtbox")]
+collision_layer = 2
+team = &"player"
+damage_multiplier = 1.0
+
+[node name="LightRadius" parent="." instance=ExtResource("5_light")]
+unique_name_in_owner = true
+
+[node name="PickupMagnet" parent="." instance=ExtResource("6_magnet")]
+unique_name_in_owner = true
+
+[node name="WeaponMount" type="Node2D" parent="."]
+
+[node name="LanternBoltWeapon" parent="WeaponMount" instance=ExtResource("7_weapon")]
+unique_name_in_owner = true
+
+[connection signal="died" from="Health" to="." method="_on_health_died"]
+[connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
+[connection signal="health_changed" from="Health" to="." method="_on_health_changed"]
+[connection signal="fuel_changed" from="LightRadius" to="." method="_on_fuel_changed"]
+[connection signal="radius_changed" from="LightRadius" to="." method="_on_light_radius_changed"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://core/data/stage_data.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+id = &"graveyard"
+display_name = "静默墓园"
+victory_time = 180.0
+arena_half_size = Vector2(1100, 1100)
+base_spawn_interval = 1.35
+min_spawn_interval = 0.4
+bat_unlock_time = 30.0

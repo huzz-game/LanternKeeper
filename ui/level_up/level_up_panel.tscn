@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/level_up/level_up_panel.gd" id="1_lvl"]
+
+[node name="LevelUpPanel" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_lvl")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.09, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 360)
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"HeaderLabel"
+text = "灯火升华 — 选择一项赐福"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_type_variation = &"CaptionLabel"
+text = "提灯照亮黑暗，抉择你的守夜之道"
+horizontal_alignment = 1
+
+[node name="OptionButton1" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "【灯芯扩燃 Lv.1】 光照与索敌半径 +20%"
+
+[node name="OptionButton2" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "【秘制灯油 Lv.1】 灯油消耗降低 18%，立即恢复 40 灯油"
+
+[node name="OptionButton3" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+text = "【炽焰弹 Lv.1】 光弹基础伤害 +6"
+
+[node name="RerollButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"AccentButton"
+text = "重铸赐福 (剩余 1 次)"
+
+[connection signal="pressed" from="Center/Panel/Margin/VBox/OptionButton1" to="." method="_on_option_1_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/OptionButton2" to="." method="_on_option_2_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/OptionButton3" to="." method="_on_option_3_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/RerollButton" to="." method="_on_reroll_button_pressed"]

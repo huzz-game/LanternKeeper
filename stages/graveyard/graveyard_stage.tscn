@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(2280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(40, 2280)
+
+[node name="GraveyardStage" type="Node2D"]
+
+[node name="GroundPolygon" type="Polygon2D" parent="."]
+color = Color(0.18, 0.2, 0.25, 1)
+polygon = PackedVector2Array(-1100, -1100, 1100, -1100, 1100, 1100, -1100, 1100)
+
+[node name="GridLines" type="Node2D" parent="."]
+
+[node name="BoundaryRing" type="Line2D" parent="GridLines"]
+points = PackedVector2Array(-1100, -1100, 1100, -1100, 1100, 1100, -1100, 1100, -1100, -1100)
+width = 8.0
+default_color = Color(0.45, 0.35, 0.22, 0.85)
+
+[node name="Stone1" type="Polygon2D" parent="GridLines"]
+position = Vector2(-240, -180)
+color = Color(0.24, 0.27, 0.34, 1)
+polygon = PackedVector2Array(-28, -14, 28, -14, 28, 14, -28, 14)
+
+[node name="Stone2" type="Polygon2D" parent="GridLines"]
+position = Vector2(260, -160)
+color = Color(0.24, 0.27, 0.34, 1)
+polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
+
+[node name="Stone3" type="Polygon2D" parent="GridLines"]
+position = Vector2(-280, 210)
+color = Color(0.24, 0.27, 0.34, 1)
+polygon = PackedVector2Array(-32, -12, 32, -12, 32, 12, -32, 12)
+
+[node name="Stone4" type="Polygon2D" parent="GridLines"]
+position = Vector2(220, 240)
+color = Color(0.24, 0.27, 0.34, 1)
+polygon = PackedVector2Array(-26, -16, 26, -16, 26, 16, -26, 16)
+
+[node name="Stone5" type="Polygon2D" parent="GridLines"]
+position = Vector2(-580, -480)
+color = Color(0.23, 0.26, 0.33, 1)
+polygon = PackedVector2Array(-36, -18, 36, -18, 36, 18, -36, 18)
+
+[node name="Stone6" type="Polygon2D" parent="GridLines"]
+position = Vector2(560, -520)
+color = Color(0.23, 0.26, 0.33, 1)
+polygon = PackedVector2Array(-30, -16, 30, -16, 30, 16, -30, 16)
+
+[node name="Stone7" type="Polygon2D" parent="GridLines"]
+position = Vector2(-540, 520)
+color = Color(0.23, 0.26, 0.33, 1)
+polygon = PackedVector2Array(-30, -16, 30, -16, 30, 16, -30, 16)
+
+[node name="Stone8" type="Polygon2D" parent="GridLines"]
+position = Vector2(580, 500)
+color = Color(0.23, 0.26, 0.33, 1)
+polygon = PackedVector2Array(-34, -18, 34, -18, 34, 18, -34, 18)
+
+[node name="ArenaBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="NorthWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(0, -1120)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(0, 1120)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(-1120, 0)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="ArenaBoundary"]
+position = Vector2(1120, 0)
+shape = SubResource("RectangleShape2D_v")

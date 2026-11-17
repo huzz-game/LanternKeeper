@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"lantern_wick"
+title = "灯芯扩燃"
+description = "光照与索敌半径 +20%"
+weight = 1.0
+stat_key = &"radius_multiplier"
+stat_delta = 0.2
+instant_fuel = 10.0
+max_rank = 5

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/main_menu/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BgRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.08, 0.13, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(520, 390)
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_type_variation = &"TitleLabel"
+text = "守夜灯火
+LANTERN KEEPER"
+horizontal_alignment = 1
+
+[node name="TaglineLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_type_variation = &"CaptionLabel"
+text = "黑暗类幸存者 · 光照即视野与射程"
+horizontal_alignment = 1
+
+[node name="MetaInfoLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+text = "灵魂火种: 0  |  已守夜: 0 局  |  最佳存活: 00:00"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"AccentButton"
+custom_minimum_size = Vector2(0, 48)
+text = "点燃提灯 (开始守夜)"
+
+[node name="ToggleTouchButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+text = "触屏摇杆预览: 关"
+
+[node name="QuitButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+text = "退出游戏"
+
+[connection signal="pressed" from="Center/Panel/Margin/VBox/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/ToggleTouchButton" to="." method="_on_toggle_touch_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/QuitButton" to="." method="_on_quit_button_pressed"]

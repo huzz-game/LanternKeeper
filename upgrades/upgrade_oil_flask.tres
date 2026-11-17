@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"oil_flask"
+title = "秘制灯油"
+description = "灯油消耗降低 18%，立即恢复 40 灯油"
+weight = 1.0
+stat_key = &"decay_multiplier"
+stat_delta = -0.18
+instant_fuel = 40.0
+max_rank = 4

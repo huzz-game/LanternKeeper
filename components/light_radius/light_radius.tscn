@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/light_radius/light_radius.gd" id="1_light"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_light"]
+resource_local_to_scene = true
+radius = 220.0
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.92, 0.78, 0.55, 1, 0.85, 0.62, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="LightRadius" type="Area2D" groups=["light_source"]]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_light")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_light")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.88, 0.62, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 1.71875
+
+[node name="RingLine" type="Line2D" parent="."]
+points = PackedVector2Array(220, 0, 203.25, 84.19, 155.56, 155.56, 84.19, 203.25, 0, 220, -84.19, 203.25, -155.56, 155.56, -203.25, 84.19, -220, 0, -203.25, -84.19, -155.56, -155.56, -84.19, -203.25, 0, -220, 84.19, -203.25, 155.56, -155.56, 203.25, -84.19, 220, 0)
+width = 2.5
+default_color = Color(1, 0.82, 0.38, 0.42)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
