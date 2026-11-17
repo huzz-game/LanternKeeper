@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_world_visual_review_20261118\\source",
+    "--resolution",
+    "1672x941",
+    "--rendering-method",
+    "gl_compatibility",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--verbose",
+    "--script",
+    "res://tools/capture_world_view.gd"
+  ],
+  "workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_world_visual_review_20261118\\import_userdata\\tmp\\lantern_world_view_lz5urdjt",
+  "exit_code": 0,
+  "manifest": {
+    "captures": [
+      {
+        "description": "Controlled: seed1117, 1311/4096 flower cells, four lit lamps, fixed 19 enemy feet; guide off",
+        "file": "world_gameplay.png",
+        "sha256": "793b07e4f84cc30ba9ace36c7310ea3af6477ed5895003575c8136c156e323dd"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_behind.png",
+        "sha256": "b777d3b45d5377768d127eb53df61bac5ad5411faec286039ef1cb4ebab131ad"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_front.png",
+        "sha256": "9851b1d0fbc1fb385ea243de5d674ca363a4b768038b520b854c70f9db4007f1"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_behind.png",
+        "sha256": "88040801f2479de528b3e42fce6432ec81ad06095f0c2f65e01d07fcab0d4daf"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_front.png",
+        "sha256": "36a6b6252c9ee927b09bbb7fd8b2d600b8b0117b80cb1fa07aee645486392258"
+      }
+    ],
+    "resolution": [
+      1672,
+      941
+    ],
+    "seed": 1117,
+    "user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_visual_review_20261118/import_userdata/tmp/lantern_world_view_lz5urdjt/userdata/Godot/app_userdata/Lantern Keeper"
+  },
+  "raw_diagnostics": [],
+  "runtime_diagnostics": [],
+  "measurement": "Visual capture, not a benchmark",
+  "execution": {
+    "name": "capture",
+    "seconds": 11.942,
+    "command": [
+      "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+      "--path",
+      "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_world_visual_review_20261118\\source",
+      "--resolution",
+      "1672x941",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--audio-driver",
+      "Dummy",
+      "--fixed-fps",
+      "60",
+      "--verbose",
+      "--script",
+      "res://tools/capture_world_view.gd"
+    ],
+    "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_world_visual_review_20261118\\source",
+    "report": {
+      "ok": true
+    }
+  }
+}
