@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "status": "prepared_only_no_samples",
+  "runs": [],
+  "scope": "shared material with shadows versus only Shadow hidden; visual ablation, NOT for live merge",
+  "started": 1794930810.8710701,
+  "import_metadata_changes": {
+    "baseline": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "candidate": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    }
+  },
+  "changed_files": [
+    "entities/enemies/shadows/shadow_enemy.tscn"
+  ],
+  "ended": 1794930939.2749414,
+  "wall_seconds": 128.4038712978363
+}

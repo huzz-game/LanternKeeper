@@ -1,0 +1,12 @@
+{
+  "scene_path": "res://entities/enemies/shadows/shadow_enemy.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "Shadow",
+      "properties": {
+        "visible": false
+      }
+    }
+  ]
+}

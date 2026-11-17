@@ -1,0 +1,12 @@
+{
+  "source_shared_material_report": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_stress_ab_20261117\\reports_ready\\summary.json",
+  "source_shared_material_manifest": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_stress_ab_20261117\\reports_ready\\candidate_frozen_manifest.json",
+  "exact_manifest_match": true,
+  "candidate_change": "Shadow.visible=false only; scene operation prepared but not executed",
+  "not_for_production": true,
+  "intentional_visual_change": true,
+  "measurements_started": false,
+  "conditions": "Same unchanged stress_180_fixture, seed1117, 1280x720, ANGLE+Dummy, 10s warmup +20s sample per variant",
+  "preserved": "Sprite2D, actor parent visibility, AI, world mover, collision, Y sorting, shader parameters, uniforms and redraw behavior",
+  "status": "prepared_without_engine; requires separate setup and sample windows"
+}
