@@ -1,3 +1,5 @@
+> ⚠️ **本文件已作废（2026-11-17）**：设计方向已改为"点亮夜晚"，以 [docs/gdd/README.md](gdd/README.md) 为准。本文件仅作历史参考。
+
 # 《守夜灯火 / Lantern Keeper》玩法与数值设计（M0–M2 商业化完整循环版）
 
 ## 1. 核心差异化机制：灯火（Light = Sight = Range = Damage = Resource = Burst）
