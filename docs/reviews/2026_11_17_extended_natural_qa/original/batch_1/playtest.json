@@ -1,0 +1,988 @@
+{
+  "ok": false,
+  "batch": 1,
+  "cases": [
+    [
+      "ah_ying",
+      "crystal",
+      1217
+    ],
+    [
+      "hua_ling",
+      "meadow",
+      1218
+    ]
+  ],
+  "runs": [
+    {
+      "seed": 1217,
+      "hero": "ah_ying",
+      "map": "crystal",
+      "technical_ok": false,
+      "result": null,
+      "error": "RuntimeError: QA wall timeout; process tree terminated",
+      "diagnostics": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\extended_four_20261117_234120_22540\\batch_1\\seed_1217.log",
+      "event_count": 66,
+      "last_event": {
+        "bloom": 0.126,
+        "boss_hp": 5032.0,
+        "dawn": 0.8,
+        "enemies": 180,
+        "event": "progress",
+        "fuel": 5.4,
+        "health": 200.0,
+        "kills": 1933,
+        "level": 34,
+        "loops": 35,
+        "time": 450.33
+      },
+      "wall_seconds": 152.403
+    },
+    {
+      "seed": 1218,
+      "hero": "hua_ling",
+      "map": "meadow",
+      "technical_ok": true,
+      "result": {
+        "active_uses": 66,
+        "arts": {
+          "lantern": 5,
+          "orbit": 5,
+          "prism": 5,
+          "thorn": 5
+        },
+        "awakened": [
+          "orbit",
+          "prism",
+          "thorn"
+        ],
+        "boss_hp": 0.0,
+        "boss_seen": true,
+        "bosses_defeated": 1,
+        "circle_radius": 105.0,
+        "completed": true,
+        "dawn": 1.0,
+        "decisions": [
+          {
+            "health": 90.0,
+            "id": "orbit",
+            "index": 1,
+            "kind": "art",
+            "level": 2,
+            "offered": [
+              "wick:oil",
+              "art:orbit",
+              "wick:wind"
+            ],
+            "time": 9.22
+          },
+          {
+            "health": 90.0,
+            "id": "orbit",
+            "index": 0,
+            "kind": "art",
+            "level": 3,
+            "offered": [
+              "art:orbit",
+              "art:star",
+              "wick:ribbon"
+            ],
+            "time": 17.1
+          },
+          {
+            "health": 90.0,
+            "id": "orbit",
+            "index": 0,
+            "kind": "art",
+            "level": 4,
+            "offered": [
+              "art:orbit",
+              "art:lantern",
+              "art:firefly"
+            ],
+            "time": 26.15
+          },
+          {
+            "health": 90.0,
+            "id": "orbit",
+            "index": 0,
+            "kind": "art",
+            "level": 5,
+            "offered": [
+              "art:orbit",
+              "art:pulse",
+              "lens:focus"
+            ],
+            "time": 39.98
+          },
+          {
+            "health": 90.0,
+            "id": "shears",
+            "index": 0,
+            "kind": "wick",
+            "level": 6,
+            "offered": [
+              "wick:shears",
+              "wick:chart",
+              "art:prism"
+            ],
+            "time": 59.63
+          },
+          {
+            "health": 90.0,
+            "id": "prism",
+            "index": 1,
+            "kind": "art",
+            "level": 7,
+            "offered": [
+              "art:dandelion",
+              "art:prism",
+              "art:lantern"
+            ],
+            "time": 79.52
+          },
+          {
+            "health": 90.0,
+            "id": "orbit",
+            "index": 2,
+            "kind": "art",
+            "level": 8,
+            "offered": [
+              "wick:glass",
+              "wick:oil",
+              "art:orbit"
+            ],
+            "time": 113.13
+          },
+          {
+            "health": 90.0,
+            "id": "glass",
+            "index": 2,
+            "kind": "wick",
+            "level": 9,
+            "offered": [
+              "wick:bottle",
+              "wick:oil",
+              "wick:glass"
+            ],
+            "time": 145.08
+          },
+          {
+            "health": 90.0,
+            "id": "lantern",
+            "index": 1,
+            "kind": "art",
+            "level": 10,
+            "offered": [
+              "wick:bottle",
+              "art:lantern",
+              "wick:shears"
+            ],
+            "time": 145.18
+          },
+          {
+            "health": 90.0,
+            "id": "long_wick",
+            "index": 2,
+            "kind": "wick",
+            "level": 11,
+            "offered": [
+              "wick:shears",
+              "art:prism",
+              "wick:long_wick"
+            ],
+            "time": 180.32
+          },
+          {
+            "health": 90.0,
+            "id": "orbit",
+            "index": 0,
+            "kind": "awaken",
+            "level": 12,
+            "offered": [
+              "awaken:orbit",
+              "wick:long_wick",
+              "art:thorn"
+            ],
+            "time": 199.5
+          },
+          {
+            "health": 90.0,
+            "id": "prism",
+            "index": 0,
+            "kind": "art",
+            "level": 13,
+            "offered": [
+              "art:prism",
+              "art:thorn",
+              "wick:oil"
+            ],
+            "time": 237.95
+          },
+          {
+            "health": 90.0,
+            "id": "bottle",
+            "index": 1,
+            "kind": "wick",
+            "level": 14,
+            "offered": [
+              "wick:oil",
+              "wick:bottle",
+              "wick:wind"
+            ],
+            "time": 270.35
+          },
+          {
+            "health": 90.0,
+            "id": "lantern",
+            "index": 2,
+            "kind": "art",
+            "level": 15,
+            "offered": [
+              "lens:wide",
+              "wick:shears",
+              "art:lantern"
+            ],
+            "time": 277.93
+          },
+          {
+            "health": 90.0,
+            "id": "prism",
+            "index": 0,
+            "kind": "art",
+            "level": 16,
+            "offered": [
+              "art:prism",
+              "art:lantern",
+              "wick:shears"
+            ],
+            "time": 287.02
+          },
+          {
+            "health": 90.0,
+            "id": "bottle",
+            "index": 0,
+            "kind": "wick",
+            "level": 17,
+            "offered": [
+              "wick:bottle",
+              "wick:glass",
+              "wick:shears"
+            ],
+            "time": 294.82
+          },
+          {
+            "health": 90.0,
+            "id": "lantern",
+            "index": 1,
+            "kind": "art",
+            "level": 18,
+            "offered": [
+              "wick:long_wick",
+              "art:lantern",
+              "wick:shears"
+            ],
+            "time": 305.92
+          },
+          {
+            "health": 90.0,
+            "id": "prism",
+            "index": 2,
+            "kind": "art",
+            "level": 19,
+            "offered": [
+              "wick:long_wick",
+              "art:thorn",
+              "art:prism"
+            ],
+            "time": 314.6
+          },
+          {
+            "health": 90.0,
+            "id": "lantern",
+            "index": 1,
+            "kind": "art",
+            "level": 20,
+            "offered": [
+              "art:thorn",
+              "art:lantern",
+              "wick:shears"
+            ],
+            "time": 324.08
+          },
+          {
+            "health": 90.0,
+            "id": "glass",
+            "index": 1,
+            "kind": "wick",
+            "level": 21,
+            "offered": [
+              "wick:long_wick",
+              "wick:glass",
+              "wick:shears"
+            ],
+            "time": 336.9
+          },
+          {
+            "health": 90.0,
+            "id": "prism",
+            "index": 2,
+            "kind": "art",
+            "level": 22,
+            "offered": [
+              "wick:shears",
+              "wick:glass",
+              "art:prism"
+            ],
+            "time": 349.22
+          },
+          {
+            "health": 90.0,
+            "id": "prism",
+            "index": 0,
+            "kind": "awaken",
+            "level": 23,
+            "offered": [
+              "awaken:prism",
+              "wick:bottle",
+              "art:lantern"
+            ],
+            "time": 357.62
+          },
+          {
+            "health": 90.0,
+            "id": "glass",
+            "index": 0,
+            "kind": "wick",
+            "level": 24,
+            "offered": [
+              "wick:glass",
+              "wick:bottle",
+              "wick:long_wick"
+            ],
+            "time": 365.68
+          },
+          {
+            "health": 90.0,
+            "id": "thorn",
+            "index": 2,
+            "kind": "art",
+            "level": 25,
+            "offered": [
+              "lens:focus",
+              "wick:long_wick",
+              "art:thorn"
+            ],
+            "time": 370.73
+          },
+          {
+            "health": 90.0,
+            "id": "thorn",
+            "index": 2,
+            "kind": "art",
+            "level": 26,
+            "offered": [
+              "wick:bottle",
+              "wick:glass",
+              "art:thorn"
+            ],
+            "time": 376.82
+          },
+          {
+            "health": 90.0,
+            "id": "bottle",
+            "index": 1,
+            "kind": "wick",
+            "level": 27,
+            "offered": [
+              "wick:long_wick",
+              "wick:bottle",
+              "wick:glass"
+            ],
+            "time": 383.47
+          },
+          {
+            "health": 90.0,
+            "id": "bottle",
+            "index": 1,
+            "kind": "wick",
+            "level": 28,
+            "offered": [
+              "wick:long_wick",
+              "wick:bottle",
+              "wick:glass"
+            ],
+            "time": 391.22
+          },
+          {
+            "health": 90.0,
+            "id": "thorn",
+            "index": 1,
+            "kind": "art",
+            "level": 30,
+            "offered": [
+              "wick:bottle",
+              "art:thorn",
+              "wick:glass"
+            ],
+            "time": 394.82
+          },
+          {
+            "health": 90.0,
+            "id": "glass",
+            "index": 2,
+            "kind": "wick",
+            "level": 30,
+            "offered": [
+              "wick:shears",
+              "wick:long_wick",
+              "wick:glass"
+            ],
+            "time": 394.82
+          },
+          {
+            "health": 90.0,
+            "id": "lantern",
+            "index": 2,
+            "kind": "art",
+            "level": 31,
+            "offered": [
+              "wick:glass",
+              "wick:bottle",
+              "art:lantern"
+            ],
+            "time": 405.62
+          },
+          {
+            "health": 90.0,
+            "id": "glass",
+            "index": 2,
+            "kind": "wick",
+            "level": 32,
+            "offered": [
+              "wick:shears",
+              "wick:long_wick",
+              "wick:glass"
+            ],
+            "time": 411.62
+          },
+          {
+            "health": 90.0,
+            "id": "thorn",
+            "index": 2,
+            "kind": "art",
+            "level": 33,
+            "offered": [
+              "wick:long_wick",
+              "wick:shears",
+              "art:thorn"
+            ],
+            "time": 421.22
+          },
+          {
+            "health": 90.0,
+            "id": "thorn",
+            "index": 0,
+            "kind": "awaken",
+            "level": 34,
+            "offered": [
+              "awaken:thorn",
+              "wick:shears",
+              "wick:bottle"
+            ],
+            "time": 429.62
+          },
+          {
+            "health": 65.0,
+            "id": "bottle",
+            "index": 0,
+            "kind": "wick",
+            "level": 35,
+            "offered": [
+              "wick:bottle",
+              "wick:long_wick",
+              "wick:shears"
+            ],
+            "time": 441.67
+          },
+          {
+            "health": 65.0,
+            "id": "long_wick",
+            "index": 0,
+            "kind": "wick",
+            "level": 36,
+            "offered": [
+              "wick:long_wick",
+              "wick:shears",
+              "restore:heal"
+            ],
+            "time": 451.22
+          }
+        ],
+        "depth": 1,
+        "fixture_is_earned_progress": false,
+        "fuel": 42.4249999999722,
+        "health": 65.0,
+        "hero": "hua_ling",
+        "initial_state": {
+          "arts": {
+            "thorn": 1
+          },
+          "buildings": {},
+          "elapsed": 0.0,
+          "fuel": 100.0,
+          "health": 90.0,
+          "level": 1,
+          "max_fuel": 100.0,
+          "max_health": 90.0,
+          "wicks": {},
+          "xp": 0
+        },
+        "kills": 2348,
+        "level": 36,
+        "loops": 25,
+        "map": "meadow",
+        "max_bloom": 0.166015625,
+        "max_enemies": 180,
+        "max_frame_ms": 77.046,
+        "mean_frame_ms": 4.31859732734582,
+        "observations": [
+          {
+            "bloom": 0.0,
+            "boss_hp": 0.0,
+            "dawn": 0.0,
+            "enemies": 0,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 0,
+            "level": 1,
+            "loops": 0,
+            "time": 0.0
+          },
+          {
+            "bloom": 0.091,
+            "boss_hp": 0.0,
+            "dawn": 0.027,
+            "enemies": 7,
+            "fuel": 86.4,
+            "health": 90.0,
+            "kills": 8,
+            "level": 2,
+            "loops": 3,
+            "time": 15.0
+          },
+          {
+            "bloom": 0.096,
+            "boss_hp": 0.0,
+            "dawn": 0.056,
+            "enemies": 5,
+            "fuel": 87.9,
+            "health": 90.0,
+            "kills": 25,
+            "level": 4,
+            "loops": 7,
+            "time": 30.02
+          },
+          {
+            "bloom": 0.101,
+            "boss_hp": 0.0,
+            "dawn": 0.084,
+            "enemies": 5,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 41,
+            "level": 5,
+            "loops": 11,
+            "time": 45.03
+          },
+          {
+            "bloom": 0.142,
+            "boss_hp": 0.0,
+            "dawn": 0.113,
+            "enemies": 2,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 60,
+            "level": 6,
+            "loops": 15,
+            "time": 60.05
+          },
+          {
+            "bloom": 0.142,
+            "boss_hp": 0.0,
+            "dawn": 0.144,
+            "enemies": 4,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 75,
+            "level": 6,
+            "loops": 19,
+            "time": 75.07
+          },
+          {
+            "bloom": 0.128,
+            "boss_hp": 0.0,
+            "dawn": 0.174,
+            "enemies": 5,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 91,
+            "level": 7,
+            "loops": 23,
+            "time": 90.08
+          },
+          {
+            "bloom": 0.134,
+            "boss_hp": 0.0,
+            "dawn": 0.204,
+            "enemies": 4,
+            "fuel": 96.3,
+            "health": 90.0,
+            "kills": 109,
+            "level": 7,
+            "loops": 25,
+            "time": 105.1
+          },
+          {
+            "bloom": 0.139,
+            "boss_hp": 0.0,
+            "dawn": 0.234,
+            "enemies": 6,
+            "fuel": 80.8,
+            "health": 90.0,
+            "kills": 126,
+            "level": 8,
+            "loops": 25,
+            "time": 120.12
+          },
+          {
+            "bloom": 0.139,
+            "boss_hp": 0.0,
+            "dawn": 0.265,
+            "enemies": 6,
+            "fuel": 80.3,
+            "health": 90.0,
+            "kills": 145,
+            "level": 8,
+            "loops": 25,
+            "time": 135.12
+          },
+          {
+            "bloom": 0.139,
+            "boss_hp": 0.0,
+            "dawn": 0.295,
+            "enemies": 4,
+            "fuel": 80.8,
+            "health": 90.0,
+            "kills": 166,
+            "level": 10,
+            "loops": 25,
+            "time": 150.12
+          },
+          {
+            "bloom": 0.139,
+            "boss_hp": 0.0,
+            "dawn": 0.325,
+            "enemies": 6,
+            "fuel": 83.3,
+            "health": 90.0,
+            "kills": 184,
+            "level": 10,
+            "loops": 25,
+            "time": 165.12
+          },
+          {
+            "bloom": 0.118,
+            "boss_hp": 0.0,
+            "dawn": 0.355,
+            "enemies": 11,
+            "fuel": 82.8,
+            "health": 90.0,
+            "kills": 215,
+            "level": 10,
+            "loops": 25,
+            "time": 180.12
+          },
+          {
+            "bloom": 0.122,
+            "boss_hp": 0.0,
+            "dawn": 0.385,
+            "enemies": 15,
+            "fuel": 98.5,
+            "health": 90.0,
+            "kills": 253,
+            "level": 11,
+            "loops": 25,
+            "time": 195.12
+          },
+          {
+            "bloom": 0.163,
+            "boss_hp": 0.0,
+            "dawn": 0.415,
+            "enemies": 14,
+            "fuel": 98.9,
+            "health": 90.0,
+            "kills": 298,
+            "level": 12,
+            "loops": 25,
+            "time": 210.12
+          },
+          {
+            "bloom": 0.146,
+            "boss_hp": 0.0,
+            "dawn": 0.446,
+            "enemies": 20,
+            "fuel": 85.9,
+            "health": 90.0,
+            "kills": 338,
+            "level": 12,
+            "loops": 25,
+            "time": 225.12
+          },
+          {
+            "bloom": 0.138,
+            "boss_hp": 0.0,
+            "dawn": 0.476,
+            "enemies": 22,
+            "fuel": 87.3,
+            "health": 90.0,
+            "kills": 384,
+            "level": 13,
+            "loops": 25,
+            "time": 240.12
+          },
+          {
+            "bloom": 0.125,
+            "boss_hp": 0.0,
+            "dawn": 0.506,
+            "enemies": 30,
+            "fuel": 90.8,
+            "health": 90.0,
+            "kills": 427,
+            "level": 13,
+            "loops": 25,
+            "time": 255.12
+          },
+          {
+            "bloom": 0.074,
+            "boss_hp": 0.0,
+            "dawn": 0.536,
+            "enemies": 38,
+            "fuel": 92.2,
+            "health": 90.0,
+            "kills": 481,
+            "level": 13,
+            "loops": 25,
+            "time": 270.13
+          },
+          {
+            "bloom": 0.066,
+            "boss_hp": 0.0,
+            "dawn": 0.563,
+            "enemies": 44,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 569,
+            "level": 15,
+            "loops": 25,
+            "time": 285.15
+          },
+          {
+            "bloom": 0.061,
+            "boss_hp": 0.0,
+            "dawn": 0.591,
+            "enemies": 40,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 689,
+            "level": 17,
+            "loops": 25,
+            "time": 300.17
+          },
+          {
+            "bloom": 0.056,
+            "boss_hp": 0.0,
+            "dawn": 0.618,
+            "enemies": 51,
+            "fuel": 100.0,
+            "health": 90.0,
+            "kills": 786,
+            "level": 19,
+            "loops": 25,
+            "time": 315.18
+          },
+          {
+            "bloom": 0.05,
+            "boss_hp": 0.0,
+            "dawn": 0.645,
+            "enemies": 50,
+            "fuel": 85.6,
+            "health": 90.0,
+            "kills": 899,
+            "level": 20,
+            "loops": 25,
+            "time": 330.2
+          },
+          {
+            "bloom": 0.047,
+            "boss_hp": 0.0,
+            "dawn": 0.672,
+            "enemies": 58,
+            "fuel": 88.1,
+            "health": 90.0,
+            "kills": 997,
+            "level": 21,
+            "loops": 25,
+            "time": 345.22
+          },
+          {
+            "bloom": 0.031,
+            "boss_hp": 0.0,
+            "dawn": 0.698,
+            "enemies": 86,
+            "fuel": 91.6,
+            "health": 90.0,
+            "kills": 1107,
+            "level": 23,
+            "loops": 25,
+            "time": 360.23
+          },
+          {
+            "bloom": 0.037,
+            "boss_hp": 0.0,
+            "dawn": 0.725,
+            "enemies": 99,
+            "fuel": 95.0,
+            "health": 90.0,
+            "kills": 1311,
+            "level": 25,
+            "loops": 25,
+            "time": 375.25
+          },
+          {
+            "bloom": 0.037,
+            "boss_hp": 0.0,
+            "dawn": 0.751,
+            "enemies": 102,
+            "fuel": 90.0,
+            "health": 90.0,
+            "kills": 1520,
+            "level": 27,
+            "loops": 25,
+            "time": 390.27
+          },
+          {
+            "bloom": 0.036,
+            "boss_hp": 0.0,
+            "dawn": 0.778,
+            "enemies": 116,
+            "fuel": 82.6,
+            "health": 90.0,
+            "kills": 1674,
+            "level": 30,
+            "loops": 25,
+            "time": 405.28
+          },
+          {
+            "bloom": 0.035,
+            "boss_hp": 4440.0,
+            "dawn": 0.8,
+            "enemies": 132,
+            "fuel": 75.1,
+            "health": 90.0,
+            "kills": 1876,
+            "level": 32,
+            "loops": 25,
+            "time": 420.3
+          },
+          {
+            "bloom": 0.036,
+            "boss_hp": 209.13735,
+            "dawn": 0.8,
+            "enemies": 128,
+            "fuel": 52.6,
+            "health": 90.0,
+            "kills": 2051,
+            "level": 34,
+            "loops": 25,
+            "time": 435.32
+          },
+          {
+            "bloom": 0.026,
+            "boss_hp": 0.0,
+            "dawn": 0.986,
+            "enemies": 175,
+            "fuel": 45.1,
+            "health": 65.0,
+            "kills": 2238,
+            "level": 35,
+            "loops": 25,
+            "time": 450.33
+          }
+        ],
+        "performance_mode": "headless_fixed_fps_60",
+        "profile_changes": {
+          "unlocked": {
+            "after": [
+              "ah_ying",
+              "hua_ling"
+            ],
+            "before": [
+              "ah_ying"
+            ]
+          }
+        },
+        "reason": "victory",
+        "returned_to_menu": true,
+        "revives": 0,
+        "sample_frames": 27613,
+        "seed": 1218,
+        "settled": true,
+        "strategy": "small_circle_with_near_enemy_avoidance",
+        "time": 458.52,
+        "ultimate_uses": 3,
+        "unlock_fixture": true,
+        "victory": true,
+        "wall_seconds": 119.249502,
+        "wicks": {
+          "bottle": 5,
+          "glass": 5,
+          "long_wick": 2,
+          "shears": 1
+        }
+      },
+      "error": null,
+      "diagnostics": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\extended_four_20261117_234120_22540\\batch_1\\seed_1218.log",
+      "event_count": 69,
+      "last_event": {
+        "event": "upgrade",
+        "health": 65.0,
+        "id": "long_wick",
+        "index": 0,
+        "kind": "wick",
+        "level": 36,
+        "offered": [
+          "wick:long_wick",
+          "wick:shears",
+          "restore:heal"
+        ],
+        "time": 451.22
+      },
+      "wall_seconds": 141.865
+    }
+  ],
+  "max_batch_wall_seconds": 540,
+  "per_run_wall_limit": 150,
+  "profile_mode": "explicit_isolated_unlock_fixture",
+  "fixture_is_earned_progress": false,
+  "fresh_profile_per_case": true,
+  "input_fingerprint": "df0ef6b99698bad5c363f67334098baaa9b2e81a80e9aebd36235b438785ce9b",
+  "import_changes": {
+    "added": [],
+    "changed": [],
+    "removed": []
+  },
+  "wall_seconds": 340.313
+}

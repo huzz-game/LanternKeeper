@@ -1,0 +1,8 @@
+test_closed_path_is_not_mistaken_for_stationary_motion (tools.tests.test_playtest_observation.PlaytestObservationTests.test_closed_path_is_not_mistaken_for_stationary_motion) ... ok
+test_new_or_missing_boss_does_not_invent_long_distance_motion (tools.tests.test_playtest_observation.PlaytestObservationTests.test_new_or_missing_boss_does_not_invent_long_distance_motion) ... ok
+test_target_counts_are_scoped_and_preserve_input_values (tools.tests.test_playtest_observation.PlaytestObservationTests.test_target_counts_are_scoped_and_preserve_input_values) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.628s
+
+OK

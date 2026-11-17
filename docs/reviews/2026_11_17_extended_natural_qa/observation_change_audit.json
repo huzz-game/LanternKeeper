@@ -1,0 +1,14 @@
+{
+  "unchanged_driver_functions": {
+    "_move": true,
+    "_set_action": true,
+    "_release_movement": true,
+    "_use_skills": true,
+    "_choose_upgrade": true,
+    "_choice_score": true,
+    "_finish": true
+  },
+  "gameplay_files_changed_by_this_task": [],
+  "scope": "observation-only new telemetry; no retry run executed",
+  "original_results_immutable": true
+}

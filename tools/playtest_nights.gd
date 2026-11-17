@@ -3,6 +3,7 @@ extends SceneTree
 ## Run via playtest_nights.py so every seed has a fresh, isolated user directory.
 
 const APP_SCENE_PATH: String = "res://game/night/lantern_keeper.tscn"
+const OBSERVATION_SCRIPT: GDScript = preload("res://tools/playtest_observation.gd")
 const MOVE_ACTIONS: Array[StringName] = [
 	&"move_left", &"move_right", &"move_up", &"move_down"
 ]
@@ -41,6 +42,7 @@ var _saw_boss: bool = false
 var _finished: bool = false
 var _decisions: Array[Dictionary] = []
 var _observations: Array[Dictionary] = []
+var _observation: Variant = OBSERVATION_SCRIPT.new()
 
 
 func _initialize() -> void:
@@ -90,6 +92,7 @@ func _start() -> void:
 	_center = _world.hero.position - Vector2(_radius, 0.0)
 	_started_usec = Time.get_ticks_usec()
 	_previous_usec = _started_usec
+	_observation.reset(_world.hero.position, _started_usec, _model.elapsed)
 	if str(_model.character.id) != _character_id or _model.map_id != _map_id \
 		or _model.depth != 1 or _model.long_night:
 		_finish("unexpected_run_configuration", false)
@@ -176,6 +179,13 @@ func _drive() -> void:
 	if _finished:
 		return
 	var now: int = Time.get_ticks_usec()
+	var observed_boss: Variant = _world.boss
+	var observed_boss_id: int = observed_boss.get_instance_id() \
+		if is_instance_valid(observed_boss) else 0
+	var observed_boss_position: Vector2 = observed_boss.position \
+		if observed_boss_id != 0 else Vector2.ZERO
+	_observation.record_frame(_world.hero.position, observed_boss_id,
+		observed_boss_position, _world.hero.mover.blocked)
 	var frame_ms: float = float(now - _previous_usec) / 1000.0
 	_previous_usec = now
 	_frame_count += 1
@@ -327,6 +337,32 @@ func _observe() -> void:
 		"dawn": snappedf(_model.dawn, 0.001), "level": _model.level,
 		"kills": _model.kills, "loops": _model.loops, "enemies": _world.enemies.size(),
 		"bloom": snappedf(_world.field.ratio(), 0.001), "boss_hp": _world.boss_hp}
+	var now: int = Time.get_ticks_usec()
+	var telemetry: Dictionary = _observation.snapshot(now, _model.elapsed)
+	var boss_id: int = int(telemetry.boss_instance_id)
+	var boss_position: Vector2 = _world.boss.position if boss_id != 0 else Vector2.ZERO
+	var positions: Array[Vector2] = []
+	for enemy: Variant in _world.enemies:
+		if enemy.alive:
+			positions.append(enemy.position)
+	telemetry.merge(_observation.describe_targets(_world.hero.position, positions,
+		_world.effective_radius(), boss_id, boss_position))
+	var input_vector: Vector2 = Input.get_vector(
+		&"move_left", &"move_right", &"move_up", &"move_down")
+	telemetry["movement_input"] = [input_vector.x, input_vector.y]
+	telemetry["circle_center"] = [_center.x, _center.y]
+	telemetry["hero_collision_blocked_now"] = _world.hero.mover.blocked
+	var wall_normal: Vector2 = _world.hero.mover.wall_normal
+	telemetry["hero_wall_normal"] = [wall_normal.x, wall_normal.y]
+	telemetry["driver_wall_seconds"] = float(now - _started_usec) / 1000000.0
+	telemetry["arts"] = _model.arts.duplicate()
+	telemetry["wicks"] = _model.wicks.duplicate()
+	if boss_id != 0:
+		telemetry["boss_base_speed"] = _world.boss.data.get("speed", 60.0)
+		telemetry["boss_slow_factor"] = _world.boss.slow_factor
+		telemetry["boss_root_left"] = _world.boss.root_left
+		telemetry["boss_collision_blocked_now"] = _world.boss.mover.blocked
+	observation["telemetry"] = telemetry
 	_observations.append(observation)
 	_event("progress", observation)
 

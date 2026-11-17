@@ -1,0 +1,374 @@
+[gd_resource type="Resource" script_class="NightContent" format=3]
+
+[ext_resource type="Script" path="res://core/data/night_content.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+characters = Array[Dictionary]([{
+"active": "灯爆",
+"art": "firefly",
+"brightness": 1.0,
+"cost": 0,
+"health": 100.0,
+"id": "ah_ying",
+"name": "阿萤",
+"passive": "萤火回复提升 50%",
+"radius": 200.0,
+"speed": 180.0,
+"subtitle": "提灯学徒",
+"ultimate": "小太阳"
+}, {
+"active": "种子弹",
+"art": "thorn",
+"brightness": 1.0,
+"cost": 8,
+"health": 90.0,
+"id": "hua_ling",
+"name": "花铃",
+"passive": "开花速度提升 40%",
+"radius": 190.0,
+"speed": 185.0,
+"subtitle": "小花匠",
+"ultimate": "千花"
+}, {
+"active": "星束",
+"art": "prism",
+"brightness": 1.35,
+"cost": 12,
+"health": 85.0,
+"id": "xing_chuan",
+"name": "星川",
+"passive": "近距离光照额外增伤",
+"radius": 160.0,
+"speed": 175.0,
+"subtitle": "观星少年",
+"ultimate": "流星夜"
+}, {
+"active": "冲撞",
+"art": "orbit",
+"brightness": 0.9,
+"cost": 16,
+"health": 140.0,
+"id": "tong_hu",
+"name": "铜壶",
+"passive": "光迹延长 1.5 秒",
+"radius": 200.0,
+"speed": 165.0,
+"subtitle": "蒸汽灯傀",
+"ultimate": "灯塔"
+}])
+arts = Array[Dictionary]([{
+"awaken": "萤河",
+"awaken_description": "高频追踪萤弹，威力提升；萤弹击败影团时额外获得萤火经验",
+"cooldown": 0.8,
+"damage": 13.0,
+"description": "追踪最近影团，逐级增加萤弹",
+"icon": "✦",
+"id": "firefly",
+"name": "萤弹",
+"speed": 470.0,
+"wick": "bottle"
+}, {
+"awaken": "日轮",
+"awaken_description": "六枚灯火绕身旋转，轨道随时间向内外伸缩，威力提升",
+"cooldown": 0.65,
+"damage": 15.0,
+"description": "灯火绕身旋转，守住身边",
+"icon": "◎",
+"id": "orbit",
+"name": "环火",
+"speed": 0.0,
+"wick": "long_wick"
+}, {
+"awaken": "晨钟",
+"awaken_description": "光波威力提升；一次命中至少五个影团时回复灯火",
+"cooldown": 2.8,
+"damage": 22.0,
+"description": "光波扩散，击退范围内影团",
+"icon": "◉",
+"id": "pulse",
+"name": "光脉",
+"speed": 0.0,
+"wick": "bell"
+}, {
+"awaken": "天轮",
+"awaken_description": "同时向四方发射贯穿回旋星，折返时可再次命中，威力提升",
+"cooldown": 1.8,
+"damage": 17.0,
+"description": "贯穿影团，飞到远处后折返",
+"icon": "★",
+"id": "star",
+"name": "回旋星",
+"speed": 330.0,
+"wick": "chart"
+}, {
+"awaken": "虹棱",
+"awaken_description": "彩虹光线在更多影团之间连续折射，威力提升",
+"cooldown": 1.6,
+"damage": 23.0,
+"description": "光线在影团之间折射",
+"icon": "◇",
+"id": "prism",
+"name": "光棱",
+"speed": 850.0,
+"wick": "glass"
+}, {
+"awaken": "荆棘园",
+"awaken_description": "强化花地伤害，使花地上的影团减速，并对啃花虫造成重创",
+"cooldown": 1.2,
+"damage": 18.0,
+"description": "花地上的影团持续受到伤害",
+"icon": "❀",
+"id": "thorn",
+"name": "花刺",
+"speed": 0.0,
+"wick": "shears"
+}, {
+"awaken": "灯会",
+"awaken_description": "灯笼持续开花并攻击，相邻灯笼之间的连线也能伤敌，威力提升",
+"cooldown": 5.0,
+"damage": 16.0,
+"description": "留下临时灯笼，开花并攻击",
+"icon": "♧",
+"id": "lantern",
+"name": "灯笼哨",
+"speed": 0.0,
+"wick": "ribbon"
+}, {
+"awaken": "风之絮",
+"awaken_description": "优先朝光域外影团发射；消散时的开花与伤害范围扩大，威力提升",
+"cooldown": 2.1,
+"damage": 24.0,
+"description": "飘向暗处，落地伤敌并开花",
+"icon": "✺",
+"id": "dandelion",
+"name": "蒲公英",
+"speed": 220.0,
+"wick": "wind"
+}])
+wicks = Array[Dictionary]([{
+"description": "光域 +8%",
+"icon": "◯",
+"id": "long_wick",
+"name": "长明芯",
+"stat": "radius",
+"value": 0.08
+}, {
+"description": "亮度 +10%",
+"icon": "✧",
+"id": "glass",
+"name": "琉璃罩",
+"stat": "brightness",
+"value": 0.1
+}, {
+"description": "灯火上限 +15，消耗降低",
+"icon": "◒",
+"id": "oil",
+"name": "油壶",
+"stat": "fuel",
+"value": 15.0
+}, {
+"description": "萤火经验 +10%",
+"icon": "✦",
+"id": "bottle",
+"name": "聚萤瓶",
+"stat": "xp",
+"value": 0.1
+}, {
+"description": "灯术冷却 -6%",
+"icon": "♧",
+"id": "bell",
+"name": "铜铃",
+"stat": "cooldown",
+"value": 0.06
+}, {
+"description": "光迹持续 +0.4 秒",
+"icon": "〰",
+"id": "chart",
+"name": "星图",
+"stat": "trail",
+"value": 0.4
+}, {
+"description": "开花速度 +12%",
+"icon": "❀",
+"id": "shears",
+"name": "园丁剪",
+"stat": "bloom",
+"value": 0.12
+}, {
+"description": "移动速度 +6%",
+"icon": "➤",
+"id": "wind",
+"name": "风铃",
+"stat": "speed",
+"value": 0.06
+}, {
+"description": "灯术威力 +10%",
+"icon": "∞",
+"id": "ribbon",
+"name": "红绳",
+"stat": "power",
+"value": 0.1
+}, {
+"description": "生命上限 +20，花地回复生命",
+"icon": "♥",
+"id": "hearth",
+"name": "暖炉",
+"stat": "health",
+"value": 20.0
+}])
+enemies = Array[Dictionary]([{
+"damage": 8.0,
+"frame": 0.0,
+"health": 20.0,
+"id": "round",
+"name": "团团",
+"size": 48.0,
+"speed": 60.0,
+"xp": 4.0
+}, {
+"damage": 6.0,
+"frame": 1.0,
+"health": 14.0,
+"id": "bat",
+"name": "墨蝠",
+"size": 52.0,
+"speed": 90.0,
+"xp": 5.0
+}, {
+"damage": 0.0,
+"frame": 2.0,
+"health": 10.0,
+"id": "moth",
+"name": "扑灯蛾",
+"size": 44.0,
+"speed": 140.0,
+"xp": 5.0
+}, {
+"damage": 5.0,
+"frame": 3.0,
+"health": 35.0,
+"id": "worm",
+"name": "啃花虫",
+"size": 56.0,
+"speed": 50.0,
+"xp": 8.0
+}, {
+"damage": 12.0,
+"frame": 4.0,
+"health": 80.0,
+"id": "mist",
+"name": "大雾团",
+"size": 72.0,
+"speed": 45.0,
+"xp": 12.0
+}, {
+"damage": 15.0,
+"frame": 5.0,
+"health": 400.0,
+"id": "elite",
+"name": "熄灯精",
+"size": 76.0,
+"speed": 55.0,
+"xp": 55.0
+}, {
+"damage": 25.0,
+"frame": 6.0,
+"health": 3000.0,
+"id": "eye",
+"is_boss": true,
+"name": "夜魇 · 大眼睛",
+"size": 140.0,
+"speed": 40.0,
+"xp": 100.0
+}, {
+"damage": 22.0,
+"frame": 7.0,
+"health": 3400.0,
+"id": "witch",
+"is_boss": true,
+"name": "夜魇 · 织雾婆",
+"size": 140.0,
+"speed": 45.0,
+"xp": 100.0
+}, {
+"damage": 18.0,
+"frame": 5.0,
+"health": 500.0,
+"id": "shield",
+"name": "罩灯骑士",
+"size": 85.0,
+"speed": 40.0,
+"xp": 65.0
+}, {
+"damage": 12.0,
+"frame": 5.0,
+"health": 320.0,
+"id": "scissors",
+"name": "剪影匠",
+"size": 68.0,
+"speed": 85.0,
+"xp": 60.0
+}])
+buildings = Array[Dictionary]([{
+"cost": 20,
+"description": "光域 +3%",
+"id": "lamp",
+"max": 10,
+"name": "灯铺"
+}, {
+"cost": 20,
+"description": "亮度 +3%",
+"id": "glass",
+"max": 10,
+"name": "琉璃坊"
+}, {
+"cost": 20,
+"description": "灯火上限 +5",
+"id": "oil",
+"max": 10,
+"name": "油坊"
+}, {
+"cost": 30,
+"description": "生命上限 +6",
+"id": "clinic",
+"max": 10,
+"name": "医馆"
+}, {
+"cost": 30,
+"description": "开花速度 +3%",
+"id": "flower",
+"max": 10,
+"name": "花房"
+}, {
+"cost": 40,
+"description": "大招充能 +3%",
+"id": "observatory",
+"max": 10,
+"name": "观星台"
+}, {
+"cost": 40,
+"description": "光迹延长 0.1 秒",
+"id": "workshop",
+"max": 10,
+"name": "工坊"
+}, {
+"cost": 60,
+"description": "每 3 级重抽 +1",
+"id": "clock",
+"max": 6,
+"name": "钟楼"
+}])
+maps = Array[Dictionary]([{
+"boss": "eye",
+"description": "点亮街灯，让花海迎来黎明",
+"id": "meadow",
+"name": "萤火草坡",
+"tile": 0
+}, {
+"boss": "witch",
+"description": "晶石反射灯光，驱散织雾婆的迷雾",
+"id": "crystal",
+"name": "晶石洞",
+"tile": 1
+}])

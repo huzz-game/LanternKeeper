@@ -1,0 +1,922 @@
+{
+  "overall_ok": false,
+  "technical_passes": 2,
+  "technical_failures": 2,
+  "deaths": 0,
+  "death_note": "Two failures are timeouts while alive at last observation, not natural defeats.",
+  "total_wall_seconds": 684.875,
+  "batch_wall_seconds": [
+    340.313,
+    344.555
+  ],
+  "batch_limit_seconds": 540,
+  "external_per_process_limit_seconds": 150,
+  "wall_metric_note": "runner_and_postcheck_wall_seconds includes process termination/cleanup and subsequent source hashing; ~152s is not a raised process limit.",
+  "cases": [
+    {
+      "seed": 1217,
+      "character": "ah_ying",
+      "map": "crystal",
+      "batch": 1,
+      "technical_ok": false,
+      "outcome": "external_wall_timeout_no_terminal_report",
+      "game_seconds": null,
+      "last_observed_game_seconds": 450.33,
+      "driver_wall_seconds": null,
+      "runner_and_postcheck_wall_seconds": 152.403,
+      "error": "RuntimeError: QA wall timeout; process tree terminated",
+      "diagnostics": [],
+      "last_observation": {
+        "bloom": 0.126,
+        "boss_hp": 5032.0,
+        "dawn": 0.8,
+        "enemies": 180,
+        "event": "progress",
+        "fuel": 5.4,
+        "health": 200.0,
+        "kills": 1933,
+        "level": 34,
+        "loops": 35,
+        "time": 450.33
+      },
+      "initial_state": {
+        "arts": {
+          "firefly": 1
+        },
+        "buildings": {},
+        "elapsed": 0.0,
+        "fuel": 100.0,
+        "health": 100.0,
+        "level": 1,
+        "max_fuel": 100.0,
+        "max_health": 100.0,
+        "wicks": {},
+        "xp": 0
+      },
+      "profile_changes": {
+        "runs": {
+          "after": 1,
+          "before": 0
+        },
+        "wins": {
+          "after": 1,
+          "before": 0
+        }
+      },
+      "fixture_is_earned_progress": false,
+      "input_fingerprint": "df0ef6b99698bad5c363f67334098baaa9b2e81a80e9aebd36235b438785ce9b",
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\extended_four_20261117_234120_22540\\batch_1\\seed_1217.log"
+    },
+    {
+      "seed": 1218,
+      "character": "hua_ling",
+      "map": "meadow",
+      "batch": 1,
+      "technical_ok": true,
+      "outcome": "victory",
+      "game_seconds": 458.52,
+      "last_observed_game_seconds": 450.33,
+      "driver_wall_seconds": 119.249502,
+      "runner_and_postcheck_wall_seconds": 141.865,
+      "error": null,
+      "diagnostics": [],
+      "last_observation": {
+        "bloom": 0.026,
+        "boss_hp": 0.0,
+        "dawn": 0.986,
+        "enemies": 175,
+        "event": "progress",
+        "fuel": 45.1,
+        "health": 65.0,
+        "kills": 2238,
+        "level": 35,
+        "loops": 25,
+        "time": 450.33
+      },
+      "initial_state": {
+        "arts": {
+          "thorn": 1
+        },
+        "buildings": {},
+        "elapsed": 0.0,
+        "fuel": 100.0,
+        "health": 90.0,
+        "level": 1,
+        "max_fuel": 100.0,
+        "max_health": 90.0,
+        "wicks": {},
+        "xp": 0
+      },
+      "profile_changes": {
+        "unlocked": {
+          "after": [
+            "ah_ying",
+            "hua_ling"
+          ],
+          "before": [
+            "ah_ying"
+          ]
+        }
+      },
+      "fixture_is_earned_progress": false,
+      "input_fingerprint": "df0ef6b99698bad5c363f67334098baaa9b2e81a80e9aebd36235b438785ce9b",
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\extended_four_20261117_234120_22540\\batch_1\\seed_1218.log",
+      "settled": true,
+      "returned_to_menu": true,
+      "revives": 0,
+      "ending": {
+        "health": 65.0,
+        "fuel": 42.4249999999722,
+        "level": 36,
+        "kills": 2348,
+        "loops": 25,
+        "awakened": [
+          "orbit",
+          "prism",
+          "thorn"
+        ],
+        "active_uses": 66,
+        "ultimate_uses": 3,
+        "max_enemies": 180
+      }
+    },
+    {
+      "seed": 1219,
+      "character": "xing_chuan",
+      "map": "crystal",
+      "batch": 2,
+      "technical_ok": false,
+      "outcome": "external_wall_timeout_no_terminal_report",
+      "game_seconds": null,
+      "last_observed_game_seconds": 450.33,
+      "driver_wall_seconds": null,
+      "runner_and_postcheck_wall_seconds": 152.248,
+      "error": "RuntimeError: QA wall timeout; process tree terminated",
+      "diagnostics": [],
+      "last_observation": {
+        "bloom": 0.123,
+        "boss_hp": 874.230512500001,
+        "dawn": 0.8,
+        "enemies": 180,
+        "event": "progress",
+        "fuel": 6.7,
+        "health": 125.0,
+        "kills": 1311,
+        "level": 25,
+        "loops": 40,
+        "time": 450.33
+      },
+      "initial_state": {
+        "arts": {
+          "prism": 1
+        },
+        "buildings": {},
+        "elapsed": 0.0,
+        "fuel": 100.0,
+        "health": 85.0,
+        "level": 1,
+        "max_fuel": 100.0,
+        "max_health": 85.0,
+        "wicks": {},
+        "xp": 0
+      },
+      "profile_changes": {
+        "runs": {
+          "after": 1,
+          "before": 0
+        },
+        "unlocked": {
+          "after": [
+            "ah_ying",
+            "xing_chuan"
+          ],
+          "before": [
+            "ah_ying"
+          ]
+        },
+        "wins": {
+          "after": 1,
+          "before": 0
+        }
+      },
+      "fixture_is_earned_progress": false,
+      "input_fingerprint": "ba56cdf854aa16f1a49daf56897c228da7cd1c2a7edd204a71db12b7732a5394",
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\extended_four_20261117_234120_22540\\batch_2\\seed_1219.log"
+    },
+    {
+      "seed": 1220,
+      "character": "tong_hu",
+      "map": "crystal",
+      "batch": 2,
+      "technical_ok": true,
+      "outcome": "victory",
+      "game_seconds": 467.27,
+      "last_observed_game_seconds": 465.35,
+      "driver_wall_seconds": 121.293993,
+      "runner_and_postcheck_wall_seconds": 145.032,
+      "error": null,
+      "diagnostics": [],
+      "last_observation": {
+        "bloom": 0.097,
+        "boss_hp": 0.0,
+        "dawn": 0.996,
+        "enemies": 180,
+        "event": "progress",
+        "fuel": 92.1,
+        "health": 158.9,
+        "kills": 1452,
+        "level": 31,
+        "loops": 37,
+        "time": 465.35
+      },
+      "initial_state": {
+        "arts": {
+          "orbit": 1
+        },
+        "buildings": {},
+        "elapsed": 0.0,
+        "fuel": 100.0,
+        "health": 140.0,
+        "level": 1,
+        "max_fuel": 100.0,
+        "max_health": 140.0,
+        "wicks": {},
+        "xp": 0
+      },
+      "profile_changes": {
+        "runs": {
+          "after": 1,
+          "before": 0
+        },
+        "unlocked": {
+          "after": [
+            "ah_ying",
+            "tong_hu"
+          ],
+          "before": [
+            "ah_ying"
+          ]
+        },
+        "wins": {
+          "after": 1,
+          "before": 0
+        }
+      },
+      "fixture_is_earned_progress": false,
+      "input_fingerprint": "ba56cdf854aa16f1a49daf56897c228da7cd1c2a7edd204a71db12b7732a5394",
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\extended_four_20261117_234120_22540\\batch_2\\seed_1220.log",
+      "settled": true,
+      "returned_to_menu": true,
+      "revives": 0,
+      "ending": {
+        "health": 160.816666666688,
+        "fuel": 100.0,
+        "level": 31,
+        "kills": 1466,
+        "loops": 37,
+        "awakened": [
+          "orbit",
+          "lantern"
+        ],
+        "active_uses": 78,
+        "ultimate_uses": 5,
+        "max_enemies": 180
+      }
+    }
+  ],
+  "last_120_game_seconds": {
+    "1217": {
+      "requested_window_start": 330.33,
+      "window_end": 450.33,
+      "sampling_period_game_seconds": 15,
+      "samples": [
+        {
+          "bloom": 0.195,
+          "boss_hp": 0.0,
+          "dawn": 0.742,
+          "enemies": 145,
+          "event": "progress",
+          "fuel": 56.8,
+          "health": 160.0,
+          "kills": 1189,
+          "level": 25,
+          "loops": 35,
+          "time": 345.22
+        },
+        {
+          "bloom": 0.173,
+          "boss_hp": 0.0,
+          "dawn": 0.775,
+          "enemies": 161,
+          "event": "progress",
+          "fuel": 59.3,
+          "health": 160.0,
+          "kills": 1403,
+          "level": 29,
+          "loops": 35,
+          "time": 360.23
+        },
+        {
+          "bloom": 0.173,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 169,
+          "event": "progress",
+          "fuel": 41.9,
+          "health": 180.0,
+          "kills": 1617,
+          "level": 31,
+          "loops": 35,
+          "time": 375.25
+        },
+        {
+          "bloom": 0.154,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 173,
+          "event": "progress",
+          "fuel": 14.7,
+          "health": 180.0,
+          "kills": 1731,
+          "level": 32,
+          "loops": 35,
+          "time": 390.27
+        },
+        {
+          "bloom": 0.173,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 172,
+          "event": "progress",
+          "fuel": 12.7,
+          "health": 180.0,
+          "kills": 1832,
+          "level": 33,
+          "loops": 35,
+          "time": 405.28
+        },
+        {
+          "bloom": 0.154,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 14.1,
+          "health": 180.0,
+          "kills": 1894,
+          "level": 33,
+          "loops": 35,
+          "time": 420.3
+        },
+        {
+          "bloom": 0.165,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 178,
+          "event": "progress",
+          "fuel": 11.7,
+          "health": 200.0,
+          "kills": 1923,
+          "level": 34,
+          "loops": 35,
+          "time": 435.32
+        },
+        {
+          "bloom": 0.126,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 5.4,
+          "health": 200.0,
+          "kills": 1933,
+          "level": 34,
+          "loops": 35,
+          "time": 450.33
+        }
+      ],
+      "boss_events": [
+        {
+          "event": "boss_spawned",
+          "health": 180.0,
+          "level": 31,
+          "loops": 35,
+          "time": 372.24999999999
+        }
+      ],
+      "last_constant_hp_interval": {
+        "from": 375.25,
+        "to": 450.33,
+        "hp": 5032.0
+      },
+      "telemetry_missing": [
+        "hero_position",
+        "boss_position",
+        "hero_to_boss_distance",
+        "requested_move_vector",
+        "resolved_displacement",
+        "collision_blocked",
+        "per_sample_wall_time",
+        "individual_damage_events"
+      ]
+    },
+    "1218": {
+      "requested_window_start": 330.33,
+      "window_end": 450.33,
+      "sampling_period_game_seconds": 15,
+      "samples": [
+        {
+          "bloom": 0.047,
+          "boss_hp": 0.0,
+          "dawn": 0.672,
+          "enemies": 58,
+          "event": "progress",
+          "fuel": 88.1,
+          "health": 90.0,
+          "kills": 997,
+          "level": 21,
+          "loops": 25,
+          "time": 345.22
+        },
+        {
+          "bloom": 0.031,
+          "boss_hp": 0.0,
+          "dawn": 0.698,
+          "enemies": 86,
+          "event": "progress",
+          "fuel": 91.6,
+          "health": 90.0,
+          "kills": 1107,
+          "level": 23,
+          "loops": 25,
+          "time": 360.23
+        },
+        {
+          "bloom": 0.037,
+          "boss_hp": 0.0,
+          "dawn": 0.725,
+          "enemies": 99,
+          "event": "progress",
+          "fuel": 95.0,
+          "health": 90.0,
+          "kills": 1311,
+          "level": 25,
+          "loops": 25,
+          "time": 375.25
+        },
+        {
+          "bloom": 0.037,
+          "boss_hp": 0.0,
+          "dawn": 0.751,
+          "enemies": 102,
+          "event": "progress",
+          "fuel": 90.0,
+          "health": 90.0,
+          "kills": 1520,
+          "level": 27,
+          "loops": 25,
+          "time": 390.27
+        },
+        {
+          "bloom": 0.036,
+          "boss_hp": 0.0,
+          "dawn": 0.778,
+          "enemies": 116,
+          "event": "progress",
+          "fuel": 82.6,
+          "health": 90.0,
+          "kills": 1674,
+          "level": 30,
+          "loops": 25,
+          "time": 405.28
+        },
+        {
+          "bloom": 0.035,
+          "boss_hp": 4440.0,
+          "dawn": 0.8,
+          "enemies": 132,
+          "event": "progress",
+          "fuel": 75.1,
+          "health": 90.0,
+          "kills": 1876,
+          "level": 32,
+          "loops": 25,
+          "time": 420.3
+        },
+        {
+          "bloom": 0.036,
+          "boss_hp": 209.13735,
+          "dawn": 0.8,
+          "enemies": 128,
+          "event": "progress",
+          "fuel": 52.6,
+          "health": 90.0,
+          "kills": 2051,
+          "level": 34,
+          "loops": 25,
+          "time": 435.32
+        },
+        {
+          "bloom": 0.026,
+          "boss_hp": 0.0,
+          "dawn": 0.986,
+          "enemies": 175,
+          "event": "progress",
+          "fuel": 45.1,
+          "health": 65.0,
+          "kills": 2238,
+          "level": 35,
+          "loops": 25,
+          "time": 450.33
+        }
+      ],
+      "boss_events": [
+        {
+          "event": "boss_spawned",
+          "health": 90.0,
+          "level": 32,
+          "loops": 25,
+          "time": 418.049999999948
+        },
+        {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 435.633333333266
+        }
+      ],
+      "last_constant_hp_interval": null,
+      "telemetry_missing": [
+        "hero_position",
+        "boss_position",
+        "hero_to_boss_distance",
+        "requested_move_vector",
+        "resolved_displacement",
+        "collision_blocked",
+        "per_sample_wall_time",
+        "individual_damage_events"
+      ]
+    },
+    "1219": {
+      "requested_window_start": 330.33,
+      "window_end": 450.33,
+      "sampling_period_game_seconds": 15,
+      "samples": [
+        {
+          "bloom": 0.211,
+          "boss_hp": 0.0,
+          "dawn": 0.739,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 92.8,
+          "health": 125.0,
+          "kills": 975,
+          "level": 22,
+          "loops": 40,
+          "time": 345.22
+        },
+        {
+          "bloom": 0.161,
+          "boss_hp": 0.0,
+          "dawn": 0.773,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 81.3,
+          "health": 125.0,
+          "kills": 1040,
+          "level": 22,
+          "loops": 40,
+          "time": 360.23
+        },
+        {
+          "bloom": 0.162,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 175,
+          "event": "progress",
+          "fuel": 100.0,
+          "health": 125.0,
+          "kills": 1120,
+          "level": 23,
+          "loops": 40,
+          "time": 375.25
+        },
+        {
+          "bloom": 0.171,
+          "boss_hp": 1424.7954505,
+          "dawn": 0.8,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 89.4,
+          "health": 125.0,
+          "kills": 1186,
+          "level": 23,
+          "loops": 40,
+          "time": 390.27
+        },
+        {
+          "bloom": 0.169,
+          "boss_hp": 874.230512500001,
+          "dawn": 0.8,
+          "enemies": 177,
+          "event": "progress",
+          "fuel": 54.4,
+          "health": 125.0,
+          "kills": 1238,
+          "level": 24,
+          "loops": 40,
+          "time": 405.28
+        },
+        {
+          "bloom": 0.18,
+          "boss_hp": 874.230512500001,
+          "dawn": 0.8,
+          "enemies": 178,
+          "event": "progress",
+          "fuel": 32.9,
+          "health": 125.0,
+          "kills": 1278,
+          "level": 24,
+          "loops": 40,
+          "time": 420.3
+        },
+        {
+          "bloom": 0.174,
+          "boss_hp": 874.230512500001,
+          "dawn": 0.8,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 9.0,
+          "health": 125.0,
+          "kills": 1299,
+          "level": 25,
+          "loops": 40,
+          "time": 435.32
+        },
+        {
+          "bloom": 0.123,
+          "boss_hp": 874.230512500001,
+          "dawn": 0.8,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 6.7,
+          "health": 125.0,
+          "kills": 1311,
+          "level": 25,
+          "loops": 40,
+          "time": 450.33
+        }
+      ],
+      "boss_events": [
+        {
+          "event": "boss_spawned",
+          "health": 125.0,
+          "level": 23,
+          "loops": 40,
+          "time": 373.516666666656
+        }
+      ],
+      "last_constant_hp_interval": {
+        "from": 405.28,
+        "to": 450.33,
+        "hp": 874.230512500001
+      },
+      "telemetry_missing": [
+        "hero_position",
+        "boss_position",
+        "hero_to_boss_distance",
+        "requested_move_vector",
+        "resolved_displacement",
+        "collision_blocked",
+        "per_sample_wall_time",
+        "individual_damage_events"
+      ]
+    },
+    "1220": {
+      "requested_window_start": 345.35,
+      "window_end": 465.35,
+      "sampling_period_game_seconds": 15,
+      "samples": [
+        {
+          "bloom": 0.08,
+          "boss_hp": 0.0,
+          "dawn": 0.686,
+          "enemies": 162,
+          "event": "progress",
+          "fuel": 100.0,
+          "health": 180.0,
+          "kills": 936,
+          "level": 24,
+          "loops": 35,
+          "time": 360.23
+        },
+        {
+          "bloom": 0.101,
+          "boss_hp": 0.0,
+          "dawn": 0.714,
+          "enemies": 176,
+          "event": "progress",
+          "fuel": 98.3,
+          "health": 180.0,
+          "kills": 1055,
+          "level": 25,
+          "loops": 35,
+          "time": 375.25
+        },
+        {
+          "bloom": 0.101,
+          "boss_hp": 0.0,
+          "dawn": 0.743,
+          "enemies": 179,
+          "event": "progress",
+          "fuel": 100.0,
+          "health": 180.0,
+          "kills": 1165,
+          "level": 27,
+          "loops": 35,
+          "time": 390.27
+        },
+        {
+          "bloom": 0.101,
+          "boss_hp": 0.0,
+          "dawn": 0.772,
+          "enemies": 179,
+          "event": "progress",
+          "fuel": 100.0,
+          "health": 200.0,
+          "kills": 1253,
+          "level": 29,
+          "loops": 35,
+          "time": 405.28
+        },
+        {
+          "bloom": 0.101,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 98.7,
+          "health": 200.0,
+          "kills": 1286,
+          "level": 29,
+          "loops": 35,
+          "time": 420.3
+        },
+        {
+          "bloom": 0.097,
+          "boss_hp": 4128.81173875,
+          "dawn": 0.8,
+          "enemies": 178,
+          "event": "progress",
+          "fuel": 71.5,
+          "health": 200.0,
+          "kills": 1319,
+          "level": 29,
+          "loops": 35,
+          "time": 435.32
+        },
+        {
+          "bloom": 0.087,
+          "boss_hp": 0.0,
+          "dawn": 0.968,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 100.0,
+          "health": 143.9,
+          "kills": 1376,
+          "level": 31,
+          "loops": 37,
+          "time": 450.33
+        },
+        {
+          "bloom": 0.097,
+          "boss_hp": 0.0,
+          "dawn": 0.996,
+          "enemies": 180,
+          "event": "progress",
+          "fuel": 92.1,
+          "health": 158.9,
+          "kills": 1452,
+          "level": 31,
+          "loops": 37,
+          "time": 465.35
+        }
+      ],
+      "boss_events": [
+        {
+          "event": "boss_spawned",
+          "health": 200.0,
+          "level": 29,
+          "loops": 35,
+          "time": 420.13333333328
+        },
+        {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 446.299999999923
+        }
+      ],
+      "last_constant_hp_interval": null,
+      "telemetry_missing": [
+        "hero_position",
+        "boss_position",
+        "hero_to_boss_distance",
+        "requested_move_vector",
+        "resolved_displacement",
+        "collision_blocked",
+        "per_sample_wall_time",
+        "individual_damage_events"
+      ]
+    }
+  },
+  "read_source_matches_frozen_inputs": {
+    "1": {
+      "tools/playtest_nights.gd": true,
+      "tools/playtest_nights.py": true,
+      "core/data/night_session.gd": true,
+      "game/night/night_world.gd": true,
+      "core/data/night_content.tres": true,
+      "entities/player/ah_ying/lantern_hero.gd": true,
+      "entities/enemies/shadows/shadow_enemy.gd": true,
+      "components/world_mover/world_mover.gd": true
+    },
+    "2": {
+      "tools/playtest_nights.gd": true,
+      "tools/playtest_nights.py": true,
+      "core/data/night_session.gd": true,
+      "game/night/night_world.gd": true,
+      "core/data/night_content.tres": true,
+      "entities/player/ah_ying/lantern_hero.gd": true,
+      "entities/enemies/shadows/shadow_enemy.gd": true,
+      "components/world_mover/world_mover.gd": true
+    }
+  },
+  "source_drift_between_batches": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      "docs/production/reference_options_implementation.md",
+      "export_presets.cfg",
+      "ui/run_end/reference_result/capture.gd",
+      "ui/run_end/reference_result/handoff.md",
+      "ui/run_end/reference_result/test_result_view.gd"
+    ]
+  },
+  "findings": [
+    {
+      "status": "verified_code_and_logs",
+      "finding": "Normal mode requires one boss defeat and dawn reaching 1.0. While a spawned boss remains alive, advance_dawn increments elapsed but returns before advancing dawn. Defeating the boss raises dawn to at least 0.96; dawn 1.0 emits the victory signal. Crystal uses a different boss but the same victory rule.",
+      "source": [
+        "core/data/night_session.gd:107",
+        "game/night/night_world.gd:278",
+        "game/night/night_world.gd:681",
+        "game/night/night_world.gd:215"
+      ]
+    },
+    {
+      "status": "verified_logs",
+      "finding": "1217 boss spawned at 372.25; every recorded boss HP from 375.25 through 450.33 is 5032. 1219 boss HP falls from 5032 at 375.25 to 1424.7954505 at 390.27, then 874.2305125 at 405.28 and stays there through 450.33. Both dawn values remain 0.8. These are sampled net changes, not individual damage-event traces."
+    },
+    {
+      "status": "verified_code",
+      "finding": "The driver issues radius-105 circle movement about its existing center plus local enemy repulsion. Boss repulsion activates below distance 72. It has no boss-chasing/approach target and disables circle-center roaming while a boss instance exists. Roaming also requires five additional completed loops. No displacement-stall or collision recovery is implemented.",
+      "source": [
+        "tools/playtest_nights.gd:211",
+        "tools/playtest_nights.gd:215",
+        "tools/playtest_nights.gd:228"
+      ]
+    },
+    {
+      "status": "verified_logs",
+      "finding": "Over the final sampled interval, loops remain 35 for 1217 and 40 for 1219, while kills/levels/time continue. Both lose most fuel. This rules out a total simulation freeze, but does not prove that actual motion completed circles. 1218 also won while its loop count stayed 25; loop stagnation alone is not a failure diagnosis."
+    },
+    {
+      "status": "verified_code",
+      "finding": "Hero motion resolves scenery collision through WorldMover. The driver does not read blocked/wall_normal or use a navigation route. Bosses also collide and have separate wall-tangent avoidance. Fuel affects light radius, and many attacks acquire nearby targets rather than prioritizing the boss; these are plausible contributors, not confirmed positions or hit causes.",
+      "source": [
+        "entities/player/ah_ying/lantern_hero.gd:32",
+        "entities/player/ah_ying/lantern_hero.gd:63",
+        "components/world_mover/world_mover.gd:14",
+        "entities/enemies/shadows/shadow_enemy.gd:92",
+        "game/night/night_world.gd:465",
+        "core/data/night_session.gd:67"
+      ]
+    },
+    {
+      "status": "verified_limits_with_uncertainty",
+      "finding": "Both failed processes advanced past 450 simulated seconds within the 150s external budget; they were running rather than hung at launch. Successful driver timelines were 119.249502s for 458.52 game seconds and 121.293993s for 467.27 game seconds. Failed logs lack per-event wall time and terminal frame summaries, so their simulation throughput and startup cost cannot be separated precisely. No rendered FPS conclusion follows."
+    },
+    {
+      "status": "verified_code",
+      "finding": "The external timeout starts at process launch, while the 140s internal driver deadline starts after app startup/start_run. The external 150s cap can therefore terminate before the driver produces its wall_time_limit terminal report. Successful runner totals exceed driver totals by roughly 22.6-23.7 seconds, including startup, shutdown and post-run hashing; this is not an exact startup measurement.",
+      "source": [
+        "tools/playtest_nights.py:65",
+        "tools/playtest_nights.gd:88",
+        "tools/playtest_nights.gd:189"
+      ]
+    }
+  ],
+  "conclusion": "Two sampled runs failed to engage/finish the boss under the existing movement strategy before the fixed external wall cap. Evidence does not establish a broken crystal victory condition, overall game freeze, or a balance defect. Exact spatial cause remains unproven.",
+  "next_diagnostic_if_authorized": "Add read-only hero/boss positions, requested/resolved motion, collision flags, target/range and per-sample wall clock; replay the same seed/input policy without changing stats or limits. Preserve these original failures independently.",
+  "original_default_three_seed_results": "Independent; no overwrite or reinterpretation.",
+  "scope": "Technical headless natural input QA with explicitly synthetic unlock prerequisites; no visual, rendered performance or balance certification."
+}

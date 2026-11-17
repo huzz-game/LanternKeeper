@@ -1,0 +1,11 @@
+{
+  "added": [],
+  "removed": [],
+  "changed": [
+    "docs/production/reference_options_implementation.md",
+    "export_presets.cfg",
+    "ui/run_end/reference_result/capture.gd",
+    "ui/run_end/reference_result/handoff.md",
+    "ui/run_end/reference_result/test_result_view.gd"
+  ]
+}

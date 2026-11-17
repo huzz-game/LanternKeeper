@@ -1,0 +1,102 @@
+{
+  "original/batch_1/clean_import.log": {
+    "bytes": 34005,
+    "sha256": "a75b30cdb726946ccefb9270db04851affd011def3bf920f2f350644952c509c"
+  },
+  "original/batch_1/driver_check.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "original/batch_1/input_manifest.json": {
+    "bytes": 184306,
+    "sha256": "bf6edd6626b5f6bdcd70ab5898d8c985ef4b70b5e5af5652075aa38bdc7633ee"
+  },
+  "original/batch_1/playtest.json": {
+    "bytes": 24718,
+    "sha256": "5c8a2082f8eb093317def9a3c0e6066ef7b08056ab83e061f3767cba7c3faa3a"
+  },
+  "original/batch_1/seed_1217.log": {
+    "bytes": 93524,
+    "sha256": "733d75c23d6a268e70a150445f71eb351a2973cbdd3c67ce65cf1e430e5cf2c6"
+  },
+  "original/batch_1/seed_1218.log": {
+    "bytes": 103681,
+    "sha256": "d6ca9a14cf86725f74e4707dd8e36017d0716d656e4cf3a0478ff8bb8f68f0d6"
+  },
+  "original/batch_1/source_manifest.json": {
+    "bytes": 184306,
+    "sha256": "bf6edd6626b5f6bdcd70ab5898d8c985ef4b70b5e5af5652075aa38bdc7633ee"
+  },
+  "original/batch_2/clean_import.log": {
+    "bytes": 34005,
+    "sha256": "a75b30cdb726946ccefb9270db04851affd011def3bf920f2f350644952c509c"
+  },
+  "original/batch_2/driver_check.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "original/batch_2/input_manifest.json": {
+    "bytes": 184306,
+    "sha256": "ecae9ac6a6f206b61cc9a3cb1b5582da739b1b458743a06b42a065121dcf0694"
+  },
+  "original/batch_2/playtest.json": {
+    "bytes": 23664,
+    "sha256": "34bfa4de85c1d42cc35253dfd528202bc13adfb3b5b39f4715112b8cf5a2821b"
+  },
+  "original/batch_2/seed_1219.log": {
+    "bytes": 92023,
+    "sha256": "eb7173702e232b62e8936bd0446ed5279c96ebc62ec8bbdfe37a1ff921a2934f"
+  },
+  "original/batch_2/seed_1220.log": {
+    "bytes": 102790,
+    "sha256": "85db09c708544395fe62d670943d2b77cd836c906ae948471b279ee4e0c72e85"
+  },
+  "original/batch_2/source_manifest.json": {
+    "bytes": 184306,
+    "sha256": "ecae9ac6a6f206b61cc9a3cb1b5582da739b1b458743a06b42a065121dcf0694"
+  },
+  "original/batch_source_drift.json": {
+    "bytes": 297,
+    "sha256": "b5a7cf47f71b66f666600a551abe09fa992329356bbc684d58718b0f12fa1517"
+  },
+  "original/extended_qa_diagnosis.json": {
+    "bytes": 27046,
+    "sha256": "c3872e48d1dcd0e3ff8ff4e07a2d931fc616c85e1b2ffc98ccb8b0acf3700753"
+  },
+  "original/summary.json": {
+    "bytes": 56763,
+    "sha256": "7bb96cbba532945f74951d50bf6a064c0d26135fa0bb750e135ded55bda5835e"
+  },
+  "original_sources/tools/playtest_nights.gd": {
+    "bytes": 15117,
+    "sha256": "700bb1b436438fcd4fed1b05e0312b5dd96a0bf2841bce3aef40a4f3a0283441"
+  },
+  "original_sources/tools/playtest_nights.py": {
+    "bytes": 12386,
+    "sha256": "9c08019cec46bac516e8ed582218bf57f874d1b89492b4e36ecaa71e2a68ebc7"
+  },
+  "original_sources/core/data/night_session.gd": {
+    "bytes": 5930,
+    "sha256": "dfbae4751f3720f3598b8cf5c8d97994f731b6f63e0e245bbafe91b1a22e88de"
+  },
+  "original_sources/game/night/night_world.gd": {
+    "bytes": 35954,
+    "sha256": "b4e37fd6bc22abf832410985300d9a63983c2ac92da8e49443a1b79b10c31771"
+  },
+  "original_sources/core/data/night_content.tres": {
+    "bytes": 7299,
+    "sha256": "f581ac0297ee6dab0b5c62dd983d521f9388c1509aeb7666d8dce4f27f12bdd4"
+  },
+  "original_sources/entities/player/ah_ying/lantern_hero.gd": {
+    "bytes": 3687,
+    "sha256": "35c94abd74ee8cdb72a353a9a18d7b073b14086ff7cb34f072b3a6366c108fa1"
+  },
+  "original_sources/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 6994,
+    "sha256": "aeddb552d393679cf207f982bd5d96d68aa6908f61e914ecec3cefc483359a67"
+  },
+  "original_sources/components/world_mover/world_mover.gd": {
+    "bytes": 1927,
+    "sha256": "f2d3919deaeb2d5e862eaf605b9ce61f27c377edf4332826ece0e2e0c162d48b"
+  }
+}

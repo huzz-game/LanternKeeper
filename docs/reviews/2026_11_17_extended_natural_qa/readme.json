@@ -1,0 +1,19 @@
+{
+  "purpose": "Original four natural QA cases, immutable evidence before observation instrumentation",
+  "overall_ok": false,
+  "technical_passes": [
+    1218,
+    1220
+  ],
+  "timeouts_without_terminal_report": [
+    1217,
+    1219
+  ],
+  "natural_defeats": [],
+  "original_three_default_seeds": "Independent; not part of this archive",
+  "entrypoint": "original/extended_qa_diagnosis.json",
+  "raw_summary": "original/summary.json",
+  "original_execution_reports": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\extended_four_20261117_234120_22540",
+  "preservation": "Original reports/logs/manifests copied byte-for-byte; archive_manifest.json records all hashes. Eight diagnostic source files match batch_1 input hashes. No new instrumentation run is included.",
+  "limitations": "Headless simulation; synthetic unlock prerequisites are disclosed. No visual/performance/balance approval. Timeout logs lack positions and per-sample wall clock."
+}

@@ -46,3 +46,33 @@ rendered-performance, hardware-input, or visual-approval evidence.
 Evidence: `build/reports/qa_runner_configuration_20261117/`. The initial suite
 passed all five methods in 94.719 seconds, with no engine diagnostics in successful
 or expected-rejection runs. Long natural-night runs are a separate scheduled step.
+
+
+## Observation-only spatial telemetry
+
+The driver now adds a `telemetry` object to each existing 15-game-second progress
+record. It includes hero/boss coordinates and distance, requested movement input,
+circle center, sampled net displacement and traveled distance, collision flags,
+wall/game elapsed intervals, current art/wick ranks, boss base speed and root/slow
+state, nearest alive enemy distance, and alive targets inside the effective light
+radius. The radius count is a candidate count, not hits or a per-weapon target
+list; abilities have different targeting rules. Boss identity changes reset its
+motion window so pooled actors do not create a fake long-distance movement.
+
+The helper only accepts position/scalar value snapshots, not gameplay objects.
+Observation does not assign combat state or call movement setters. Original
+movement, input setters, skill selection, upgrade scoring, and finish behavior
+are byte-for-byte unchanged. Frame-sampled path distance distinguishes returning
+to the same point from standing still; collision counters are sampled flags,
+not a count of distinct collision events.
+
+```powershell
+python -X utf8 -m unittest tools.tests.test_playtest_observation -v
+```
+
+Three isolated, no-gameplay helper tests and driver `--check-only` pass; project
+lint is clean. The instrumented driver has not yet replayed the failed seeds.
+Original four-case evidence is archived independently at
+`docs/reviews/2026_11_17_extended_natural_qa/`: two victories (1218, 1220), two
+external 150-second timeouts without terminal reports (1217, 1219). New diagnostic
+runs must get a separate report directory and cannot replace these failures.
