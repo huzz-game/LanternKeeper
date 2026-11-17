@@ -1,0 +1,104 @@
+{
+  "status": "production_candidate_gates_passed_pending_visual_review_and_root_merge",
+  "base_commit": "a22626aa991a0a57d6af66af82654952979ab28a",
+  "photo_status_commit": "a22626aa991a0a57d6af66af82654952979ab28a",
+  "required_gd_hashes": {
+    "ui/run_end/reference_result/reference_result.gd": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667",
+    "ui/run_end/reference_result/test_result_view.gd": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+  },
+  "scope": "Latest production snapshot plus minimal frame files; four result states at two sizes; pre-focus pixel equivalence is separate",
+  "states": [
+    "victory",
+    "defeat_saved",
+    "save_failed",
+    "revive"
+  ],
+  "steps": [
+    {
+      "name": "full_lint",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "import",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "full_validate",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "inspect_host",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "inspect_prefab",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "result_tests",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "result_f6",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "scene_smoke",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "full_states",
+      "exit": 0,
+      "errors": []
+    }
+  ],
+  "production_guard": {
+    "ui/run_end/reference_result/reference_result.gd": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667",
+    "ui/run_end/reference_result/test_result_view.gd": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da",
+    "ui/run_end/reference_result/reference_result.tscn": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883"
+  },
+  "captures": [
+    {
+      "file": "controlled_full_victory_1280.png",
+      "data_geometry_exports_passed": true
+    },
+    {
+      "file": "controlled_full_defeat_saved_1280.png",
+      "data_geometry_exports_passed": true
+    },
+    {
+      "file": "controlled_full_save_failed_1280.png",
+      "data_geometry_exports_passed": true
+    },
+    {
+      "file": "controlled_full_revive_1280.png",
+      "data_geometry_exports_passed": true
+    },
+    {
+      "file": "controlled_full_victory_1672.png",
+      "data_geometry_exports_passed": true
+    },
+    {
+      "file": "controlled_full_defeat_saved_1672.png",
+      "data_geometry_exports_passed": true
+    },
+    {
+      "file": "controlled_full_save_failed_1672.png",
+      "data_geometry_exports_passed": true
+    },
+    {
+      "file": "controlled_full_revive_1672.png",
+      "data_geometry_exports_passed": true
+    }
+  ],
+  "engine_generated_shader_uid": "uid://bp8b6b0en07n7",
+  "production_guard_unchanged": true
+}

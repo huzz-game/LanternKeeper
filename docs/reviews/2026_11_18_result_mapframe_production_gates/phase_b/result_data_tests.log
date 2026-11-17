@@ -1,0 +1,98 @@
+{
+  "counts": {
+    "scripts": 1,
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "discovered_tests": [
+    "res://ui/run_end/reference_result/test_result_data.gd::test_real_statistics_and_save_states",
+    "res://ui/run_end/reference_result/test_result_data.gd::test_equipment_keeps_identity_and_recipe_without_mutating_source",
+    "res://ui/run_end/reference_result/test_result_data.gd::test_progress_requires_real_complete_finite_snapshot",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_states_intents_and_independent_export_feedback",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_complete_snapshot_slots_and_source_immutability",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_keyboard_gamepad_mouse_and_fixed_footer",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_cancel_never_chooses_a_result_flow",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_footer_rows_preserve_active_actions_focus_and_error_details",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_meadow_scenery_preserves_authored_landmarks_and_isolates_world",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_title_subset_covers_actual_states_and_body_keeps_sans",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_empty_photo_feedback_preserves_layout_and_skips_keyboard_focus",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_photo_feedback_focus_uses_new_result_state_after_fill",
+    "res://ui/run_end/reference_result/test_result_view.gd::test_photo_feedback_updates_do_not_steal_other_controls_focus"
+  ],
+  "duration_s": 1.016,
+  "failures": [],
+  "framework": "mini",
+  "notes": [],
+  "ok": true,
+  "results": [
+    {
+      "allow_errors": false,
+      "asserts": 10,
+      "duration_ms": 0,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://ui/run_end/reference_result/test_result_data.gd",
+      "source": "res://ui/run_end/reference_result/test_result_data.gd",
+      "status": "passed",
+      "test": "test_real_statistics_and_save_states"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 9,
+      "duration_ms": 0,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://ui/run_end/reference_result/test_result_data.gd",
+      "source": "res://ui/run_end/reference_result/test_result_data.gd",
+      "status": "passed",
+      "test": "test_equipment_keeps_identity_and_recipe_without_mutating_source"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 8,
+      "duration_ms": 6,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://ui/run_end/reference_result/test_result_data.gd",
+      "source": "res://ui/run_end/reference_result/test_result_data.gd",
+      "status": "passed",
+      "test": "test_progress_requires_real_complete_finite_snapshot"
+    }
+  ],
+  "scripts": [
+    {
+      "error": null,
+      "orphans": 0,
+      "script": "res://ui/run_end/reference_result/test_result_data.gd",
+      "tests": 3
+    }
+  ],
+  "tests_dir": "res://ui/run_end/reference_result",
+  "test_script_count": 2,
+  "command": [
+    "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--debug",
+    "--ignore-error-breaks",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\production_gate_11bdd400\\source",
+    "--script",
+    "E:\\code\\huzz-game\\LanternKeeper\\.agents\\skills\\godot\\scripts\\test\\mini_test_runner.gd",
+    "{\"tests_dir\":\"ui/run_end/reference_result\",\"select\":\"test_result_data\",\"test_timeout_seconds\":10.0,\"strict\":false}"
+  ],
+  "returncode": 0,
+  "status": "passed"
+}

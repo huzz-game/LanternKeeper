@@ -1,0 +1,1 @@
+{"passed": false, "classification": "mismatch", "mae": 30.312109008876167, "ssim": 0.44937863411676393, "coverage": 1.0, "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\production_gate_11bdd400\\compare_revive\\report.json"}

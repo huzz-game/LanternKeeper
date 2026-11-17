@@ -1,0 +1,89 @@
+{
+  "status": "four_selected_frames_exact_pending_current_production_gates",
+  "selected": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\direct_trial_f121f069\\direct_rim",
+  "scope": "Four exact selected-frame regressions using frozen pre-focus-fix GD; production integration is separate",
+  "steps": [
+    {
+      "name": "lint",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "import",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "inspect_host",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "inspect_prefab",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "capture",
+      "exit": 0,
+      "errors": []
+    }
+  ],
+  "production_files_before": {
+    "ui/run_end/reference_result/reference_result.tscn": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+    "ui/run_end/reference_result/reference_result.gd": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667",
+    "ui/run_end/reference_result/test_result_view.gd": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+  },
+  "comparisons": [
+    {
+      "file": "controlled_full_victory_1280.png",
+      "RGBA_exact": true,
+      "remaining_9_nodes_exact": true,
+      "export_bytes_exact": true,
+      "inactive_style_difference": {
+        "border_color": [
+          "Color(0.8, 0.8, 0.8, 1)",
+          "Color(0.68, 0.39, 0.15, 1)"
+        ]
+      }
+    },
+    {
+      "file": "controlled_full_save_failed_1280.png",
+      "RGBA_exact": true,
+      "remaining_9_nodes_exact": true,
+      "export_bytes_exact": true,
+      "inactive_style_difference": {
+        "border_color": [
+          "Color(0.8, 0.8, 0.8, 1)",
+          "Color(0.68, 0.39, 0.15, 1)"
+        ]
+      }
+    },
+    {
+      "file": "controlled_full_victory_1672.png",
+      "RGBA_exact": true,
+      "remaining_9_nodes_exact": true,
+      "export_bytes_exact": true,
+      "inactive_style_difference": {
+        "border_color": [
+          "Color(0.8, 0.8, 0.8, 1)",
+          "Color(0.68, 0.39, 0.15, 1)"
+        ]
+      }
+    },
+    {
+      "file": "controlled_full_save_failed_1672.png",
+      "RGBA_exact": true,
+      "remaining_9_nodes_exact": true,
+      "export_bytes_exact": true,
+      "inactive_style_difference": {
+        "border_color": [
+          "Color(0.8, 0.8, 0.8, 1)",
+          "Color(0.68, 0.39, 0.15, 1)"
+        ]
+      }
+    }
+  ],
+  "engine_generated_shader_uid": "uid://bp8b6b0en07n7",
+  "production_host_unchanged": true
+}

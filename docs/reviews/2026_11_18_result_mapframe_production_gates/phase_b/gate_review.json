@@ -1,0 +1,41 @@
+{
+  "status": "A_EXACT_B_FUNCTIONAL_PASS_ROOT_VISUAL_REVIEW_PENDING",
+  "phase_a": "four_selected_frames_exact_pending_current_production_gates",
+  "phase_b": "production_candidate_gates_passed_pending_visual_review_and_root_merge",
+  "validate_counts": {
+    "total": 0,
+    "errors": 0,
+    "parse_errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "unique_result_tests": 13,
+  "test_scope_note": "Initial --select test_result_view ran10; added test_result_data3 without changing source or rerunning view tests. Original log retained.",
+  "candidate_file_count": 27,
+  "candidate_source_hashes_match": true,
+  "generated_shader_uid": "uid://bp8b6b0en07n7",
+  "strict_original_reference": {
+    "victory": {
+      "passed": false,
+      "mae": 29.324743392875
+    },
+    "save_failed": {
+      "passed": false,
+      "mae": 30.77727361709268
+    },
+    "revive": {
+      "passed": false,
+      "mae": 30.312109008876167
+    }
+  },
+  "whole_page_status": "FAIL remains",
+  "production_modified": false,
+  "engine_released": true,
+  "evidence_kind": "Controlled result-page fixtures using real complete BloomField data, not natural victory or release proof",
+  "remaining_visual_limitations": [
+    "Full-page differences remain versus approved references.",
+    "Photo icon is still the unchanged placeholder; its candidate is separate.",
+    "Long save-failed feedback can truncate within the preserved fixed feedback rectangle.",
+    "PhotoStatus empty-focus cleanup is the independently accepted root GD change, not a frame exception."
+  ]
+}

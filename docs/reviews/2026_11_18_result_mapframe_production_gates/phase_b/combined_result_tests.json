@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "unique_tests": 13,
+  "view_tests": {
+    "scripts": 1,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "data_tests": {
+    "scripts": 1,
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "selector_scope_note": "Initial --select test_result_view ran10; added test_result_data3 without changing source or rerunning view tests. Original log retained."
+}

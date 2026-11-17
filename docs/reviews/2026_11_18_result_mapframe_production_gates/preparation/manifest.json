@@ -1,0 +1,58 @@
+{
+  "status": "prepared_offline_no_engine_no_production_write",
+  "selected_stage": "direct_trial_f121f069/direct_rim",
+  "base_host_sha256": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+  "host_changes": [
+    "one external scene reference",
+    "Inset four border widths 2 -> 0",
+    "one static FrameDecoration instance"
+  ],
+  "preserved_style": [
+    "all original Inset properties except four border widths, including shadow_size3 and border_color"
+  ],
+  "selected_style_difference": "Selected experimental scene rebuilt the StyleBox and had default border_color. Candidate preserves production border_color with all border widths0; pixel equivalence still must be demonstrated.",
+  "removed": [
+    "unused hidden Shadow node",
+    "unused shadow texture reference",
+    "reconstructed shadow bitmap",
+    "all cutout/import/swatches and diagnostic material artifacts"
+  ],
+  "files": {
+    "ui/run_end/reference_result/reference_result.tscn": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336",
+    "ui/run_end/reference_result/map_frame/geometry_coverage.gdshader": "6381c6d1e70cefc4109f05f542328a153c23e017c570ea063c0054654ad6ddbf",
+    "ui/run_end/reference_result/map_frame/map_frame.tscn": "489e2823c14fb684f16abdb06a76d3348fbb03c4f673a87e7ac61ec5ff87dce7",
+    "ui/run_end/reference_result/map_frame/art/bottom_coverage.png": "87d3a9beec79b1303a790d29e5158e3561be3801e3f1762a4df01013e9f4a26c",
+    "ui/run_end/reference_result/map_frame/art/bottom_left_coverage.png": "a3270a35658d90f8850fc6e2e75304623bece9473ac1cf251bfd9f7efa6363a1",
+    "ui/run_end/reference_result/map_frame/art/bottom_left_rgb.png": "6864e4dfd57f8c92a26ae7c6a93762f3b71e28025e5dd7f2b8b71c02db9e0a8e",
+    "ui/run_end/reference_result/map_frame/art/bottom_rgb.png": "68b1921b6ed6553bc6d582d74d35a06cd39b315c9b7b5042e9db3257c9abd4d4",
+    "ui/run_end/reference_result/map_frame/art/bottom_right_coverage.png": "8df297f1ef92c7b578ddcf69c313c973e583a25e2a1b436cb3a079a3a1d5ffd7",
+    "ui/run_end/reference_result/map_frame/art/bottom_right_rgb.png": "8b241705e332e716b51d6221536ac6f9e7c084b7bbc73059876c541c4905142d",
+    "ui/run_end/reference_result/map_frame/art/left_coverage.png": "b81defb8b6877cf7a7a00b988d06885e84e7be12d477f042e7e1af676bcccae5",
+    "ui/run_end/reference_result/map_frame/art/left_rgb.png": "0b5278f28b8be7c8af0417f348f622cd5b7cecdd1e07eb31d63fb2d60238c6bb",
+    "ui/run_end/reference_result/map_frame/art/right_coverage.png": "326a60289dea55631780df763b4d0c74cee49f668f99d43d620a8137f198cc7a",
+    "ui/run_end/reference_result/map_frame/art/right_rgb.png": "f21e7a75967fc7174df2dbb17733d2a3ca5ac53c99a903213ce82b7eed715149",
+    "ui/run_end/reference_result/map_frame/art/top_coverage.png": "8918a00dbfd8d59eaac4cf0c93405f8ec188e942a0524730b4af9f4dc18ba81c",
+    "ui/run_end/reference_result/map_frame/art/top_left_coverage.png": "df39faef54458970041cec4a6dd05d3ec57d783efe11186d17746ee93b90d78e",
+    "ui/run_end/reference_result/map_frame/art/top_left_rgb.png": "55ad8654d3823f75fe17a9b67e094727ed2e695f20499f1f0b50357a33f6a831",
+    "ui/run_end/reference_result/map_frame/art/top_rgb.png": "cb03026130af17c7812c36f8d7c27bd227d5eb611858b38b2dc25ce413a71a27",
+    "ui/run_end/reference_result/map_frame/art/top_right_coverage.png": "9c81005cb2c7284964a91d6ce8d3e3d288d091168ebe0e9f24d013dab48a1c64",
+    "ui/run_end/reference_result/map_frame/art/top_right_rgb.png": "3446c5ee69112fdea56a5b791be4dfa4812262d4425c83a1f2e859f8cab85bac",
+    "ui/run_end/reference_result/map_frame/materials/bottom.tres": "519812e0078b9020e4c7d4fd514c6590dcb19b24b627e19342beecff7797255f",
+    "ui/run_end/reference_result/map_frame/materials/bottom_left.tres": "5fd768642ed9fc97e082489072add1656b76fc057c6a30cd2534df02a60af21d",
+    "ui/run_end/reference_result/map_frame/materials/bottom_right.tres": "5d1601fd525d9b32aa8e0e726992931a204d8cb85ff1b5dca645e94b8dbffcc7",
+    "ui/run_end/reference_result/map_frame/materials/left.tres": "71a353c72f7ab20bc39bea4e5998eb3ccc0dc1b187a8032eeaab3c15ecb00371",
+    "ui/run_end/reference_result/map_frame/materials/right.tres": "a9d541145be0ab9d4ecd03cfe796cc5f97b4df07dae1517675e2b5530e1f9e93",
+    "ui/run_end/reference_result/map_frame/materials/top.tres": "9ca8459c467c37120f72ce9a8fdb7298d485f5ba296e7818fd3dd71165e255ec",
+    "ui/run_end/reference_result/map_frame/materials/top_left.tres": "bd2f07b345436c81b905c4b4f9cc6fdb9696ad846a5ab23c8ad9af1c6c60e393",
+    "ui/run_end/reference_result/map_frame/materials/top_right.tres": "6b35433e8122f0b282da4c0367684ff4b7bdc23acdb1947892a56dd6528479ee"
+  },
+  "uid_status": "New shader uid must be engine-generated and included after import; none invented.",
+  "required_validation": [
+    "lint/import/inspect paths and connections",
+    "strict project validate0error0warning",
+    "exact selected four-frame RGBA/export regression",
+    "full result states at both sizes",
+    "relevant tests and standalone/smoke diagnostics"
+  ],
+  "whole_screen_visual_gate": "FAIL remains; root approval is local direct_rim only"
+}
