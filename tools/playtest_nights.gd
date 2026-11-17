@@ -272,9 +272,10 @@ func _finish(reason: String, completed: bool) -> void:
 		report["settled"] = _model.settled
 		report["returned_to_menu"] = str(_app.get("page")) == "menu"
 	print("NIGHT_PLAYTEST_RESULT " + JSON.stringify(report))
-	_app.queue_free()
 	_model = null
 	_world = null
-	await process_frame
+	# Exercise the production exit path, including its bounded audio-thread drain.
+	await _app.call("_request_quit")
 	_app = null
-	quit(0 if completed else 2)
+	if not completed:
+		quit(2)

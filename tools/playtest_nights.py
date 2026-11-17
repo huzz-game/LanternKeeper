@@ -165,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
                     break
                 environment = isolated_environment(workspace / f"seed_{seed}", godot)
                 options = {"seed": seed, "radius": args.radius, "wall_limit": available - 10.0}
-                command = [str(godot), "--headless", "--fixed-fps", "60", "--debug",
+                command = [str(godot), "--headless", "--fixed-fps", "60", "--debug", "--verbose",
                            "--ignore-error-breaks", "--path", str(snapshot),
                            "--script", str(snapshot / "tools/playtest_nights.gd"),
                            "--", json.dumps(options)]
