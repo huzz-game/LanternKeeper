@@ -10,6 +10,7 @@ signal command_requested(action: String, value: String)
 
 
 func _ready() -> void:
+	_refresh_percentage()
 	if get_tree().current_scene == self:
 		focus_default()
 
@@ -24,6 +25,8 @@ func focus_default() -> void:
 
 
 func _on_value_changed(value: float) -> void:
+	if not is_node_ready():
+		return
 	_refresh_percentage()
 	command_requested.emit(action, str(value))
 

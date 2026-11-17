@@ -1,14 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="Theme"]
-[ext_resource type="Script" path="res://ui/menus/reference_options/settings_toggle_row.gd" id="Script"]
 [ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/flash.svg" id="Icon"]
-[ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/toggle_on.svg" id="On"]
 [ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/toggle_off.svg" id="Off"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/toggle_on.svg" id="On"]
+[ext_resource type="Script" path="res://ui/menus/reference_options/settings_toggle_row.gd" id="Script"]
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="Theme"]
 
 [sub_resource type="StyleBoxEmpty" id="Empty"]
 
-[node name="SettingsToggleRow" type="HBoxContainer"]
+[node name="SettingsToggleRow" type="HBoxContainer" unique_id=1975869514]
 custom_minimum_size = Vector2(440, 56)
 offset_right = 440.0
 offset_bottom = 56.0
@@ -16,7 +16,7 @@ theme = ExtResource("Theme")
 theme_override_constants/separation = 12
 script = ExtResource("Script")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=913533474]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 mouse_filter = 2
@@ -24,25 +24,54 @@ texture = ExtResource("Icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="."]
+[node name="Rule" type="VSeparator" parent="." unique_id=382245594]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="." unique_id=1766668630]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "减弱闪光"
 
-[node name="Toggle" type="CheckButton" parent="."]
-custom_minimum_size = Vector2(130, 48)
+[node name="Toggle" type="CheckButton" parent="." unique_id=231363173]
+custom_minimum_size = Vector2(100, 48)
 layout_mode = 2
-focus_mode = 2
 tooltip_text = "减少命中闪光和画面闪烁。"
-text = "关闭"
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
+theme_override_constants/h_separation = 0
 theme_override_styles/normal = SubResource("Empty")
-theme_override_styles/hover = SubResource("Empty")
 theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
 theme_override_styles/hover_pressed = SubResource("Empty")
 theme_override_icons/checked = ExtResource("On")
 theme_override_icons/unchecked = ExtResource("Off")
+
+[node name="OnText" type="Label" parent="Toggle" unique_id=1877445691]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = -36.0
+theme_override_colors/font_color = Color(1, 0.92941177, 0.72156864, 1)
+theme_override_font_sizes/font_size = 24
+text = "开"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OffText" type="Label" parent="Toggle" unique_id=1637752041]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_right = -4.0
+theme_override_colors/font_color = Color(1, 0.92941177, 0.72156864, 1)
+theme_override_font_sizes/font_size = 24
+text = "关"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="toggled" from="Toggle" to="." method="_on_toggled"]

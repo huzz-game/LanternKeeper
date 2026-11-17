@@ -1,0 +1,662 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="CloseButton"]
+
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/art/settings_components.png" id="Components"]
+
+[ext_resource type="Script" path="res://ui/menus/reference_options/settings_slider_row.gd" id="6_osngc"]
+[ext_resource type="Script" path="res://ui/menus/reference_options/settings_toggle_row.gd" id="8_rp5dw"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/art/settings_parts.png" id="Atlas"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/keyboard.svg" id="Keyboard"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/art/settings_parts_revision.png" id="RevisedAtlas"]
+[ext_resource type="Script" path="res://ui/menus/reference_options/reference_options.gd" id="Script"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_options/settings_slider_row.tscn" id="SliderRow"]
+[ext_resource type="Theme" path="res://ui/menus/reference_options/reference_options.tres" id="Theme"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_options/settings_toggle_row.tscn" id="ToggleRow"]
+
+[sub_resource type="AtlasTexture" id="Flash"]
+atlas = ExtResource("Components")
+region = Rect2(104, 426, 196, 225)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="KeyboardPart"]
+atlas = ExtResource("Components")
+region = Rect2(745, 786, 251, 158)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fullscreen"]
+atlas = ExtResource("Components")
+region = Rect2(422, 439, 233, 205)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Guidance"]
+atlas = ExtResource("Components")
+region = Rect2(760, 422, 248, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Top"]
+atlas = ExtResource("RevisedAtlas")
+region = Rect2(0, 0, 1672, 164)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Bottom"]
+atlas = ExtResource("RevisedAtlas")
+region = Rect2(0, 748, 1672, 193)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Left"]
+atlas = ExtResource("RevisedAtlas")
+region = Rect2(0, 164, 211, 584)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Right"]
+atlas = ExtResource("RevisedAtlas")
+region = Rect2(1462, 164, 210, 584)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame"]
+atlas = ExtResource("RevisedAtlas")
+region = Rect2(211, 164, 1251, 584)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="FrameStyle"]
+texture = SubResource("Frame")
+texture_margin_left = 32.0
+texture_margin_top = 22.0
+texture_margin_right = 32.0
+texture_margin_bottom = 24.0
+draw_center = false
+
+[sub_resource type="AtlasTexture" id="BranchLeft"]
+atlas = ExtResource("Components")
+region = Rect2(63, 784, 260, 155)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Gear"]
+atlas = ExtResource("Components")
+region = Rect2(1123, 430, 219, 217)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="BranchRight"]
+atlas = ExtResource("Components")
+region = Rect2(403, 781, 256, 155)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="CloseStyle"]
+bg_color = Color(0.34, 0.12, 0.035, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.74, 0.25, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_size = 3
+
+[sub_resource type="AtlasTexture" id="Volume"]
+atlas = ExtResource("Components")
+region = Rect2(95, 129, 213, 172)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Music"]
+atlas = ExtResource("Components")
+region = Rect2(447, 110, 194, 198)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Effects"]
+atlas = ExtResource("Components")
+region = Rect2(770, 117, 219, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Shake"]
+atlas = ExtResource("Components")
+region = Rect2(1085, 131, 304, 166)
+filter_clip = true
+
+[node name="ReferenceOptions" type="Control" unique_id=1997655575]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("Theme")
+script = ExtResource("Script")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=828104259]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.024, 0.08, 1)
+
+[node name="Top" type="TextureRect" parent="Backdrop" unique_id=406621450]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.17428268
+mouse_filter = 2
+texture = SubResource("Top")
+expand_mode = 1
+
+[node name="Bottom" type="TextureRect" parent="Backdrop" unique_id=886249646]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.79489905
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("Bottom")
+expand_mode = 1
+
+[node name="Left" type="TextureRect" parent="Backdrop" unique_id=133744480]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.17428268
+anchor_right = 0.12619618
+anchor_bottom = 0.79489905
+mouse_filter = 2
+texture = SubResource("Left")
+expand_mode = 1
+
+[node name="Right" type="TextureRect" parent="Backdrop" unique_id=325623013]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8744019
+anchor_top = 0.17428268
+anchor_right = 1.0
+anchor_bottom = 0.79489905
+mouse_filter = 2
+texture = SubResource("Right")
+expand_mode = 1
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1953238853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+offset_top = -22.0
+
+[node name="Panel" type="Panel" parent="Center" unique_id=1040988122]
+custom_minimum_size = Vector2(956, 444)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="Center/Panel" unique_id=197665684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("FrameStyle")
+
+[node name="TitleRow" type="HBoxContainer" parent="Center/Panel" unique_id=499452663]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 240.0
+offset_top = 8.0
+offset_right = -240.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BranchLeft" type="TextureRect" parent="Center/Panel/TitleRow" unique_id=912737434]
+custom_minimum_size = Vector2(76, 46)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("BranchLeft")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Gear" type="TextureRect" parent="Center/Panel/TitleRow" unique_id=1094829741]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Gear")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/Panel/TitleRow" unique_id=1402812604]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "设置"
+vertical_alignment = 1
+
+[node name="BranchRight" type="TextureRect" parent="Center/Panel/TitleRow" unique_id=1311855150]
+custom_minimum_size = Vector2(84, 46)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("BranchRight")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Close" parent="Center/Panel" instance=ExtResource("CloseButton")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+focus_neighbor_top = NodePath("../Body/Switches/KeyBindings")
+focus_neighbor_bottom = NodePath("../Body/Sliders/MasterCard/Row/Master/Slider")
+focus_next = NodePath("../Body/Sliders/MasterCard/Row/Master/Slider")
+focus_previous = NodePath("../Body/Switches/KeyBindings")
+offset_left = -72.0
+offset_top = 12.0
+offset_right = -24.0
+offset_bottom = 60.0
+accessibility_name = "关闭设置"
+tooltip_text = "关闭设置，回到打开设置的页面"
+
+[node name="HeaderRule" type="HSeparator" parent="Center/Panel" unique_id=1304343906]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 58.0
+offset_right = -28.0
+offset_bottom = 60.0
+mouse_filter = 2
+
+[node name="Body" type="HBoxContainer" parent="Center/Panel" unique_id=1390249074]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 82.0
+offset_right = -26.0
+offset_bottom = 408.0
+theme_override_constants/separation = 18
+
+[node name="Sliders" type="VBoxContainer" parent="Center/Panel/Body" unique_id=302793554]
+custom_minimum_size = Vector2(485, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MasterCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=1949638849]
+custom_minimum_size = Vector2(485, 74)
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Body/Sliders/MasterCard" unique_id=390989017]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Center/Panel/Body/Sliders/MasterCard/Row" unique_id=336875445]
+custom_minimum_size = Vector2(78, 58)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Volume")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rule" type="VSeparator" parent="Center/Panel/Body/Sliders/MasterCard/Row" unique_id=850322850]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Master" type="VBoxContainer" parent="Center/Panel/Body/Sliders/MasterCard/Row" unique_id=1343754978 instance=ExtResource("SliderRow")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("Theme")
+theme_override_constants/separation = 2
+script = ExtResource("6_osngc")
+
+[node name="MusicCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=1279452477]
+custom_minimum_size = Vector2(485, 74)
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Body/Sliders/MusicCard" unique_id=164253220]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Center/Panel/Body/Sliders/MusicCard/Row" unique_id=497652837]
+custom_minimum_size = Vector2(78, 58)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Music")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rule" type="VSeparator" parent="Center/Panel/Body/Sliders/MusicCard/Row" unique_id=2129159123]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Music" type="VBoxContainer" parent="Center/Panel/Body/Sliders/MusicCard/Row" unique_id=1438980964 instance=ExtResource("SliderRow")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("Theme")
+theme_override_constants/separation = 2
+script = ExtResource("6_osngc")
+action = "music"
+
+[node name="EffectsCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=466402371]
+custom_minimum_size = Vector2(485, 74)
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Body/Sliders/EffectsCard" unique_id=1460722526]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Center/Panel/Body/Sliders/EffectsCard/Row" unique_id=1310811377]
+custom_minimum_size = Vector2(78, 58)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Effects")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rule" type="VSeparator" parent="Center/Panel/Body/Sliders/EffectsCard/Row" unique_id=1534194883]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Effects" type="VBoxContainer" parent="Center/Panel/Body/Sliders/EffectsCard/Row" unique_id=800976749 instance=ExtResource("SliderRow")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("Theme")
+theme_override_constants/separation = 2
+script = ExtResource("6_osngc")
+action = "effects"
+
+[node name="ShakeCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=675760350]
+custom_minimum_size = Vector2(485, 74)
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Body/Sliders/ShakeCard" unique_id=2097312379]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Center/Panel/Body/Sliders/ShakeCard/Row" unique_id=96984975]
+custom_minimum_size = Vector2(78, 58)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Shake")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rule" type="VSeparator" parent="Center/Panel/Body/Sliders/ShakeCard/Row" unique_id=1549412498]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Shake" type="VBoxContainer" parent="Center/Panel/Body/Sliders/ShakeCard/Row" unique_id=1409068310 instance=ExtResource("SliderRow")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("Theme")
+theme_override_constants/separation = 2
+script = ExtResource("6_osngc")
+action = "shake"
+
+[node name="Divider" type="VSeparator" parent="Center/Panel/Body" unique_id=1821916850]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Switches" type="VBoxContainer" parent="Center/Panel/Body" unique_id=1812190197]
+custom_minimum_size = Vector2(376, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="FlashCard" type="PanelContainer" parent="Center/Panel/Body/Switches" unique_id=1340203414]
+custom_minimum_size = Vector2(376, 74)
+layout_mode = 2
+
+[node name="Flash" type="HBoxContainer" parent="Center/Panel/Body/Switches/FlashCard" unique_id=1756695421 instance=ExtResource("ToggleRow")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme = ExtResource("Theme")
+theme_override_constants/separation = 12
+script = ExtResource("8_rp5dw")
+
+[node name="FullscreenCard" type="PanelContainer" parent="Center/Panel/Body/Switches" unique_id=1418076067]
+custom_minimum_size = Vector2(376, 74)
+layout_mode = 2
+
+[node name="Fullscreen" type="HBoxContainer" parent="Center/Panel/Body/Switches/FullscreenCard" unique_id=859984252 instance=ExtResource("ToggleRow")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme = ExtResource("Theme")
+theme_override_constants/separation = 12
+script = ExtResource("8_rp5dw")
+action = "fullscreen"
+
+[node name="GuidanceCard" type="PanelContainer" parent="Center/Panel/Body/Switches" unique_id=671822037]
+custom_minimum_size = Vector2(376, 74)
+layout_mode = 2
+
+[node name="Guidance" type="HBoxContainer" parent="Center/Panel/Body/Switches/GuidanceCard" unique_id=1482206613 instance=ExtResource("ToggleRow")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme = ExtResource("Theme")
+theme_override_constants/separation = 12
+script = ExtResource("8_rp5dw")
+action = "guidance"
+
+[node name="KeyBindings" type="Button" parent="Center/Panel/Body/Switches" unique_id=1069482074]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_vertical = 6
+focus_neighbor_top = NodePath("../GuidanceCard/Guidance/Toggle")
+focus_neighbor_bottom = NodePath("../../../Close")
+focus_next = NodePath("../../../Close")
+focus_previous = NodePath("../GuidanceCard/Guidance/Toggle")
+theme_override_constants/icon_max_width = 48
+accessibility_name = "键位设置"
+
+expand_icon = true
+
+[node name="OnText" parent="Center/Panel/Body/Switches/FlashCard/Flash/Toggle"]
+visible = true
+
+[node name="OffText" parent="Center/Panel/Body/Switches/FlashCard/Flash/Toggle"]
+visible = false
+
+[node name="OnText" parent="Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle"]
+visible = true
+
+[node name="OffText" parent="Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle"]
+visible = false
+
+[node name="Center" type="CenterContainer" parent="Center/Panel/Body/Switches/KeyBindings"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Content" type="HBoxContainer" parent="Center/Panel/Body/Switches/KeyBindings/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Center/Panel/Body/Switches/KeyBindings/Center/Content"]
+custom_minimum_size = Vector2(48, 34)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("KeyboardPart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Center/Panel/Body/Switches/KeyBindings/Center/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "键位设置"
+theme_override_font_sizes/font_size = 27
+
+[node name="Icon" parent="Center/Panel/Body/Sliders/MasterCard/Row/Master/Heading"]
+visible = false
+
+[node name="Title" parent="Center/Panel/Body/Sliders/MasterCard/Row/Master/Heading"]
+text = "总音量"
+theme_override_font_sizes/font_size = 24
+
+[node name="Percentage" parent="Center/Panel/Body/Sliders/MasterCard/Row/Master/Heading"]
+text = "80%"
+theme_override_font_sizes/font_size = 24
+
+[node name="Slider" parent="Center/Panel/Body/Sliders/MasterCard/Row/Master"]
+custom_minimum_size = Vector2(0, 25)
+value = 0.8
+tooltip_text = "总音量：方向键或手柄左右调整"
+focus_next = NodePath("../../../../MusicCard/Row/Music/Slider")
+focus_previous = NodePath("../../../../../../Close")
+focus_neighbor_bottom = NodePath("../../../../MusicCard/Row/Music/Slider")
+focus_neighbor_top = NodePath("../../../../../../Close")
+
+[node name="Icon" parent="Center/Panel/Body/Sliders/MusicCard/Row/Music/Heading"]
+visible = false
+
+[node name="Title" parent="Center/Panel/Body/Sliders/MusicCard/Row/Music/Heading"]
+text = "音乐"
+theme_override_font_sizes/font_size = 24
+
+[node name="Percentage" parent="Center/Panel/Body/Sliders/MusicCard/Row/Music/Heading"]
+text = "65%"
+theme_override_font_sizes/font_size = 24
+
+[node name="Slider" parent="Center/Panel/Body/Sliders/MusicCard/Row/Music"]
+custom_minimum_size = Vector2(0, 25)
+value = 0.65
+tooltip_text = "音乐：方向键或手柄左右调整"
+focus_next = NodePath("../../../../EffectsCard/Row/Effects/Slider")
+focus_previous = NodePath("../../../../MasterCard/Row/Master/Slider")
+focus_neighbor_bottom = NodePath("../../../../EffectsCard/Row/Effects/Slider")
+focus_neighbor_top = NodePath("../../../../MasterCard/Row/Master/Slider")
+
+[node name="Icon" parent="Center/Panel/Body/Sliders/EffectsCard/Row/Effects/Heading"]
+visible = false
+
+[node name="Title" parent="Center/Panel/Body/Sliders/EffectsCard/Row/Effects/Heading"]
+text = "音效"
+theme_override_font_sizes/font_size = 24
+
+[node name="Percentage" parent="Center/Panel/Body/Sliders/EffectsCard/Row/Effects/Heading"]
+text = "75%"
+theme_override_font_sizes/font_size = 24
+
+[node name="Slider" parent="Center/Panel/Body/Sliders/EffectsCard/Row/Effects"]
+custom_minimum_size = Vector2(0, 25)
+value = 0.75
+tooltip_text = "音效：方向键或手柄左右调整"
+focus_next = NodePath("../../../../ShakeCard/Row/Shake/Slider")
+focus_previous = NodePath("../../../../MusicCard/Row/Music/Slider")
+focus_neighbor_bottom = NodePath("../../../../ShakeCard/Row/Shake/Slider")
+focus_neighbor_top = NodePath("../../../../MusicCard/Row/Music/Slider")
+
+[node name="Icon" parent="Center/Panel/Body/Sliders/ShakeCard/Row/Shake/Heading"]
+visible = false
+
+[node name="Title" parent="Center/Panel/Body/Sliders/ShakeCard/Row/Shake/Heading"]
+text = "震屏强度"
+theme_override_font_sizes/font_size = 24
+
+[node name="Percentage" parent="Center/Panel/Body/Sliders/ShakeCard/Row/Shake/Heading"]
+text = "30%"
+theme_override_font_sizes/font_size = 24
+
+[node name="Slider" parent="Center/Panel/Body/Sliders/ShakeCard/Row/Shake"]
+custom_minimum_size = Vector2(0, 25)
+value = 0.3
+tooltip_text = "震屏强度：方向键或手柄左右调整"
+focus_next = NodePath("../../../../../Switches/FlashCard/Flash/Toggle")
+focus_previous = NodePath("../../../../EffectsCard/Row/Effects/Slider")
+focus_neighbor_bottom = NodePath("../../../../../Switches/FlashCard/Flash/Toggle")
+focus_neighbor_top = NodePath("../../../../EffectsCard/Row/Effects/Slider")
+
+[node name="Icon" parent="Center/Panel/Body/Switches/FlashCard/Flash"]
+custom_minimum_size = Vector2(78, 58)
+texture = SubResource("Flash")
+
+[node name="Title" parent="Center/Panel/Body/Switches/FlashCard/Flash"]
+text = "减弱闪光"
+theme_override_font_sizes/font_size = 23
+
+[node name="Toggle" parent="Center/Panel/Body/Switches/FlashCard/Flash"]
+custom_minimum_size = Vector2(100, 48)
+text = ""
+button_pressed = true
+tooltip_text = "减弱闪光：确认键切换"
+focus_next = NodePath("../../../FullscreenCard/Fullscreen/Toggle")
+focus_previous = NodePath("../../../../Sliders/ShakeCard/Row/Shake/Slider")
+focus_neighbor_bottom = NodePath("../../../FullscreenCard/Fullscreen/Toggle")
+focus_neighbor_top = NodePath("../../../../Sliders/ShakeCard/Row/Shake/Slider")
+
+[node name="Icon" parent="Center/Panel/Body/Switches/FullscreenCard/Fullscreen"]
+custom_minimum_size = Vector2(78, 58)
+texture = SubResource("Fullscreen")
+
+[node name="Title" parent="Center/Panel/Body/Switches/FullscreenCard/Fullscreen"]
+text = "全屏"
+theme_override_font_sizes/font_size = 23
+
+[node name="Toggle" parent="Center/Panel/Body/Switches/FullscreenCard/Fullscreen"]
+custom_minimum_size = Vector2(100, 48)
+text = ""
+button_pressed = false
+tooltip_text = "全屏：确认键切换"
+focus_next = NodePath("../../../GuidanceCard/Guidance/Toggle")
+focus_previous = NodePath("../../../FlashCard/Flash/Toggle")
+focus_neighbor_bottom = NodePath("../../../GuidanceCard/Guidance/Toggle")
+focus_neighbor_top = NodePath("../../../FlashCard/Flash/Toggle")
+
+[node name="Icon" parent="Center/Panel/Body/Switches/GuidanceCard/Guidance"]
+custom_minimum_size = Vector2(78, 58)
+texture = SubResource("Guidance")
+
+[node name="Title" parent="Center/Panel/Body/Switches/GuidanceCard/Guidance"]
+text = "首夜引导"
+theme_override_font_sizes/font_size = 23
+
+[node name="Toggle" parent="Center/Panel/Body/Switches/GuidanceCard/Guidance"]
+custom_minimum_size = Vector2(100, 48)
+text = ""
+button_pressed = true
+tooltip_text = "首夜引导：确认键切换"
+focus_next = NodePath("../../../KeyBindings")
+focus_previous = NodePath("../../../FullscreenCard/Fullscreen/Toggle")
+focus_neighbor_bottom = NodePath("../../../KeyBindings")
+focus_neighbor_top = NodePath("../../../FullscreenCard/Fullscreen/Toggle")
+
+[connection signal="pressed" from="Center/Panel/Close" to="." method="_on_pressed" binds= ["settings_back"]]
+[connection signal="command_requested" from="Center/Panel/Body/Sliders/MasterCard/Row/Master" to="." method="_on_command_requested"]
+[connection signal="command_requested" from="Center/Panel/Body/Sliders/MusicCard/Row/Music" to="." method="_on_command_requested"]
+[connection signal="command_requested" from="Center/Panel/Body/Sliders/EffectsCard/Row/Effects" to="." method="_on_command_requested"]
+[connection signal="command_requested" from="Center/Panel/Body/Sliders/ShakeCard/Row/Shake" to="." method="_on_command_requested"]
+[connection signal="command_requested" from="Center/Panel/Body/Switches/FlashCard/Flash" to="." method="_on_command_requested"]
+[connection signal="command_requested" from="Center/Panel/Body/Switches/FullscreenCard/Fullscreen" to="." method="_on_command_requested"]
+[connection signal="command_requested" from="Center/Panel/Body/Switches/GuidanceCard/Guidance" to="." method="_on_command_requested"]
+[connection signal="pressed" from="Center/Panel/Body/Switches/KeyBindings" to="." method="_on_pressed" binds= ["key_bindings"]]
+
+[editable path="Center/Panel/Body/Sliders/MasterCard/Row/Master"]
+[editable path="Center/Panel/Body/Sliders/MusicCard/Row/Music"]
+[editable path="Center/Panel/Body/Sliders/EffectsCard/Row/Effects"]
+[editable path="Center/Panel/Body/Sliders/ShakeCard/Row/Shake"]
+[editable path="Center/Panel/Body/Switches/FlashCard/Flash"]
+[editable path="Center/Panel/Body/Switches/FullscreenCard/Fullscreen"]
+[editable path="Center/Panel/Body/Switches/GuidanceCard/Guidance"]

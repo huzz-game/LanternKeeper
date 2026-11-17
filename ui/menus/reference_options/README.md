@@ -1,25 +1,21 @@
-# 图标化设置组件（整页布局待批准）
+# 已批准横版设置页
 
-用户纠正要求使用横版单页。三联稿只用于美术语言与图标语义，不能作为窄竖向页面布局。
-本目录当前只有独立行控件与图标，没有设置整页，也未接入主场景。
+当前参考为 `docs/production/reference/settings_close_only_revision.png`。
+用户定向修订已删除底部重复返回，仅保留右上 X。
 
-- `settings_slider_row.tscn`：暖金语义图标、短标签、实时百分比、0..1 滑杆。
-- `settings_toggle_row.tscn`：语义图标、短标签、明确的开启/关闭文字与拨钮。
-- 两者继承 `reference_dialog` Theme；所有布局、样式与信号均定义于场景。
-- `action` 是静态实例参数；`fill(data: Dictionary)` 读取相同 action 的值且不发信号。
-- `command_requested(action: String, value: String)` 仅表示用户意图；不读写 Settings、存档或窗口。
-- `focus_default()` 聚焦该行输入控件。整页批准后应静态设置所有行和底部按钮的焦点链。
+- 入口 `reference_options.tscn`，独立 F6 读真实 Settings 默认值。
+- `fill(data)` 静默填入四滑杆/三开关，`focus_default()` 聚焦总音量。
+- `command_requested(action: String, value: String)` 输出 normalized滑杆字符串、开关1/0；
+  `key_bindings`、`settings_back` 的value为空。视图不修改模型或存档。
+- 嵌入时取消/来源/焦点由总控处理；仅独立运行消费ui_cancel。
+- 共用关闭按钮：`ui/common/window_close/window_close.tscn`，48×48。
+- 可复用行控件保留，初始化信号有ready守卫；正式文本与状态均为真实控件。
 
-最终页面契约继续保留：master/music/effects/shake 为0..1数值，flash/fullscreen/guidance
-为布尔值；输出滑杆值为归一化字符串、开关为"1"/"0"；key_bindings/settings_back 值为空字符串。
-最终页面必须保留全部四滑杆、三开关、键位设置和返回，不把未组合的草稿当作交付页面。
+完整来源、参考哈希、验收限制和后续差异见
+`docs/production/reference_options_implementation.md`。
+**功能验证与视觉验收分开：当前严格视觉仍未通过。**
 
-图标是本项目原创 SVG 设置符号，不含游戏物品图标、不从生成图重绘物品。图标分别表达
-总音量、音乐、音效、震屏、减弱闪光、显示、引导、键盘和返回；无需第三方素材授权。
-未生成或修改批准稿，未改其它生产素材。等待用户批准一页一张16:9参考后再布局和整页验收。
-
-验证记录：`build/reports/reference_options_rows/`。4项单测通过；限定目录validate为0错误0警告；
-两个独立行控件分别在1280×720、1920×1080运行截图，offscreen/zero_size门禁通过；
-inspect_scene分别核对6节点和4节点，静态连接均指向对应行脚本。
-一次共享工程import有退出资源引用诊断，原日志保留；后续行控件运行、测试与validate无该诊断。
-这些截图只证明行控件的显示与运行，不代表整页已设计、视觉目标已验收。
+测试命令：`python -X utf8 .agents/skills/godot/scripts/test/run_tests.py .
+--tests-dir ui/menus/reference_options/checks --timeout 60`。
+引擎需GODOT_BIN和隔离TEMP/APPDATA；截图脚本为`checks/capture_options.gd`，
+输出目录取环境变量LANTERN_OPTIONS_OUT。

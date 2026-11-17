@@ -42,9 +42,11 @@ func test_toggle_fill_is_silent_and_all_actions_emit_boolean_strings() -> void:
 		row.set("action", action)
 		row.call("fill", {action: true})
 		assert_true(toggle.button_pressed)
-		assert_eq(toggle.text, "开启")
+		assert_eq(toggle.accessibility_name, "开启")
+		assert_true((toggle.get_node("OnText") as Label).visible)
 		toggle.button_pressed = false
-		assert_eq(toggle.text, "关闭")
+		assert_eq(toggle.accessibility_name, "关闭")
+		assert_true((toggle.get_node("OffText") as Label).visible)
 		assert_signal_emitted_with(row, "command_requested", [action, "0"])
 		toggle.button_pressed = true
 		assert_signal_emitted_with(row, "command_requested", [action, "1"])

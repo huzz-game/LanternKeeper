@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://ui/common/window_close/window_close.svg" id="Icon"]
+
+[sub_resource type="StyleBoxEmpty" id="Normal"]
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(1, 0.75, 0.25, 0.12)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_left = 24
+corner_radius_bottom_right = 24
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+bg_color = Color(0.04, 0.02, 0.01, 0.4)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_left = 24
+corner_radius_bottom_right = 24
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.94, 0.64, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_left = 26
+corner_radius_bottom_right = 26
+expand_margin_left = 3.0
+expand_margin_right = 3.0
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+shadow_color = Color(1, 0.66, 0.18, 0.35)
+shadow_size = 3
+
+[node name="WindowClose" type="Button"]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 48.0
+offset_bottom = 48.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "关闭当前界面，回到打开它的地方"
+accessibility_name = "关闭当前界面"
+accessibility_description = "返回来源页面；不会退出游戏或放弃本局奖励"
+icon = ExtResource("Icon")
+icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 48
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1.18, 1.12, 1.02, 1)
+theme_override_colors/icon_focus_color = Color(1.18, 1.12, 1.02, 1)
+theme_override_colors/icon_pressed_color = Color(0.8, 0.75, 0.68, 1)
+theme_override_colors/icon_disabled_color = Color(0.45, 0.42, 0.4, 1)
+theme_override_styles/normal = SubResource("Normal")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Pressed")
+theme_override_styles/disabled = SubResource("Normal")
+theme_override_styles/focus = SubResource("Focus")
+

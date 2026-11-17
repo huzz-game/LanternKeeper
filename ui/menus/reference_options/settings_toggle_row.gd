@@ -6,9 +6,12 @@ signal command_requested(action: String, value: String)
 @export var action: String = "flash"
 
 @onready var toggle: CheckButton = $Toggle
+@onready var _on_text: Label = $Toggle/OnText
+@onready var _off_text: Label = $Toggle/OffText
 
 
 func _ready() -> void:
+	_refresh_state()
 	if get_tree().current_scene == self:
 		focus_default()
 
@@ -23,9 +26,14 @@ func focus_default() -> void:
 
 
 func _on_toggled(enabled: bool) -> void:
+	if not is_node_ready():
+		return
 	_refresh_state()
 	command_requested.emit(action, "1" if enabled else "0")
 
 
 func _refresh_state() -> void:
-	toggle.text = "开启" if toggle.button_pressed else "关闭"
+	toggle.text = ""
+	toggle.accessibility_name = "开启" if toggle.button_pressed else "关闭"
+	_on_text.visible = toggle.button_pressed
+	_off_text.visible = not toggle.button_pressed
