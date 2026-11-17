@@ -1,0 +1,23 @@
+{
+  "status": "capture_failed",
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--debug",
+    "--ignore-error-breaks",
+    "--path",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_visual_7w6fyd5n\\source",
+    "--script",
+    "res://tools/tests/boss_warning_visual/capture_warning.gd",
+    "--resolution",
+    "1280x720",
+    "--fixed-fps",
+    "60",
+    "--rendering-method",
+    "gl_compatibility",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--audio-driver",
+    "Dummy"
+  ],
+  "error": "RuntimeError: Engine error despite successful exit"
+}

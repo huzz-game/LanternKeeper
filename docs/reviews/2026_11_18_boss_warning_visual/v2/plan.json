@@ -1,0 +1,27 @@
+{
+  "candidate_commit": "9205602",
+  "production_base": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_visual_7w6fyd5n\\source",
+  "userdata": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_visual_7w6fyd5n\\u",
+  "output": "E:\\code\\huzz-game\\LanternKeeper\\build\\boss_warning_visual\\20261118_v2\\captures",
+  "cases": [
+    "boundary",
+    "obstacle"
+  ],
+  "states": [
+    "warning_050",
+    "spawn_1001"
+  ],
+  "seed": 8821,
+  "depth": 8,
+  "resolution": [
+    1280,
+    720
+  ],
+  "rendering_driver": "opengl3_angle",
+  "audio_driver": "Dummy",
+  "timeout_seconds": 120,
+  "scope": "Controlled actual NightWorld rendered fixture, not natural play; no draw override; no performance inference",
+  "prior_failure": "E:\\code\\huzz-game\\LanternKeeper\\build\\boss_warning_visual\\20261118_v1",
+  "entry_revision": "Deferred load of typed RefCounted worker after autoload initialization"
+}

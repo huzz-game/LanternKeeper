@@ -1,0 +1,47 @@
+--- a/game/night/night_world.gd
++++ b/game/night/night_world.gd
+@@ -355,8 +355,8 @@
+ 					and enemy.position.x < crystal.position.x + 288.0:
+ 					enemy.root_left = 2.0
+ 					break
+-		if field.cave and enemy.behavior_left <= 0.0 and not enemy.is_boss():
+-			enemy.behavior_left = 0.6
++		if field.cave and enemy.crystal_probe_left <= 0.0 and not enemy.is_boss():
++			enemy.crystal_probe_left = 0.6
+ 			for crystal: Node2D in crystals:
+ 				if crystal.position.distance_to(hero.position) < radius \
+ 					and absf(enemy.position.y - crystal.position.y) < 30.0 \
+--- a/entities/enemies/shadows/shadow_enemy.gd
++++ b/entities/enemies/shadows/shadow_enemy.gd
+@@ -22,6 +22,7 @@
+ var age: float = 0.0
+ var attack_left: float = 0.0
+ var behavior_left: float = 0.0
++var crystal_probe_left: float = 0.0
+ var flash_left: float = 0.0
+ var knockback: Vector2 = Vector2.ZERO
+ var destination: Vector2 = Vector2.ZERO
+@@ -56,6 +57,7 @@
+ 	age = 0.0
+ 	attack_left = 0.6
+ 	behavior_left = 2.0
++	crystal_probe_left = 2.0
+ 	flash_left = 0.0
+ 	root_left = 0.0
+ 	slow_factor = 1.0
+@@ -102,6 +104,7 @@
+ 	age += delta
+ 	attack_left -= delta
+ 	behavior_left -= delta
++	crystal_probe_left -= delta
+ 	_previous_behavior_left = behavior_left
+ 	animator.advance(delta)
+ 	flash_left = maxf(0.0, flash_left - delta)
+@@ -186,6 +189,7 @@
+ 
+ 
+ func on_pool_released() -> void:
++	crystal_probe_left = 0.0
+ 	alive = false
+ 	visible = false
+ 	knockback = Vector2.ZERO

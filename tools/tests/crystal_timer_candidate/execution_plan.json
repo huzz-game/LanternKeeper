@@ -1,0 +1,15 @@
+{
+  "status": "prepared",
+  "production_base": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "separate_from_warning_candidate": "9205602",
+  "failure_evidence": "4e1ca93",
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_timer_yjcpqoco\\source",
+  "userdata": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_timer_yjcpqoco\\u",
+  "modified_production_paths": [
+    "game/night/night_world.gd",
+    "entities/enemies/shadows/shadow_enemy.gd"
+  ],
+  "expected_new_tests": 5,
+  "original_worm_test": "unchanged 0fb6798 test_spawned_worm_selects_flower_moves_and_erodes_it",
+  "engine_executions": 0
+}

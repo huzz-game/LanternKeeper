@@ -1,0 +1,12 @@
+[
+  {
+    "case": "boundary",
+    "six_slots_same_world_and_screen_feet": true,
+    "all_warning_rings_in_frame_at_fixture_zoom_1": true
+  },
+  {
+    "case": "obstacle",
+    "six_slots_same_world_and_screen_feet": true,
+    "all_warning_rings_in_frame_at_fixture_zoom_1": true
+  }
+]

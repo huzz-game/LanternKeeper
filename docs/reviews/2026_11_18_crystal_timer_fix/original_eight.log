@@ -1,0 +1,159 @@
+{
+  "counts": {
+    "scripts": 1,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "discovered_tests": [
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_nonzero_witch_eye_witch_pool_reuse_clears_all_cast_fields",
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_active_effects_pause_stop_and_restart_clear_state",
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_active_effects_real_pause_menu_and_new_run_lifecycle",
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_full_pool_skips_ring_without_eviction_or_late_retry",
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_boundary_ring_stays_in_arena_and_reports_warning_displacement",
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_real_obstacle_ring_placement_avoids_blocked_warning_point",
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_characterizes_second_placement_failure_retaining_first_spawn",
+    "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd::test_spawned_worm_selects_flower_moves_and_erodes_it"
+  ],
+  "duration_s": 7.983,
+  "failures": [],
+  "framework": "mini",
+  "notes": [],
+  "ok": true,
+  "results": [
+    {
+      "allow_errors": false,
+      "asserts": 47,
+      "duration_ms": 394,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_nonzero_witch_eye_witch_pool_reuse_clears_all_cast_fields"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 20,
+      "duration_ms": 391,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_active_effects_pause_stop_and_restart_clear_state"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 24,
+      "duration_ms": 3113,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_active_effects_real_pause_menu_and_new_run_lifecycle"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 362,
+      "duration_ms": 425,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_full_pool_skips_ring_without_eviction_or_late_retry"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 8,
+      "duration_ms": 407,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_boundary_ring_stays_in_arena_and_reports_warning_displacement"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 15,
+      "duration_ms": 416,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_real_obstacle_ring_placement_avoids_blocked_warning_point"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 21,
+      "duration_ms": 523,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_characterizes_second_placement_failure_retaining_first_spawn"
+    },
+    {
+      "allow_errors": false,
+      "asserts": 6,
+      "duration_ms": 417,
+      "failures": [],
+      "kind": "test",
+      "line": 0,
+      "message": "",
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "status": "passed",
+      "test": "test_spawned_worm_selects_flower_moves_and_erodes_it"
+    }
+  ],
+  "scripts": [
+    {
+      "error": null,
+      "orphans": 0,
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "tests": 8
+    }
+  ],
+  "tests_dir": "res://tools/tests/boss_coverage_candidate",
+  "test_script_count": 1,
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--debug",
+    "--ignore-error-breaks",
+    "--path",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_timer_yjcpqoco\\source",
+    "--script",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_timer_yjcpqoco\\source\\.agents\\skills\\godot\\scripts\\test\\mini_test_runner.gd",
+    "{\"tests_dir\":\"tools/tests/boss_coverage_candidate\",\"select\":\"\",\"test_timeout_seconds\":20.0,\"strict\":true}"
+  ],
+  "returncode": 0,
+  "status": "passed"
+}
+

@@ -1,0 +1,38 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "candidate.patch": {
+    "bytes": 1430,
+    "sha256": "f8608583e25dedf7f5ebace33c753cd9cec3ac9d8c9785dadc1c251450ba90a3"
+  },
+  "execution_plan.json": {
+    "bytes": 630,
+    "sha256": "35e583063196311b9c0424e7d4a44ddc8f947dce2fc3078b70414e63f2b8a9d2"
+  },
+  "input_manifest.json": {
+    "bytes": 204899,
+    "sha256": "db99475d2d0b41180f48bd3513f8a6bc36fad6b2523ac6cba6369b22f870b86a"
+  },
+  "offline_lint.json": {
+    "bytes": 2095,
+    "sha256": "ace3e02404e66c9060b37f0eae9d38201bb9b84f80e76f311f02cf0bf8dcbe5c"
+  },
+  "overlay/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7465,
+    "sha256": "1cb83204174ed27e419c7b1468f9397d68f2667cf5dc7e76579a6597de48d18b"
+  },
+  "overlay/game/night/night_world.gd": {
+    "bytes": 35765,
+    "sha256": "02ac68e402e6a201eb081297c0a506c5cbad76fc4acd8956626072486878c2cc"
+  },
+  "readme.md": {
+    "bytes": 2077,
+    "sha256": "f7ccdce5861c5462f91ec3429e76df7fa2970d29a6db112ea411ce07afa39e0c"
+  },
+  "test_crystal_timers.gd": {
+    "bytes": 4430,
+    "sha256": "8b5935a473a63b0beba33fa69a4981d4f26e4568ddb9072aecaf75d57745b5da"
+  }
+}

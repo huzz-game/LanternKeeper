@@ -1,0 +1,74 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "boss_regression.log": {
+    "bytes": 14302,
+    "sha256": "dad998f283b7fcfa3116dafefff82a9305fdb056d8cf9281b05218a5107db12c"
+  },
+  "boss_regression_raw.log": {
+    "bytes": 19534,
+    "sha256": "8d0977418075868eb8ca563f6af5eeb47dbeb3439befaba51ac70e6b6696e75c"
+  },
+  "input_manifest.json": {
+    "bytes": 204899,
+    "sha256": "db99475d2d0b41180f48bd3513f8a6bc36fad6b2523ac6cba6369b22f870b86a"
+  },
+  "minimal_production_manifest.json": {
+    "bytes": 608,
+    "sha256": "cd2e193499343157eae1e6ec1ad8db1e1b808fb47657028746974cbc2f71fb44"
+  },
+  "new_five.log": {
+    "bytes": 5313,
+    "sha256": "8ff2afa759b32c187271540028df411353dfe72237009a2314f9692d9be62cbb"
+  },
+  "new_five_raw.log": {
+    "bytes": 7474,
+    "sha256": "4f4e99cc1fd67681cf7d56ee56b510af034b9771e7ea7dcf59c8ac37300e69ac"
+  },
+  "offline_lint.json": {
+    "bytes": 2095,
+    "sha256": "ace3e02404e66c9060b37f0eae9d38201bb9b84f80e76f311f02cf0bf8dcbe5c"
+  },
+  "original_eight.log": {
+    "bytes": 6193,
+    "sha256": "b5367a548d7bd3b6598a492bc29451b25f897a858dfb7ea91dea2412332ed548"
+  },
+  "original_eight_raw.log": {
+    "bytes": 11242,
+    "sha256": "c5376de26cf202049a236d4c83f15241240751c045afc1f4fec1b79320eee9b6"
+  },
+  "original_worm.log": {
+    "bytes": 2917,
+    "sha256": "f6259934df50af0d8db562e6b636bd484de16c3aafd71a1d0109b3b86318db0b"
+  },
+  "original_worm_raw.log": {
+    "bytes": 2953,
+    "sha256": "c1430fd143b6595422faae793a757e67d650d4e9bb0fbdabfce71979524a7a2d"
+  },
+  "plan.json": {
+    "bytes": 630,
+    "sha256": "35e583063196311b9c0424e7d4a44ddc8f947dce2fc3078b70414e63f2b8a9d2"
+  },
+  "pool_regression.log": {
+    "bytes": 12348,
+    "sha256": "dbfdfd5f5f4c011b53b72059b5a1299aab1c420bfa4e5b23039f49f53027d6f3"
+  },
+  "pool_regression_raw.log": {
+    "bytes": 15339,
+    "sha256": "9b1a18515cbe0ad36bd38c2e71bb05f78f87984268c8c790b872c16b185cda65"
+  },
+  "readme.md": {
+    "bytes": 1230,
+    "sha256": "8f2e0321a183085a60a2613e9b88e45d34b85ff7b4d178a06796318d19f4b393"
+  },
+  "state.json": {
+    "bytes": 131068,
+    "sha256": "c5731df773d2aa9c45c33d0089b54a92259b345530e3c9b755d374a869544d59"
+  },
+  "strict_validate.log": {
+    "bytes": 65382,
+    "sha256": "54f67cd078247f2159ac859e061e00656a34e5d48539e94c308d964122fff2bd"
+  }
+}
