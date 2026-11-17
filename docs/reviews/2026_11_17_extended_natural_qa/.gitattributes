@@ -1,0 +1,3 @@
+# Keep archived evidence and its source fingerprints byte-exact.
+original/** -text
+original_sources/** -text
