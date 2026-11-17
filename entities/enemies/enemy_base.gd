@@ -1,7 +1,8 @@
 class_name EnemyBase
 extends CharacterBody2D
-## 敌人基类：支持暗处潜行加速、蚀光吸油、Boss 蓄力冲锋与对象池复用。
+## 敌人基类：支持暗处潜行加速、蚀光吸油、Boss 蓄力冲锋、受击弹性形变与对象池复用。
 
+signal enemy_damaged(world_pos: Vector2, damage: int, is_lit: bool, is_overdrive: bool)
 signal enemy_died(enemy: EnemyBase, world_pos: Vector2, xp_value: int, fuel_value: float, is_boss: bool)
 
 @export var enemy_data: EnemyData
@@ -9,9 +10,12 @@ signal enemy_died(enemy: EnemyBase, world_pos: Vector2, xp_value: int, fuel_valu
 var _target: Node2D = null
 var _pool: ObjectPool = null
 var _is_lit: bool = false
+var _lit_multiplier: float = 0.50
 var _dead: bool = false
 var _charge_timer: float = 0.0
 var _charge_active_left: float = 0.0
+var _flash_left: float = 0.0
+var _squash_left: float = 0.0
 
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var _visuals: Node2D = $Visuals
@@ -35,6 +39,8 @@ func setup_enemy(
 	_target = target_node
 	_pool = pool
 	_dead = false
+	_flash_left = 0.0
+	_squash_left = 0.0
 	_charge_active_left = 0.0
 	_charge_timer = enemy_data.charge_interval if enemy_data != null else 0.0
 	_apply_data_visuals()
@@ -62,12 +68,15 @@ func is_alive() -> bool:
 
 func set_lit(lit: bool, lit_mult: float = 1.25) -> void:
 	_is_lit = lit
+	_lit_multiplier = lit_mult if lit else 0.50
 	if _hurtbox != null:
-		_hurtbox.damage_multiplier = lit_mult if lit else 0.50
-	_refresh_visual_tint()
+		_hurtbox.damage_multiplier = _lit_multiplier
+	if _flash_left <= 0.0:
+		_refresh_visual_tint()
 
 
 func _physics_process(delta: float) -> void:
+	_update_hit_juice(delta)
 	if _dead or _target == null or not is_instance_valid(_target):
 		velocity = Vector2.ZERO
 		return
@@ -95,7 +104,10 @@ func on_pool_acquired() -> void:
 
 func on_pool_released() -> void:
 	_dead = true
+	_flash_left = 0.0
+	_squash_left = 0.0
 	velocity = Vector2.ZERO
+	_apply_data_visuals()
 	set_physics_process(false)
 	if _collision_shape != null:
 		_collision_shape.set_deferred(&"disabled", true)
@@ -105,9 +117,26 @@ func on_pool_released() -> void:
 		_hitbox.set_enabled(false)
 
 
+func _update_hit_juice(delta: float) -> void:
+	if _flash_left > 0.0:
+		_flash_left = maxf(0.0, _flash_left - delta)
+		if _flash_left <= 0.0:
+			_refresh_visual_tint()
+	if _squash_left > 0.0:
+		_squash_left = maxf(0.0, _squash_left - delta)
+		var base_scale: float = enemy_data.visual_scale if enemy_data != null else 1.0
+		if _visuals != null:
+			var t: float = _squash_left / 0.12
+			_visuals.scale = Vector2(
+				lerpf(1.0, 1.24, t) * base_scale,
+				lerpf(1.0, 0.80, t) * base_scale
+			)
+
+
 func _apply_data_visuals() -> void:
-	if enemy_data != null and _visuals != null:
-		_visuals.scale = Vector2.ONE * enemy_data.visual_scale
+	var base_scale: float = enemy_data.visual_scale if enemy_data != null else 1.0
+	if _visuals != null:
+		_visuals.scale = Vector2.ONE * base_scale
 	_refresh_visual_tint()
 
 
@@ -128,15 +157,20 @@ func _on_hitbox_hit_landed(hurtbox: Hurtbox, _dealt_damage: int) -> void:
 		target_owner.call(&"drain_fuel", enemy_data.fuel_drain_on_hit)
 
 
-func _on_hurtbox_hurt(_final_damage: int) -> void:
+func _on_hurtbox_hurt(final_damage: int) -> void:
 	if enemy_data != null and enemy_data.is_boss and _health != null:
 		EventBus.boss_health_changed.emit(_health.current_health, _health.max_health)
+	var is_overdrive: bool = _lit_multiplier >= 1.5
+	enemy_damaged.emit(global_position, final_damage, _is_lit, is_overdrive)
 	if _dead or not is_inside_tree() or _body_polygon == null:
 		return
-	_body_polygon.color = Color.WHITE
-	var tween: Tween = create_tween()
-	tween.tween_interval(0.06)
-	tween.tween_callback(_refresh_visual_tint)
+	_flash_left = 0.06
+	_squash_left = 0.12
+	if Settings.reduce_flashing:
+		var base_col: Color = enemy_data.tint_color if enemy_data != null else Color(0.55, 0.85, 0.55, 1.0)
+		_body_polygon.color = base_col.lightened(0.48)
+	else:
+		_body_polygon.color = Color.WHITE
 
 
 func _on_health_died() -> void:

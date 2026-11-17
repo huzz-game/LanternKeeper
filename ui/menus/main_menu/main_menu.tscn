@@ -60,10 +60,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 text = "圣所祭坛 (永久天赋强化)"
 
-[node name="ToggleTouchButton" type="Button" parent="Center/Panel/Margin/VBox"]
+[node name="OptionsButton" type="Button" parent="Center/Panel/Margin/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
-text = "触屏摇杆预览: 关"
+text = "游戏设置 (音量 / 震屏 / 飘字)"
 
 [node name="QuitButton" type="Button" parent="Center/Panel/Margin/VBox"]
 unique_name_in_owner = true
@@ -72,5 +72,5 @@ text = "退出游戏"
 
 [connection signal="pressed" from="Center/Panel/Margin/VBox/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/MetaShopButton" to="." method="_on_meta_shop_button_pressed"]
-[connection signal="pressed" from="Center/Panel/Margin/VBox/ToggleTouchButton" to="." method="_on_toggle_touch_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/QuitButton" to="." method="_on_quit_button_pressed"]

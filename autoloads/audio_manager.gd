@@ -1,5 +1,5 @@
 extends Node
-## 音效播放管理器：通过预制子场景中的 AudioStreamPlayer 池播放 SFX。
+## 音频播放管理器：通过预制子场景中的 MusicPlayer 循环播放氛围 BGM，并使用 SfxPlayer 池播放音效。
 
 const SFX_STREAMS: Dictionary[StringName, AudioStream] = {
 	&"shoot": preload("res://assets/audio/sfx/shoot.wav"),
@@ -12,14 +12,24 @@ const SFX_STREAMS: Dictionary[StringName, AudioStream] = {
 
 var _players: Array[AudioStreamPlayer] = []
 var _next_index: int = 0
+var _bgm_enabled: bool = true
+
+@onready var _music_player: AudioStreamPlayer = %MusicPlayer
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for child in get_children():
 		var player := child as AudioStreamPlayer
-		if player != null:
+		if player != null and player != _music_player:
 			_players.append(player)
+	if _music_player != null and DisplayServer.get_name() != "headless":
+		_music_player.play()
+
+
+func set_music_pitch(pitch: float) -> void:
+	if _music_player != null:
+		_music_player.pitch_scale = clampf(pitch, 0.75, 1.35)
 
 
 func play_sfx(sfx_name: StringName, pitch_jitter: float = 0.04) -> void:
@@ -37,3 +47,8 @@ func play_sfx(sfx_name: StringName, pitch_jitter: float = 0.04) -> void:
 	else:
 		player.pitch_scale = 1.0
 	player.play()
+
+
+func _on_music_player_finished() -> void:
+	if _bgm_enabled and _music_player != null:
+		_music_player.play()

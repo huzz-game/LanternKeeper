@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://entities/enemies/gloom_wisp/gloom_wisp.tscn" id="18_wisp"]
 [ext_resource type="PackedScene" path="res://entities/enemies/dusk_colossus/dusk_colossus.tscn" id="19_boss"]
 [ext_resource type="PackedScene" path="res://entities/pickups/chest/relic_chest.tscn" id="20_chest"]
+[ext_resource type="PackedScene" path="res://ui/hud/damage_number.tscn" id="21_dmg"]
+[ext_resource type="PackedScene" path="res://assets/vfx/hit_spark.tscn" id="22_spark"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
@@ -44,6 +46,9 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Projectiles" type="Node2D" parent="World"]
+unique_name_in_owner = true
+
+[node name="VFX" type="Node2D" parent="World"]
 unique_name_in_owner = true
 
 [node name="Player" parent="World" instance=ExtResource("4_player")]
@@ -104,6 +109,20 @@ scene = ExtResource("20_chest")
 initial_size = 2
 container_path = NodePath("../../World/Pickups")
 
+[node name="DamageNumberPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("21_dmg")
+initial_size = 24
+container_path = NodePath("../../World/VFX")
+
+[node name="HitSparkPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("22_spark")
+initial_size = 16
+container_path = NodePath("../../World/VFX")
+
 [node name="WaveSpawner" type="Node2D" parent="."]
 unique_name_in_owner = true
 script = ExtResource("11_spawner")
@@ -130,6 +149,7 @@ unique_name_in_owner = true
 [connection signal="flare_cooldown_changed" from="World/Player" to="." method="_on_player_flare_cooldown_changed"]
 [connection signal="player_damaged" from="World/Player" to="." method="_on_player_damaged"]
 [connection signal="player_died" from="World/Player" to="." method="_on_player_died"]
+[connection signal="boss_defeated" from="WaveSpawner" to="." method="_on_wave_spawner_boss_defeated"]
 [connection signal="direction_changed" from="TouchLayer/VirtualJoystick" to="." method="_on_virtual_joystick_direction_changed"]
 [connection signal="flare_requested" from="HUD" to="." method="_on_hud_flare_requested"]
 [connection signal="pause_requested" from="HUD" to="." method="_on_hud_pause_requested"]

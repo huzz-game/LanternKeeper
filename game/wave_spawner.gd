@@ -1,6 +1,8 @@
 class_name WaveSpawner
 extends Node2D
-## 局内波次导演：按时间曲线生成史莱姆、影翼蝙蝠、蚀光幽火与永夜巨像 Boss，管理火种与圣物宝箱掉落。
+## 局内波次导演：按时间曲线生成敌人与永夜巨像 Boss，管理火种、圣物宝箱、伤害飘字与击杀粒子对象池。
+
+signal boss_defeated(world_pos: Vector2)
 
 @export var stage_data: StageData = preload("res://stages/graveyard/graveyard_data.tres")
 
@@ -11,6 +13,8 @@ var _wisp_pool: ObjectPool = null
 var _boss_pool: ObjectPool = null
 var _ember_pool: ObjectPool = null
 var _chest_pool: ObjectPool = null
+var _damage_number_pool: ObjectPool = null
+var _hit_spark_pool: ObjectPool = null
 var _rng: SeededRng = SeededRng.new()
 var _spawn_timer: float = 0.45
 var _next_boss_index: int = 0
@@ -25,7 +29,9 @@ func configure(
 		ember_pool: ObjectPool,
 		chest_pool: ObjectPool,
 		seed_value: int,
-		active_stage: StageData = null
+		active_stage: StageData = null,
+		damage_number_pool: ObjectPool = null,
+		hit_spark_pool: ObjectPool = null
 ) -> void:
 	_target = target
 	_slime_pool = slime_pool
@@ -34,6 +40,8 @@ func configure(
 	_boss_pool = boss_pool
 	_ember_pool = ember_pool
 	_chest_pool = chest_pool
+	_damage_number_pool = damage_number_pool
+	_hit_spark_pool = hit_spark_pool
 	if active_stage != null:
 		stage_data = active_stage
 	_rng = SeededRng.new(seed_value).derive("waves")
@@ -59,10 +67,24 @@ func spawn_boss_now() -> EnemyBase:
 		return null
 	var spawn_pos: Vector2 = _pick_spawn_position(360.0, 420.0)
 	var hp_scale: float = 1.0 + float(floori(GameState.elapsed_time / 75.0)) * 0.35
-	if not boss.enemy_died.is_connected(_on_enemy_died):
-		boss.enemy_died.connect(_on_enemy_died)
+	_bind_enemy_signals(boss)
 	boss.setup_enemy(spawn_pos, _target, _boss_pool, hp_scale)
 	return boss
+
+
+func spawn_burst_spark(world_pos: Vector2, color: Color, is_big: bool = false) -> void:
+	if _hit_spark_pool == null:
+		return
+	var spark := _hit_spark_pool.acquire() as HitSpark
+	if spark != null:
+		spark.setup(world_pos, color, is_big, _hit_spark_pool)
+
+
+func _bind_enemy_signals(enemy: EnemyBase) -> void:
+	if not enemy.enemy_died.is_connected(_on_enemy_died):
+		enemy.enemy_died.connect(_on_enemy_died)
+	if not enemy.enemy_damaged.is_connected(_on_enemy_damaged):
+		enemy.enemy_damaged.connect(_on_enemy_damaged)
 
 
 func _check_scheduled_boss() -> void:
@@ -96,8 +118,7 @@ func _spawn_one() -> void:
 		return
 	var spawn_pos: Vector2 = _pick_spawn_position(340.0, 430.0)
 	var hp_scale: float = 1.0 + float(floori(GameState.elapsed_time / 60.0)) * 0.25
-	if not enemy.enemy_died.is_connected(_on_enemy_died):
-		enemy.enemy_died.connect(_on_enemy_died)
+	_bind_enemy_signals(enemy)
 	enemy.setup_enemy(spawn_pos, _target, chosen_pool, hp_scale)
 
 
@@ -128,18 +149,43 @@ func _pick_spawn_position(min_dist: float, max_dist: float) -> Vector2:
 	)
 
 
+func _on_enemy_damaged(
+		world_pos: Vector2,
+		damage: int,
+		is_lit: bool,
+		is_overdrive: bool
+) -> void:
+	if not Settings.show_damage_numbers or _damage_number_pool == null:
+		return
+	var dmg_node := _damage_number_pool.acquire() as DamageNumber
+	if dmg_node != null:
+		var jitter := Vector2(_rng.randf_range(-8.0, 8.0), _rng.randf_range(-4.0, 4.0))
+		dmg_node.setup(world_pos + jitter, damage, is_lit, is_overdrive, _damage_number_pool)
+
+
 func _on_enemy_died(
-		_enemy: EnemyBase,
+		enemy: EnemyBase,
 		world_pos: Vector2,
 		xp_value: int,
 		fuel_value: float,
 		is_boss: bool
 ) -> void:
+	if _hit_spark_pool != null:
+		var spark := _hit_spark_pool.acquire() as HitSpark
+		if spark != null:
+			var col: Color = (
+				enemy.enemy_data.tint_color.lightened(0.30)
+				if enemy != null and enemy.enemy_data != null
+				else Color(1.0, 0.85, 0.38, 1.0)
+			)
+			spark.setup(world_pos, col, is_boss, _hit_spark_pool)
 	if _ember_pool != null:
 		var ember := _ember_pool.acquire() as EmberPickup
 		if ember != null:
 			ember.setup(world_pos, xp_value, fuel_value, _ember_pool)
-	if is_boss and _chest_pool != null:
-		var chest := _chest_pool.acquire() as RelicChestPickup
-		if chest != null:
-			chest.setup(world_pos + Vector2(18.0, 0.0), _chest_pool)
+	if is_boss:
+		if _chest_pool != null:
+			var chest := _chest_pool.acquire() as RelicChestPickup
+			if chest != null:
+				chest.setup(world_pos + Vector2(18.0, 0.0), _chest_pool)
+		boss_defeated.emit(world_pos)

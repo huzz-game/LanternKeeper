@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/pause/pause_menu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://ui/menus/options/options_menu.tscn" id="2_opt"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -24,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(360, 280)
+custom_minimum_size = Vector2(360, 320)
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel"]
 
@@ -40,12 +41,22 @@ unique_name_in_owner = true
 theme_type_variation = &"AccentButton"
 text = "继续守夜"
 
+[node name="OptionsButton" type="Button" parent="Center/Panel/Margin/VBox"]
+text = "游戏设置"
+
 [node name="RestartButton" type="Button" parent="Center/Panel/Margin/VBox"]
 text = "重新开始"
 
 [node name="MainMenuButton" type="Button" parent="Center/Panel/Margin/VBox"]
 text = "返回主菜单"
 
+[node name="OptionsOverlay" parent="." instance=ExtResource("2_opt")]
+unique_name_in_owner = true
+visible = false
+is_overlay = true
+
 [connection signal="pressed" from="Center/Panel/Margin/VBox/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="closed" from="OptionsOverlay" to="." method="_on_options_overlay_closed"]

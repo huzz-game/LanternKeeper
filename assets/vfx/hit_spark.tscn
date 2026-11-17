@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/vfx/hit_spark.gd" id="1_spark"]
+
+[node name="HitSpark" type="Node2D"]
+z_index = 15
+script = ExtResource("1_spark")
+
+[node name="BurstParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 10
+lifetime = 0.28
+one_shot = true
+explosiveness = 0.92
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 48.0
+initial_velocity_max = 115.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(1, 0.85, 0.38, 1)

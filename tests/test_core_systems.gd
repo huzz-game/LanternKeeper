@@ -1,7 +1,9 @@
 extends "res://tests/test_case.gd"
-## 核心玩法与 M1/M2 系统单元测试。
+## 核心玩法与 M1/M2/M3 系统单元测试。
 
 const EMBER_SCENE: PackedScene = preload("res://entities/pickups/ember/ember.tscn")
+const DAMAGE_NUMBER_SCENE: PackedScene = preload("res://ui/hud/damage_number.tscn")
+const HIT_SPARK_SCENE: PackedScene = preload("res://assets/vfx/hit_spark.tscn")
 const BOLT_MASTERY_UPG: UpgradeData = preload("res://upgrades/upgrade_bolt_mastery.tres")
 const SEARING_BOLT_UPG: UpgradeData = preload("res://upgrades/upgrade_searing_bolt.tres")
 const IRON_WARD_UPG: UpgradeData = preload("res://upgrades/upgrade_iron_ward.tres")
@@ -216,6 +218,51 @@ func test_object_pool_acquire_and_release() -> void:
 	assert_false(item.visible)
 	assert_eq(item.process_mode, Node.PROCESS_MODE_DISABLED)
 	assert_eq(item.get_parent(), pool)
+
+
+func test_m3_settings_damage_numbers_and_platform_channels() -> void:
+	var had_save: bool = FileAccess.file_exists(SaveService.DEFAULT_SAVE_PATH)
+	var saved_meta: Dictionary = GameState.to_meta_dict()
+	var prev_shake: float = Settings.screen_shake_scale
+	var prev_dmg_num: bool = Settings.show_damage_numbers
+	var prev_flash: bool = Settings.reduce_flashing
+
+	Settings.set_screen_shake_scale(0.65)
+	Settings.set_show_damage_numbers(false)
+	Settings.set_reduce_flashing(true)
+	assert_almost_eq(Settings.screen_shake_scale, 0.65)
+	assert_false(Settings.show_damage_numbers)
+	assert_true(Settings.reduce_flashing)
+
+	var dmg_pool := ObjectPool.new()
+	dmg_pool.scene = DAMAGE_NUMBER_SCENE
+	dmg_pool.initial_size = 2
+	add_child_autofree(dmg_pool)
+	var dmg: DamageNumber = dmg_pool.acquire() as DamageNumber
+	assert_not_null(dmg)
+	dmg.setup(Vector2(10.0, 20.0), 28, true, true, dmg_pool)
+	assert_true(dmg.visible)
+	dmg_pool.release(dmg)
+
+	var spark_pool := ObjectPool.new()
+	spark_pool.scene = HIT_SPARK_SCENE
+	spark_pool.initial_size = 2
+	add_child_autofree(spark_pool)
+	var spark: HitSpark = spark_pool.acquire() as HitSpark
+	assert_not_null(spark)
+	spark.setup(Vector2(30.0, 40.0), Color.GOLD, true, spark_pool)
+	assert_true(spark.visible)
+	spark_pool.release(spark)
+
+	assert_true(PlatformServices.purchase_remove_ads())
+	assert_true(GameState.ads_removed)
+	assert_false(PlatformServices.uses_ad_for_blessing())
+
+	Settings.set_screen_shake_scale(prev_shake)
+	Settings.set_show_damage_numbers(prev_dmg_num)
+	Settings.set_reduce_flashing(prev_flash)
+	GameState.apply_meta_dict(saved_meta)
+	_restore_save_file(had_save)
 
 
 func _restore_save_file(had_save: bool) -> void:

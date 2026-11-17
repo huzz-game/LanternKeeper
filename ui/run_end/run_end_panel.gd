@@ -1,5 +1,5 @@
 extends CanvasLayer
-## 局末结算叠加面板：展示胜负、本局战绩、满灯油复活、激励翻倍火种与重开/主菜单入口。
+## 局末结算叠加面板：展示胜负、本局战绩、满灯油复活、双倍火种与重开/主菜单入口（自动适配 Steam/海外移动/TapTap 渠道）。
 
 const MAIN_MENU_SCENE: String = "res://ui/menus/main_menu/main_menu.tscn"
 const RUN_SCENE: String = "res://game/run.tscn"
@@ -32,10 +32,14 @@ func _on_run_ended(victory: bool, embers_earned: int) -> void:
 	_doubled = false
 	_title_label.text = "黎明降临 — 守夜成功" if victory else "灯火熄灭 — 守夜失败"
 	_refresh_summary()
-	_revive_button.visible = (not victory and GameState.can_revive_run())
+	var allow_blessing: bool = PlatformServices.is_rewarded_placement_available()
+	var prefix: String = "激励视频：" if PlatformServices.uses_ad_for_blessing() else "圣所赐福："
+	_revive_button.visible = (not victory and GameState.can_revive_run() and allow_blessing)
 	_revive_button.disabled = false
+	_revive_button.text = "%s满灯油复活 (本局剩余 1 次)" % prefix
+	_double_embers_button.visible = allow_blessing
 	_double_embers_button.disabled = false
-	_double_embers_button.text = "激励赐福：灵魂火种翻倍 (+%d)" % _last_embers_earned
+	_double_embers_button.text = "%s灵魂火种翻倍 (+%d)" % [prefix, _last_embers_earned]
 	visible = true
 	get_tree().paused = true
 	_paused_by_self = true

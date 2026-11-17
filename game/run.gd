@@ -1,7 +1,9 @@
 extends Node2D
-## 一局游戏组合根控制器：协调双关卡切换、Player、6 个对象池、WaveSpawner 与 UI 叠加层。
+## 一局游戏组合根控制器：协调双关卡切换、Player、9 个对象池、WaveSpawner、顿帧震屏反馈与 UI 叠加层。
 
 @export var stage_data: StageData = preload("res://stages/graveyard/graveyard_data.tres")
+
+var _hit_stop_real_left: float = 0.0
 
 @onready var _graveyard_stage: Node2D = %GraveyardStage
 @onready var _abyssal_ruins_stage: Node2D = %AbyssalRuinsStage
@@ -14,6 +16,8 @@ extends Node2D
 @onready var _projectile_pool: ObjectPool = %ProjectilePool
 @onready var _ember_pool: ObjectPool = %EmberPool
 @onready var _chest_pool: ObjectPool = %ChestPool
+@onready var _damage_number_pool: ObjectPool = %DamageNumberPool
+@onready var _hit_spark_pool: ObjectPool = %HitSparkPool
 @onready var _wave_spawner: WaveSpawner = %WaveSpawner
 @onready var _virtual_joystick: VirtualJoystickUI = %VirtualJoystick
 @onready var _hud: CanvasLayer = %HUD
@@ -22,6 +26,8 @@ extends Node2D
 
 func _ready() -> void:
 	get_tree().paused = false
+	Engine.time_scale = 1.0
+	AudioManager.set_music_pitch(1.0)
 	var sel_stage: StageData = GameState.get_selected_stage()
 	if sel_stage != null:
 		stage_data = sel_stage
@@ -39,13 +45,26 @@ func _ready() -> void:
 		_ember_pool,
 		_chest_pool,
 		seed_val,
-		stage_data
+		stage_data,
+		_damage_number_pool,
+		_hit_spark_pool
 	)
 	_virtual_joystick.refresh_visibility()
 	EventBus.upgrade_chosen.connect(_on_upgrade_chosen)
+	EventBus.boss_spawned.connect(_on_boss_spawned)
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+	AudioManager.set_music_pitch(1.0)
 
 
 func _process(delta: float) -> void:
+	if _hit_stop_real_left > 0.0:
+		var real_dt: float = delta / maxf(Engine.time_scale, 0.05)
+		_hit_stop_real_left = maxf(0.0, _hit_stop_real_left - real_dt)
+		if _hit_stop_real_left <= 0.0:
+			Engine.time_scale = 1.0
 	if not GameState.is_run_active:
 		return
 	GameState.elapsed_time += delta
@@ -57,6 +76,16 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause") and GameState.is_run_active:
 		_toggle_pause()
+
+
+func trigger_hit_stop(duration_sec: float = 0.045, slow_scale: float = 0.15) -> void:
+	_hit_stop_real_left = maxf(_hit_stop_real_left, duration_sec)
+	Engine.time_scale = clampf(slow_scale, 0.05, 1.0)
+
+
+func refresh_touch_controls() -> void:
+	if _virtual_joystick != null:
+		_virtual_joystick.refresh_visibility()
 
 
 func _apply_stage_selection() -> void:
@@ -87,12 +116,34 @@ func _on_upgrade_chosen(upgrade: UpgradeData) -> void:
 		_player.apply_upgrade_effect(upgrade)
 
 
+func _on_boss_spawned(_boss_name: String, _max_hp: int) -> void:
+	AudioManager.set_music_pitch(1.08)
+	if _run_camera != null:
+		_run_camera.add_trauma(0.55)
+
+
+func _on_wave_spawner_boss_defeated(_world_pos: Vector2) -> void:
+	AudioManager.set_music_pitch(1.0)
+	trigger_hit_stop(0.08, 0.12)
+	if _run_camera != null:
+		_run_camera.add_trauma(0.75)
+
+
 func _on_player_damaged(amount: int) -> void:
 	if _run_camera != null:
-		_run_camera.add_trauma(0.45 if amount == 0 else 0.38)
+		_run_camera.add_trauma(0.52 if amount == 0 else 0.42)
+	if amount == 0 and _player != null and _wave_spawner != null:
+		_wave_spawner.spawn_burst_spark(
+			_player.global_position,
+			Color(1.0, 0.78, 0.28, 1.0),
+			true
+		)
+		trigger_hit_stop(0.045, 0.18)
 
 
 func _on_player_died() -> void:
+	Engine.time_scale = 1.0
+	AudioManager.set_music_pitch(0.92)
 	if GameState.is_run_active:
 		GameState.finish_run(false)
 
