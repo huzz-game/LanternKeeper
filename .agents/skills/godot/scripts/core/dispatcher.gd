@@ -72,20 +72,52 @@ func _init():
     # referencing an autoload get false "Identifier not found" failures. The
     # deferred coroutine also lets bake_csg await frames; `await` on a
     # non-coroutine execute() returns immediately, so sync ops are unaffected.
-    _run.call_deferred(instance, params)
+    _run.call_deferred(instance, params, operation)
 
-func _run(instance: Object, params: Dictionary) -> void:
+func _run(instance: Object, params: Dictionary, operation: String) -> void:
     # Godot 4.7.2 can retain unrelated static/self-referencing scripts when an
     # inherited PackedScene loads its base before the overriding derived script.
     # Warm only scripts declared by the operation's scene inputs, and keep them
     # alive until execute() returns. No scene instances or user callbacks run.
     var scene_scripts: Array[Script] = []
-    _warm_scene_inputs(params, scene_scripts, {})
+    var seen: Dictionary = {}
+    _warm_scene_inputs(params, scene_scripts, seen)
+    if operation == "check_project":
+        _warm_checked_scene_inputs(params, scene_scripts, seen)
     await instance.execute(params)
     scene_scripts.clear()
     # Any op that logged an error exits 1 so shell callers and CI can gate on the
     # exit code instead of parsing stderr.
     quit(1 if utils_script.had_errors else 0)
+
+func _warm_checked_scene_inputs(params: Dictionary, held: Array[Script], seen: Dictionary) -> void:
+    # Match check_project's actual scope and .gdignore boundary. Hold only scripts
+    # declared by those scenes (including their resource dependencies), not the
+    # global class list or unrelated files outside the requested subtree.
+    var base_path: String = str(params.get("project_path", ""))
+    if not base_path.begins_with("res://"):
+        base_path = "res://" + base_path
+    if not base_path.ends_with("/"):
+        base_path += "/"
+    var scanner_path: String = str(get_script().resource_path).get_base_dir().path_join(
+        "../utils/uid_utils.gd")
+    var scanner: Script = load(scanner_path) as Script
+    var paths: Array[String] = []
+    for extension: String in [".tscn", ".scn"]:
+        paths.assign(paths + scanner.find_files(base_path, extension))
+    var nested_scenes: Dictionary = {}
+    for path: String in paths:
+        for entry: String in ResourceLoader.get_dependencies(path):
+            var dependency: String = _declared_dependency_path(entry)
+            if dependency.get_extension().to_lower() in ["tscn", "scn"]:
+                nested_scenes[dependency] = true
+    # Visit owners before their base/child scenes. Warming a base independently
+    # first can itself recreate the inherited-static loading order defect.
+    for path: String in paths:
+        if not nested_scenes.has(path):
+            _warm_declared_scripts(path, held, seen)
+    for path: String in paths:
+        _warm_declared_scripts(path, held, seen)
 
 func _warm_scene_inputs(params: Dictionary, held: Array[Script], seen: Dictionary) -> void:
     for key: String in ["scene_path", "instance_scene_path"]:

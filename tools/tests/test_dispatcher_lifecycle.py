@@ -32,7 +32,8 @@ class DispatcherLifecycleTests(unittest.TestCase):
         self.project = Path(self.temp.name) / "project"
         self.project.mkdir()
         self.env = os.environ.copy()
-        for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"):
+        for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME",
+                    "TEMP", "TMP", "TMPDIR"):
             destination = Path(self.temp.name) / key.lower()
             destination.mkdir()
             self.env[key] = str(destination)
@@ -47,6 +48,7 @@ class DispatcherLifecycleTests(unittest.TestCase):
             self.write(name, source)
 
     def write(self, name, source):
+        (self.project / name).parent.mkdir(parents=True, exist_ok=True)
         (self.project / name).write_text(source, encoding="utf-8", newline="\n")
 
     def run_operation(self, operation, params, expect_success=True):
@@ -99,6 +101,24 @@ class DispatcherLifecycleTests(unittest.TestCase):
     def test_unrelated_scripts_are_not_scanned_or_executed(self):
         self.write("unrelated.gd", "THIS IS INTENTIONALLY NOT VALID GDSCRIPT")
         self.run_operation("inspect_scene", {"scene_path": "res://derived.tscn"})
+
+    def test_check_project_holds_inherited_scene_scripts(self):
+        self.run_operation("check_project", {})
+
+    def test_check_project_respects_subtree_and_gdignore(self):
+        self.write("unrelated.gd", "THIS IS INTENTIONALLY NOT VALID GDSCRIPT")
+        self.write("outside.tscn", BASE.replace("base.gd", "unrelated.gd"))
+        self.write("scope/derived.tscn", DERIVED)
+        self.write("scope/ignored/.gdignore", "")
+        self.write("scope/ignored/broken.tscn", BASE.replace("base.gd", "unrelated.gd"))
+        self.run_operation("check_project", {"project_path": "res://scope"})
+
+    def test_check_project_invalid_declared_script_is_still_an_error(self):
+        self.write("broken.gd", "THIS IS INTENTIONALLY NOT VALID GDSCRIPT")
+        self.write("broken.tscn", BASE.replace("base.gd", "broken.gd"))
+        result, log = self.run_operation("check_project", {}, expect_success=False)
+        self.assertNotEqual(result.returncode, 0, log)
+        self.assertIn("broken.gd", log)
 
 
 if __name__ == "__main__":
