@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="ShaderMaterial" path="res://ui/menus/reference_options/settings_card_surface.tres" id="CardSurface"]
+[ext_resource type="ShaderMaterial" path="res://ui/menus/reference_options/settings_switch_surface.tres" id="SwitchSurface"]
+
 [ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="CloseButton"]
 
 [ext_resource type="Texture2D" path="res://ui/menus/reference_options/art/settings_components.png" id="Components"]
@@ -287,6 +290,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="MasterCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=1949638849]
+material = ExtResource("CardSurface")
 custom_minimum_size = Vector2(485, 74)
 layout_mode = 2
 
@@ -317,6 +321,7 @@ theme_override_constants/separation = 2
 script = ExtResource("6_osngc")
 
 [node name="MusicCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=1279452477]
+material = ExtResource("CardSurface")
 custom_minimum_size = Vector2(485, 74)
 layout_mode = 2
 
@@ -348,6 +353,7 @@ script = ExtResource("6_osngc")
 action = "music"
 
 [node name="EffectsCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=466402371]
+material = ExtResource("CardSurface")
 custom_minimum_size = Vector2(485, 74)
 layout_mode = 2
 
@@ -379,6 +385,7 @@ script = ExtResource("6_osngc")
 action = "effects"
 
 [node name="ShakeCard" type="PanelContainer" parent="Center/Panel/Body/Sliders" unique_id=675760350]
+material = ExtResource("CardSurface")
 custom_minimum_size = Vector2(485, 74)
 layout_mode = 2
 
@@ -421,6 +428,8 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
 [node name="FlashCard" type="PanelContainer" parent="Center/Panel/Body/Switches" unique_id=1340203414]
+material = ExtResource("SwitchSurface")
+theme_type_variation = &"SettingsSwitchCard"
 custom_minimum_size = Vector2(376, 74)
 layout_mode = 2
 
@@ -433,6 +442,8 @@ theme_override_constants/separation = 12
 script = ExtResource("8_rp5dw")
 
 [node name="FullscreenCard" type="PanelContainer" parent="Center/Panel/Body/Switches" unique_id=1418076067]
+material = ExtResource("SwitchSurface")
+theme_type_variation = &"SettingsSwitchCard"
 custom_minimum_size = Vector2(376, 74)
 layout_mode = 2
 
@@ -446,6 +457,8 @@ script = ExtResource("8_rp5dw")
 action = "fullscreen"
 
 [node name="GuidanceCard" type="PanelContainer" parent="Center/Panel/Body/Switches" unique_id=671822037]
+material = ExtResource("SwitchSurface")
+theme_type_variation = &"SettingsSwitchCard"
 custom_minimum_size = Vector2(376, 74)
 layout_mode = 2
 

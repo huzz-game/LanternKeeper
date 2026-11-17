@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-17",
+  "tool": "built-in image_gen.imagegen",
+  "reference": "docs/production/reference/settings_close_only_revision.png",
+  "reference_sha256": "85f8e077c74bb41773366960ea69dff618f4782e3ae9859aa18716f64205d668",
+  "output_source": "C:/Users/wps/.codex/generated_images/01a1e9e1-f8fe-7180-8ff6-294e43224180/exec-792c03ab-2421-4bd3-9368-22f8a4fd1e73.png",
+  "workspace_copy": "ui/menus/reference_options/art/settings_wood_button.png",
+  "sha256": "aead325b898bd1af9ad14a13a82d5808a9d71e4d3cf1aa9139a4efcff7e76488",
+  "dimensions": [
+    2171,
+    724
+  ],
+  "transparent_background": true,
+  "alpha_128_bbox": [
+    57,
+    202,
+    2051,
+    317
+  ],
+  "atlas_region": [
+    38,
+    196,
+    2105,
+    323
+  ],
+  "postprocessing": "No raster editing. Explicit Godot AtlasTexture production-part region only; reference comparison stays full-frame and unchanged.",
+  "prompt": "Production extraction of ONLY the amber wood 'key bindings' button from this approved game UI reference. Output a single isolated EMPTY wood button on fully transparent alpha. Preserve the reference carved warm orange-brown wood grain, double fine bright gold bevel outline, rounded end caps, subtle lower dark shadow, and small delicate ochre-gold twig ornaments at the extreme left and right ends. Remove the Chinese words and keyboard pictogram completely; leave central 65 percent of button entirely blank wood for a real game UI label. Button visible silhouette aspect ratio exactly 6.5:1, very wide horizontal button, straight top and bottom edges except semicircular rounded caps, NOT an oval lens. Render the button about 1300 pixels wide and 200 pixels high, centered in the available transparent canvas with clean edges. Leaf ornaments should each occupy only about 12 percent of the button width, thin subdued ochre-gold like reference, not oversized yellow chunky foliage. Preserve its thick wood panel body and dimensional bevel, do not flatten into a line. No other elements, no typography, no icons, no scene background, no haze/fog, no solid or checkerboard background. Every empty pixel outside the button and its minimal lower shadow must have alpha zero. This is one reusable production button texture, not a page mockup."
+}

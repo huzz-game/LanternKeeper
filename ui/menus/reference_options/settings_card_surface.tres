@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/menus/reference_options/settings_card_surface.gdshader" id="Surface"]
+
+[resource]
+shader = ExtResource("Surface")
+shader_parameter/card_size = Vector2(485, 74)
+shader_parameter/corner_radius = 18.0
+shader_parameter/grain_strength = 0.0035
+shader_parameter/inset_strength = 0.20
