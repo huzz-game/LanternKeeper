@@ -19,7 +19,7 @@ shadow_color = Color(0.19, 0.08, 0.03, 0.25)
 shadow_size = 2
 
 [node name="UpgradeEffect" type="PanelContainer" unique_id=1562729185]
-custom_minimum_size = Vector2(0, 34)
+custom_minimum_size = Vector2(0, 30)
 offset_right = 216.0
 offset_bottom = 40.0
 mouse_filter = 2
@@ -30,9 +30,9 @@ script = ExtResource("1")
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 2
+theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 2
+theme_override_constants/margin_bottom = 0
 
 [node name="Row" type="HBoxContainer" parent="Margin" unique_id=160621017]
 layout_mode = 2

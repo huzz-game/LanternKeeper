@@ -78,7 +78,7 @@ clip_text = true
 [node name="Details" type="VBoxContainer" parent="." unique_id=1466157556]
 layout_mode = 0
 offset_left = 42.0
-offset_top = 304.0
+offset_top = 302.0
 offset_right = 258.0
 offset_bottom = 398.0
 mouse_filter = 2
@@ -92,9 +92,10 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="RecipeBadge" type="HBoxContainer" parent="Details" unique_id=1354759567]
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 5
 alignment = 1
 
 [node name="Label" type="Label" parent="Details/RecipeBadge" unique_id=1024047262]
@@ -103,10 +104,12 @@ theme_override_colors/font_color = Color(0.43, 0.22, 0.08, 1)
 theme_override_fonts/font = ExtResource("7_ck01t")
 theme_override_font_sizes/font_size = 13
 text = "配方"
+vertical_alignment = 1
 
 [node name="Icon" type="TextureRect" parent="Details/RecipeBadge" unique_id=1983821232]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("7_klogx")
 expand_mode = 1
@@ -117,6 +120,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.35, 0.08, 1)
 theme_override_fonts/font = ExtResource("7_ck01t")
 theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
 
 [node name="Description" type="Label" parent="Details" unique_id=1489096909]
 visible = false
