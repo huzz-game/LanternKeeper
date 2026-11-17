@@ -119,6 +119,7 @@ region = Rect2(1085, 131, 304, 166)
 filter_clip = true
 
 [node name="ReferenceOptions" type="Control" unique_id=1997655575]
+texture_filter = 4
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15

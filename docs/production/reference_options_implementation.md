@@ -3,6 +3,12 @@
 2026-11-17。责任范围：`ui/menus/reference_options/`、共用
 `ui/common/window_close/`。主控制器及其它页面由总控接入。
 
+采样上下文更正：本文早期 `before_materials/`、`final/`、`material_revision/`
+独立截图，以及后续 `font_trial_f61ebff/`、`readonly_boundaries_f61ebff/`
+分析均使用项目默认 **nearest**。当时设置根未显式过滤，捕获脚本也未覆盖过滤；
+真实应用中的 NightShell 根为 **linear+mipmap**。上述证据保留，但不能当成
+真实宿主采样证据。最新独立/嵌入一致性验证见文末。
+
 ## 参考与用户修订
 
 - 原批准稿：`docs/production/reference/settings_landscape_proposal.png`，SHA-256
@@ -128,3 +134,30 @@ manifest；来源是提交前工作区，`captured_worktree=true`，记录完整
 8项实际输入检查且渲染日志干净。没有重新声称本轮全项目校验或主控制器集成验收。
 剩余差异包括字体、滑轨/开关细柔发光、图标面积及黄色强度、框边厚度。
 总控已要求本轮提交后保持生产稳定，下一轮先做字体独立快照A/B，再排其它材质修订。
+
+## 独立场景纹理过滤一致性修复
+
+设置根显式增加 `texture_filter = 4`（CanvasItem.LINEAR_WITH_MIPMAPS），
+匹配 NightShell 既有值。只增加这一行场景属性，字体、字号、控件尺寸、数值及
+材质风格均不变；不改变真实宿主原有采样方式。
+
+有效证据：`build/reports/reference_options_page/filter_context_verified/`。
+独立运行与真实主场景打开设置后，均填入同一80/65/75/30及开/关/开fixture，
+释放焦点后捕获1280×720；Godot 4.7.2 Compatibility/ANGLE、Dummy音频，seed=null。
+两份manifest记录根过滤4、viewport默认0、实际CanvasItem祖先过滤链、全部
+可见控件矩形、捕获命令及截图哈希；源码捕获前后哈希一致。
+
+`parity/report.json`：两种运行上下文 **pixel_identical**，MAE=0、SSIM=1、
+coverage=1，默认阈值通过，无配准、留边、调色或遮罩。
+两份控件矩形完全一致，也与修复前冻结fixture一致；仅采样方式明确化。
+这是1280固定状态的上下文一致性证据，不扩展为双尺寸或自然游玩验证。
+
+与批准原稿的比较另存 `reference_comparison/`，仍使用既有显式letterbox与
+原分区、默认阈值：MAE=12.95447917，SSIM=0.73190815，coverage=1，**未通过**。
+上下文一致不能替代批准原稿视觉验收。
+
+本轮目录lint/validate 0错误0警告，7/7单测，3/3场景fuzz且0 findings，
+inspect为80节点、9条静态连接，两个实际渲染日志无错误或警告。
+首个 `filter_context/` 捕获尝试因dispatcher重序列化影响继承覆盖而作废，
+已保留并标注INVALID.txt；恢复原场景字节后仅应用过滤属性，重新捕获以上有效证据。
+旧图像与指标没有被替换或重新计算，字体与边界旧报告的采样限制已明确标记。
