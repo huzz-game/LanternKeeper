@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[sub_resource type="CircleShape2D" id="FlareShape"]
+radius = 75.0
+
+[sub_resource type="CircleShape2D" id="UltimateShape"]
+radius = 43.0
+
+[node name="TouchActions" type="Node2D"]
+visible = false
+
+[node name="Flare" type="TouchScreenButton" parent="."]
+position = Vector2(1110, 620)
+shape = SubResource("FlareShape")
+action = "flare"
+
+[node name="Ultimate" type="TouchScreenButton" parent="."]
+position = Vector2(1230, 625)
+shape = SubResource("UltimateShape")
+action = "ultimate"
