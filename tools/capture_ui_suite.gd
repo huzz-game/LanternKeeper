@@ -4,6 +4,7 @@ extends SceneTree
 var _app: Node
 var _output: String
 var _captures: Array[Dictionary] = []
+var _activation_checks: Array[String] = []
 
 
 func _initialize() -> void:
@@ -21,6 +22,18 @@ func _run() -> void:
 	root.add_child(_app)
 	_app.pause_on_focus_loss = false
 	await _capture("menu", "Fresh isolated profile, actual main scene")
+	await _activate(_app.ui.get_node("Menu/Actions/Shop") as Control)
+	assert(_app.page == "shop", "Menu shop activation did not open shop")
+	await _capture("shop", "Actual shop with fresh profile; no artificial currency")
+	await _activate(_app.ui.get_node("Shop/VBox/ShopBack") as Control)
+	assert(_app.page == "menu", "Shop Back did not return to menu")
+	_activation_checks.append("shop_open_and_back_ui_accept")
+	await _activate(_app.ui.get_node("Menu/Actions/Book") as Control)
+	assert(_app.page == "codex", "Menu book activation did not open codex")
+	await _capture("book", "Actual codex with fresh profile discoveries")
+	await _activate(_app.ui.get_node("Book/VBox/BookBack") as Control)
+	assert(_app.page == "menu", "Codex Back did not return to menu")
+	_activation_checks.append("book_open_and_back_ui_accept")
 	_app.call("_on_command_requested", "prepare", "")
 	await _capture("prepare", "Actual controller preparation page, fresh locked roster")
 	_app.call("start_run", 1117)
@@ -30,19 +43,55 @@ func _run() -> void:
 	await _capture("pause", "Actual seeded run paused after 12 physics frames")
 	_app.call("_on_command_requested", "settings", "")
 	await _capture("settings", "Actual settings opened from pause; world retained")
+	await _activate(_app.ui.get_node("Options/VBox/Scroll/Content/KeyBindings") as Control)
+	assert(_app.input_settings.visible, "Key bindings button did not open overlay")
+	await _capture("input_settings", "Actual keyboard bindings overlay, default bindings")
+	await _activate(_app.input_settings.get_node("Center/Panel/Margin/Content/Footer/Back")
+		as Control)
+	assert(not _app.input_settings.visible, "Input Settings Back did not close overlay")
+	assert(_app.page == "settings" and paused, "Input Settings lost paused settings origin")
+	_activation_checks.append("input_settings_open_and_back_ui_accept")
 	await _activate(_app.ui.get_node("Options/VBox/Back") as Control)
 	assert(_app.page == "pause", "Settings Back did not activate through ui_accept")
+	_activation_checks.append("settings_back_ui_accept")
 	_app.session.pending_levels = 1
 	_app.call("_on_choices_requested")
 	await _capture("upgrade", "Controlled pending_levels=1; actual session RNG choices")
 	await _activate(_app.ui.get_node("Upgrade/Cards/First") as Control)
 	assert(_app.page == "hud", "Real upgrade choice did not resume the run")
+	_activation_checks.append("upgrade_first_ui_accept")
 	_app.call("_show_result", false, false)
 	await _capture("result", "Controlled defeat settlement fixture; NOT natural loss or victory")
+	await _activate(_app.ui.return_button as Control)
+	assert(_app.page == "menu", "Settled result Return did not return to menu")
+	_activation_checks.append("settled_result_return_ui_accept")
+	_app.call("start_run", 1117)
+	_app.call("_show_result", false, true)
+	assert(_app.ui.revive_button.visible, "Revive fixture did not expose revive button")
+	await _capture("result_revive", "Controlled revivable defeat; NOT natural player death")
+	await _activate(_app.ui.revive_button as Control)
+	assert(_app.page == "hud" and _app.session.revives == 1, "Revive did not resume once")
+	_activation_checks.append("result_revive_ui_accept")
+	var profile: Node = root.get_node("NightProfile")
+	profile.set("read_only", true)
+	profile.set("last_error", "")
+	_app.call("_show_result", false, false)
+	await _activate(_app.ui.return_button as Control)
+	assert(_app.page == "result" and not _app.session.settled,
+		"Protected save failure must retain result and unsettled run")
+	assert(_app.ui.discard_button.visible, "Save failure must expose explicit discard")
+	await _capture("result_save_failed",
+		"Controlled read_only profile; real failed save and Return attempt; NOT disk-full test")
+	_activation_checks.append("failed_save_return_stays_on_result_ui_accept")
+	await _activate(_app.ui.discard_button as Control)
+	assert(_app.page == "menu", "Explicit discard did not return to menu")
+	_activation_checks.append("failed_save_explicit_discard_ui_accept")
+	profile.set("read_only", false)
+	profile.set("last_error", "")
 	var report: Dictionary = {"user_data_dir": OS.get_user_data_dir(),
 		"scene": str(ProjectSettings.get_setting("application/run/main_scene")),
 		"window_size": [root.size.x, root.size.y], "seed": 1117, "captures": _captures,
-		"activation_checks": ["settings_back_ui_accept", "upgrade_first_ui_accept"],
+		"activation_checks": _activation_checks,
 		"limitations": ["Fixture transitions call real controller methods, not input coverage",
 			"Upgrade and result are forced fixture states, not natural gameplay completion",
 			"Shader TIME and OS render timing are not fixed; no same-frame pixel claim"]}
@@ -68,7 +117,7 @@ func _capture(page: String, fixture: String) -> void:
 	var error: Error = frame_image.save_png(_output.path_join(page + ".png"))
 	assert(error == OK)
 	var controls: Array[Dictionary] = []
-	_collect_controls(_app.ui, controls)
+	_collect_controls(_app.get_node("UI"), controls)
 	var entry: Dictionary = {"page": page, "fixture": fixture, "file": page + ".png",
 		"focus": _focus_path(), "focus_stable": initial_focus == _focus_path(),
 		"paused": paused, "controls": controls,
@@ -76,6 +125,10 @@ func _capture(page: String, fixture: String) -> void:
 	if page == "upgrade":
 		entry["session_choices"] = _app.get("_choices").duplicate(true)
 		entry["pending_levels"] = _app.session.pending_levels
+	if page.begins_with("result"):
+		entry["settled"] = _app.session.settled
+		entry["revives"] = _app.session.revives
+		entry["profile_read_only"] = root.get_node("NightProfile").get("read_only")
 	_captures.append(entry)
 
 
@@ -114,6 +167,8 @@ func _collect_controls(node: Node, output: Array[Dictionary]) -> void:
 			item["visible_line_count"] = label.get_visible_line_count()
 		elif control is Button:
 			item["text"] = (control as Button).text
+		elif control is RichTextLabel:
+			item["text"] = (control as RichTextLabel).text
 		output.append(item)
 	for child: Node in node.get_children():
 		_collect_controls(child, output)

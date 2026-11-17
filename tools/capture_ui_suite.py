@@ -1,4 +1,4 @@
-"""Capture six integrated pages at two sizes from a verified frozen source copy."""
+"""Capture eleven integrated UI states at two sizes from a verified frozen source copy."""
 from __future__ import annotations
 
 import hashlib
@@ -15,6 +15,8 @@ from PIL import Image
 from release_gate import make_snapshot, isolated_environment, tree_manifest, import_changes
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_PAGES = {"menu", "shop", "book", "prepare", "pause", "settings", "input_settings",
+                  "upgrade", "result", "result_revive", "result_save_failed"}
 REFERENCES = {
     "menu": "docs/gdd/images/ui_01_main_menu.jpg",
     "prepare": "docs/gdd/images/ui_02_hero_select.jpg",
@@ -71,8 +73,9 @@ def main() -> int:
             data = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
             if not Path(data["user_data_dir"]).resolve().is_relative_to(Path(env["APPDATA"]).resolve()):
                 raise RuntimeError("Capture escaped isolated user data")
-            if len(data["captures"]) != 6:
-                raise RuntimeError("Missing page captures")
+            if (len(data["captures"]) != len(EXPECTED_PAGES)
+                    or {item["page"] for item in data["captures"]} != EXPECTED_PAGES):
+                raise RuntimeError("Missing or duplicate UI state captures")
             for capture in data["captures"]:
                 image = output / capture["file"]
                 capture["sha256"] = hashlib.sha256(image.read_bytes()).hexdigest()
@@ -109,6 +112,8 @@ def main() -> int:
             report["sizes"].append(data)
         if tree_manifest(snapshot) != frozen:
             raise RuntimeError("Frozen source mutated during rendered capture")
+        report["layout_checks_passed"] = all(
+            not capture["layout_findings"] for size in report["sizes"] for capture in size["captures"])
         report["ok"] = True
     except (RuntimeError, subprocess.TimeoutExpired) as error:
         report["failure"] = str(error)
