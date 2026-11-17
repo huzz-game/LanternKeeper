@@ -1,0 +1,101 @@
+{
+  "index": 4,
+  "case": "normal_new_game",
+  "status": "passed",
+  "reports": "E:\\code\\huzz-game\\LanternKeeper\\build\\release_profile_formal\\20261118_035346\\04_normal_new_game",
+  "process": {
+    "name": "04_normal_new_game",
+    "seconds": 48.985,
+    "command": [
+      "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_release_formal_bi54esrx\\04_normal_new_game\\package\\LanternKeeper.exe",
+      "--resolution",
+      "1280x720",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--audio-driver",
+      "Dummy",
+      "--disable-vsync",
+      "--max-fps",
+      "0",
+      "--log-file",
+      "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_release_formal_bi54esrx\\04_normal_new_game\\output\\engine.log",
+      "--",
+      "{\"nonce\": \"2831b1babd974d0b97751838f39dc913\", \"case\": \"normal_new_game\", \"seed\": 1117, \"source_commit\": \"cca4deefa219392ba9c75681fb4ea1a5775775ee\", \"exe_sha256\": \"455e0b9e4ba403210391c4ecd8d0c931492901c98f6cf9a14175ffae63a6e894\", \"runtime_resource_sha256\": {}, \"warmup_seconds\": 10.0, \"sample_seconds\": 20.0, \"report_path\": \"C:/Users/wps/AppData/Local/Temp/lantern_release_formal_bi54esrx/04_normal_new_game/output/report.json\", \"screenshot_path\": \"C:/Users/wps/AppData/Local/Temp/lantern_release_formal_bi54esrx/04_normal_new_game/output/frame.png\"}"
+    ],
+    "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_release_formal_bi54esrx\\04_normal_new_game\\package",
+    "report": {
+      "ok": true
+    }
+  },
+  "validation": {
+    "ok": true,
+    "protocol": "original_package_bytes_single_override_v1",
+    "nonce": "2831b1babd974d0b97751838f39dc913",
+    "reviewed_override_text": "[application]\nrun/main_scene=\"C:/Users/wps/AppData/Local/Temp/lantern_release_formal_bi54esrx/04_normal_new_game/probe/release_profile.tscn\"\n",
+    "settings_evidence": "actual raw/effective snapshots only; no independent defaults baseline",
+    "resource_evidence": "embedded PCK protected by complete EXE SHA; per-resource provenance not independently established",
+    "supplemental_resource_hash_count": 0,
+    "visual_review_pending": true,
+    "mode": "formal"
+  },
+  "png_check": {
+    "crc_and_scanlines_valid": true,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "metrics": {
+    "sample_frames": 2610,
+    "sample_actual_seconds": 20.002023,
+    "warmup_actual_seconds": 10.003563,
+    "main_thread_frame_interval_ms": {
+      "count": 2610,
+      "max": 24.266,
+      "mean": 7.66359846743296,
+      "min": 2.474,
+      "p50": 7.372,
+      "p95": 15.289,
+      "p99": 17.585,
+      "percentile_method": "nearest_rank"
+    },
+    "probe_and_input_overhead_ms": {
+      "count": 2610,
+      "max": 0.784,
+      "mean": 0.0308781609195404,
+      "min": 0.012,
+      "p50": 0.03,
+      "p95": 0.048,
+      "p99": 0.074,
+      "percentile_method": "nearest_rank"
+    },
+    "render_cpu_ms": {
+      "available": true,
+      "count": 2610,
+      "max": 12.3240003585815,
+      "mean": 2.86890536391415,
+      "min": 1.26800000667572,
+      "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+      "p50": 2.38000011444092,
+      "p95": 5.33300018310547,
+      "p99": 10.3240003585815,
+      "percentile_method": "nearest_rank"
+    },
+    "render_gpu_ms": {
+      "available": false,
+      "count": 2610,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "percentile_method": "nearest_rank"
+    }
+  },
+  "nonce": "2831b1babd974d0b97751838f39dc913",
+  "population_rows": 79
+}

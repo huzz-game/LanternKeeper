@@ -1,0 +1,334 @@
+{
+  "scope": "Six formal original-release EXE runs only; pilots excluded",
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "tool_commit": "eb0f45c788e39c23ecf42336656639f163078c7d",
+  "order": [
+    "normal_new_game",
+    "stress_180_fixture",
+    "stress_180_fixture",
+    "normal_new_game",
+    "normal_new_game",
+    "stress_180_fixture"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "case": "normal_new_game",
+      "frames": 2625,
+      "process_seconds": 44.844,
+      "frame_ms": {
+        "mean": 7.6200190476190475,
+        "p95": 15.227,
+        "p99": 17.77,
+        "max": 26.128
+      },
+      "over_16_67_percent": 2.019047619047619,
+      "observer_mean_ms": 0.030772190476190477,
+      "observer_p95_ms": 0.051,
+      "observer_max_ms": 0.655,
+      "render_cpu_mean_ms": 2.862841141700745,
+      "render_cpu_p95_ms": 5.29699993133545,
+      "render_cpu_available": true,
+      "gpu_status": "zero_only_unavailable",
+      "gpu_reported_available": false,
+      "gpu_reported_mean_ms": 0.0,
+      "gpu_reported_max_ms": 0.0,
+      "gpu_unique_counts": [
+        [
+          0.0,
+          2625
+        ]
+      ],
+      "population_rows": 79,
+      "nonce": "435c0b68b67649d8aac7675474ff22c3",
+      "sample_seconds": 20.002587,
+      "warmup_seconds": 10.00126
+    },
+    {
+      "run": 2,
+      "case": "stress_180_fixture",
+      "frames": 1344,
+      "process_seconds": 44.743,
+      "frame_ms": {
+        "mean": 14.890170386904762,
+        "p95": 26.766,
+        "p99": 32.459,
+        "max": 48.767
+      },
+      "over_16_67_percent": 21.577380952380953,
+      "observer_mean_ms": 0.07642336309523809,
+      "observer_p95_ms": 0.193,
+      "observer_max_ms": 16.852,
+      "render_cpu_mean_ms": 7.507811760441179,
+      "render_cpu_p95_ms": 12.7650003433228,
+      "render_cpu_available": true,
+      "gpu_status": "zero_only_unavailable",
+      "gpu_reported_available": false,
+      "gpu_reported_mean_ms": 0.0,
+      "gpu_reported_max_ms": 0.0,
+      "gpu_unique_counts": [
+        [
+          0.0,
+          1344
+        ]
+      ],
+      "population_rows": 78,
+      "nonce": "43aed9ee1a6d423db29e7508dbe2478b",
+      "sample_seconds": 20.012428,
+      "warmup_seconds": 10.013548
+    },
+    {
+      "run": 3,
+      "case": "stress_180_fixture",
+      "frames": 1336,
+      "process_seconds": 45.02,
+      "frame_ms": {
+        "mean": 14.978197604790418,
+        "p95": 26.539,
+        "p99": 32.33,
+        "max": 47.692
+      },
+      "over_16_67_percent": 22.604790419161677,
+      "observer_mean_ms": 0.07601946107784431,
+      "observer_p95_ms": 0.196,
+      "observer_max_ms": 16.431,
+      "render_cpu_mean_ms": 7.516668408038373,
+      "render_cpu_p95_ms": 12.6219997406006,
+      "render_cpu_available": true,
+      "gpu_status": "invalid_unavailable",
+      "gpu_reported_available": true,
+      "gpu_reported_mean_ms": 17782161.3622754,
+      "gpu_reported_max_ms": 53386444.0,
+      "gpu_unique_counts": [
+        [
+          0.0,
+          891
+        ],
+        [
+          53386444.0,
+          445
+        ]
+      ],
+      "population_rows": 78,
+      "nonce": "c9520ba2c4664bb9a65a906b7df85584",
+      "sample_seconds": 20.010896,
+      "warmup_seconds": 10.003916
+    },
+    {
+      "run": 4,
+      "case": "normal_new_game",
+      "frames": 2610,
+      "process_seconds": 48.985,
+      "frame_ms": {
+        "mean": 7.6635984674329505,
+        "p95": 15.289,
+        "p99": 17.585,
+        "max": 24.266
+      },
+      "over_16_67_percent": 1.9157088122605364,
+      "observer_mean_ms": 0.03087816091954023,
+      "observer_p95_ms": 0.048,
+      "observer_max_ms": 0.784,
+      "render_cpu_mean_ms": 2.8689053639141537,
+      "render_cpu_p95_ms": 5.33300018310547,
+      "render_cpu_available": true,
+      "gpu_status": "zero_only_unavailable",
+      "gpu_reported_available": false,
+      "gpu_reported_mean_ms": 0.0,
+      "gpu_reported_max_ms": 0.0,
+      "gpu_unique_counts": [
+        [
+          0.0,
+          2610
+        ]
+      ],
+      "population_rows": 79,
+      "nonce": "2831b1babd974d0b97751838f39dc913",
+      "sample_seconds": 20.002023,
+      "warmup_seconds": 10.003563
+    },
+    {
+      "run": 5,
+      "case": "normal_new_game",
+      "frames": 2632,
+      "process_seconds": 45.463,
+      "frame_ms": {
+        "mean": 7.601697188449848,
+        "p95": 15.291,
+        "p99": 17.502,
+        "max": 24.37
+      },
+      "over_16_67_percent": 1.8996960486322187,
+      "observer_mean_ms": 0.03105015197568389,
+      "observer_p95_ms": 0.051,
+      "observer_max_ms": 0.603,
+      "render_cpu_mean_ms": 2.8906534944624163,
+      "render_cpu_p95_ms": 5.21799993515015,
+      "render_cpu_available": true,
+      "gpu_status": "invalid_unavailable",
+      "gpu_reported_available": true,
+      "gpu_reported_mean_ms": 6153586403695.27,
+      "gpu_reported_max_ms": 18446741929984.0,
+      "gpu_unique_counts": [
+        [
+          0.0,
+          1754
+        ],
+        [
+          18446741929984.0,
+          878
+        ]
+      ],
+      "population_rows": 79,
+      "nonce": "2ece82fbeddb487e9a20ac4bf4380de2",
+      "sample_seconds": 20.007689,
+      "warmup_seconds": 10.001113
+    },
+    {
+      "run": 6,
+      "case": "stress_180_fixture",
+      "frames": 1318,
+      "process_seconds": 44.805,
+      "frame_ms": {
+        "mean": 15.182309559939302,
+        "p95": 26.832,
+        "p99": 32.739,
+        "max": 52.288
+      },
+      "over_16_67_percent": 23.14112291350531,
+      "observer_mean_ms": 0.07720257966616084,
+      "observer_p95_ms": 0.199,
+      "observer_max_ms": 16.49,
+      "render_cpu_mean_ms": 7.581571315235723,
+      "render_cpu_p95_ms": 12.6949996948242,
+      "render_cpu_available": true,
+      "gpu_status": "invalid_unavailable",
+      "gpu_reported_available": true,
+      "gpu_reported_mean_ms": 6158245350485.46,
+      "gpu_reported_max_ms": 18446744027136.0,
+      "gpu_unique_counts": [
+        [
+          0.0,
+          878
+        ],
+        [
+          18446744027136.0,
+          440
+        ]
+      ],
+      "population_rows": 78,
+      "nonce": "70f62b04c6084cafa7cda11c4513753c",
+      "sample_seconds": 20.010309,
+      "warmup_seconds": 10.01294
+    }
+  ],
+  "groups": {
+    "normal_new_game": {
+      "runs": [
+        1,
+        4,
+        5
+      ],
+      "frame_ms": {
+        "mean": {
+          "per_run_statistics_mean": 7.628438234500615,
+          "range": [
+            7.601697188449848,
+            7.6635984674329505
+          ]
+        },
+        "p95": {
+          "per_run_statistics_mean": 15.269,
+          "range": [
+            15.227,
+            15.291
+          ]
+        },
+        "p99": {
+          "per_run_statistics_mean": 17.619,
+          "range": [
+            17.502,
+            17.77
+          ]
+        },
+        "max": {
+          "per_run_statistics_mean": 24.921333333333333,
+          "range": [
+            24.266,
+            26.128
+          ]
+        }
+      },
+      "observer_mean_ms_range": [
+        0.030772190476190477,
+        0.03105015197568389
+      ],
+      "observer_mean_of_run_means_ms": 0.03090016779047153,
+      "render_cpu_mean_ms_range": [
+        2.862841141700745,
+        2.8906534944624163
+      ],
+      "render_cpu_mean_of_run_means_ms": 2.874133333359105,
+      "over_budget_percent_range": [
+        1.8996960486322187,
+        2.019047619047619
+      ]
+    },
+    "stress_180_fixture": {
+      "runs": [
+        2,
+        3,
+        6
+      ],
+      "frame_ms": {
+        "mean": {
+          "per_run_statistics_mean": 15.016892517211494,
+          "range": [
+            14.890170386904762,
+            15.182309559939302
+          ]
+        },
+        "p95": {
+          "per_run_statistics_mean": 26.712333333333333,
+          "range": [
+            26.539,
+            26.832
+          ]
+        },
+        "p99": {
+          "per_run_statistics_mean": 32.50933333333333,
+          "range": [
+            32.33,
+            32.739
+          ]
+        },
+        "max": {
+          "per_run_statistics_mean": 49.58233333333333,
+          "range": [
+            47.692,
+            52.288
+          ]
+        }
+      },
+      "observer_mean_ms_range": [
+        0.07601946107784431,
+        0.07720257966616084
+      ],
+      "observer_mean_of_run_means_ms": 0.07654846794641441,
+      "render_cpu_mean_ms_range": [
+        7.507811760441179,
+        7.581571315235723
+      ],
+      "render_cpu_mean_of_run_means_ms": 7.535350494571758,
+      "over_budget_percent_range": [
+        21.577380952380953,
+        23.14112291350531
+      ]
+    }
+  },
+  "percentiles": "Each run uses nearest rank. Group P95/P99 are arithmetic means of each run statistic, NOT pooled percentiles.",
+  "gpu_policy": "Entire sequence invalid when any single GPU value exceeds full process wall time; raw preserved, no subset selection. Zero-only sequences unavailable. No GPU bottleneck inference.",
+  "reference_visual_approval": false,
+  "all_six_gameplay_screenshots_reviewed": true,
+  "ten_depth_chain_started": false
+}

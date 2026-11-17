@@ -1,0 +1,101 @@
+{
+  "index": 6,
+  "case": "stress_180_fixture",
+  "status": "passed",
+  "reports": "E:\\code\\huzz-game\\LanternKeeper\\build\\release_profile_formal\\20261118_035346\\06_stress_180_fixture",
+  "process": {
+    "name": "06_stress_180_fixture",
+    "seconds": 44.805,
+    "command": [
+      "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_release_formal_bi54esrx\\06_stress_180_fixture\\package\\LanternKeeper.exe",
+      "--resolution",
+      "1280x720",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--audio-driver",
+      "Dummy",
+      "--disable-vsync",
+      "--max-fps",
+      "0",
+      "--log-file",
+      "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_release_formal_bi54esrx\\06_stress_180_fixture\\output\\engine.log",
+      "--",
+      "{\"nonce\": \"70f62b04c6084cafa7cda11c4513753c\", \"case\": \"stress_180_fixture\", \"seed\": 1117, \"source_commit\": \"cca4deefa219392ba9c75681fb4ea1a5775775ee\", \"exe_sha256\": \"455e0b9e4ba403210391c4ecd8d0c931492901c98f6cf9a14175ffae63a6e894\", \"runtime_resource_sha256\": {}, \"warmup_seconds\": 10.0, \"sample_seconds\": 20.0, \"report_path\": \"C:/Users/wps/AppData/Local/Temp/lantern_release_formal_bi54esrx/06_stress_180_fixture/output/report.json\", \"screenshot_path\": \"C:/Users/wps/AppData/Local/Temp/lantern_release_formal_bi54esrx/06_stress_180_fixture/output/frame.png\"}"
+    ],
+    "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_release_formal_bi54esrx\\06_stress_180_fixture\\package",
+    "report": {
+      "ok": true
+    }
+  },
+  "validation": {
+    "ok": true,
+    "protocol": "original_package_bytes_single_override_v1",
+    "nonce": "70f62b04c6084cafa7cda11c4513753c",
+    "reviewed_override_text": "[application]\nrun/main_scene=\"C:/Users/wps/AppData/Local/Temp/lantern_release_formal_bi54esrx/06_stress_180_fixture/probe/release_profile.tscn\"\n",
+    "settings_evidence": "actual raw/effective snapshots only; no independent defaults baseline",
+    "resource_evidence": "embedded PCK protected by complete EXE SHA; per-resource provenance not independently established",
+    "supplemental_resource_hash_count": 0,
+    "visual_review_pending": true,
+    "mode": "formal"
+  },
+  "png_check": {
+    "crc_and_scanlines_valid": true,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "metrics": {
+    "sample_frames": 1318,
+    "sample_actual_seconds": 20.010309,
+    "warmup_actual_seconds": 10.01294,
+    "main_thread_frame_interval_ms": {
+      "count": 1318,
+      "max": 52.288,
+      "mean": 15.1823095599393,
+      "min": 6.669,
+      "p50": 14.301,
+      "p95": 26.832,
+      "p99": 32.739,
+      "percentile_method": "nearest_rank"
+    },
+    "probe_and_input_overhead_ms": {
+      "count": 1318,
+      "max": 16.49,
+      "mean": 0.0772025796661612,
+      "min": 0.015,
+      "p50": 0.029,
+      "p95": 0.199,
+      "p99": 0.302,
+      "percentile_method": "nearest_rank"
+    },
+    "render_cpu_ms": {
+      "available": true,
+      "count": 1318,
+      "max": 15.414999961853,
+      "mean": 7.58157131523572,
+      "min": 4.11899995803833,
+      "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+      "p50": 7.0479998588562,
+      "p95": 12.6949996948242,
+      "p99": 13.8649997711182,
+      "percentile_method": "nearest_rank"
+    },
+    "render_gpu_ms": {
+      "available": true,
+      "count": 1318,
+      "max": 18446744027136.0,
+      "mean": 6158245350485.46,
+      "min": 0.0,
+      "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+      "p50": 0.0,
+      "p95": 18446744027136.0,
+      "p99": 18446744027136.0,
+      "percentile_method": "nearest_rank"
+    }
+  },
+  "nonce": "70f62b04c6084cafa7cda11c4513753c",
+  "population_rows": 78
+}
