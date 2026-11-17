@@ -1,0 +1,255 @@
+{
+  "ok": true,
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "production_changed": false,
+  "checks": [
+    {
+      "variant": "candidate",
+      "ok": true
+    },
+    {
+      "variant": "baseline",
+      "ok": true
+    }
+  ],
+  "comparisons": [
+    {
+      "size": "1280x720",
+      "state": "00_empty",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "01_direct_future_due",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "02_unchanged_mask_moving_light",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "03_replaced_growth_array",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "04_return_to_zero",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "05_polygon_waiting",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "06_polygon_wave_start",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "07_polygon_wave_growing",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "08_expanding",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "09_eroded",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "10_decaying_partial",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "11_null_texture_pending",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "12_texture_restored",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "13_resized_meadow",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "14_cave_reuse",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "15_cave_light_and_sway",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1280x720",
+      "state": "16_reset_reused",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "00_empty",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "01_direct_future_due",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "02_unchanged_mask_moving_light",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "03_replaced_growth_array",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "04_return_to_zero",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "05_polygon_waiting",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "06_polygon_wave_start",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "07_polygon_wave_growing",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "08_expanding",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "09_eroded",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "10_decaying_partial",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "11_null_texture_pending",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "12_texture_restored",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "13_resized_meadow",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "14_cave_reuse",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "15_cave_light_and_sway",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    },
+    {
+      "size": "1920x1080",
+      "state": "16_reset_reused",
+      "public_state_equal": true,
+      "rf_bytes_equal": true,
+      "changed_rgba_pixels": 0
+    }
+  ]
+}

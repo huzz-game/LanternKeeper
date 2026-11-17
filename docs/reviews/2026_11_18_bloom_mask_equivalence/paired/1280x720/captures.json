@@ -1,0 +1,541 @@
+[
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.0,
+		"due_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"flower_count": 0,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"label": "00_empty",
+		"light_position": [
+			0.0,
+			0.0
+		],
+		"light_radius": 200.0,
+		"mask_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"opened": [],
+		"progress_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.0,
+		"due_hex_sha256": "c216906420aca3f45d9cf6bcd53e82c9292edd2e106b7511e43dd8b36438b1f2",
+		"flower_count": 0,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "11d264793e83b31b369184363786da23c735460c157d179500e9905e49c0cf48",
+		"label": "01_direct_future_due",
+		"light_position": [
+			0.0,
+			0.0
+		],
+		"light_radius": 200.0,
+		"mask_hex_sha256": "11d264793e83b31b369184363786da23c735460c157d179500e9905e49c0cf48",
+		"opened": [],
+		"progress_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.0,
+		"due_hex_sha256": "c216906420aca3f45d9cf6bcd53e82c9292edd2e106b7511e43dd8b36438b1f2",
+		"flower_count": 0,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "11d264793e83b31b369184363786da23c735460c157d179500e9905e49c0cf48",
+		"label": "02_unchanged_mask_moving_light",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "11d264793e83b31b369184363786da23c735460c157d179500e9905e49c0cf48",
+		"opened": [],
+		"progress_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 2.31
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.0,
+		"due_hex_sha256": "c216906420aca3f45d9cf6bcd53e82c9292edd2e106b7511e43dd8b36438b1f2",
+		"flower_count": 0,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "b6363f9610b4b97a8cdea1744582523f975562e9eea1dce8c35b2b5307fe7ebf",
+		"label": "03_replaced_growth_array",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "b6363f9610b4b97a8cdea1744582523f975562e9eea1dce8c35b2b5307fe7ebf",
+		"opened": [],
+		"progress_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 2.31
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.0,
+		"due_hex_sha256": "c216906420aca3f45d9cf6bcd53e82c9292edd2e106b7511e43dd8b36438b1f2",
+		"flower_count": 0,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"label": "04_return_to_zero",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"opened": [],
+		"progress_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 2.31
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.0,
+		"due_hex_sha256": "49c7a1643074ebb39d6d10999a29f880539f370553f34248df914e4021ec20ae",
+		"flower_count": 173,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"label": "05_polygon_waiting",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"opened": [
+			173
+		],
+		"progress_hex_sha256": "7e67e6663e71c5434700c17a4eed3b467a86c3d2b8b539b26854aa31eb70bae3",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.1,
+		"due_hex_sha256": "49c7a1643074ebb39d6d10999a29f880539f370553f34248df914e4021ec20ae",
+		"flower_count": 173,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "5886d1d9d4e2624df2b4bc8500abf7a2b7ccda3e743f83b36f2c5e4062c38728",
+		"label": "06_polygon_wave_start",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "5886d1d9d4e2624df2b4bc8500abf7a2b7ccda3e743f83b36f2c5e4062c38728",
+		"opened": [
+			173
+		],
+		"progress_hex_sha256": "7e67e6663e71c5434700c17a4eed3b467a86c3d2b8b539b26854aa31eb70bae3",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.5,
+		"due_hex_sha256": "49c7a1643074ebb39d6d10999a29f880539f370553f34248df914e4021ec20ae",
+		"flower_count": 173,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "7e67e6663e71c5434700c17a4eed3b467a86c3d2b8b539b26854aa31eb70bae3",
+		"label": "07_polygon_wave_growing",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "7e67e6663e71c5434700c17a4eed3b467a86c3d2b8b539b26854aa31eb70bae3",
+		"opened": [
+			173
+		],
+		"progress_hex_sha256": "7e67e6663e71c5434700c17a4eed3b467a86c3d2b8b539b26854aa31eb70bae3",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.8,
+		"due_hex_sha256": "03bed917bf42cc5957a2380a347251d0e5c1395ada89024bb343273450e90d43",
+		"flower_count": 287,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "01781222ba75be1c4c3ae8d778a75f3687b5d28a1e28c4426be1dd5a698e4948",
+		"label": "08_expanding",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "01781222ba75be1c4c3ae8d778a75f3687b5d28a1e28c4426be1dd5a698e4948",
+		"opened": [
+			173,
+			55,
+			59
+		],
+		"progress_hex_sha256": "01781222ba75be1c4c3ae8d778a75f3687b5d28a1e28c4426be1dd5a698e4948",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.9,
+		"due_hex_sha256": "03bed917bf42cc5957a2380a347251d0e5c1395ada89024bb343273450e90d43",
+		"flower_count": 196,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "edb14e4850b3ead80570d2c8cc52c10887467f280349486d44d1dc2138eec46d",
+		"label": "09_eroded",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "edb14e4850b3ead80570d2c8cc52c10887467f280349486d44d1dc2138eec46d",
+		"opened": [
+			173,
+			55,
+			59
+		],
+		"progress_hex_sha256": "273b05d532172bab4d462dac25c2b87609c6f662b0a6ff535944ae2c914f526d",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 4.9,
+		"due_hex_sha256": "03bed917bf42cc5957a2380a347251d0e5c1395ada89024bb343273450e90d43",
+		"flower_count": 196,
+		"freshness_hex_sha256": "1fd6296c7166b434ddf49fdabd1dbcbbbbb20593de32990d21691db2e7076f2f",
+		"grid_width": 64,
+		"growth_hex_sha256": "45d927b44c79d8e57fd8cf1eda496ef0975e304e8e5e29f9234260533c95290c",
+		"label": "10_decaying_partial",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "45d927b44c79d8e57fd8cf1eda496ef0975e304e8e5e29f9234260533c95290c",
+		"opened": [
+			173,
+			55,
+			59
+		],
+		"progress_hex_sha256": "45d927b44c79d8e57fd8cf1eda496ef0975e304e8e5e29f9234260533c95290c",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 4.9,
+		"due_hex_sha256": "c216906420aca3f45d9cf6bcd53e82c9292edd2e106b7511e43dd8b36438b1f2",
+		"flower_count": 196,
+		"freshness_hex_sha256": "1fd6296c7166b434ddf49fdabd1dbcbbbbb20593de32990d21691db2e7076f2f",
+		"grid_width": 64,
+		"growth_hex_sha256": "fd20fe874c7bb0f1a0e2ffe40e06892b7c65e00cfd969c7efc59446db48eaa02",
+		"label": "11_null_texture_pending",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "fd20fe874c7bb0f1a0e2ffe40e06892b7c65e00cfd969c7efc59446db48eaa02",
+		"opened": [
+			173,
+			55,
+			59
+		],
+		"progress_hex_sha256": "45d927b44c79d8e57fd8cf1eda496ef0975e304e8e5e29f9234260533c95290c",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": false,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 4.9,
+		"due_hex_sha256": "c216906420aca3f45d9cf6bcd53e82c9292edd2e106b7511e43dd8b36438b1f2",
+		"flower_count": 196,
+		"freshness_hex_sha256": "1fd6296c7166b434ddf49fdabd1dbcbbbbb20593de32990d21691db2e7076f2f",
+		"grid_width": 64,
+		"growth_hex_sha256": "fd20fe874c7bb0f1a0e2ffe40e06892b7c65e00cfd969c7efc59446db48eaa02",
+		"label": "12_texture_restored",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "fd20fe874c7bb0f1a0e2ffe40e06892b7c65e00cfd969c7efc59446db48eaa02",
+		"opened": [
+			173,
+			55,
+			59
+		],
+		"progress_hex_sha256": "45d927b44c79d8e57fd8cf1eda496ef0975e304e8e5e29f9234260533c95290c",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": false,
+		"cell_size": 47.0,
+		"clock": 0.3,
+		"due_hex_sha256": "1adea872dcd00016886e704ee62dc64ede8f0543ae37c37774832599a0c2a28f",
+		"flower_count": 97,
+		"freshness_hex_sha256": "1adea872dcd00016886e704ee62dc64ede8f0543ae37c37774832599a0c2a28f",
+		"grid_width": 23,
+		"growth_hex_sha256": "4ac2cab10608f6fbee636873aab22de6500a849c04a750923a62a229fc55f3ce",
+		"label": "13_resized_meadow",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "4ac2cab10608f6fbee636873aab22de6500a849c04a750923a62a229fc55f3ce",
+		"opened": [
+			173,
+			55,
+			59,
+			97
+		],
+		"progress_hex_sha256": "4ac2cab10608f6fbee636873aab22de6500a849c04a750923a62a229fc55f3ce",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": true,
+		"cell_size": 47.0,
+		"clock": 0.0,
+		"due_hex_sha256": "8ad19e3cf2548a2be223329e80248b9cff1ea1388d8cc7b67597ce1502e9ccba",
+		"flower_count": 0,
+		"freshness_hex_sha256": "1adea872dcd00016886e704ee62dc64ede8f0543ae37c37774832599a0c2a28f",
+		"grid_width": 23,
+		"growth_hex_sha256": "c6b80665356d8a8b240211815cdb95afb16dc1c5af9e581f3a10c7d7b8a745b8",
+		"label": "14_cave_reuse",
+		"light_position": [
+			170.0,
+			-80.0
+		],
+		"light_radius": 340.0,
+		"mask_hex_sha256": "c6b80665356d8a8b240211815cdb95afb16dc1c5af9e581f3a10c7d7b8a745b8",
+		"opened": [
+			173,
+			55,
+			59,
+			97
+		],
+		"progress_hex_sha256": "1adea872dcd00016886e704ee62dc64ede8f0543ae37c37774832599a0c2a28f",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			0.0,
+			0.0
+		],
+		"visual_clock": 0.0
+	},
+	{
+		"cave": true,
+		"cell_size": 47.0,
+		"clock": 0.0,
+		"due_hex_sha256": "8ad19e3cf2548a2be223329e80248b9cff1ea1388d8cc7b67597ce1502e9ccba",
+		"flower_count": 0,
+		"freshness_hex_sha256": "1adea872dcd00016886e704ee62dc64ede8f0543ae37c37774832599a0c2a28f",
+		"grid_width": 23,
+		"growth_hex_sha256": "c6b80665356d8a8b240211815cdb95afb16dc1c5af9e581f3a10c7d7b8a745b8",
+		"label": "15_cave_light_and_sway",
+		"light_position": [
+			240.0,
+			-170.0
+		],
+		"light_radius": 230.0,
+		"mask_hex_sha256": "c6b80665356d8a8b240211815cdb95afb16dc1c5af9e581f3a10c7d7b8a745b8",
+		"opened": [
+			173,
+			55,
+			59,
+			97
+		],
+		"progress_hex_sha256": "1adea872dcd00016886e704ee62dc64ede8f0543ae37c37774832599a0c2a28f",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			180.0,
+			-100.0
+		],
+		"visual_clock": 4.91
+	},
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 0.0,
+		"due_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"flower_count": 0,
+		"freshness_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"grid_width": 64,
+		"growth_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"label": "16_reset_reused",
+		"light_position": [
+			240.0,
+			-170.0
+		],
+		"light_radius": 230.0,
+		"mask_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"opened": [
+			173,
+			55,
+			59,
+			97
+		],
+		"progress_hex_sha256": "be9b795e95c7b4940cc40e023cfda1b4f22ed97d8c44d8ebc45625db532a2b12",
+		"size": [
+			1280,
+			720
+		],
+		"texture_present": true,
+		"view_center": [
+			180.0,
+			-100.0
+		],
+		"visual_clock": 0.0
+	}
+]

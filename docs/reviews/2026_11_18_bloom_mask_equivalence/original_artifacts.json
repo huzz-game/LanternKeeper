@@ -1,0 +1,842 @@
+{
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\00_empty.png": {
+    "archive": "paired/1280x720/00_empty.png",
+    "same_pair_bytes": true,
+    "bytes": 778794,
+    "sha256": "3dae6218bd8716465df099f79f8282764206baa698d0798b46d8b73632e9f852"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\00_empty.png": {
+    "archive": "paired/1280x720/00_empty.png",
+    "same_pair_bytes": true,
+    "bytes": 778794,
+    "sha256": "3dae6218bd8716465df099f79f8282764206baa698d0798b46d8b73632e9f852"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\00_empty.rf": {
+    "archive": "paired/1280x720/00_empty.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\00_empty.rf": {
+    "archive": "paired/1280x720/00_empty.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\01_direct_future_due.png": {
+    "archive": "paired/1280x720/01_direct_future_due.png",
+    "same_pair_bytes": true,
+    "bytes": 780103,
+    "sha256": "1d4a40031e17d4278ed6ff0e5dd5fe60c0f2ec1e608ff9bce37feeb2973766a0"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\01_direct_future_due.png": {
+    "archive": "paired/1280x720/01_direct_future_due.png",
+    "same_pair_bytes": true,
+    "bytes": 780103,
+    "sha256": "1d4a40031e17d4278ed6ff0e5dd5fe60c0f2ec1e608ff9bce37feeb2973766a0"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\01_direct_future_due.rf": {
+    "archive": "paired/1280x720/01_direct_future_due.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\01_direct_future_due.rf": {
+    "archive": "paired/1280x720/01_direct_future_due.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\02_unchanged_mask_moving_light.png": {
+    "archive": "paired/1280x720/02_unchanged_mask_moving_light.png",
+    "same_pair_bytes": true,
+    "bytes": 807522,
+    "sha256": "0cf9c1ddba1768a810b08da8971b534143eee3bc4c295f3c674a6752ffd9e75e"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\02_unchanged_mask_moving_light.png": {
+    "archive": "paired/1280x720/02_unchanged_mask_moving_light.png",
+    "same_pair_bytes": true,
+    "bytes": 807522,
+    "sha256": "0cf9c1ddba1768a810b08da8971b534143eee3bc4c295f3c674a6752ffd9e75e"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\02_unchanged_mask_moving_light.rf": {
+    "archive": "paired/1280x720/02_unchanged_mask_moving_light.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\02_unchanged_mask_moving_light.rf": {
+    "archive": "paired/1280x720/02_unchanged_mask_moving_light.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\03_replaced_growth_array.png": {
+    "archive": "paired/1280x720/03_replaced_growth_array.png",
+    "same_pair_bytes": true,
+    "bytes": 1310288,
+    "sha256": "f9810b70e8c7a1a8012cb4efe3d65e8d19ae4aecec875b44cefd154abec99057"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\03_replaced_growth_array.png": {
+    "archive": "paired/1280x720/03_replaced_growth_array.png",
+    "same_pair_bytes": true,
+    "bytes": 1310288,
+    "sha256": "f9810b70e8c7a1a8012cb4efe3d65e8d19ae4aecec875b44cefd154abec99057"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\03_replaced_growth_array.rf": {
+    "archive": "paired/1280x720/03_replaced_growth_array.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "1359d451fad71a6448d19c3e0c8e1054edf713851949b62e0425ece23d1c2f30"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\03_replaced_growth_array.rf": {
+    "archive": "paired/1280x720/03_replaced_growth_array.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "1359d451fad71a6448d19c3e0c8e1054edf713851949b62e0425ece23d1c2f30"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\04_return_to_zero.png": {
+    "archive": "paired/1280x720/04_return_to_zero.png",
+    "same_pair_bytes": true,
+    "bytes": 806214,
+    "sha256": "65bf023cdafeebd47d6c62d3c4ae99c29ebd67061064606fb0d755a06ed20eb1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\04_return_to_zero.png": {
+    "archive": "paired/1280x720/04_return_to_zero.png",
+    "same_pair_bytes": true,
+    "bytes": 806214,
+    "sha256": "65bf023cdafeebd47d6c62d3c4ae99c29ebd67061064606fb0d755a06ed20eb1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\04_return_to_zero.rf": {
+    "archive": "paired/1280x720/04_return_to_zero.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\04_return_to_zero.rf": {
+    "archive": "paired/1280x720/04_return_to_zero.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\05_polygon_waiting.png": {
+    "archive": "paired/1280x720/05_polygon_waiting.png",
+    "same_pair_bytes": true,
+    "bytes": 806214,
+    "sha256": "65bf023cdafeebd47d6c62d3c4ae99c29ebd67061064606fb0d755a06ed20eb1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\05_polygon_waiting.png": {
+    "archive": "paired/1280x720/05_polygon_waiting.png",
+    "same_pair_bytes": true,
+    "bytes": 806214,
+    "sha256": "65bf023cdafeebd47d6c62d3c4ae99c29ebd67061064606fb0d755a06ed20eb1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\05_polygon_waiting.rf": {
+    "archive": "paired/1280x720/05_polygon_waiting.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\05_polygon_waiting.rf": {
+    "archive": "paired/1280x720/05_polygon_waiting.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\06_polygon_wave_start.png": {
+    "archive": "paired/1280x720/06_polygon_wave_start.png",
+    "same_pair_bytes": true,
+    "bytes": 813380,
+    "sha256": "158244b1dc06a747b2e9f7404962066c1152a686b69196a6c48058152e18737f"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\06_polygon_wave_start.png": {
+    "archive": "paired/1280x720/06_polygon_wave_start.png",
+    "same_pair_bytes": true,
+    "bytes": 813380,
+    "sha256": "158244b1dc06a747b2e9f7404962066c1152a686b69196a6c48058152e18737f"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\06_polygon_wave_start.rf": {
+    "archive": "paired/1280x720/06_polygon_wave_start.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2e078fe6a9b448719d592a3315fdb8b435007aaf06deb6c5636e6bfd4bcc3785"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\06_polygon_wave_start.rf": {
+    "archive": "paired/1280x720/06_polygon_wave_start.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2e078fe6a9b448719d592a3315fdb8b435007aaf06deb6c5636e6bfd4bcc3785"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\07_polygon_wave_growing.png": {
+    "archive": "paired/1280x720/07_polygon_wave_growing.png",
+    "same_pair_bytes": true,
+    "bytes": 1119777,
+    "sha256": "9aa6a4f0e2b5b63254cc292cd2785af4858a00102a8d1ed2bfedabf67de909c9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\07_polygon_wave_growing.png": {
+    "archive": "paired/1280x720/07_polygon_wave_growing.png",
+    "same_pair_bytes": true,
+    "bytes": 1119777,
+    "sha256": "9aa6a4f0e2b5b63254cc292cd2785af4858a00102a8d1ed2bfedabf67de909c9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\07_polygon_wave_growing.rf": {
+    "archive": "paired/1280x720/07_polygon_wave_growing.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "14e1e0282912ac2ac244892be04a052b6f51463177fae0332638b35794a4f88c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\07_polygon_wave_growing.rf": {
+    "archive": "paired/1280x720/07_polygon_wave_growing.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "14e1e0282912ac2ac244892be04a052b6f51463177fae0332638b35794a4f88c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\08_expanding.png": {
+    "archive": "paired/1280x720/08_expanding.png",
+    "same_pair_bytes": true,
+    "bytes": 1299103,
+    "sha256": "103f5a8c2e2aa1908d05f083b3090ef57922ba577be5f474a8aa2ace12c0a78c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\08_expanding.png": {
+    "archive": "paired/1280x720/08_expanding.png",
+    "same_pair_bytes": true,
+    "bytes": 1299103,
+    "sha256": "103f5a8c2e2aa1908d05f083b3090ef57922ba577be5f474a8aa2ace12c0a78c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\08_expanding.rf": {
+    "archive": "paired/1280x720/08_expanding.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5cce6e641d0f4bd8c91d9928d32f34fb843457f98bff2d1083e2dd2d76e672ed"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\08_expanding.rf": {
+    "archive": "paired/1280x720/08_expanding.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5cce6e641d0f4bd8c91d9928d32f34fb843457f98bff2d1083e2dd2d76e672ed"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\09_eroded.png": {
+    "archive": "paired/1280x720/09_eroded.png",
+    "same_pair_bytes": true,
+    "bytes": 1237824,
+    "sha256": "4400015b5ee5faebc788b794f13e010b84f61c77f3ea9939ecb6841690f957e9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\09_eroded.png": {
+    "archive": "paired/1280x720/09_eroded.png",
+    "same_pair_bytes": true,
+    "bytes": 1237824,
+    "sha256": "4400015b5ee5faebc788b794f13e010b84f61c77f3ea9939ecb6841690f957e9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\09_eroded.rf": {
+    "archive": "paired/1280x720/09_eroded.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "a37c50976c8fe529e0eb4ca723d92e4fd9b8a0e3430792c7bcddbfdf6384d873"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\09_eroded.rf": {
+    "archive": "paired/1280x720/09_eroded.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "a37c50976c8fe529e0eb4ca723d92e4fd9b8a0e3430792c7bcddbfdf6384d873"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\10_decaying_partial.png": {
+    "archive": "paired/1280x720/10_decaying_partial.png",
+    "same_pair_bytes": true,
+    "bytes": 1172873,
+    "sha256": "19027a1f9bb90e4e2b700d873dbfadaf3bfe3ceffbe07c9a85e8b2fdf0e174e8"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\10_decaying_partial.png": {
+    "archive": "paired/1280x720/10_decaying_partial.png",
+    "same_pair_bytes": true,
+    "bytes": 1172873,
+    "sha256": "19027a1f9bb90e4e2b700d873dbfadaf3bfe3ceffbe07c9a85e8b2fdf0e174e8"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\10_decaying_partial.rf": {
+    "archive": "paired/1280x720/10_decaying_partial.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2609646eb236004980edaf5c2657e8c42abd0b169c38909cd50b40867b1543a1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\10_decaying_partial.rf": {
+    "archive": "paired/1280x720/10_decaying_partial.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2609646eb236004980edaf5c2657e8c42abd0b169c38909cd50b40867b1543a1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\11_null_texture_pending.png": {
+    "archive": "paired/1280x720/11_null_texture_pending.png",
+    "same_pair_bytes": true,
+    "bytes": 891523,
+    "sha256": "d74851769fe070fb98b0202e76afa89571fdd51be7c160e2791d3ea370789a69"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\11_null_texture_pending.png": {
+    "archive": "paired/1280x720/11_null_texture_pending.png",
+    "same_pair_bytes": true,
+    "bytes": 891523,
+    "sha256": "d74851769fe070fb98b0202e76afa89571fdd51be7c160e2791d3ea370789a69"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\11_null_texture_pending.rf": {
+    "archive": "paired/1280x720/11_null_texture_pending.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\11_null_texture_pending.rf": {
+    "archive": "paired/1280x720/11_null_texture_pending.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\12_texture_restored.png": {
+    "archive": "paired/1280x720/12_texture_restored.png",
+    "same_pair_bytes": true,
+    "bytes": 914842,
+    "sha256": "6de8a98ae104afbbdca634896d431a458fea58b4f418b92a86134f3f9103db19"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\12_texture_restored.png": {
+    "archive": "paired/1280x720/12_texture_restored.png",
+    "same_pair_bytes": true,
+    "bytes": 914842,
+    "sha256": "6de8a98ae104afbbdca634896d431a458fea58b4f418b92a86134f3f9103db19"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\12_texture_restored.rf": {
+    "archive": "paired/1280x720/12_texture_restored.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\12_texture_restored.rf": {
+    "archive": "paired/1280x720/12_texture_restored.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\13_resized_meadow.png": {
+    "archive": "paired/1280x720/13_resized_meadow.png",
+    "same_pair_bytes": true,
+    "bytes": 1086029,
+    "sha256": "0f616bbb1eed1d94833362c588da1536c82bdc88376ab2d9efbae22e2fa662cb"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\13_resized_meadow.png": {
+    "archive": "paired/1280x720/13_resized_meadow.png",
+    "same_pair_bytes": true,
+    "bytes": 1086029,
+    "sha256": "0f616bbb1eed1d94833362c588da1536c82bdc88376ab2d9efbae22e2fa662cb"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\13_resized_meadow.rf": {
+    "archive": "paired/1280x720/13_resized_meadow.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "8e0b194594ef4bf0b57ef5fdbdc8432117f873562bb5c41f5e3332388d7d9066"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\13_resized_meadow.rf": {
+    "archive": "paired/1280x720/13_resized_meadow.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "8e0b194594ef4bf0b57ef5fdbdc8432117f873562bb5c41f5e3332388d7d9066"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\14_cave_reuse.png": {
+    "archive": "paired/1280x720/14_cave_reuse.png",
+    "same_pair_bytes": true,
+    "bytes": 1095396,
+    "sha256": "e365f400259ff83a841267844ea27fcea49879564063eca1d3a5d22833e23e0a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\14_cave_reuse.png": {
+    "archive": "paired/1280x720/14_cave_reuse.png",
+    "same_pair_bytes": true,
+    "bytes": 1095396,
+    "sha256": "e365f400259ff83a841267844ea27fcea49879564063eca1d3a5d22833e23e0a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\14_cave_reuse.rf": {
+    "archive": "paired/1280x720/14_cave_reuse.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\14_cave_reuse.rf": {
+    "archive": "paired/1280x720/14_cave_reuse.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\15_cave_light_and_sway.png": {
+    "archive": "paired/1280x720/15_cave_light_and_sway.png",
+    "same_pair_bytes": true,
+    "bytes": 1061404,
+    "sha256": "c8178e6ee730756619ca61c7245911693ce57e3a83ea2d3365e8fb50ab6ec78d"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\15_cave_light_and_sway.png": {
+    "archive": "paired/1280x720/15_cave_light_and_sway.png",
+    "same_pair_bytes": true,
+    "bytes": 1061404,
+    "sha256": "c8178e6ee730756619ca61c7245911693ce57e3a83ea2d3365e8fb50ab6ec78d"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\15_cave_light_and_sway.rf": {
+    "archive": "paired/1280x720/15_cave_light_and_sway.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\15_cave_light_and_sway.rf": {
+    "archive": "paired/1280x720/15_cave_light_and_sway.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\16_reset_reused.png": {
+    "archive": "paired/1280x720/16_reset_reused.png",
+    "same_pair_bytes": true,
+    "bytes": 791450,
+    "sha256": "9ad31a62a59220dd2e7ddadb1e5e50f6f94a1b2e92241021b6ee8609dff0fc66"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\16_reset_reused.png": {
+    "archive": "paired/1280x720/16_reset_reused.png",
+    "same_pair_bytes": true,
+    "bytes": 791450,
+    "sha256": "9ad31a62a59220dd2e7ddadb1e5e50f6f94a1b2e92241021b6ee8609dff0fc66"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\16_reset_reused.rf": {
+    "archive": "paired/1280x720/16_reset_reused.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\16_reset_reused.rf": {
+    "archive": "paired/1280x720/16_reset_reused.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1280x720\\captures.json": {
+    "archive": "paired/1280x720/captures.json",
+    "same_pair_bytes": true,
+    "bytes": 13870,
+    "sha256": "f8fd80b4173ee791cd24fd556a4f7c10678352d139c522619da6bd13225f2bd9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1280x720\\captures.json": {
+    "archive": "paired/1280x720/captures.json",
+    "same_pair_bytes": true,
+    "bytes": 13870,
+    "sha256": "f8fd80b4173ee791cd24fd556a4f7c10678352d139c522619da6bd13225f2bd9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\00_empty.png": {
+    "archive": "paired/1920x1080/00_empty.png",
+    "same_pair_bytes": true,
+    "bytes": 1464406,
+    "sha256": "33a7a5582e8c6533b7b5fbaa5f8c73a151c9de9bd16067da1ec7afe3373aee4e"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\00_empty.png": {
+    "archive": "paired/1920x1080/00_empty.png",
+    "same_pair_bytes": true,
+    "bytes": 1464406,
+    "sha256": "33a7a5582e8c6533b7b5fbaa5f8c73a151c9de9bd16067da1ec7afe3373aee4e"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\00_empty.rf": {
+    "archive": "paired/1920x1080/00_empty.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\00_empty.rf": {
+    "archive": "paired/1920x1080/00_empty.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\01_direct_future_due.png": {
+    "archive": "paired/1920x1080/01_direct_future_due.png",
+    "same_pair_bytes": true,
+    "bytes": 1466169,
+    "sha256": "cf1e371fb6d27d06b21ddec4e01a2337dc4bc986c94dfc387a23cd4f759f79cc"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\01_direct_future_due.png": {
+    "archive": "paired/1920x1080/01_direct_future_due.png",
+    "same_pair_bytes": true,
+    "bytes": 1466169,
+    "sha256": "cf1e371fb6d27d06b21ddec4e01a2337dc4bc986c94dfc387a23cd4f759f79cc"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\01_direct_future_due.rf": {
+    "archive": "paired/1920x1080/01_direct_future_due.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\01_direct_future_due.rf": {
+    "archive": "paired/1920x1080/01_direct_future_due.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\02_unchanged_mask_moving_light.png": {
+    "archive": "paired/1920x1080/02_unchanged_mask_moving_light.png",
+    "same_pair_bytes": true,
+    "bytes": 1474637,
+    "sha256": "1613951058d5b2df5da5a78fe14dff1dc39eef45a86d74c56b65c09f2759b659"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\02_unchanged_mask_moving_light.png": {
+    "archive": "paired/1920x1080/02_unchanged_mask_moving_light.png",
+    "same_pair_bytes": true,
+    "bytes": 1474637,
+    "sha256": "1613951058d5b2df5da5a78fe14dff1dc39eef45a86d74c56b65c09f2759b659"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\02_unchanged_mask_moving_light.rf": {
+    "archive": "paired/1920x1080/02_unchanged_mask_moving_light.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\02_unchanged_mask_moving_light.rf": {
+    "archive": "paired/1920x1080/02_unchanged_mask_moving_light.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "936d894c528cfd1205ec239e80d6b1ba5997533aef9d068d91a21598894bdb79"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\03_replaced_growth_array.png": {
+    "archive": "paired/1920x1080/03_replaced_growth_array.png",
+    "same_pair_bytes": true,
+    "bytes": 2550363,
+    "sha256": "a6f2ded9d40901e6c3bf18d092a59dc3bf6eeff2e442657718b36727b7895f06"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\03_replaced_growth_array.png": {
+    "archive": "paired/1920x1080/03_replaced_growth_array.png",
+    "same_pair_bytes": true,
+    "bytes": 2550363,
+    "sha256": "a6f2ded9d40901e6c3bf18d092a59dc3bf6eeff2e442657718b36727b7895f06"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\03_replaced_growth_array.rf": {
+    "archive": "paired/1920x1080/03_replaced_growth_array.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "1359d451fad71a6448d19c3e0c8e1054edf713851949b62e0425ece23d1c2f30"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\03_replaced_growth_array.rf": {
+    "archive": "paired/1920x1080/03_replaced_growth_array.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "1359d451fad71a6448d19c3e0c8e1054edf713851949b62e0425ece23d1c2f30"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\04_return_to_zero.png": {
+    "archive": "paired/1920x1080/04_return_to_zero.png",
+    "same_pair_bytes": true,
+    "bytes": 1472289,
+    "sha256": "b5d885fecba27b46de77e8bc777c2c7967e83ea3e0b0dd1dde6429be3f10b05c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\04_return_to_zero.png": {
+    "archive": "paired/1920x1080/04_return_to_zero.png",
+    "same_pair_bytes": true,
+    "bytes": 1472289,
+    "sha256": "b5d885fecba27b46de77e8bc777c2c7967e83ea3e0b0dd1dde6429be3f10b05c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\04_return_to_zero.rf": {
+    "archive": "paired/1920x1080/04_return_to_zero.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\04_return_to_zero.rf": {
+    "archive": "paired/1920x1080/04_return_to_zero.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\05_polygon_waiting.png": {
+    "archive": "paired/1920x1080/05_polygon_waiting.png",
+    "same_pair_bytes": true,
+    "bytes": 1472289,
+    "sha256": "b5d885fecba27b46de77e8bc777c2c7967e83ea3e0b0dd1dde6429be3f10b05c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\05_polygon_waiting.png": {
+    "archive": "paired/1920x1080/05_polygon_waiting.png",
+    "same_pair_bytes": true,
+    "bytes": 1472289,
+    "sha256": "b5d885fecba27b46de77e8bc777c2c7967e83ea3e0b0dd1dde6429be3f10b05c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\05_polygon_waiting.rf": {
+    "archive": "paired/1920x1080/05_polygon_waiting.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\05_polygon_waiting.rf": {
+    "archive": "paired/1920x1080/05_polygon_waiting.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\06_polygon_wave_start.png": {
+    "archive": "paired/1920x1080/06_polygon_wave_start.png",
+    "same_pair_bytes": true,
+    "bytes": 1483395,
+    "sha256": "5f31f23994a7d898b463c8a30b1268c1bbb1d55bd5891d019a541ac1586aec43"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\06_polygon_wave_start.png": {
+    "archive": "paired/1920x1080/06_polygon_wave_start.png",
+    "same_pair_bytes": true,
+    "bytes": 1483395,
+    "sha256": "5f31f23994a7d898b463c8a30b1268c1bbb1d55bd5891d019a541ac1586aec43"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\06_polygon_wave_start.rf": {
+    "archive": "paired/1920x1080/06_polygon_wave_start.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2e078fe6a9b448719d592a3315fdb8b435007aaf06deb6c5636e6bfd4bcc3785"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\06_polygon_wave_start.rf": {
+    "archive": "paired/1920x1080/06_polygon_wave_start.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2e078fe6a9b448719d592a3315fdb8b435007aaf06deb6c5636e6bfd4bcc3785"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\07_polygon_wave_growing.png": {
+    "archive": "paired/1920x1080/07_polygon_wave_growing.png",
+    "same_pair_bytes": true,
+    "bytes": 2078930,
+    "sha256": "1dad0b85700efe78aae4eaf04fb116ab65a58bec3fdfc979b1408aa0884cf650"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\07_polygon_wave_growing.png": {
+    "archive": "paired/1920x1080/07_polygon_wave_growing.png",
+    "same_pair_bytes": true,
+    "bytes": 2078930,
+    "sha256": "1dad0b85700efe78aae4eaf04fb116ab65a58bec3fdfc979b1408aa0884cf650"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\07_polygon_wave_growing.rf": {
+    "archive": "paired/1920x1080/07_polygon_wave_growing.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "14e1e0282912ac2ac244892be04a052b6f51463177fae0332638b35794a4f88c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\07_polygon_wave_growing.rf": {
+    "archive": "paired/1920x1080/07_polygon_wave_growing.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "14e1e0282912ac2ac244892be04a052b6f51463177fae0332638b35794a4f88c"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\08_expanding.png": {
+    "archive": "paired/1920x1080/08_expanding.png",
+    "same_pair_bytes": true,
+    "bytes": 2317169,
+    "sha256": "a51f9b65f9044055d9ab38caf49bb009cd7d6f5090927db77b6a71ae4c99425a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\08_expanding.png": {
+    "archive": "paired/1920x1080/08_expanding.png",
+    "same_pair_bytes": true,
+    "bytes": 2317169,
+    "sha256": "a51f9b65f9044055d9ab38caf49bb009cd7d6f5090927db77b6a71ae4c99425a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\08_expanding.rf": {
+    "archive": "paired/1920x1080/08_expanding.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5cce6e641d0f4bd8c91d9928d32f34fb843457f98bff2d1083e2dd2d76e672ed"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\08_expanding.rf": {
+    "archive": "paired/1920x1080/08_expanding.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5cce6e641d0f4bd8c91d9928d32f34fb843457f98bff2d1083e2dd2d76e672ed"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\09_eroded.png": {
+    "archive": "paired/1920x1080/09_eroded.png",
+    "same_pair_bytes": true,
+    "bytes": 2220693,
+    "sha256": "767548497743a26dff755167392b4a953b2df113b99b1385f2532d4d042d20f4"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\09_eroded.png": {
+    "archive": "paired/1920x1080/09_eroded.png",
+    "same_pair_bytes": true,
+    "bytes": 2220693,
+    "sha256": "767548497743a26dff755167392b4a953b2df113b99b1385f2532d4d042d20f4"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\09_eroded.rf": {
+    "archive": "paired/1920x1080/09_eroded.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "a37c50976c8fe529e0eb4ca723d92e4fd9b8a0e3430792c7bcddbfdf6384d873"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\09_eroded.rf": {
+    "archive": "paired/1920x1080/09_eroded.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "a37c50976c8fe529e0eb4ca723d92e4fd9b8a0e3430792c7bcddbfdf6384d873"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\10_decaying_partial.png": {
+    "archive": "paired/1920x1080/10_decaying_partial.png",
+    "same_pair_bytes": true,
+    "bytes": 2113801,
+    "sha256": "c2ead2a2c13a4312b924678878f760273846efa1db34cfbe7016a3aed699e902"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\10_decaying_partial.png": {
+    "archive": "paired/1920x1080/10_decaying_partial.png",
+    "same_pair_bytes": true,
+    "bytes": 2113801,
+    "sha256": "c2ead2a2c13a4312b924678878f760273846efa1db34cfbe7016a3aed699e902"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\10_decaying_partial.rf": {
+    "archive": "paired/1920x1080/10_decaying_partial.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2609646eb236004980edaf5c2657e8c42abd0b169c38909cd50b40867b1543a1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\10_decaying_partial.rf": {
+    "archive": "paired/1920x1080/10_decaying_partial.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "2609646eb236004980edaf5c2657e8c42abd0b169c38909cd50b40867b1543a1"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\11_null_texture_pending.png": {
+    "archive": "paired/1920x1080/11_null_texture_pending.png",
+    "same_pair_bytes": true,
+    "bytes": 1608369,
+    "sha256": "70ab2d69f12b87bb73e06cf60b696950b3db2c4242e3fd9899820a4fa67aed53"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\11_null_texture_pending.png": {
+    "archive": "paired/1920x1080/11_null_texture_pending.png",
+    "same_pair_bytes": true,
+    "bytes": 1608369,
+    "sha256": "70ab2d69f12b87bb73e06cf60b696950b3db2c4242e3fd9899820a4fa67aed53"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\11_null_texture_pending.rf": {
+    "archive": "paired/1920x1080/11_null_texture_pending.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\11_null_texture_pending.rf": {
+    "archive": "paired/1920x1080/11_null_texture_pending.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\12_texture_restored.png": {
+    "archive": "paired/1920x1080/12_texture_restored.png",
+    "same_pair_bytes": true,
+    "bytes": 1691056,
+    "sha256": "e24b64325ce8adfe428adb6c71f2fac5bbfb667ab9a974e47e6292bcbbcf55d4"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\12_texture_restored.png": {
+    "archive": "paired/1920x1080/12_texture_restored.png",
+    "same_pair_bytes": true,
+    "bytes": 1691056,
+    "sha256": "e24b64325ce8adfe428adb6c71f2fac5bbfb667ab9a974e47e6292bcbbcf55d4"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\12_texture_restored.rf": {
+    "archive": "paired/1920x1080/12_texture_restored.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\12_texture_restored.rf": {
+    "archive": "paired/1920x1080/12_texture_restored.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "5021ac1c2a0ecf39eedd3337fd351e5d7874b08d39ea7624468b7329f6aec557"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\13_resized_meadow.png": {
+    "archive": "paired/1920x1080/13_resized_meadow.png",
+    "same_pair_bytes": true,
+    "bytes": 1867948,
+    "sha256": "e906d8efc5c9259df9e5261ea8d4195a15383246ea218ae712f5bb67ab90e746"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\13_resized_meadow.png": {
+    "archive": "paired/1920x1080/13_resized_meadow.png",
+    "same_pair_bytes": true,
+    "bytes": 1867948,
+    "sha256": "e906d8efc5c9259df9e5261ea8d4195a15383246ea218ae712f5bb67ab90e746"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\13_resized_meadow.rf": {
+    "archive": "paired/1920x1080/13_resized_meadow.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "8e0b194594ef4bf0b57ef5fdbdc8432117f873562bb5c41f5e3332388d7d9066"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\13_resized_meadow.rf": {
+    "archive": "paired/1920x1080/13_resized_meadow.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "8e0b194594ef4bf0b57ef5fdbdc8432117f873562bb5c41f5e3332388d7d9066"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\14_cave_reuse.png": {
+    "archive": "paired/1920x1080/14_cave_reuse.png",
+    "same_pair_bytes": true,
+    "bytes": 1791642,
+    "sha256": "e615addbeb773bb838ce4934b83a1b5e7d3e60e30f9e512d317002696a4f6a2b"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\14_cave_reuse.png": {
+    "archive": "paired/1920x1080/14_cave_reuse.png",
+    "same_pair_bytes": true,
+    "bytes": 1791642,
+    "sha256": "e615addbeb773bb838ce4934b83a1b5e7d3e60e30f9e512d317002696a4f6a2b"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\14_cave_reuse.rf": {
+    "archive": "paired/1920x1080/14_cave_reuse.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\14_cave_reuse.rf": {
+    "archive": "paired/1920x1080/14_cave_reuse.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\15_cave_light_and_sway.png": {
+    "archive": "paired/1920x1080/15_cave_light_and_sway.png",
+    "same_pair_bytes": true,
+    "bytes": 1811741,
+    "sha256": "7527c9096b08e01a6228bc74cb75db192c4b00af08b02e7a3da98ab07d782865"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\15_cave_light_and_sway.png": {
+    "archive": "paired/1920x1080/15_cave_light_and_sway.png",
+    "same_pair_bytes": true,
+    "bytes": 1811741,
+    "sha256": "7527c9096b08e01a6228bc74cb75db192c4b00af08b02e7a3da98ab07d782865"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\15_cave_light_and_sway.rf": {
+    "archive": "paired/1920x1080/15_cave_light_and_sway.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\15_cave_light_and_sway.rf": {
+    "archive": "paired/1920x1080/15_cave_light_and_sway.rf",
+    "same_pair_bytes": true,
+    "bytes": 2116,
+    "sha256": "747d1647ceedb818a3455a5d333264ad08ce1f545b0ba40af155669916035b6a"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\16_reset_reused.png": {
+    "archive": "paired/1920x1080/16_reset_reused.png",
+    "same_pair_bytes": true,
+    "bytes": 1479286,
+    "sha256": "61a50bb0a1d90a6dbf091bb513959927c642dfd667cdfe27315cc1ef0c0d9cf9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\16_reset_reused.png": {
+    "archive": "paired/1920x1080/16_reset_reused.png",
+    "same_pair_bytes": true,
+    "bytes": 1479286,
+    "sha256": "61a50bb0a1d90a6dbf091bb513959927c642dfd667cdfe27315cc1ef0c0d9cf9"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\16_reset_reused.rf": {
+    "archive": "paired/1920x1080/16_reset_reused.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\16_reset_reused.rf": {
+    "archive": "paired/1920x1080/16_reset_reused.rf",
+    "same_pair_bytes": true,
+    "bytes": 16384,
+    "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\baseline\\1920x1080\\captures.json": {
+    "archive": "paired/1920x1080/captures.json",
+    "same_pair_bytes": true,
+    "bytes": 13887,
+    "sha256": "3344537abbe97733d0ace34748afce9911364cab8d102c392b61b655b1a62228"
+  },
+  "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\reports\\candidate\\1920x1080\\captures.json": {
+    "archive": "paired/1920x1080/captures.json",
+    "same_pair_bytes": true,
+    "bytes": 13887,
+    "sha256": "3344537abbe97733d0ace34748afce9911364cab8d102c392b61b655b1a62228"
+  }
+}

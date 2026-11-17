@@ -1,0 +1,9 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "source": "E:\\code\\huzz-game\\LanternKeeper_candidates\\2026_11_18_integrated_0339",
+  "baseline": "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\baseline",
+  "candidate": "E:\\code\\huzz-game\\LanternKeeper\\build\\bloom_mask_candidate\\candidate",
+  "status": "offline_preparation_only",
+  "files": 1465,
+  "source_manifest_sha256": "2a48ecbf31ad1549364220894bc7196760ff7a050e768270871edc22da188e0b"
+}

@@ -1,0 +1,26 @@
+{
+  "branch": "refs/heads/codex/bloom-mask-candidate",
+  "commit": "e4acf523afa8e272bf04746d4c6c7ec4b14457e6",
+  "base_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "files": {
+    "game/bloom/bloom_field.gd": {
+      "tested_sha256": "e353af69661773336ea6f423de238cb4ea35c011684a896d628aa8df979644fc",
+      "git_blob_sha256": "e353af69661773336ea6f423de238cb4ea35c011684a896d628aa8df979644fc",
+      "blob": "5a410a2af8be5545bbfeb7bb0d01e8a9926ac2a3"
+    },
+    "tests/test_bloom_mask_sync.gd": {
+      "tested_sha256": "60a1252fea67d3f4eda837c66b7537ce2fe2427744b70239e97c7643d695561d",
+      "git_blob_sha256": "60a1252fea67d3f4eda837c66b7537ce2fe2427744b70239e97c7643d695561d",
+      "blob": "246c6abd85c0d201157fec1c6d405b1e783d5b04"
+    },
+    "tests/test_bloom_mask_sync.gd.uid": {
+      "tested_sha256": "0c6d488621dceb47b348b7feb43b985469e00cb9f4d7ac88dd6c8616662bd637",
+      "git_blob_sha256": "0c6d488621dceb47b348b7feb43b985469e00cb9f4d7ac88dd6c8616662bd637",
+      "blob": "7edfb3560684d7feb54755c3a9d89e2454f6d2f9"
+    }
+  },
+  "production_adopted": false,
+  "main_index_and_worktree_changed": false,
+  "release_performance": "pending",
+  "full_smoke": "pending"
+}
