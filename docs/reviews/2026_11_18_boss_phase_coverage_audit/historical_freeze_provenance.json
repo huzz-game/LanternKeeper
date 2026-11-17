@@ -1,0 +1,17 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "checkout": "E:\\code\\huzz-game\\LanternKeeper_candidates\\2026_11_18_integrated_0339",
+  "tracked_status": "",
+  "scope": "Dedicated detached worktree at a fixed commit; later main-worktree edits are excluded. Import metadata in each inner validation snapshot is recorded by its own tool.",
+  "checks": {
+    "release": {
+      "input_manifest": "E:\\code\\huzz-game\\LanternKeeper_candidates\\2026_11_18_integrated_0339\\build\\release_reports\\20261118_033820_18652\\input_manifest.json",
+      "sha256": "2a48ecbf31ad1549364220894bc7196760ff7a050e768270871edc22da188e0b"
+    },
+    "ui": {
+      "source_manifest": "E:\\code\\huzz-game\\LanternKeeper_candidates\\2026_11_18_integrated_0339\\build\\reports\\ui_suite\\20261118_033831_18968\\source_manifest.json",
+      "sha256": "2a48ecbf31ad1549364220894bc7196760ff7a050e768270871edc22da188e0b"
+    }
+  },
+  "tracked_status_after": ""
+}
