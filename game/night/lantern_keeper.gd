@@ -20,6 +20,8 @@ var _guide: RefCounted = FIRST_NIGHT_GUIDE.new()
 var _guide_last_position: Vector2 = Vector2.ZERO
 var _guide_distance: float = 0.0
 var _guide_active_uses: int = 0
+var _quitting: bool = false
+var _auto_accept_quit_before: bool = true
 
 @onready var world: NightWorld = $NightWorld
 @onready var ui: NightShell = $UI/NightShell
@@ -27,6 +29,8 @@ var _guide_active_uses: int = 0
 
 
 func _ready() -> void:
+	_auto_accept_quit_before = get_tree().auto_accept_quit
+	get_tree().auto_accept_quit = false
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	world.stop()
@@ -39,11 +43,14 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	get_tree().auto_accept_quit = _auto_accept_quit_before
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_request_quit()
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and page == "hud" and pause_on_focus_loss:
 		_pause()
 
@@ -211,6 +218,7 @@ func _on_command_requested(action: String, value: String) -> void:
 			if page == "result":
 				NightProfile.settle(session, _last_victory)
 				if not session.settled:
+					ui.discard_button.show()
 					ui.result_info.text = "进度尚未保存\n\n" + NightProfile.last_error \
 						+ "\n\n修复后再次选择返回或重试，奖励只会领取一次。"
 					_refresh_profile()
@@ -219,15 +227,30 @@ func _on_command_requested(action: String, value: String) -> void:
 					start_run()
 				else:
 					_show_menu()
+		"discard_unsaved":
+			if page == "result" and not session.settled and ui.discard_button.visible:
+				_show_menu()
+				ui.post_notice("已返回萤乡；本局奖励未保存，原有进度未改动。")
 		"abandon":
 			if session != null:
 				_show_result(false, false)
 		"photo":
 			_save_flower_map()
 		"quit":
-			NightProfile.save_profile()
-			get_tree().quit()
+			_request_quit()
 	_refresh_profile()
+
+
+func _request_quit() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	world.stop()
+	NightProfile.save_profile()
+	var audio_drained: bool = await AudioManager.shutdown()
+	if not audio_drained:
+		push_warning("Audio output did not drain before the shutdown deadline")
+	get_tree().quit()
 
 
 func start_run(seed_override: int = 0) -> void:
@@ -388,6 +411,7 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 			roundi(session.max_bloom * 100), session.kills, session.reward(victory),
 			saved_status]
 	ui.revive_button.visible = can_revive
+	ui.discard_button.visible = not can_revive and not session.settled
 	ui.photo_button.visible = true
 	ui.flower_map.present(world.field.progress, world.field.cave)
 	ui.show_page("result", true)

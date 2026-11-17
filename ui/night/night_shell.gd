@@ -35,6 +35,7 @@ var _active_page: String = "menu"
 @onready var revive_button: Button = %ReviveButton
 @onready var retry_button: Button = %RetryButton
 @onready var return_button: Button = %ReturnButton
+@onready var discard_button: Button = %DiscardButton
 @onready var photo_button: Button = %PhotoButton
 @onready var master_slider: HSlider = %MasterSlider
 @onready var music_slider: HSlider = %MusicSlider
@@ -63,12 +64,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_notice_left = maxf(0.0, _notice_left - delta)
-	notice.visible = _notice_left > 0.0 and _active_page not in ["upgrade", "pause", "result"]
+	notice.visible = _notice_left > 0.0 and _active_page not in [
+		"upgrade", "pause", "result", "settings"]
 
 
 func show_page(page: String, keep_world: bool = false) -> void:
 	_active_page = page
-	if page in ["upgrade", "pause", "result"]:
+	if page in ["upgrade", "pause", "result", "settings"]:
 		notice.hide()
 	for key: String in _pages:
 		_pages[key].visible = key == page or (keep_world and key == "hud")

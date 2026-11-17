@@ -413,9 +413,19 @@ def main() -> None:
                   structured=False)
             check("validate", [sys.executable, str(skill / "debug/validate_project.py"),
                                str(snapshot), "--warnings-as-errors"])
-            tests = check("tests", [sys.executable, str(skill / "test/run_tests.py"), str(snapshot)])
+            tests = check("tests", [sys.executable, str(skill / "test/run_tests.py"),
+                                    str(snapshot), "--strict"])
             if tests.get("counts", {}).get("tests", 0) <= 0:
                 raise RuntimeError("No tests executed")
+            for name, directory in (
+                ("menu_tests", "ui/menus/reference_main_menu"),
+                ("prepare_tests", "ui/menus/reference_prepare/checks"),
+                ("upgrade_tests", "ui/level_up/reference_upgrade"),
+            ):
+                ui_tests = check(name, [sys.executable, str(skill / "test/run_tests.py"),
+                                       str(snapshot), "--tests-dir", directory, "--strict"])
+                if ui_tests.get("counts", {}).get("tests", 0) <= 0:
+                    raise RuntimeError(f"No tests executed for {name}")
             check("smoke", [sys.executable, str(skill / "debug/smoke_scenes.py"), str(snapshot),
                             "--seconds", "2", "--jobs", "4", "--fuzz"], timeout=300)
             check("main", [sys.executable, str(skill / "debug/run_project.py"), str(snapshot),

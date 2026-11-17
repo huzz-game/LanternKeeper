@@ -4,16 +4,19 @@
 
 基于 **Godot 4.7（GDScript，`gl_compatibility`）** 研发的温暖治愈风 2D 类幸存者 Roguelite 游戏，面向 **Steam（PC 买断）** 与 **iOS / Android 海外移动端**。
 
-## 当前可玩版本：v0.5.0（Steam / Windows 优先）
+## 当前开发版本：v0.5.0（Windows 优先）
 
 主入口已切换为 `game/night/lantern_keeper.tscn`。新版实现了出征、战斗、升级、
 首领、黎明结算、永久养成、解锁和再次出征的完整循环；旧版暗黑场景保留用于回归。
-这是可分发测试版本，尚未通过 Steam 上架审核。
+工作区正在整合原稿 UI 与新版 PixelLab 动画；视觉严格验收尚未通过，尚未通过 Steam 上架审核。
 
-- 直接运行：`build/windows/LanternKeeper.exe`，无需安装 Godot。
-- 可分享包：`build/LanternKeeper-v0.5.0-windows.zip`，解压后启动 EXE。
+- 当前源码：用 Godot 4.7.2 打开 `project.godot`，按 F6 可测试独立场景，F5 运行完整游戏。
+- `build/windows/` 与旧 `build/LanternKeeper-v0.5.0-windows.zip` 是历史产物，不能代表当前改动。
+- 新发行检查产物位于 `build/release_reports/<时间>/`；仅使用对应 `release.json` 中
+  `ok=true` 的源码包和 Windows 包。`visual_approval=pending` 表示仍未通过视觉终验。
 - 操作：WASD / 方向键移动，Space 灯术，Q 大招，Esc 暂停；支持首个手柄的左摇杆、
   十字键、X / Y / Start。菜单用鼠标或方向键 / Enter。
+- 设置 → 键盘设置可重绑移动、灯术、大招与暂停，支持冲突提示和恢复默认；首夜引导可关闭。
 - 提着灯移动开花；沿仍然亮着的光迹绕回去触发圈光；灯术自动攻击。
 - [版本范围、验证记录和后续发行工作](docs/v0_5_delivery.md)。
 
@@ -25,7 +28,7 @@ $env:PYTHONUTF8 = '1'
 python tools/night_tools.py import
 & $env:GODOT_BIN --path .
 # 需要同版本官方 Windows export templates；执行检查、导出、独立启动和 ZIP 打包。
-python tools/build_windows.py
+python tools/release_gate.py
 ```
 
 ---
@@ -43,6 +46,7 @@ python tools/build_windows.py
 - **[游戏设计文档总入口（GDD v2）](docs/gdd/README.md)** — 核心属性闭环、花开与圈光机制、角色三技能、构筑与觉醒、UI 视觉规范、PNG 程序化动效库
 - **[项目工程与 AI 协作规范](AGENTS.md)** — Scene-First（`.tscn` 唯一结构真相）、Godot 4.7 强静态类型规范、对象池与 6 步验证门禁
 - **[架构说明](docs/architecture.md)** | **[素材来源与授权登记](docs/asset_licenses.md)** | **[发行检查清单](docs/release_checklist.md)**
+- **[当前交付控制台](docs/production/control_board.md)** | **[视觉验收方法](docs/production/visual_acceptance.md)**
 
 ---
 

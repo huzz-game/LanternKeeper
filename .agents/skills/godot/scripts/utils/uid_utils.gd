@@ -3,6 +3,10 @@ extends RefCounted
 
 static func find_files(path: String, extension: String) -> Array:
     var files = []
+    # Match Godot's resource import boundary. Generated reports may contain
+    # editor-only resources in isolated user-data folders beneath .gdignore.
+    if FileAccess.file_exists(path.path_join(".gdignore")):
+        return files
     var dir = DirAccess.open(path)
     
     if dir:
@@ -16,6 +20,7 @@ static func find_files(path: String, extension: String) -> Array:
                 files.append(path + file_name)
             
             file_name = dir.get_next()
+        dir.list_dir_end()
             
     return files
 

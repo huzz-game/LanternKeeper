@@ -135,3 +135,20 @@ func test_upgrade_view_uses_real_choices_and_resumes_after_selection() -> void:
 	assert_eq(app.page, "hud")
 	assert_false(get_tree().paused)
 	assert_true(app.world.running)
+
+
+func test_failed_save_offers_explicit_exit_without_granting_rewards() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	app.start_run(7821)
+	var model: NightSession = app.session
+	NightProfile.read_only = true
+	NightProfile.last_error = "未来版本保护测试"
+	app._show_result(true, false)
+	assert_true(app.ui.discard_button.visible)
+	assert_false(model.settled)
+	app.ui.discard_button.pressed.emit()
+	assert_eq(app.page, "menu")
+	assert_false(model.settled)
+	assert_eq(NightProfile.runs, int(_profile_before.runs))
+	assert_eq(NightProfile.stardust, int(_profile_before.stardust))
+	assert_true(NightProfile.read_only)
