@@ -1,0 +1,41 @@
+[
+  {
+    "type": "configure_node",
+    "node_path": "root/Canvas/Depart",
+    "properties": {
+      "theme_override_styles/focus": {
+        "__resource_type": "StyleBoxEmpty",
+        "properties": {}
+      }
+    }
+  },
+  {
+    "type": "instantiate_scene",
+    "instance_scene_path": "res://ui/menus/reference_prepare/depart_focus.tscn",
+    "parent_node_path": "root/Canvas/Depart",
+    "node_name": "FocusShape",
+    "properties": {
+      "visible": false,
+      "anchor_right": 1.0,
+      "anchor_bottom": 1.0,
+      "offset_left": -4.0,
+      "offset_top": -4.0,
+      "offset_right": 4.0,
+      "offset_bottom": 4.0
+    }
+  },
+  {
+    "type": "connect_signal",
+    "node_path": "root/Canvas/Depart",
+    "signal_name": "focus_entered",
+    "target_node_path": "root/Canvas/Depart/FocusShape",
+    "method_name": "show"
+  },
+  {
+    "type": "connect_signal",
+    "node_path": "root/Canvas/Depart",
+    "signal_name": "focus_exited",
+    "target_node_path": "root/Canvas/Depart/FocusShape",
+    "method_name": "hide"
+  }
+]

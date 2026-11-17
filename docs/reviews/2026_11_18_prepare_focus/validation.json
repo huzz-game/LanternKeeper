@@ -1,0 +1,2574 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "validate",
+      "seconds": 21.672,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\debug\\validate_project.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+        "--warnings-as-errors"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+      "report": {
+        "ok": true,
+        "project_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+        "static": {
+          "checked": 357,
+          "config_hint_count": 29,
+          "config_warning_count": 0,
+          "config_warnings": [
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/common/equipment_slot/equipment_slot.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/common/equipment_slot/equipment_slot.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Play\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Play",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Shop\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Shop",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Book\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Book",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Settings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Settings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/KeyBindings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/KeyBindings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/settings_toggle_row.tscn\",\"node_path\":\"root/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/settings_toggle_row.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/hero_portrait.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/hero_portrait.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Meadow\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Meadow",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Crystal\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Crystal",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/SkillButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/SkillButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/UltimateButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/UltimateButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/PauseButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/PauseButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/ActiveCooldown\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/ActiveCooldown",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/TitlePlate\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/TitlePlate",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Time/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Time/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Bloom/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Bloom/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Kills/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Kills/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Reward/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Reward/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            }
+          ],
+          "config_warnings_enabled": true,
+          "counts": {
+            "extensions": 0,
+            "plugins": 0,
+            "resources": 146,
+            "scenes": 93,
+            "scripts": 113,
+            "shaders": 5
+          },
+          "failed": [],
+          "failed_count": 0,
+          "instantiate": true,
+          "ok": 357,
+          "physics_layers": {
+            "2d": {
+              "layers": [
+                {
+                  "bit": 1,
+                  "name": "world",
+                  "occupied_by": [
+                    "res://stages/abyssal_ruins/abyssal_ruins_stage.tscn::root/ArenaBoundary",
+                    "res://stages/graveyard/graveyard_stage.tscn::root/ArenaBoundary",
+                    "res://stages/meadow/props/low_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/pixellab_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/purple_tree.tscn::root/Solid"
+                  ],
+                  "occupied_count": 9,
+                  "scanned_by": [
+                    "res://components/world_mover/world_mover.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/enemy_base.tscn::root",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root"
+                  ],
+                  "scanned_count": 13,
+                  "value": 1
+                },
+                {
+                  "bit": 2,
+                  "name": "player",
+                  "occupied_by": [
+                    "res://entities/player/player.tscn::root",
+                    "res://entities/player/player.tscn::root/Hurtbox",
+                    "res://game/run.tscn::root/World/Player"
+                  ],
+                  "occupied_count": 3,
+                  "scanned_by": [
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hitbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hitbox",
+                    "res://entities/enemies/enemy_base.tscn::root/Hitbox",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root/Hitbox",
+                    "res://entities/enemies/night_archbishop/night_archbishop.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 16,
+                  "value": 2
+                },
+                {
+                  "bit": 3,
+                  "name": "enemy",
+                  "occupied_by": [
+                    "res://components/hurtbox/hurtbox.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hurtbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hurtbox"
+                  ],
+                  "occupied_count": 15,
+                  "scanned_by": [
+                    "res://components/hitbox/hitbox.tscn::root",
+                    "res://components/light_radius/light_radius.tscn::root",
+                    "res://entities/player/player.tscn::root/LightRadius",
+                    "res://entities/projectiles/lantern_bolt/lantern_bolt.tscn::root/Hitbox",
+                    "res://entities/projectiles/solar_cross/solar_cross.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 9,
+                  "value": 4
+                },
+                {
+                  "bit": 4,
+                  "name": "pickup",
+                  "occupied_by": [
+                    "res://entities/pickups/chest/relic_chest.tscn::root",
+                    "res://entities/pickups/ember/ember.tscn::root"
+                  ],
+                  "occupied_count": 2,
+                  "scanned_by": [
+                    "res://components/pickup_magnet/pickup_magnet.tscn::root",
+                    "res://entities/player/player.tscn::root/PickupMagnet"
+                  ],
+                  "scanned_count": 2,
+                  "value": 8
+                }
+              ]
+            },
+            "3d": {
+              "layers": []
+            },
+            "finding_count": 3,
+            "findings": [
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://components/world_mover/world_mover.tscn\",\"node_path\":\"root\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root",
+                "rule": "body_layer_zero",
+                "scene": "res://components/world_mover/world_mover.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/enemies/shadows/shadow_enemy.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/enemies/shadows/shadow_enemy.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/player/ah_ying/lantern_hero.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/player/ah_ying/lantern_hero.tscn",
+                "severity": "hint"
+              }
+            ],
+            "truncated": false
+          },
+          "project_path": "res://",
+          "scenes_instantiated": 93
+        },
+        "counts": {
+          "total": 0,
+          "errors": 0,
+          "parse_errors": 0,
+          "warnings": 0,
+          "info": 0
+        },
+        "diagnostics": [],
+        "lint": {
+          "ran": true,
+          "ok": true,
+          "counts": {
+            "total": 0,
+            "errors": 0,
+            "warnings": 0,
+            "parse_errors": 0
+          },
+          "categories": {
+            "godot3_api": 0,
+            "godot3_shader": 0,
+            "inference": 0,
+            "node_ref": 0,
+            "unique_name": 0,
+            "signal_target": 0,
+            "missing_resource": 0,
+            "input_action": 0,
+            "group_ref": 0,
+            "res_path": 0,
+            "animation_ref": 0
+          },
+          "scan_summary": {
+            "gd": 113,
+            "tscn": 93,
+            "tres": 146,
+            "shader": 5,
+            "project_godot": 1,
+            "scene_script_pairs": 78,
+            "node_paths_checked": 173,
+            "skipped_dynamic_paths": 0,
+            "skipped_gdignore_dirs": 3
+          }
+        },
+        "node_config": {
+          "ran": true,
+          "counts": {
+            "warnings": 0,
+            "hints": 29
+          },
+          "hints": [
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/common/equipment_slot/equipment_slot.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/common/equipment_slot/equipment_slot.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Play\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Play",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Shop\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Shop",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Book\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Book",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"node_path\":\"root/Actions/Settings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Actions/Settings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/reference_options.tscn\",\"node_path\":\"root/Center/Panel/Body/Switches/KeyBindings\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Center/Panel/Body/Switches/KeyBindings",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/reference_options.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_options/settings_toggle_row.tscn\",\"node_path\":\"root/Toggle\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Toggle",
+              "node_type": "CheckButton",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_options/settings_toggle_row.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/hero_portrait.tscn\",\"node_path\":\"root\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/hero_portrait.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Meadow\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Meadow",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"node_path\":\"root/Canvas/Maps/Crystal\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Canvas/Maps/Crystal",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/menus/reference_prepare/reference_prepare.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/SkillButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/SkillButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/UltimateButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/UltimateButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/PauseButton\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/PauseButton",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/night/night_shell.tscn\",\"node_path\":\"root/HUD/ReferenceLayout/ActiveCooldown\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/HUD/ReferenceLayout/ActiveCooldown",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/night/night_shell.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/TitlePlate\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/TitlePlate",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Time/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Time/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Bloom/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Bloom/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Kills/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Kills/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Reward/Column/Icon\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Label has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Body/Right/Statistics/Reward/Column/Icon",
+              "node_type": "Label",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            },
+            {
+              "fix": "configure_node '{\"scene_path\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\",\"properties\":{\"text\":\"Label\"}}'",
+              "message": "Button has empty text (fine when a script fills it at runtime, invisible otherwise).",
+              "node_path": "root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn",
+              "node_type": "Button",
+              "rule": "label_without_text",
+              "scene": "res://ui/run_end/reference_result/reference_result.tscn",
+              "severity": "hint"
+            }
+          ],
+          "physics_layers": {
+            "2d": {
+              "layers": [
+                {
+                  "bit": 1,
+                  "name": "world",
+                  "occupied_by": [
+                    "res://stages/abyssal_ruins/abyssal_ruins_stage.tscn::root/ArenaBoundary",
+                    "res://stages/graveyard/graveyard_stage.tscn::root/ArenaBoundary",
+                    "res://stages/meadow/props/low_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/pixellab_rock.tscn::root/Solid",
+                    "res://stages/meadow/props/purple_tree.tscn::root/Solid"
+                  ],
+                  "occupied_count": 9,
+                  "scanned_by": [
+                    "res://components/world_mover/world_mover.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/enemy_base.tscn::root",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root"
+                  ],
+                  "scanned_count": 13,
+                  "value": 1
+                },
+                {
+                  "bit": 2,
+                  "name": "player",
+                  "occupied_by": [
+                    "res://entities/player/player.tscn::root",
+                    "res://entities/player/player.tscn::root/Hurtbox",
+                    "res://game/run.tscn::root/World/Player"
+                  ],
+                  "occupied_count": 3,
+                  "scanned_by": [
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hitbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hitbox",
+                    "res://entities/enemies/enemy_base.tscn::root/Hitbox",
+                    "res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root/Hitbox",
+                    "res://entities/enemies/night_archbishop/night_archbishop.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 16,
+                  "value": 2
+                },
+                {
+                  "bit": 3,
+                  "name": "enemy",
+                  "occupied_by": [
+                    "res://components/hurtbox/hurtbox.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root",
+                    "res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hurtbox",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root",
+                    "res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hurtbox"
+                  ],
+                  "occupied_count": 15,
+                  "scanned_by": [
+                    "res://components/hitbox/hitbox.tscn::root",
+                    "res://components/light_radius/light_radius.tscn::root",
+                    "res://entities/player/player.tscn::root/LightRadius",
+                    "res://entities/projectiles/lantern_bolt/lantern_bolt.tscn::root/Hitbox",
+                    "res://entities/projectiles/solar_cross/solar_cross.tscn::root/Hitbox"
+                  ],
+                  "scanned_count": 9,
+                  "value": 4
+                },
+                {
+                  "bit": 4,
+                  "name": "pickup",
+                  "occupied_by": [
+                    "res://entities/pickups/chest/relic_chest.tscn::root",
+                    "res://entities/pickups/ember/ember.tscn::root"
+                  ],
+                  "occupied_count": 2,
+                  "scanned_by": [
+                    "res://components/pickup_magnet/pickup_magnet.tscn::root",
+                    "res://entities/player/player.tscn::root/PickupMagnet"
+                  ],
+                  "scanned_count": 2,
+                  "value": 8
+                }
+              ]
+            },
+            "3d": {
+              "layers": []
+            },
+            "finding_count": 3,
+            "findings": [
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://components/world_mover/world_mover.tscn\",\"node_path\":\"root\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root",
+                "rule": "body_layer_zero",
+                "scene": "res://components/world_mover/world_mover.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/enemies/shadows/shadow_enemy.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/enemies/shadows/shadow_enemy.tscn",
+                "severity": "hint"
+              },
+              {
+                "bit": 0,
+                "dimension": "2d",
+                "fix": "configure_node '{\"scene_path\":\"res://entities/player/ah_ying/lantern_hero.tscn\",\"node_path\":\"root/WorldMover\",\"properties\":{\"collision_layer\":1}}'",
+                "layer_name": "",
+                "message": "CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.",
+                "node_path": "root/WorldMover",
+                "rule": "body_layer_zero",
+                "scene": "res://entities/player/ah_ying/lantern_hero.tscn",
+                "severity": "hint"
+              }
+            ],
+            "truncated": false
+          }
+        },
+        "godot": {
+          "returncode": 0,
+          "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n[INFO] Operation: check_project\n[INFO] Checking project resources under: res://\n[INFO] Compiling shader: res://assets/shaders/actor_flash.gdshader\n[INFO] Compiling shader: res://assets/shaders/lantern_aura.gdshader\n[INFO] Compiling shader: res://assets/shaders/living_meadow.gdshader\n[INFO] Compiling shader: res://assets/shaders/reference_hud.gdshader\n[INFO] Compiling shader: res://ui/menus/reference_options/settings_card_surface.gdshader\n[INFO] Check complete. Checked 357 files, 0 failed to load.\n{\"checked\":357,\"config_hint_count\":29,\"config_warning_count\":0,\"config_warnings\":[{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/common/equipment_slot/equipment_slot.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/common/equipment_slot/equipment_slot.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Play\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Play\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Shop\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Shop\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Book\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Book\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\\\",\\\"node_path\\\":\\\"root/Actions/Settings\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Actions/Settings\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_main_menu/reference_main_menu.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/FlashCard/Flash/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/FullscreenCard/Fullscreen/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/reference_options.tscn\\\",\\\"node_path\\\":\\\"root/Center/Panel/Body/Switches/KeyBindings\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Center/Panel/Body/Switches/KeyBindings\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/reference_options.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_options/settings_toggle_row.tscn\\\",\\\"node_path\\\":\\\"root/Toggle\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"CheckButton has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Toggle\",\"node_type\":\"CheckButton\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_options/settings_toggle_row.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_prepare/hero_portrait.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_prepare/hero_portrait.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_prepare/reference_prepare.tscn\\\",\\\"node_path\\\":\\\"root/Canvas/Maps/Meadow\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Canvas/Maps/Meadow\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/menus/reference_prepare/reference_prepare.tscn\\\",\\\"node_path\\\":\\\"root/Canvas/Maps/Crystal\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Canvas/Maps/Crystal\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/menus/reference_prepare/reference_prepare.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/SkillButton\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/SkillButton\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/UltimateButton\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/UltimateButton\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/PauseButton\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/PauseButton\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/night/night_shell.tscn\\\",\\\"node_path\\\":\\\"root/HUD/ReferenceLayout/ActiveCooldown\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/HUD/ReferenceLayout/ActiveCooldown\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/night/night_shell.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/TitlePlate\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/TitlePlate\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/Statistics/Time/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Time/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/Statistics/Bloom/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Bloom/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/Statistics/Kills/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Kills/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Body/Right/Statistics/Reward/Column/Icon\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Label has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Body/Right/Statistics/Reward/Column/Icon\",\"node_type\":\"Label\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"},{\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://ui/run_end/reference_result/reference_result.tscn\\\",\\\"node_path\\\":\\\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\\\",\\\"properties\\\":{\\\"text\\\":\\\"Label\\\"}}'\",\"message\":\"Button has empty text (fine when a script fills it at runtime, invisible otherwise).\",\"node_path\":\"root/Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn\",\"node_type\":\"Button\",\"rule\":\"label_without_text\",\"scene\":\"res://ui/run_end/reference_result/reference_result.tscn\",\"severity\":\"hint\"}],\"config_warnings_enabled\":true,\"counts\":{\"extensions\":0,\"plugins\":0,\"resources\":146,\"scenes\":93,\"scripts\":113,\"shaders\":5},\"failed\":[],\"failed_count\":0,\"instantiate\":true,\"ok\":357,\"physics_layers\":{\"2d\":{\"layers\":[{\"bit\":1,\"name\":\"world\",\"occupied_by\":[\"res://stages/abyssal_ruins/abyssal_ruins_stage.tscn::root/ArenaBoundary\",\"res://stages/graveyard/graveyard_stage.tscn::root/ArenaBoundary\",\"res://stages/meadow/props/low_rock.tscn::root/Solid\",\"res://stages/meadow/props/pixellab_rock.tscn::root/Solid\",\"res://stages/meadow/props/purple_tree.tscn::root/Solid\"],\"occupied_count\":9,\"scanned_by\":[\"res://components/world_mover/world_mover.tscn::root\",\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root\",\"res://entities/enemies/enemy_base.tscn::root\",\"res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root\"],\"scanned_count\":13,\"value\":1},{\"bit\":2,\"name\":\"player\",\"occupied_by\":[\"res://entities/player/player.tscn::root\",\"res://entities/player/player.tscn::root/Hurtbox\",\"res://game/run.tscn::root/World/Player\"],\"occupied_count\":3,\"scanned_by\":[\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hitbox\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hitbox\",\"res://entities/enemies/enemy_base.tscn::root/Hitbox\",\"res://entities/enemies/gloom_wisp/gloom_wisp.tscn::root/Hitbox\",\"res://entities/enemies/night_archbishop/night_archbishop.tscn::root/Hitbox\"],\"scanned_count\":16,\"value\":2},{\"bit\":3,\"name\":\"enemy\",\"occupied_by\":[\"res://components/hurtbox/hurtbox.tscn::root\",\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root\",\"res://entities/enemies/abyss_herald/abyss_herald.tscn::root/Hurtbox\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root\",\"res://entities/enemies/dusk_colossus/dusk_colossus.tscn::root/Hurtbox\"],\"occupied_count\":15,\"scanned_by\":[\"res://components/hitbox/hitbox.tscn::root\",\"res://components/light_radius/light_radius.tscn::root\",\"res://entities/player/player.tscn::root/LightRadius\",\"res://entities/projectiles/lantern_bolt/lantern_bolt.tscn::root/Hitbox\",\"res://entities/projectiles/solar_cross/solar_cross.tscn::root/Hitbox\"],\"scanned_count\":9,\"value\":4},{\"bit\":4,\"name\":\"pickup\",\"occupied_by\":[\"res://entities/pickups/chest/relic_chest.tscn::root\",\"res://entities/pickups/ember/ember.tscn::root\"],\"occupied_count\":2,\"scanned_by\":[\"res://components/pickup_magnet/pickup_magnet.tscn::root\",\"res://entities/player/player.tscn::root/PickupMagnet\"],\"scanned_count\":2,\"value\":8}]},\"3d\":{\"layers\":[]},\"finding_count\":3,\"findings\":[{\"bit\":0,\"dimension\":\"2d\",\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://components/world_mover/world_mover.tscn\\\",\\\"node_path\\\":\\\"root\\\",\\\"properties\\\":{\\\"collision_layer\\\":1}}'\",\"layer_name\":\"\",\"message\":\"CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.\",\"node_path\":\"root\",\"rule\":\"body_layer_zero\",\"scene\":\"res://components/world_mover/world_mover.tscn\",\"severity\":\"hint\"},{\"bit\":0,\"dimension\":\"2d\",\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://entities/enemies/shadows/shadow_enemy.tscn\\\",\\\"node_path\\\":\\\"root/WorldMover\\\",\\\"properties\\\":{\\\"collision_layer\\\":1}}'\",\"layer_name\":\"\",\"message\":\"CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.\",\"node_path\":\"root/WorldMover\",\"rule\":\"body_layer_zero\",\"scene\":\"res://entities/enemies/shadows/shadow_enemy.tscn\",\"severity\":\"hint\"},{\"bit\":0,\"dimension\":\"2d\",\"fix\":\"configure_node '{\\\"scene_path\\\":\\\"res://entities/player/ah_ying/lantern_hero.tscn\\\",\\\"node_path\\\":\\\"root/WorldMover\\\",\\\"properties\\\":{\\\"collision_layer\\\":1}}'\",\"layer_name\":\"\",\"message\":\"CharacterBody2D has collision_layer 0: nothing can collide with it or detect it.\",\"node_path\":\"root/WorldMover\",\"rule\":\"body_layer_zero\",\"scene\":\"res://entities/player/ah_ying/lantern_hero.tscn\",\"severity\":\"hint\"}],\"truncated\":false},\"project_path\":\"res://\",\"scenes_instantiated\":93}\n",
+          "stderr": ""
+        },
+        "csharp": {
+          "requested": false,
+          "ran": false,
+          "projects": [],
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "root_tests",
+      "seconds": 45.448,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\test\\run_tests.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+        "--strict"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+      "report": {
+        "counts": {
+          "scripts": 17,
+          "tests": 98,
+          "passed": 98,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "pending": 0,
+          "risky": 0,
+          "timed_out": 0,
+          "non_test_failures": 0
+        },
+        "discovered_tests": [
+          "res://tests/test_app_reliability.gd::test_failed_save_stays_on_results_and_retry_settles_once",
+          "res://tests/test_app_reliability.gd::test_key_settings_preserve_paused_run_and_close_to_options",
+          "res://tests/test_app_reliability.gd::test_gamepad_accept_toggles_focused_setting_through_real_input",
+          "res://tests/test_app_reliability.gd::test_recipes_are_available_before_first_discovery",
+          "res://tests/test_app_reliability.gd::test_guidance_only_counts_successful_casts_and_can_be_disabled",
+          "res://tests/test_app_reliability.gd::test_prepare_respects_map_identity_and_unlock_state",
+          "res://tests/test_app_reliability.gd::test_upgrade_view_uses_real_choices_and_resumes_after_selection",
+          "res://tests/test_app_reliability.gd::test_failed_save_offers_explicit_exit_without_granting_rewards",
+          "res://tests/test_app_reliability.gd::test_actual_hud_supports_move_and_skill_touches_then_clears_on_pause",
+          "res://tests/test_app_reliability.gd::test_equipment_view_preserves_identity_and_actual_awakened_description",
+          "res://tests/test_app_reliability.gd::test_cancel_closes_one_layer_and_restores_the_opening_control",
+          "res://tests/test_app_reliability.gd::test_menu_children_restore_focus_and_upgrade_cancel_cannot_skip_choice",
+          "res://tests/test_app_reliability.gd::test_upgrade_hides_battle_hud_and_restores_it_after_choice",
+          "res://tests/test_audio_lifecycle.gd::test_shutdown_stops_all_players_and_refuses_new_playback",
+          "res://tests/test_audio_lifecycle.gd::test_shutdown_is_idempotent_and_clamps_wait_budget",
+          "res://tests/test_awakening_descriptions.gd::test_all_eight_awakening_choices_show_the_actual_evolved_description",
+          "res://tests/test_awakening_descriptions.gd::test_normal_upgrade_descriptions_remain_base_effects",
+          "res://tests/test_boss_casts.gd::test_eye_warning_precedes_eclipse_and_mixed_ring_stays_at_locked_center",
+          "res://tests/test_boss_casts.gd::test_third_phase_requires_depth_eight_and_strictly_below_quarter_health",
+          "res://tests/test_boss_casts.gd::test_witch_locks_player_and_nearest_lit_lamp_before_any_erosion",
+          "res://tests/test_boss_casts.gd::test_witch_without_lit_lamp_only_targets_player",
+          "res://tests/test_boss_casts.gd::test_pause_freezes_warning_and_pool_reuse_cancels_pending_cast",
+          "res://tests/test_boss_casts.gd::test_boss_death_during_windup_cancels_effect_and_preserves_victory",
+          "res://tests/test_boss_casts.gd::test_warning_start_interval_remains_six_seconds",
+          "res://tests/test_core_systems.gd::test_seeded_rng_determinism_and_xp_curve",
+          "res://tests/test_core_systems.gd::test_derived_rng_retains_recorded_sequence_and_parent_independence",
+          "res://tests/test_core_systems.gd::test_health_and_hurtbox_lit_vs_dark_and_armor",
+          "res://tests/test_core_systems.gd::test_light_radius_fuel_decay_refill_and_overdrive",
+          "res://tests/test_core_systems.gd::test_game_state_level_up_and_meta_separation",
+          "res://tests/test_core_systems.gd::test_weapon_evolution_and_meta_progression",
+          "res://tests/test_core_systems.gd::test_save_service_atomic_roundtrip_and_version_guard",
+          "res://tests/test_core_systems.gd::test_object_pool_acquire_and_release",
+          "res://tests/test_core_systems.gd::test_m3_settings_damage_numbers_and_platform_channels",
+          "res://tests/test_core_systems.gd::test_m4_solar_cross_evolution_braziers_difficulty_and_achievements",
+          "res://tests/test_core_systems.gd::test_pixellab_animated_sprites_and_sprite_frames_bound",
+          "res://tests/test_enemy_identity.gd::test_all_enemy_identities_are_independent_of_sprite_frame",
+          "res://tests/test_first_night_guide.gd::test_stages_require_real_metrics_and_complete_once",
+          "res://tests/test_first_night_guide.gd::test_skip_and_disabled_mode_are_quiet_and_do_not_complete",
+          "res://tests/test_first_night_guide.gd::test_reminders_are_bounded_and_pause_does_not_advance_time",
+          "res://tests/test_first_night_guide.gd::test_earlier_active_cast_does_not_skip_final_practice",
+          "res://tests/test_first_night_guide.gd::test_large_updates_keep_each_step_visible_and_do_not_mutate_metrics",
+          "res://tests/test_input_settings.gd::test_keyboard_rebind_preserves_gamepad_and_removes_old_keys",
+          "res://tests/test_input_settings.gd::test_duplicate_keys_are_rejected_without_losing_existing_binding",
+          "res://tests/test_input_settings.gd::test_invalid_and_modifier_keys_cannot_break_actions",
+          "res://tests/test_input_settings.gd::test_saved_swapped_keys_load_as_one_valid_mapping",
+          "res://tests/test_input_settings.gd::test_corrupted_or_conflicting_config_restores_safe_defaults",
+          "res://tests/test_input_settings.gd::test_restore_defaults_recovers_secondary_keys_and_controller",
+          "res://tests/test_input_settings.gd::test_escape_cancels_capture_before_closing_overlay",
+          "res://tests/test_night_depth_rules.gd::test_worm_starts_at_sixty_seconds_only_from_depth_six",
+          "res://tests/test_night_depth_rules.gd::test_early_worm_does_not_unlock_other_dawn_gated_enemies",
+          "res://tests/test_night_depth_rules.gd::test_full_pool_retries_guarantee_and_restart_resets_it",
+          "res://tests/test_night_depth_rules.gd::test_ordinary_dawn_wave_still_contains_all_five_types",
+          "res://tests/test_night_polish.gd::test_loop_damage_is_immediate_while_bloom_wave_is_delayed",
+          "res://tests/test_night_polish.gd::test_meteor_night_schedules_twenty_four_impacts_over_eight_seconds",
+          "res://tests/test_night_polish.gd::test_character_costs_dash_and_flare_expiry",
+          "res://tests/test_night_polish.gd::test_morning_bell_requires_five_hits_and_star_has_four_directions",
+          "res://tests/test_night_polish.gd::test_global_flower_expansion_and_triangle_coverage",
+          "res://tests/test_night_polish.gd::test_shield_inner_light_scissors_and_pool_status_reset",
+          "res://tests/test_night_polish.gd::test_stop_and_restart_clear_all_character_timelines",
+          "res://tests/test_night_systems.gd::test_flower_grid_idempotence_erosion_and_bounds",
+          "res://tests/test_night_systems.gd::test_trail_closes_square_and_rejects_tiny_loop",
+          "res://tests/test_night_systems.gd::test_dawn_requires_boss_and_is_frame_rate_independent",
+          "res://tests/test_night_systems.gd::test_card_slots_caps_and_evolution_guarantee",
+          "res://tests/test_night_systems.gd::test_seeded_cards_and_low_fuel_radius",
+          "res://tests/test_night_systems.gd::test_profile_backup_and_future_version_protection",
+          "res://tests/test_night_systems.gd::test_final_settlement_is_idempotent",
+          "res://tests/test_night_systems.gd::test_world_revive_and_boss_gate",
+          "res://tests/test_night_systems.gd::test_all_arts_characters_and_enemy_pool_reset",
+          "res://tests/test_night_systems.gd::test_long_night_requires_two_bosses",
+          "res://tests/test_night_systems.gd::test_prism_chain_hits_distinct_enemies",
+          "res://tests/test_night_systems.gd::test_application_upgrade_pause_and_end_flow",
+          "res://tests/test_night_systems.gd::test_full_capacity_combat_stays_bounded_on_both_maps",
+          "res://tests/test_pixellab_runtime.gd::test_all_heroes_animate_and_keep_their_feet_at_the_origin",
+          "res://tests/test_pixellab_runtime.gd::test_all_enemy_ids_select_distinct_libraries_and_pool_state_resets",
+          "res://tests/test_pixellab_runtime.gd::test_boss_cooldown_restart_selects_blink_or_cast_without_changing_damage",
+          "res://tests/test_pixellab_runtime.gd::test_projectile_reuse_switches_between_animation_and_static_star",
+          "res://tests/test_pixellab_runtime.gd::test_lamp_animates_only_after_lighting_and_reset_returns_first_frame",
+          "res://tests/test_pool_reuse.gd::test_prewarm_then_acquire_keeps_effect_processing",
+          "res://tests/test_pool_reuse.gd::test_release_then_reacquire_in_same_frame_uses_latest_state",
+          "res://tests/test_profile_transactions.gd::test_failed_settlement_preserves_progress_and_can_retry_once",
+          "res://tests/test_profile_transactions.gd::test_failed_purchase_and_unlock_do_not_charge_or_grant",
+          "res://tests/test_profile_transactions.gd::test_future_version_guard_rejects_all_progress_transactions",
+          "res://tests/test_profile_transactions.gd::test_map_records_are_independent_monotonic_and_persisted",
+          "res://tests/test_profile_transactions.gd::test_first_run_records_map_without_an_existing_save",
+          "res://tests/test_profile_transactions.gd::test_v2_migration_preserves_global_record_without_guessing_map",
+          "res://tests/test_profile_transactions.gd::test_map_record_load_rejects_unknown_keys_and_invalid_values",
+          "res://tests/test_resource_scan.gd::test_resource_scan_honors_nested_gdignore",
+          "res://tests/test_sprite_frame_animator.gd::test_one_shot_returns_to_latest_locomotion_and_preserves_mirror",
+          "res://tests/test_sprite_frame_animator.gd::test_single_frame_one_shot_unlocks_and_zero_delta_does_not_advance",
+          "res://tests/test_world_obstacles.gd::test_rock_blocks_four_sides_and_fast_motion_keeps_foot_anchor",
+          "res://tests/test_world_obstacles.gd::test_thin_wall_stops_dash_and_diagonal_movement_slides",
+          "res://tests/test_world_obstacles.gd::test_tree_trunk_blocks_but_canopy_is_walkable",
+          "res://tests/test_world_obstacles.gd::test_enemy_goes_around_rock_and_reuse_clears_steering",
+          "res://tests/test_world_obstacles.gd::test_spawn_relocation_avoids_scenery_and_radius_is_instance_local",
+          "res://tests/test_world_obstacles.gd::test_large_boss_reaches_player_sized_edge_targets_from_four_sides",
+          "res://tests/test_world_obstacles.gd::test_distant_second_wall_does_not_hold_first_wall_tangent",
+          "res://tests/test_world_obstacles.gd::test_large_boss_thin_wall_and_pool_reuse_preserve_motion_limits",
+          "res://tests/test_world_obstacles.gd::test_large_boss_reaches_real_1217_and_1219_scenery_positions"
+        ],
+        "duration_s": 45.207,
+        "failures": [],
+        "framework": "mini",
+        "notes": [],
+        "ok": true,
+        "results": [
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 2591,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_failed_save_stays_on_results_and_retry_settles_once"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 1259,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_key_settings_preserve_paused_run_and_close_to_options"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 1458,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_gamepad_accept_toggles_focused_setting_through_real_input"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 1791,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_recipes_are_available_before_first_discovery"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 1678,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_guidance_only_counts_successful_casts_and_can_be_disabled"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 1154,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_prepare_respects_map_identity_and_unlock_state"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 1132,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_upgrade_view_uses_real_choices_and_resumes_after_selection"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 7,
+            "duration_ms": 1159,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_failed_save_offers_explicit_exit_without_granting_rewards"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 1240,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_actual_hud_supports_move_and_skill_touches_then_clears_on_pause"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 12,
+            "duration_ms": 1251,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_equipment_view_preserves_identity_and_actual_awakened_description"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 16,
+            "duration_ms": 1354,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_cancel_closes_one_layer_and_restores_the_opening_control"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 14,
+            "duration_ms": 2021,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_menu_children_restore_focus_and_upgrade_cancel_cannot_skip_choice"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 2130,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_app_reliability.gd",
+            "source": "res://tests/test_app_reliability.gd",
+            "status": "passed",
+            "test": "test_upgrade_hides_battle_hud_and_restores_it_after_choice"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 17,
+            "duration_ms": 28,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_audio_lifecycle.gd",
+            "source": "res://tests/test_audio_lifecycle.gd",
+            "status": "passed",
+            "test": "test_shutdown_stops_all_players_and_refuses_new_playback"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 41,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_audio_lifecycle.gd",
+            "source": "res://tests/test_audio_lifecycle.gd",
+            "status": "passed",
+            "test": "test_shutdown_is_idempotent_and_clamps_wait_budget"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 81,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_awakening_descriptions.gd",
+            "source": "res://tests/test_awakening_descriptions.gd",
+            "status": "passed",
+            "test": "test_all_eight_awakening_choices_show_the_actual_evolved_description"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 60,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_awakening_descriptions.gd",
+            "source": "res://tests/test_awakening_descriptions.gd",
+            "status": "passed",
+            "test": "test_normal_upgrade_descriptions_remain_base_effects"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 18,
+            "duration_ms": 440,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_boss_casts.gd",
+            "source": "res://tests/test_boss_casts.gd",
+            "status": "passed",
+            "test": "test_eye_warning_precedes_eclipse_and_mixed_ring_stays_at_locked_center"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 12,
+            "duration_ms": 897,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_boss_casts.gd",
+            "source": "res://tests/test_boss_casts.gd",
+            "status": "passed",
+            "test": "test_third_phase_requires_depth_eight_and_strictly_below_quarter_health"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 12,
+            "duration_ms": 421,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_boss_casts.gd",
+            "source": "res://tests/test_boss_casts.gd",
+            "status": "passed",
+            "test": "test_witch_locks_player_and_nearest_lit_lamp_before_any_erosion"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 3,
+            "duration_ms": 582,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_boss_casts.gd",
+            "source": "res://tests/test_boss_casts.gd",
+            "status": "passed",
+            "test": "test_witch_without_lit_lamp_only_targets_player"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 408,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_boss_casts.gd",
+            "source": "res://tests/test_boss_casts.gd",
+            "status": "passed",
+            "test": "test_pause_freezes_warning_and_pool_reuse_cancels_pending_cast"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 417,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_boss_casts.gd",
+            "source": "res://tests/test_boss_casts.gd",
+            "status": "passed",
+            "test": "test_boss_death_during_windup_cancels_effect_and_preserves_victory"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 2,
+            "duration_ms": 419,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_boss_casts.gd",
+            "source": "res://tests/test_boss_casts.gd",
+            "status": "passed",
+            "test": "test_warning_start_interval_remains_six_seconds"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_seeded_rng_determinism_and_xp_curve"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 22,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_derived_rng_retains_recorded_sequence_and_parent_independence"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 7,
+            "duration_ms": 9,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_health_and_hurtbox_lit_vs_dark_and_armor"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 10,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_light_radius_fuel_decay_refill_and_overdrive"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 11,
+            "duration_ms": 8,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_game_state_level_up_and_meta_separation"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 17,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_weapon_evolution_and_meta_progression"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 12,
+            "duration_ms": 15,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_save_service_atomic_roundtrip_and_version_guard"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 12,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_object_pool_acquire_and_release"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 12,
+            "duration_ms": 14,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_m3_settings_damage_numbers_and_platform_channels"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 1,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_m4_solar_cross_evolution_braziers_difficulty_and_achievements"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 57,
+            "duration_ms": 342,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_core_systems.gd",
+            "source": "res://tests/test_core_systems.gd",
+            "status": "passed",
+            "test": "test_pixellab_animated_sprites_and_sprite_frames_bound"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 42,
+            "duration_ms": 25,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_enemy_identity.gd",
+            "source": "res://tests/test_enemy_identity.gd",
+            "status": "passed",
+            "test": "test_all_enemy_identities_are_independent_of_sprite_frame"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 16,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_first_night_guide.gd",
+            "source": "res://tests/test_first_night_guide.gd",
+            "status": "passed",
+            "test": "test_stages_require_real_metrics_and_complete_once"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_first_night_guide.gd",
+            "source": "res://tests/test_first_night_guide.gd",
+            "status": "passed",
+            "test": "test_skip_and_disabled_mode_are_quiet_and_do_not_complete"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 107,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_first_night_guide.gd",
+            "source": "res://tests/test_first_night_guide.gd",
+            "status": "passed",
+            "test": "test_reminders_are_bounded_and_pause_does_not_advance_time"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_first_night_guide.gd",
+            "source": "res://tests/test_first_night_guide.gd",
+            "status": "passed",
+            "test": "test_earlier_active_cast_does_not_skip_final_practice"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_first_night_guide.gd",
+            "source": "res://tests/test_first_night_guide.gd",
+            "status": "passed",
+            "test": "test_large_updates_keep_each_step_visible_and_do_not_mutate_metrics"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_input_settings.gd",
+            "source": "res://tests/test_input_settings.gd",
+            "status": "passed",
+            "test": "test_keyboard_rebind_preserves_gamepad_and_removes_old_keys"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_input_settings.gd",
+            "source": "res://tests/test_input_settings.gd",
+            "status": "passed",
+            "test": "test_duplicate_keys_are_rejected_without_losing_existing_binding"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_input_settings.gd",
+            "source": "res://tests/test_input_settings.gd",
+            "status": "passed",
+            "test": "test_invalid_and_modifier_keys_cannot_break_actions"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 7,
+            "duration_ms": 6,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_input_settings.gd",
+            "source": "res://tests/test_input_settings.gd",
+            "status": "passed",
+            "test": "test_saved_swapped_keys_load_as_one_valid_mapping"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 14,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_input_settings.gd",
+            "source": "res://tests/test_input_settings.gd",
+            "status": "passed",
+            "test": "test_corrupted_or_conflicting_config_restores_safe_defaults"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 0,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_input_settings.gd",
+            "source": "res://tests/test_input_settings.gd",
+            "status": "passed",
+            "test": "test_restore_defaults_recovers_secondary_keys_and_controller"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 26,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_input_settings.gd",
+            "source": "res://tests/test_input_settings.gd",
+            "status": "passed",
+            "test": "test_escape_cancels_capture_before_closing_overlay"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 36,
+            "duration_ms": 582,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_depth_rules.gd",
+            "source": "res://tests/test_night_depth_rules.gd",
+            "status": "passed",
+            "test": "test_worm_starts_at_sixty_seconds_only_from_depth_six"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 112,
+            "duration_ms": 572,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_depth_rules.gd",
+            "source": "res://tests/test_night_depth_rules.gd",
+            "status": "passed",
+            "test": "test_early_worm_does_not_unlock_other_dawn_gated_enemies"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 425,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_depth_rules.gd",
+            "source": "res://tests/test_night_depth_rules.gd",
+            "status": "passed",
+            "test": "test_full_pool_retries_guarantee_and_restart_resets_it"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 431,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_depth_rules.gd",
+            "source": "res://tests/test_night_depth_rules.gd",
+            "status": "passed",
+            "test": "test_ordinary_dawn_wave_still_contains_all_five_types"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 462,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_polish.gd",
+            "source": "res://tests/test_night_polish.gd",
+            "status": "passed",
+            "test": "test_loop_damage_is_immediate_while_bloom_wave_is_delayed"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 421,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_polish.gd",
+            "source": "res://tests/test_night_polish.gd",
+            "status": "passed",
+            "test": "test_meteor_night_schedules_twenty_four_impacts_over_eight_seconds"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 7,
+            "duration_ms": 402,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_polish.gd",
+            "source": "res://tests/test_night_polish.gd",
+            "status": "passed",
+            "test": "test_character_costs_dash_and_flare_expiry"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 408,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_polish.gd",
+            "source": "res://tests/test_night_polish.gd",
+            "status": "passed",
+            "test": "test_morning_bell_requires_five_hits_and_star_has_four_directions"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 60,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_polish.gd",
+            "source": "res://tests/test_night_polish.gd",
+            "status": "passed",
+            "test": "test_global_flower_expansion_and_triangle_coverage"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 7,
+            "duration_ms": 394,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_polish.gd",
+            "source": "res://tests/test_night_polish.gd",
+            "status": "passed",
+            "test": "test_shield_inner_light_scissors_and_pool_status_reset"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 412,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_polish.gd",
+            "source": "res://tests/test_night_polish.gd",
+            "status": "passed",
+            "test": "test_stop_and_restart_clear_all_character_timelines"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 7,
+            "duration_ms": 55,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_flower_grid_idempotence_erosion_and_bounds"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 3,
+            "duration_ms": 14,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_trail_closes_square_and_rejects_tiny_loop"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 0,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_dawn_requires_boss_and_is_frame_rate_independent"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_card_slots_caps_and_evolution_guarantee"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 7,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_seeded_cards_and_low_fuel_radius"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 7,
+            "duration_ms": 33,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_profile_backup_and_future_version_protection"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 14,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_final_settlement_is_idempotent"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 8,
+            "duration_ms": 389,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_world_revive_and_boss_gate"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 20,
+            "duration_ms": 427,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_all_arts_characters_and_enemy_pool_reset"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 393,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_long_night_requires_two_bosses"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 3,
+            "duration_ms": 390,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_prism_chain_hits_distinct_enemies"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 13,
+            "duration_ms": 1227,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_application_upgrade_pause_and_end_flow"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 2337,
+            "duration_ms": 5976,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_night_systems.gd",
+            "source": "res://tests/test_night_systems.gd",
+            "status": "passed",
+            "test": "test_full_capacity_combat_stays_bounded_on_both_maps"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 36,
+            "duration_ms": 40,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_pixellab_runtime.gd",
+            "source": "res://tests/test_pixellab_runtime.gd",
+            "status": "passed",
+            "test": "test_all_heroes_animate_and_keep_their_feet_at_the_origin"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 90,
+            "duration_ms": 26,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_pixellab_runtime.gd",
+            "source": "res://tests/test_pixellab_runtime.gd",
+            "status": "passed",
+            "test": "test_all_enemy_ids_select_distinct_libraries_and_pool_state_resets"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 24,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_pixellab_runtime.gd",
+            "source": "res://tests/test_pixellab_runtime.gd",
+            "status": "passed",
+            "test": "test_boss_cooldown_restart_selects_blink_or_cast_without_changing_damage"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 20,
+            "duration_ms": 18,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_pixellab_runtime.gd",
+            "source": "res://tests/test_pixellab_runtime.gd",
+            "status": "passed",
+            "test": "test_projectile_reuse_switches_between_animation_and_static_star"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 33,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_pixellab_runtime.gd",
+            "source": "res://tests/test_pixellab_runtime.gd",
+            "status": "passed",
+            "test": "test_lamp_animates_only_after_lighting_and_reset_returns_first_frame"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 27,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_pool_reuse.gd",
+            "source": "res://tests/test_pool_reuse.gd",
+            "status": "passed",
+            "test": "test_prewarm_then_acquire_keeps_effect_processing"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 8,
+            "duration_ms": 55,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_pool_reuse.gd",
+            "source": "res://tests/test_pool_reuse.gd",
+            "status": "passed",
+            "test": "test_release_then_reacquire_in_same_frame_uses_latest_state"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 22,
+            "duration_ms": 21,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_profile_transactions.gd",
+            "source": "res://tests/test_profile_transactions.gd",
+            "status": "passed",
+            "test": "test_failed_settlement_preserves_progress_and_can_retry_once"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 17,
+            "duration_ms": 27,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_profile_transactions.gd",
+            "source": "res://tests/test_profile_transactions.gd",
+            "status": "passed",
+            "test": "test_failed_purchase_and_unlock_do_not_charge_or_grant"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 9,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_profile_transactions.gd",
+            "source": "res://tests/test_profile_transactions.gd",
+            "status": "passed",
+            "test": "test_future_version_guard_rejects_all_progress_transactions"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 26,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_profile_transactions.gd",
+            "source": "res://tests/test_profile_transactions.gd",
+            "status": "passed",
+            "test": "test_map_records_are_independent_monotonic_and_persisted"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 4,
+            "duration_ms": 11,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_profile_transactions.gd",
+            "source": "res://tests/test_profile_transactions.gd",
+            "status": "passed",
+            "test": "test_first_run_records_map_without_an_existing_save"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 14,
+            "duration_ms": 29,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_profile_transactions.gd",
+            "source": "res://tests/test_profile_transactions.gd",
+            "status": "passed",
+            "test": "test_v2_migration_preserves_global_record_without_guessing_map"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 5,
+            "duration_ms": 1,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_profile_transactions.gd",
+            "source": "res://tests/test_profile_transactions.gd",
+            "status": "passed",
+            "test": "test_map_record_load_rejects_unknown_keys_and_invalid_values"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 2,
+            "duration_ms": 28,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_resource_scan.gd",
+            "source": "res://tests/test_resource_scan.gd",
+            "status": "passed",
+            "test": "test_resource_scan_honors_nested_gdignore"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 10,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_sprite_frame_animator.gd",
+            "source": "res://tests/test_sprite_frame_animator.gd",
+            "status": "passed",
+            "test": "test_one_shot_returns_to_latest_locomotion_and_preserves_mirror"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 3,
+            "duration_ms": 10,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_sprite_frame_animator.gd",
+            "source": "res://tests/test_sprite_frame_animator.gd",
+            "status": "passed",
+            "test": "test_single_frame_one_shot_unlocks_and_zero_delta_does_not_advance"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 12,
+            "duration_ms": 91,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_rock_blocks_four_sides_and_fast_motion_keeps_foot_anchor"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 3,
+            "duration_ms": 86,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_thin_wall_stops_dash_and_diagonal_movement_slides"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 2,
+            "duration_ms": 88,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_tree_trunk_blocks_but_canopy_is_walkable"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 936,
+            "duration_ms": 119,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_enemy_goes_around_rock_and_reuse_clears_steering"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 419,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_spawn_relocation_avoids_scenery_and_radius_is_instance_local"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 28,
+            "duration_ms": 246,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_large_boss_reaches_player_sized_edge_targets_from_four_sides"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 6,
+            "duration_ms": 76,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_distant_second_wall_does_not_hold_first_wall_tangent"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 17,
+            "duration_ms": 130,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_large_boss_thin_wall_and_pool_reuse_preserve_motion_limits"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 8,
+            "duration_ms": 329,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://tests/test_world_obstacles.gd",
+            "source": "res://tests/test_world_obstacles.gd",
+            "status": "passed",
+            "test": "test_large_boss_reaches_real_1217_and_1219_scenery_positions"
+          }
+        ],
+        "scripts": [
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_app_reliability.gd",
+            "tests": 13
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_audio_lifecycle.gd",
+            "tests": 2
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_awakening_descriptions.gd",
+            "tests": 2
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_boss_casts.gd",
+            "tests": 7
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_core_systems.gd",
+            "tests": 11
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_enemy_identity.gd",
+            "tests": 1
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_first_night_guide.gd",
+            "tests": 5
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_input_settings.gd",
+            "tests": 7
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_night_depth_rules.gd",
+            "tests": 4
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_night_polish.gd",
+            "tests": 7
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_night_systems.gd",
+            "tests": 13
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_pixellab_runtime.gd",
+            "tests": 5
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_pool_reuse.gd",
+            "tests": 2
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_profile_transactions.gd",
+            "tests": 7
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_resource_scan.gd",
+            "tests": 1
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_sprite_frame_animator.gd",
+            "tests": 2
+          },
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://tests/test_world_obstacles.gd",
+            "tests": 9
+          }
+        ],
+        "tests_dir": "res://tests",
+        "test_script_count": 17,
+        "command": [
+          "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--debug",
+          "--ignore-error-breaks",
+          "--path",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+          "--script",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\test\\mini_test_runner.gd",
+          "{\"tests_dir\":\"tests\",\"select\":\"\",\"test_timeout_seconds\":10.0,\"strict\":true}"
+        ],
+        "returncode": 0,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "prepare_tests",
+      "seconds": 2.089,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\test\\run_tests.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+        "--tests-dir",
+        "ui/menus/reference_prepare/checks",
+        "--strict"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+      "report": {
+        "counts": {
+          "scripts": 1,
+          "tests": 3,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "pending": 0,
+          "risky": 0,
+          "timed_out": 0,
+          "non_test_failures": 0
+        },
+        "discovered_tests": [
+          "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd::test_fill_preserves_input_and_displays_locked_long_night",
+          "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd::test_static_connections_emit_controller_intents",
+          "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd::test_departure_focus_uses_button_shape_and_preserves_controller_intent"
+        ],
+        "duration_s": 1.891,
+        "failures": [],
+        "framework": "mini",
+        "notes": [],
+        "ok": true,
+        "results": [
+          {
+            "allow_errors": false,
+            "asserts": 10,
+            "duration_ms": 377,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd",
+            "source": "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd",
+            "status": "passed",
+            "test": "test_fill_preserves_input_and_displays_locked_long_night"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 9,
+            "duration_ms": 169,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd",
+            "source": "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd",
+            "status": "passed",
+            "test": "test_static_connections_emit_controller_intents"
+          },
+          {
+            "allow_errors": false,
+            "asserts": 8,
+            "duration_ms": 159,
+            "failures": [],
+            "kind": "test",
+            "line": 0,
+            "message": "",
+            "script": "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd",
+            "source": "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd",
+            "status": "passed",
+            "test": "test_departure_focus_uses_button_shape_and_preserves_controller_intent"
+          }
+        ],
+        "scripts": [
+          {
+            "error": null,
+            "orphans": 0,
+            "script": "res://ui/menus/reference_prepare/checks/test_reference_prepare.gd",
+            "tests": 3
+          }
+        ],
+        "tests_dir": "res://ui/menus/reference_prepare/checks",
+        "test_script_count": 1,
+        "command": [
+          "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--debug",
+          "--ignore-error-breaks",
+          "--path",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+          "--script",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\test\\mini_test_runner.gd",
+          "{\"tests_dir\":\"ui/menus/reference_prepare/checks\",\"select\":\"\",\"test_timeout_seconds\":10.0,\"strict\":true}"
+        ],
+        "returncode": 0,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "main",
+      "seconds": 6.936,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\debug\\run_project.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+        "--quit-after",
+        "300",
+        "--timeout",
+        "90"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+      "report": {
+        "ok": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 6.72,
+        "command": [
+          "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--debug",
+          "--ignore-error-breaks",
+          "--path",
+          "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+          "--quit-after",
+          "300"
+        ],
+        "counts": {
+          "total": 0,
+          "errors": 0,
+          "parse_errors": 0,
+          "warnings": 0,
+          "info": 0
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "name": "inspect_focus",
+      "seconds": 1.656,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--debug",
+        "--ignore-error-breaks",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+        "--script",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\core\\dispatcher.gd",
+        "inspect_scene",
+        "{\"scene_path\": \"res://ui/menus/reference_prepare/depart_focus.tscn\"}"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "inspect_prepare",
+      "seconds": 2.06,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--debug",
+        "--ignore-error-breaks",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+        "--script",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source\\.agents\\skills\\godot\\scripts\\core\\dispatcher.gd",
+        "inspect_scene",
+        "{\"scene_path\": \"res://ui/menus/reference_prepare/reference_prepare.tscn\"}"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_prepare_focus_2oj0oi3q\\source",
+      "report": {
+        "ok": true
+      }
+    }
+  ]
+}

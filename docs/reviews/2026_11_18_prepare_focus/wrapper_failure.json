@@ -1,0 +1,6 @@
+{
+  "operation": "scene_batch",
+  "engine_exit": 0,
+  "wrapper_error": "Expected exactly one structured check report",
+  "reason": "scene_batch emits text success, not structured JSON; scene mutation succeeded; do not repeat it"
+}
