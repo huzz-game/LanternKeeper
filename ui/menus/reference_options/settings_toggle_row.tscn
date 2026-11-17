@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/menus/reference_options/settings_caption.tscn" id="CaptionScene"]
+
 [ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/flash.svg" id="Icon"]
 [ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/toggle_off.svg" id="Off"]
 [ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/toggle_on.svg" id="On"]
@@ -31,9 +33,11 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="." unique_id=1766668630]
+[node name="Title" parent="." instance=ExtResource("CaptionScene")]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="Caption" parent="Title"]
 text = "减弱闪光"
 
 [node name="Toggle" type="CheckButton" parent="." unique_id=231363173]
@@ -100,3 +104,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="toggled" from="Toggle" to="." method="_on_toggled"]
+
+[editable path="Title"]

@@ -8,6 +8,7 @@ var _out: String
 var _commands: Array[Dictionary] = []
 var _focus_chain: Array[String] = []
 var _mapping_checks: Array[Dictionary] = []
+var _caption_checks: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -91,6 +92,7 @@ func _run() -> void:
 	_page.fill(proposal_values)
 	await _capture("proposal_values_fixture")
 	await _check_mapping(proposal_values)
+	await _check_captions(proposal_values)
 	var controls: Array[Dictionary] = []
 	_collect(_page, controls)
 	var report: Dictionary = {"scene": PAGE, "window": [root.size.x, root.size.y],
@@ -98,6 +100,7 @@ func _run() -> void:
 		"proposal_values_fixture": proposal_values, "commands": _commands,
 		"focus_chain": _focus_chain, "controls": controls,
 		"mapping_checks": _mapping_checks,
+		"caption_checks": _caption_checks,
 		"input_checks": ["tab_cycle", "keyboard_slider", "keyboard_toggles",
 			"keyboard_buttons", "standalone_cancel_once", "joypad_navigation",
 			"mouse_slider", "model_unchanged"],
@@ -220,4 +223,58 @@ func _mouse(point: Vector2, pressed: bool) -> void:
 	event.position = point
 	event.pressed = pressed
 	root.push_input(event, true)
+	await process_frame
+
+
+func _check_captions(proposal: Dictionary) -> void:
+	for name: String in ["Flash", "Fullscreen", "Guidance"]:
+		var row: Control = _page.get_node("%" + name) as Control
+		var toggle: CheckButton = row.get_node("Toggle") as CheckButton
+		var caption: Label = row.get_node("Title/Caption") as Label
+		var bounds: Rect2 = toggle.get_global_rect()
+		_caption_checks.append({"row": name, "kind": "caption_clear_of_hit_target",
+			"passed": not caption.get_global_rect().intersects(bounds)})
+		for ratio: float in [0.15, 0.5, 0.85]:
+			var point: Vector2 = Vector2(lerpf(bounds.position.x, bounds.end.x, ratio),
+				bounds.get_center().y - 4.0)
+			var passed: bool = true
+			for initial: bool in [false, true]:
+				row.call("fill", {name.to_lower(): initial})
+				var before: int = _commands.size()
+				await _mouse(point, true)
+				await _mouse(point, false)
+				passed = passed and toggle.button_pressed != initial
+				passed = passed and _commands.size() == before + 1
+			_caption_checks.append({"row": name, "kind": "mouse_toggle_both_states",
+				"ratio": ratio, "passed": passed})
+		for device: int in [0, 3]:
+			toggle.grab_focus()
+			row.call("fill", {name.to_lower(): false})
+			var before: int = _commands.size()
+			for pressed: bool in [true, false]:
+				var accept: InputEventJoypadButton = InputEventJoypadButton.new()
+				accept.device = device
+				accept.button_index = JOY_BUTTON_A
+				accept.pressed = pressed
+				assert(accept.is_action("ui_accept"))
+				Input.parse_input_event(accept)
+				await process_frame
+			_caption_checks.append({"row": name, "kind": "joypad_accept",
+				"device": device, "passed": toggle.button_pressed
+					and _commands.size() == before + 1 and root.gui_get_focus_owner() == toggle})
+		toggle.grab_focus()
+		var next_path: NodePath = toggle.focus_neighbor_bottom
+		var next_control: Control = toggle.get_node(next_path) as Control
+		for pressed: bool in [true, false]:
+			var joy: InputEventJoypadButton = InputEventJoypadButton.new()
+			joy.button_index = JOY_BUTTON_DPAD_DOWN
+			joy.pressed = pressed
+			Input.parse_input_event(joy)
+			await process_frame
+		_caption_checks.append({"row": name, "kind": "joypad_focus_navigation",
+			"passed": root.gui_get_focus_owner() == next_control})
+	for check: Dictionary in _caption_checks:
+		assert(bool(check.passed), JSON.stringify(check))
+	_page.call("fill", proposal)
+	root.gui_release_focus()
 	await process_frame
