@@ -59,6 +59,7 @@ characters = Array[Dictionary]([{
 }])
 arts = Array[Dictionary]([{
 "awaken": "萤河",
+"awaken_description": "高频追踪萤弹，威力提升；萤弹击败影团时额外获得萤火经验",
 "cooldown": 0.8,
 "damage": 13.0,
 "description": "追踪最近影团，逐级增加萤弹",
@@ -69,6 +70,7 @@ arts = Array[Dictionary]([{
 "wick": "bottle"
 }, {
 "awaken": "日轮",
+"awaken_description": "六枚灯火绕身旋转，轨道随时间向内外伸缩，威力提升",
 "cooldown": 0.65,
 "damage": 15.0,
 "description": "灯火绕身旋转，守住身边",
@@ -79,6 +81,7 @@ arts = Array[Dictionary]([{
 "wick": "long_wick"
 }, {
 "awaken": "晨钟",
+"awaken_description": "光波威力提升；一次命中至少五个影团时回复灯火",
 "cooldown": 2.8,
 "damage": 22.0,
 "description": "光波扩散，击退范围内影团",
@@ -89,6 +92,7 @@ arts = Array[Dictionary]([{
 "wick": "bell"
 }, {
 "awaken": "天轮",
+"awaken_description": "同时向四方发射贯穿回旋星，折返时可再次命中，威力提升",
 "cooldown": 1.8,
 "damage": 17.0,
 "description": "贯穿影团，飞到远处后折返",
@@ -99,6 +103,7 @@ arts = Array[Dictionary]([{
 "wick": "chart"
 }, {
 "awaken": "虹棱",
+"awaken_description": "彩虹光线在更多影团之间连续折射，威力提升",
 "cooldown": 1.6,
 "damage": 23.0,
 "description": "光线在影团之间折射",
@@ -109,6 +114,7 @@ arts = Array[Dictionary]([{
 "wick": "glass"
 }, {
 "awaken": "荆棘园",
+"awaken_description": "强化花地伤害，使花地上的影团减速，并对啃花虫造成重创",
 "cooldown": 1.2,
 "damage": 18.0,
 "description": "花地上的影团持续受到伤害",
@@ -119,6 +125,7 @@ arts = Array[Dictionary]([{
 "wick": "shears"
 }, {
 "awaken": "灯会",
+"awaken_description": "灯笼持续开花并攻击，相邻灯笼之间的连线也能伤敌，威力提升",
 "cooldown": 5.0,
 "damage": 16.0,
 "description": "留下临时灯笼，开花并攻击",
@@ -129,6 +136,7 @@ arts = Array[Dictionary]([{
 "wick": "ribbon"
 }, {
 "awaken": "风之絮",
+"awaken_description": "优先朝光域外影团发射；消散时的开花与伤害范围扩大，威力提升",
 "cooldown": 2.1,
 "damage": 24.0,
 "description": "飘向暗处，落地伤敌并开花",

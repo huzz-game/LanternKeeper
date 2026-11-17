@@ -125,6 +125,7 @@ func choices() -> Array[Dictionary]:
 		if current >= 5 and rank(str(art.wick)) > 0 and not awakened.has(id):
 			var evolution: Dictionary = art.duplicate()
 			evolution["kind"] = "awaken"
+			evolution["description"] = str(art.get("awaken_description", art.description))
 			result.append(evolution)
 			break
 	for art: Dictionary in content.arts:
