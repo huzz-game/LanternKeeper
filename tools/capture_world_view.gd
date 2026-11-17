@@ -14,6 +14,13 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	await _capture_world()
+	# Fixture-local scene/world references leave scope before production shutdown.
+	await app.call("_request_quit")
+	app = null
+
+
+func _capture_world() -> void:
 	root.get_node("Settings").first_night_guidance = false
 	var scene: PackedScene = load(str(ProjectSettings.get_setting("application/run/main_scene")))
 	app = scene.instantiate()
@@ -77,14 +84,9 @@ func _run() -> void:
 			world._scenery.light_position = anchor
 			await _capture(kind + "_" + side, "Actual Y sort at foot anchors; no depth overrides")
 	var manifest: FileAccess = FileAccess.open(output + "/capture_manifest.json", FileAccess.WRITE)
-	manifest.store_string(JSON.stringify({"resolution": root.size, "captures": evidence,
-		"seed": 1117, "user_data_dir": OS.get_user_data_dir()}, "\t"))
+	manifest.store_string(JSON.stringify({"resolution": [root.size.x, root.size.y],
+		"captures": evidence, "seed": 1117, "user_data_dir": OS.get_user_data_dir()}, "\t"))
 	manifest.close()
-	world.stop()
-	await root.get_node("AudioManager").shutdown(2.0)
-	app.queue_free()
-	await process_frame
-	quit()
 
 
 func _capture(label: String, description: String) -> void:
