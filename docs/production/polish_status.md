@@ -1,11 +1,12 @@
 # Visual / combat polish handoff — 2026-11-17
 
-Status: combat polish and reference HUD batch is implemented and being committed after checks.
+Status: combat polish and reference HUD batch committed as `cc31177` after checks.
 Visual fidelity is improved, not approved as identical to the target. Coordinator owns final
 release packaging and final acceptance; no separate older playtest export is being promoted.
 
 Latest steering: coordinator reported the user's stricter requirement for detail consistency.
-HUD convergence has a stable handoff snapshot; final release notice follows the source commit.
+All listed runtime files are now released to coordinator / PixelLab integration. This task
+only owns the isolated effects-capture tool after handoff. Do not read this file as a lock.
 
 **RELEASED TO COORDINATOR NOW: `game/night/lantern_keeper.gd`.** Existing uncommitted changes
 in that file are this task's HUD `arts`/`awakened` data, per-character active fuel check,
@@ -82,6 +83,18 @@ that version string does not imply the visual changes are absent.
 
 ## Evidence so far
 
+- `tools/capture_effects_suite.py` now runs all eight awakenings and four hero ultimates in
+  isolated user data. Latest successful report:
+  `build/reports/effects_runs/20261117_211109_22692/report.json` (12 fresh PNGs, recorded
+  SHA256 hashes, zero engine errors/warnings, actual user directory verified). The suite
+  instantiates NightWorld directly, never awards profile progress or calls result settlement.
+  Each case resets its seed, world, pools, field and actor state. It checks active world state,
+  absence of pending upgrades, visual layers and on-screen projectile visibility.
+- Visual inspection of this suite exposed root VFX below flowers and same-frame deferred
+  pool disable overwriting activation. Coordinator fixed layer ordering and pool scheduling;
+  successful recapture visibly shows three linked lamps and six orbiting flames, with the
+  initial ultimate ring fading normally. The latest captures include integrated PixelLab actors.
+
 - Latest `hud_validate.json`: zero errors/warnings; `hud_tests.json`: 52/52 tests at last
   completed run (coordinator/asset work may add further tests). Full `hud_smoke.json`: 59/59
   scenes passed; `hud_scenario.json`: real input assertions passed without diagnostics.
@@ -119,7 +132,8 @@ AnimatedSprite2D requires adjusting typed references, hframes/frame normalizatio
 Enemy `$Sprite2D` uses an eight-frame 4x2 `shadows_clean.png` atlas and local flash material.
 `root_left`, `slow_factor`, reveal and pool reset must survive animation integration.
 `NightWorld._draw` still draws orbit / summoned lantern art; do not accidentally cover it
-with a new opaque terrain layer. BloomField's Ground is at z_index=-1.
+with a new opaque terrain layer. Coordinator moved BloomField to z=-2 and scenery to z=-1;
+Ground's relative z=-1 therefore puts it at -3. World effects at zero remain above flowers.
 
 Existing staged changes belong to another thread. Final commit here will use an explicit path
 list and `git commit --only`, never sweep the shared index.
@@ -129,5 +143,5 @@ list and `git commit --only`, never sweep the shared index.
 Do not call this a Steam release solely because these tests pass. Still check long-run balance
 and difficulty, real controller / Steam Deck play, English localization if shipping that locale,
 Steamworks account / achievements / cloud / depot / store materials, AI asset disclosure and
-final asset license registry. This task will provide source, verification and an isolated exe;
-the coordinator owns unified release versioning and distribution packaging.
+final asset license registry. This task provides committed source and reproducible verification;
+the coordinator owns the isolated EXE, unified release versioning and distribution packaging.
