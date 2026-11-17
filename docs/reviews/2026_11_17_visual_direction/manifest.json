@@ -1,0 +1,43 @@
+{
+  "status": "draft_for_review",
+  "tool": "built-in image_gen",
+  "production_assets_changed": false,
+  "images": [
+    {
+      "file": "01_combat_target.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6846e89dc8eda5dffaca533baa68ecfb2a271ba248c034e24ac5eaaf2497b780"
+    },
+    {
+      "file": "02_light_bloom_loop.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "869b0d26ce832150a932b6affdb2b6322ea75a1849ba7c0f8b09c698e601b816"
+    },
+    {
+      "file": "03_heroes_motion.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "9734377328d80539858aa4586b9d052cb2a74fc6e35e285482b62fd2b56360cf"
+    },
+    {
+      "file": "04_awakenings.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "e6909d53d7c94f1b5dfadcc83011e05b62b1b6fccf58dcacbaa22539459be005"
+    },
+    {
+      "file": "05_enemies_world.png",
+      "width": 1679,
+      "height": 937,
+      "sha256": "207033bedafc044f8423b703352377ff348e55686deb9dfdf42005fb4950d5c3"
+    },
+    {
+      "file": "06_ui_feedback.png",
+      "width": 1678,
+      "height": 937,
+      "sha256": "32aed245fe4b593923330670825079e40cbe596771ca3c7a90171747502a41e1"
+    }
+  ]
+}

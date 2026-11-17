@@ -1,0 +1,7 @@
+{
+  "key": "03_heroes_motion",
+  "reason": "Removed invented healing captions; small sun now lights an expanded ground area centered on Ah Ying.",
+  "prompt": "Edit this existing 灯守 animation review board. Preserve the four-row grid, all four approved character identities, header, column headings, skill name plaques, all poses and all other illustrations exactly. Two precise corrections only: (1) REMOVE ALL small explanatory sentence captions beneath the illustrations in every cell. Leave those baseline caption areas clean dark indigo. Keep only the short row names, column headings, skill names and main title. Those generated captions incorrectly invented healing mechanics and must not remain. No replacement prose. (2) In the TOP RIGHT 阿萤 小太阳 cell only, replace the large floating lotus inside a bubble to the right with an enlarged circular warm honey LIGHT POOL CENTERED UNDER AH YING HERSELF, surrounded by small ordinary ground flowers opening at its fringe. Ah Ying's lantern shines like a tiny sun and lights the ground, not a separate hovering object; no giant lotus, no healing cross, no shield dome. Keep that cell's character and plaque. Everything remains hand-painted cozy 2D in the same palette. Do not add any new text or powers.",
+  "source": "C:/Users/wps/.codex/generated_images/01a1e8f9-5c2c-7cd1-a5a2-20e625a5fdb6/exec-a0356999-c820-40ca-916a-b34ed01efd46.png",
+  "selected": "E:/code/huzz-game/LanternKeeper/docs/reviews/2026_11_17_visual_direction/03_heroes_motion.png"
+}
