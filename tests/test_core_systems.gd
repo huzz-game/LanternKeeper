@@ -25,6 +25,22 @@ func test_seeded_rng_determinism_and_xp_curve() -> void:
 	assert_almost_eq(SeededRng.compute_effective_radius(0.0, 100.0, 90.0, 220.0, 1.0), 90.0)
 
 
+func test_derived_rng_retains_recorded_sequence_and_parent_independence() -> void:
+	var parent_rng: SeededRng = SeededRng.new(4242)
+	var control_rng: SeededRng = SeededRng.new(4242)
+	var child_rng: SeededRng = parent_rng.derive("waves") as SeededRng
+	assert_true(child_rng != null)
+	# Recorded from the original implementation in the pinned 4.7.2 release EXE.
+	var recorded: Array[int] = [487038, 43787, 567576, 394188, 585858,
+		442363, 196171, 506864, 326123, 694979]
+	for expected: int in recorded:
+		assert_eq(child_rng.randi_range(0, 1000000), expected)
+	for index: int in range(10):
+		assert_eq(parent_rng.randi_range(0, 1000000), control_rng.randi_range(0, 1000000))
+	var other_rng: SeededRng = SeededRng.new(4242).derive("drops") as SeededRng
+	assert_true(other_rng.randi_range(0, 1000000) != recorded[0])
+
+
 func test_health_and_hurtbox_lit_vs_dark_and_armor() -> void:
 	var holder := Node2D.new()
 	add_child_autofree(holder)

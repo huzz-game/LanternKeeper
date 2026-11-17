@@ -50,7 +50,7 @@ func configure(
 	_hit_spark_pool = hit_spark_pool
 	if active_stage != null:
 		stage_data = active_stage
-	_rng = SeededRng.new(seed_value).derive("waves")
+	_rng = SeededRng.new(seed_value).derive("waves") as SeededRng
 	_spawn_timer = 0.35
 	_next_boss_index = 0
 

@@ -13,8 +13,11 @@ func init_with_seed(seed_value: int) -> void:
 	_rng.seed = seed_value
 
 
-func derive(salt: String) -> SeededRng:
-	var child := SeededRng.new()
+## Keep the factory free of self-typed references: compiled exports otherwise
+## retain this script at shutdown. Callers cast the returned instance to SeededRng.
+func derive(salt: String) -> RefCounted:
+	var factory: GDScript = get_script() as GDScript
+	var child: RefCounted = factory.new() as RefCounted
 	var combined: int = hash(str(_rng.seed) + ":" + salt)
 	child.init_with_seed(combined)
 	return child
