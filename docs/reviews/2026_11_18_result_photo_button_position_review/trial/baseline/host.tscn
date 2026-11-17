@@ -1,0 +1,1305 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/run_end/reference_result/result_theme.tres" id="1_c03ss"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/art/settings_parts_revision.png" id="3_f4ana"]
+[ext_resource type="FontVariation" path="res://ui/run_end/reference_result/title_font.tres" id="4_hhjiq"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/title_backdrop.tres" id="4_nhwie"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/title_defeat_material.tres" id="4_tf7f8"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/stat_icons.png" id="5_dcva3"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/slot_outline.png" id="7_5w3ct"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/map_title_plaque.tres" id="7_6bhhn"]
+[ext_resource type="StyleBox" path="res://ui/run_end/reference_result/stat_card.tres" id="8_xdl7f"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_leaf.tres" id="10_pl4ne"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/section_divider_left.tres" id="11_1cy2x"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/section_rule_left.tres" id="11_sei86"]
+[ext_resource type="Theme" path="res://ui/run_end/reference_result/footer_actions_theme.tres" id="11_slugd"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_lantern.tres" id="11_tiali"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/section_divider_right.tres" id="12_sei86"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_retry.tres" id="12_slugd"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_home.tres" id="13_hhjiq"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/section_rule_right.tres" id="13_tfbwv"]
+[ext_resource type="Theme" path="res://ui/run_end/reference_result/footer_caption_theme.tres" id="14_slugd"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_discard.tres" id="14_tf7f8"]
+[ext_resource type="PackedScene" path="res://ui/run_end/reference_result/map_frame/map_frame.tscn" id="MapFrameDecoration"]
+[ext_resource type="PackedScene" path="res://ui/run_end/reference_result/result_flower_map.tscn" id="Map"]
+[ext_resource type="Script" path="res://ui/run_end/reference_result/reference_result.gd" id="Script"]
+[ext_resource type="PackedScene" path="res://ui/common/equipment_slot/equipment_slot.tscn" id="Slot"]
+[ext_resource type="StyleBox" path="res://ui/run_end/reference_result/slot_inset.tres" id="SlotInset"]
+[ext_resource type="StyleBox" path="res://ui/run_end/reference_result/wick_inset.tres" id="WickInset"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c03ss"]
+atlas = ExtResource("3_f4ana")
+region = Rect2(0, 0, 1672, 164)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5d3p"]
+atlas = ExtResource("3_f4ana")
+region = Rect2(0, 748, 1672, 193)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3767"]
+atlas = ExtResource("3_f4ana")
+region = Rect2(0, 164, 211, 584)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj4w7"]
+atlas = ExtResource("3_f4ana")
+region = Rect2(1462, 164, 210, 584)
+filter_clip = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pl4ne"]
+
+[sub_resource type="StyleBoxLine" id="Line"]
+color = Color(0.73, 0.44, 0.18, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="Inset"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.055, 0.035, 0.1, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.68, 0.39, 0.15, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_size = 3
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slugd"]
+atlas = ExtResource("5_dcva3")
+region = Rect2(108, 205, 324, 324)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hhjiq"]
+texture = SubResource("AtlasTexture_slugd")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tf7f8"]
+atlas = ExtResource("5_dcva3")
+region = Rect2(634, 180, 368, 368)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nhwie"]
+texture = SubResource("AtlasTexture_tf7f8")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdl7f"]
+atlas = ExtResource("5_dcva3")
+region = Rect2(1140, 148, 424, 424)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lvktq"]
+texture = SubResource("AtlasTexture_xdl7f")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8x0s"]
+atlas = ExtResource("5_dcva3")
+region = Rect2(1698, 130, 412, 412)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6bhhn"]
+texture = SubResource("AtlasTexture_s8x0s")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nhwie"]
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.11764706, 0.0627451, 0.16862746, 0.4392157)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.75686276, 0.5176471, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xdl7f"]
+bg_color = Color(0.35686275, 0.15294118, 0.023529412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7490196, 0.45490196, 0.11764706, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_slugd"]
+color = Color(0.75686276, 0.5176471, 0.21176471, 1)
+
+[node name="ReferenceResult" type="Control" unique_id=1567559798]
+process_mode = 3
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_c03ss")
+script = ExtResource("Script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1509717260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.024, 0.08, 1)
+
+[node name="Top" type="TextureRect" parent="Background" unique_id=15384018]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.17428268
+mouse_filter = 2
+texture = SubResource("AtlasTexture_c03ss")
+expand_mode = 1
+
+[node name="Bottom" type="TextureRect" parent="Background" unique_id=530597034]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.79489905
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_j5d3p")
+expand_mode = 1
+
+[node name="Left" type="TextureRect" parent="Background" unique_id=66100744]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.17428268
+anchor_right = 0.12619618
+anchor_bottom = 0.79489905
+mouse_filter = 2
+texture = SubResource("AtlasTexture_a3767")
+expand_mode = 1
+
+[node name="Right" type="TextureRect" parent="Background" unique_id=1920171491]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8744019
+anchor_top = 0.17428268
+anchor_right = 1.0
+anchor_bottom = 0.79489905
+mouse_filter = 2
+texture = SubResource("AtlasTexture_xj4w7")
+expand_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=294877108]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="Frame" type="PanelContainer" parent="Margin" unique_id=966183163]
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame" unique_id=1427324415]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitlePlate" type="Label" parent="Margin/Frame/Column" unique_id=985812780]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"DefeatTitle"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Backdrop" type="TextureRect" parent="Margin/Frame/Column/TitlePlate" unique_id=1737947030]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -50.0
+offset_right = 7.0
+offset_bottom = -2.0
+mouse_filter = 2
+texture = ExtResource("4_nhwie")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Margin/Frame/Column/TitlePlate" unique_id=1361760231]
+unique_name_in_owner = true
+material = ExtResource("4_tf7f8")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.09411765, 0.03529412, 0.09411765, 1)
+theme_override_colors/font_outline_color = Color(0.44313726, 0.2, 0.11764706, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("4_hhjiq")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pl4ne")
+text = "灯火暂歇"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopLine" type="HSeparator" parent="Margin/Frame/Column" unique_id=737796043]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Line")
+
+[node name="Body" type="HBoxContainer" parent="Margin/Frame/Column" unique_id=852727678]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="LeftPadding" type="Control" parent="Margin/Frame/Column/Body" unique_id=1362614022]
+custom_minimum_size = Vector2(11, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Left" type="VBoxContainer" parent="Margin/Frame/Column/Body" unique_id=1994924581]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.1102941
+theme_override_constants/separation = 6
+
+[node name="MapTitle" type="Label" parent="Margin/Frame/Column/Body/Left" unique_id=74762250]
+custom_minimum_size = Vector2(0, 29)
+layout_mode = 2
+theme_override_font_sizes/font_size = 1
+horizontal_alignment = 1
+
+[node name="Plaque" type="TextureRect" parent="Margin/Frame/Column/Body/Left/MapTitle" unique_id=1995112804]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -23.0
+offset_right = 174.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_6bhhn")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Left/MapTitle" unique_id=306977698]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = -1.0
+offset_right = 21.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 27
+text = "本夜花海"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapFrame" type="PanelContainer" parent="Margin/Frame/Column/Body/Left" unique_id=661583637]
+custom_minimum_size = Vector2(0, 378)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("Inset")
+
+[node name="FlowerMap" parent="Margin/Frame/Column/Body/Left/MapFrame" unique_id=786343746 instance=ExtResource("Map")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FrameDecoration" parent="Margin/Frame/Column/Body/Left/MapFrame/FlowerMap" instance=ExtResource("MapFrameDecoration")]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+
+[node name="MapEmpty" type="Label" parent="Margin/Frame/Column/Body/Left/MapFrame" unique_id=551010730]
+unique_name_in_owner = true
+layout_mode = 2
+text = "尚无本局花海记录"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PhotoRow" type="HBoxContainer" parent="Margin/Frame/Column/Body/Left" unique_id=1790210281]
+custom_minimum_size = Vector2(0, 47)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Balance" type="Control" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1278669344]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.16
+mouse_filter = 2
+
+[node name="Photo" type="Button" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1586910187]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(236, 47)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "▧  保存花海图"
+
+[node name="PhotoStatus" type="RichTextLabel" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1007205122]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 14
+text = "图片导出反馈"
+
+[node name="ColumnGap" type="Control" parent="Margin/Frame/Column/Body" unique_id=873547575]
+custom_minimum_size = Vector2(21, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Right" type="VBoxContainer" parent="Margin/Frame/Column/Body" unique_id=820772422]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="StatisticsMargin" type="MarginContainer" parent="Margin/Frame/Column/Body/Right" unique_id=990959124]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Statistics" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin" unique_id=1325924109]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Time" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=1763154028]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("8_xdl7f")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time" unique_id=1486066166]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column" unique_id=160378780]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_hhjiq")
+horizontal_alignment = 1
+
+[node name="TimeValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column" unique_id=918706261]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column" unique_id=1444142309]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "守夜"
+horizontal_alignment = 1
+
+[node name="Bloom" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=2031854347]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("8_xdl7f")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom" unique_id=1148342574]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column" unique_id=405561630]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.55, 0.72, 1)
+theme_override_font_sizes/font_size = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_nhwie")
+horizontal_alignment = 1
+
+[node name="BloomValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column" unique_id=409290152]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column" unique_id=261506605]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "花开"
+horizontal_alignment = 1
+
+[node name="Kills" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=1237730486]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("8_xdl7f")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills" unique_id=1295876868]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column" unique_id=314159749]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7, 0.45, 1, 1)
+theme_override_font_sizes/font_size = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_lvktq")
+horizontal_alignment = 1
+
+[node name="KillsValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column" unique_id=702589259]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column" unique_id=630171601]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "净化"
+horizontal_alignment = 1
+
+[node name="Reward" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=1254144659]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("8_xdl7f")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward" unique_id=1274198661]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column" unique_id=1811224769]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_6bhhn")
+horizontal_alignment = 1
+
+[node name="RewardValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column" unique_id=1935891795]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column" unique_id=410987354]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "星砂"
+horizontal_alignment = 1
+
+[node name="ArtsTitle" type="Label" parent="Margin/Frame/Column/Body/Right" unique_id=256384242]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 1
+horizontal_alignment = 1
+
+[node name="LeftDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/ArtsTitle" unique_id=1044114220]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("11_sei86")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -12.5
+offset_right = -46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_1cy2x")
+expand_mode = 1
+
+[node name="RightDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/ArtsTitle" unique_id=127761780]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("13_tfbwv")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -12.5
+offset_right = 254.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_sei86")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/ArtsTitle" unique_id=1407720509]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.5
+offset_bottom = -0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 23
+text = "灯术"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Arts" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right" unique_id=1565174097]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="ArtOne" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=663673493 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(122, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickOne")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtOne" index="0"]
+theme_override_styles/panel = ExtResource("SlotInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtOne/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtOne" unique_id=1887684919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="ArtTwo" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=1928145627 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(122, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickTwo")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtTwo" index="0"]
+theme_override_styles/panel = ExtResource("SlotInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtTwo/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtTwo" unique_id=131748996]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="ArtThree" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=1173540071 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(122, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickThree")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtThree" index="0"]
+theme_override_styles/panel = ExtResource("SlotInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtThree/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtThree" unique_id=703405297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="ArtFour" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=1816344244 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(122, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickFour")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtFour" index="0"]
+theme_override_styles/panel = ExtResource("SlotInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtFour/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Arts/ArtFour" unique_id=1416179606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="WicksTitle" type="Label" parent="Margin/Frame/Column/Body/Right" unique_id=437273762]
+custom_minimum_size = Vector2(0, 29)
+layout_mode = 2
+theme_override_font_sizes/font_size = 1
+horizontal_alignment = 1
+
+[node name="LeftDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/WicksTitle" unique_id=689973042]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("11_sei86")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -7.0
+offset_right = -46.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_1cy2x")
+expand_mode = 1
+
+[node name="RightDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/WicksTitle" unique_id=712694502]
+self_modulate = Color(0.88, 0.78, 0.85, 1)
+show_behind_parent = true
+material = ExtResource("13_tfbwv")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -7.0
+offset_right = 254.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_sei86")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/WicksTitle" unique_id=911109353]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 23
+text = "灯芯"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Wicks" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right" unique_id=609291382]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="WickOne" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=556802622 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 126)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtOne")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne" index="0"]
+offset_bottom = 0.0
+theme_override_styles/panel = ExtResource("WickInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne/Visual" index="2"]
+z_index = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne" unique_id=928993735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="WickTwo" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=2123507143 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 126)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtTwo")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo" index="0"]
+offset_bottom = 0.0
+theme_override_styles/panel = ExtResource("WickInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo/Visual" index="2"]
+z_index = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo" unique_id=48499292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="WickThree" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=483705547 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 126)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtThree")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree" index="0"]
+offset_bottom = 0.0
+theme_override_styles/panel = ExtResource("WickInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree/Visual" index="2"]
+z_index = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree" unique_id=2029049153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="WickFour" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=538934168 instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 126)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtFour")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour" index="0"]
+offset_bottom = 0.0
+theme_override_styles/panel = ExtResource("WickInset")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour/Visual" index="0"]
+offset_transform_enabled = true
+
+[node name="WickRank" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour/Visual" index="2"]
+z_index = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -3)
+
+[node name="Border" type="TextureRect" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour" unique_id=146807584]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_5w3ct")
+expand_mode = 1
+
+[node name="Detail" type="RichTextLabel" parent="Margin/Frame/Column/Body/Right" unique_id=129156026]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 14
+text = "选择灯术或灯芯查看详情"
+
+[node name="BottomLine" type="HSeparator" parent="Margin/Frame/Column" unique_id=448898789]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("Line")
+
+[node name="Footer" type="VBoxContainer" parent="Margin/Frame/Column" unique_id=1749266855]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Layer" type="Control" parent="Margin/Frame/Column/Footer" unique_id=486029153]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NoticeLayout" type="VBoxContainer" parent="Margin/Frame/Column/Footer/Layer" unique_id=827827349]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="StatusPanel" type="PanelContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout" unique_id=990098886]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nhwie")
+
+[node name="Content" type="Control" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/StatusPanel" unique_id=560409996]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Status" type="RichTextLabel" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/StatusPanel/Content" unique_id=1611374032]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_right = -75.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+mouse_filter = 2
+theme_override_constants/line_separation = -7
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "尚未保存"
+
+[node name="LeftLeaf" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/StatusPanel/Content" unique_id=1523916576]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 8.0
+offset_right = 68.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("10_pl4ne")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="RightLeaf" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/StatusPanel/Content" unique_id=1343517395]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_top = 8.0
+offset_right = -18.0
+offset_bottom = 36.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("10_pl4ne")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout" unique_id=826522347]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme = ExtResource("11_slugd")
+alignment = 1
+
+[node name="Revive" type="Button" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions" unique_id=404111287]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(316, 52)
+layout_mode = 2
+size_flags_vertical = 4
+accessibility_name = "再点一盏灯，剩余一次"
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 26
+
+[node name="Content" type="MarginContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive" unique_id=805474258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="Row" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive/Content" unique_id=816560887]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive/Content/Row" unique_id=1629040715]
+custom_minimum_size = Vector2(30, 42)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("11_tiali")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive/Content/Row" unique_id=287690635]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.07058824, 0.007843138, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 26
+text = "再点一盏灯"
+
+[node name="Count" type="Label" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive/Content/Row" unique_id=1003904175]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_xdl7f")
+text = "1/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="Button" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions" unique_id=1545489307]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 52)
+layout_mode = 2
+size_flags_vertical = 4
+accessibility_name = "再来一夜"
+theme_type_variation = &"PrimaryButton"
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 34
+theme_override_font_sizes/font_size = 26
+icon_alignment = 1
+
+[node name="Content" type="CenterContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry" unique_id=1641311442]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry/Content" unique_id=977560701]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry/Content/Row" unique_id=1279807370]
+custom_minimum_size = Vector2(34, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("12_slugd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RetryCaption" type="Label" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry/Content/Row" unique_id=1360431200]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("14_slugd")
+theme_type_variation = &"PrimaryCaption"
+theme_override_font_sizes/font_size = 26
+text = "再来一夜"
+
+[node name="Return" type="Button" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions" unique_id=1759190479]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 52)
+layout_mode = 2
+size_flags_vertical = 4
+accessibility_name = "回萤乡"
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 34
+theme_override_font_sizes/font_size = 26
+icon_alignment = 1
+
+[node name="Content" type="CenterContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return" unique_id=1332281280]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return/Content" unique_id=728924885]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return/Content/Row" unique_id=670437304]
+custom_minimum_size = Vector2(34, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("13_hhjiq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return/Content/Row" unique_id=470033650]
+layout_mode = 2
+theme = ExtResource("14_slugd")
+theme_type_variation = &"WoodCaption"
+theme_override_font_sizes/font_size = 26
+text = "回萤乡"
+
+[node name="Discard" type="Button" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions" unique_id=469194345]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+size_flags_vertical = 4
+accessibility_name = "放弃奖励并返回"
+theme_type_variation = &"DangerButton"
+theme_override_colors/font_color = Color(1, 0.68, 0.58, 1)
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 34
+theme_override_font_sizes/font_size = 24
+icon_alignment = 1
+
+[node name="Content" type="CenterContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard" unique_id=92626166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard/Content" unique_id=521408516]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard/Content/Row" unique_id=1829121029]
+custom_minimum_size = Vector2(34, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("14_tf7f8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard/Content/Row" unique_id=1794946920]
+layout_mode = 2
+theme = ExtResource("14_slugd")
+theme_type_variation = &"DangerCaption"
+theme_override_font_sizes/font_size = 24
+text = "放弃奖励并返回"
+
+[node name="SavedLayout" type="MarginContainer" parent="Margin/Frame/Column/Footer/Layer" unique_id=153578417]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 86
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="Row" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/SavedLayout" unique_id=547472531]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="SavedStatus" type="RichTextLabel" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row" unique_id=113140090]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[img=36x36]res://ui/run_end/reference_result/art/footer_check.tres[/img]   本局奖励已保存"
+
+[node name="SavedRetry" type="Button" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row" unique_id=1616267040]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(278, 52)
+layout_mode = 2
+size_flags_vertical = 4
+accessibility_name = "再来一夜"
+theme_type_variation = &"PrimaryButton"
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 34
+theme_override_font_sizes/font_size = 26
+icon_alignment = 1
+
+[node name="Content" type="CenterContainer" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry" unique_id=1618297541]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry/Content" unique_id=867483014]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry/Content/Row" unique_id=1647783019]
+custom_minimum_size = Vector2(34, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("12_slugd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry/Content/Row" unique_id=391230694]
+layout_mode = 2
+theme = ExtResource("14_slugd")
+theme_type_variation = &"PrimaryCaption"
+theme_override_font_sizes/font_size = 26
+text = "再来一夜"
+
+[node name="SavedReturn" type="Button" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row" unique_id=1047590097]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 52)
+layout_mode = 2
+size_flags_vertical = 4
+accessibility_name = "回萤乡"
+theme_type_variation = &"Button"
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 34
+theme_override_font_sizes/font_size = 26
+icon_alignment = 1
+
+[node name="Content" type="CenterContainer" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn" unique_id=1575744808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn/Content" unique_id=1565739644]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn/Content/Row" unique_id=273937855]
+custom_minimum_size = Vector2(34, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("13_hhjiq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn/Content/Row" unique_id=1858832613]
+layout_mode = 2
+theme = ExtResource("14_slugd")
+theme_type_variation = &"WoodCaption"
+theme_override_font_sizes/font_size = 26
+text = "回萤乡"
+
+[node name="SavedDivider" type="HSeparator" parent="Margin/Frame/Column/Footer/Layer" unique_id=239256272]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -87.0
+offset_bottom = -83.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_slugd")
+
+[connection signal="pressed" from="Margin/Frame/Column/Body/Left/PhotoRow/Photo" to="." method="_on_action" binds= ["photo"]]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtOne" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtTwo" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtThree" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtFour" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickOne" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickTwo" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickThree" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickFour" to="." method="_on_detail"]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Revive" to="." method="_on_action" binds= ["revive"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Retry" to="." method="_on_action" binds= ["retry"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Return" to="." method="_on_action" binds= ["return"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Layer/NoticeLayout/Actions/Discard" to="." method="_on_action" binds= ["discard_unsaved"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedRetry" to="." method="_on_action" binds= ["retry"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Layer/SavedLayout/Row/SavedReturn" to="." method="_on_action" binds= ["return"]]
+
+[editable path="Margin/Frame/Column/Body/Right/Arts/ArtOne"]
+[editable path="Margin/Frame/Column/Body/Right/Arts/ArtTwo"]
+[editable path="Margin/Frame/Column/Body/Right/Arts/ArtThree"]
+[editable path="Margin/Frame/Column/Body/Right/Arts/ArtFour"]
+[editable path="Margin/Frame/Column/Body/Right/Wicks/WickOne"]
+[editable path="Margin/Frame/Column/Body/Right/Wicks/WickTwo"]
+[editable path="Margin/Frame/Column/Body/Right/Wicks/WickThree"]
+[editable path="Margin/Frame/Column/Body/Right/Wicks/WickFour"]

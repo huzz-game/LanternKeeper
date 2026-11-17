@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/run_end/reference_result/result_theme.tres" id="Theme"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/photo_button/art/photo_icon.png" id="Icon"]
+
+[node name="PhotoButton" type="Button"]
+texture_filter = 2
+custom_minimum_size = Vector2(236, 47)
+offset_right = 236.0
+offset_bottom = 47.0
+theme = ExtResource("Theme")
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 37
+text = "保存花海图"
+icon = ExtResource("Icon")
+expand_icon = true

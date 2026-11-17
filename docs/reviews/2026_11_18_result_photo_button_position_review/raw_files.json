@@ -1,0 +1,334 @@
+{
+  "trial/alpha_import.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/alpha_import.log",
+    "sha256": "1d45fb91aedb692fbdb726d41e2c9cbb0678c43e26b77ddb658c9110c2a397e5"
+  },
+  "trial/baseline.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline.log",
+    "sha256": "fa1476210eeaf90c4606278498db505bc067ac736d33ddb70ef5b67b867579c5"
+  },
+  "trial/baseline_host.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline_host.tscn",
+    "sha256": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336"
+  },
+  "trial/candidate.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate.log",
+    "sha256": "fa1476210eeaf90c4606278498db505bc067ac736d33ddb70ef5b67b867579c5"
+  },
+  "trial/candidate_host.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate_host.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "trial/candidate_lint.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate_lint.log",
+    "sha256": "b1365bc561322447568191f53e95a1493cd5ccc7953bd4b07990ce9f0ab899a6"
+  },
+  "trial/imported_photo_decoded.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/imported_photo_decoded.png",
+    "sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "trial/imported_pixels.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/imported_pixels.log",
+    "sha256": "d725b70bd50eacff6fb78acb433b0b782bc40439956e59208c9e04e9b949afc0"
+  },
+  "trial/imported_rgba_audit.json": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/imported_rgba_audit.json",
+    "sha256": "2402eab3e059eb5bbe72805c87df7ca4868a9cfd416558da3c44bf9221e94902"
+  },
+  "trial/initial_import.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/initial_import.log",
+    "sha256": "d2cfc13e51c044d23bf69b6cb5bccb76e4949b8f24ffa8d7aad3351e14a4e8cf"
+  },
+  "trial/inspect_baseline.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/inspect_baseline.log",
+    "sha256": "19b747151bbd9b4d3086e59a578729322ce50a6be8dd32990ba0b100e77715c4"
+  },
+  "trial/inspect_candidate.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/inspect_candidate.log",
+    "sha256": "fd43f53dcd5c75571264e1ebe6a53c58d213e3b9c3529d33e3c03c61993e53f3"
+  },
+  "trial/inspect_photo_prefab.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/inspect_photo_prefab.log",
+    "sha256": "3ff7267010912a15cc998158a196a3d3ac697d71c65e7da9e614e15bd1fbc64a"
+  },
+  "trial/photo_f6.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/photo_f6.log",
+    "sha256": "6979347d6bb12acea923bb563b9b2ca11a05e8c70767f07e03813e883eca1b44"
+  },
+  "trial/photo_icon_final.png.import": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/photo_icon_final.png.import",
+    "sha256": "b09debdb5cc080fb12f54f2955d153b2f21d6f4d9aa7ac37685e40f6ffa6119e"
+  },
+  "trial/photo_icon_initial.png.import": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/photo_icon_initial.png.import",
+    "sha256": "6b4202843ca9fc6f2c3e702854d8f9bd362e08852524c47cd498e02de32b7fde"
+  },
+  "trial/report.json": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/report.json",
+    "sha256": "0806d79979eda86fc02c88fc63f12ee8698e02494c78c2fd6dddb71fb4be0845"
+  },
+  "trial/result_tests.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/result_tests.log",
+    "sha256": "5dd9f67c3420191360993eb760f96814dcd4309beaffc794b42e1bcbd6ab8b42"
+  },
+  "trial/scoped_check.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/scoped_check.log",
+    "sha256": "743482d979d8bfa891a4e9f624c0cf653b74e578f93d719cf23d8b06aa2b68a8"
+  },
+  "trial/scoped_lint.log": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/scoped_lint.log",
+    "sha256": "b1365bc561322447568191f53e95a1493cd5ccc7953bd4b07990ce9f0ab899a6"
+  },
+  "trial/baseline/capture_manifest.json": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/capture_manifest.json",
+    "sha256": "343c6479274d62eba04c99e0fa61a2795eccf8c4ad5f158fec7549d483603c5e"
+  },
+  "trial/baseline/export_photo_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/export_photo_1280.png",
+    "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+  },
+  "trial/baseline/export_photo_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/export_photo_1672.png",
+    "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+  },
+  "trial/baseline/host.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/host.tscn",
+    "sha256": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336"
+  },
+  "trial/baseline/photo_disabled_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_disabled_1280.png",
+    "sha256": "50d511d5bdd5c32d072c73723428a0287444a65a6dcdabb5a07590be861cae7d"
+  },
+  "trial/baseline/photo_disabled_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_disabled_1672.png",
+    "sha256": "45ba021ee78b22e344d2c6b13eae77042925745f9d75cd2bfe98335c8494c2d1"
+  },
+  "trial/baseline/photo_focus_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_focus_1280.png",
+    "sha256": "5f5bcf2004c13840d07f2c09ef2d9b330d5a24d686b84842995124197a6a5ad8"
+  },
+  "trial/baseline/photo_focus_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_focus_1672.png",
+    "sha256": "c2cd2694b29d7bac93395e027a5866ad9817bbb266adf6efbc957c197c785071"
+  },
+  "trial/baseline/photo_normal_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_normal_1280.png",
+    "sha256": "306dec6451cf3af162da0d222e736ce15d99b91b8f6b67201b4d0949be27088f"
+  },
+  "trial/baseline/photo_normal_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_normal_1672.png",
+    "sha256": "8e014202cf8581daab64874132e24f9ae502c244581693a98c85746d045878f1"
+  },
+  "trial/baseline/photo_pressed_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_pressed_1280.png",
+    "sha256": "6043604083d38ff2506406e981ebdc37b28a28c6cea5fd5afd87ac03ef665b7c"
+  },
+  "trial/baseline/photo_pressed_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/baseline/photo_pressed_1672.png",
+    "sha256": "c72b0d456a45e8e84734c817948268d743ad723e6acded7a3d9d4d0a21778982"
+  },
+  "trial/candidate/capture_manifest.json": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/capture_manifest.json",
+    "sha256": "e3179918669d04af98344e0eedd87f30e2a7e97c498466d73379ff88f8e8b8fd"
+  },
+  "trial/candidate/export_photo_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/export_photo_1280.png",
+    "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+  },
+  "trial/candidate/export_photo_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/export_photo_1672.png",
+    "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+  },
+  "trial/candidate/host.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/host.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "trial/candidate/photo_disabled_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_disabled_1280.png",
+    "sha256": "bc8e7462b438c42191947ea625ec0fe77606508bd88982d47d4c943c1c9fe4f5"
+  },
+  "trial/candidate/photo_disabled_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_disabled_1672.png",
+    "sha256": "90dc812fcfc910fe4e7025d6148635258513826d5a5e7ba56ca7762b338c718d"
+  },
+  "trial/candidate/photo_focus_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_focus_1280.png",
+    "sha256": "cf8dbd06f03167b77821885eef0760b2edf0dcf772eb4d3a9a1cee27ce37edf3"
+  },
+  "trial/candidate/photo_focus_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_focus_1672.png",
+    "sha256": "dc6ced633540c014bc8377620b91c0c72013787a8821b04a232e503278e81da2"
+  },
+  "trial/candidate/photo_normal_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_normal_1280.png",
+    "sha256": "d1b9d44aa247f9cea17776c1d6f95adde2632302342293a1ca2e23de8ec4b7f2"
+  },
+  "trial/candidate/photo_normal_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_normal_1672.png",
+    "sha256": "8a4e1b849a7f87ab7f5f55d0f85d19a246caab5c4a2350d96a1e2107a72a8b1c"
+  },
+  "trial/candidate/photo_pressed_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_pressed_1280.png",
+    "sha256": "6cc9e880bb8358806700ac5b0e549449af6ebdb20da6f0b34c98e36278fee77f"
+  },
+  "trial/candidate/photo_pressed_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_pressed_1672.png",
+    "sha256": "ac68c2ddd1765b5347dfe5b48240adb2c4170a5f5102f921c9d2295c5f574dab"
+  },
+  "trial_tools/active_trial.json": {
+    "source": "build/result_landscape/photo_button_candidate/active_trial.json",
+    "sha256": "cead24a1cfc42dad1411c87ac70f4b5458919a9d885e789ef3580ef42712eb8b"
+  },
+  "trial_tools/capture_photo_states.gd": {
+    "source": "build/result_landscape/photo_button_candidate/capture_photo_states.gd",
+    "sha256": "6665bf1d0c9b7be04e26041932fa624fc6e8451736c3ba4cf399b7678d2bee91"
+  },
+  "trial_tools/check_import.py": {
+    "source": "build/result_landscape/photo_button_candidate/check_import.py",
+    "sha256": "fe3006b19e9e4f92ffc33c4217949bdb073c2c697537b7ab719f72ff64a8adb3"
+  },
+  "trial_tools/host.diff": {
+    "source": "build/result_landscape/photo_button_candidate/host.diff",
+    "sha256": "7e5ea75395fdd554dfccb4eeba8ea62963af6dd490799c97308ed00f811b9e12"
+  },
+  "trial_tools/manifest.json": {
+    "source": "build/result_landscape/photo_button_candidate/manifest.json",
+    "sha256": "4d5cba171c56326b49694b90f2ce8e9a34d31068e862e4c82905711dd18ce1ca"
+  },
+  "trial_tools/prepare.py": {
+    "source": "build/result_landscape/photo_button_candidate/prepare.py",
+    "sha256": "c4b265d5bcc1ba38cdd90158a8ec2882816a9aac5bc81a10e0a33603fbe8f0f0"
+  },
+  "trial_tools/prepare_probe.py": {
+    "source": "build/result_landscape/photo_button_candidate/prepare_probe.py",
+    "sha256": "a673740f98150a0b57951a10a37445d0d5e7ad8abc146f3f669c32c6f27df8e4"
+  },
+  "trial_tools/prepare_trial.py": {
+    "source": "build/result_landscape/photo_button_candidate/prepare_trial.py",
+    "sha256": "af5b886e5be95b93c6f5cf211df1fd7ee51dc921e0423261531f99b810e57005"
+  },
+  "trial_tools/run_trial.py": {
+    "source": "build/result_landscape/photo_button_candidate/run_trial.py",
+    "sha256": "f2790425404d4119ebc0b94384b80d5b3c46ccd605341ea860116dc8fef64b05"
+  },
+  "trial_files/ui/run_end/reference_result/reference_result.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/files/ui/run_end/reference_result/reference_result.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "trial_files/ui/run_end/reference_result/photo_button/photo_button.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/files/ui/run_end/reference_result/photo_button/photo_button.tscn",
+    "sha256": "40acb00e39a25222593468e64a9a36bf72624ad11f17c296311ebb6eb119ab38"
+  },
+  "trial_files/ui/run_end/reference_result/photo_button/art/photo_icon.png": {
+    "source": "build/result_landscape/photo_button_candidate/files/ui/run_end/reference_result/photo_button/art/photo_icon.png",
+    "sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "offline_layout/actual_bounds_4x.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/actual_bounds_4x.png",
+    "sha256": "ba0cc3844e2a4a71acb1ec7c6d0418947b43a32573aceb55b4550125a05276ff"
+  },
+  "offline_layout/actual_crop_4x.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/actual_crop_4x.png",
+    "sha256": "bd118a25e8480ef31195e3568319dbcb61f6949239c24986e7cf6a48ad6e5a0b"
+  },
+  "offline_layout/archive.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/archive.py",
+    "sha256": "150242ab0bfd6cc2d2e0aad55b0db8ef80202fbcfde15511e29e2142ba5528cc"
+  },
+  "offline_layout/check_static.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/check_static.py",
+    "sha256": "86a855320b06e04da12dffd3ce7a27796f3614da8a78d55a598f21b1070a3516"
+  },
+  "offline_layout/font_predictions.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/font_predictions.json",
+    "sha256": "d6d5e2d71cb6797f17f0a54ebba8fd25b798e4449b4cacb15ffa8a403d35661e"
+  },
+  "offline_layout/godot_4_7_2_button.cpp": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/godot_4_7_2_button.cpp",
+    "sha256": "8fd726a156dd72dfcca68044e8d3823c313c4fe66a856cc15fd8503ed01337cd"
+  },
+  "offline_layout/measure.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/measure.py",
+    "sha256": "bfb584b9bd66826a677abb076394e7fb3ac25bd01c23231eb0ea8bb2a9f0fb16"
+  },
+  "offline_layout/measurement.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/measurement.json",
+    "sha256": "b733f741a384c4543f034459ffabaee37896538a9ba2944a3c4b6ee014d342bf"
+  },
+  "offline_layout/prepare_font_variants.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/prepare_font_variants.py",
+    "sha256": "69de075bd6b69f42a1af262570772be2e955abd763f9fc7502b7e01570f79eae"
+  },
+  "offline_layout/prepare_layout.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/prepare_layout.py",
+    "sha256": "389d94af63660ce5fa330af0de9c864231437ecc6801e3bd7c1a26485b3ab4c4"
+  },
+  "offline_layout/reference_bounds_4x.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/reference_bounds_4x.png",
+    "sha256": "9a68995da3282768b8717675afd633517717d57a9af496409f586aa175d5eefc"
+  },
+  "offline_layout/reference_crop_4x.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/reference_crop_4x.png",
+    "sha256": "f4b61d7b42f8f2d0e22914953eaf23bb1ef703828f94e59eb396028fc7dd663b"
+  },
+  "offline_layout/static_checks.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/static_checks.json",
+    "sha256": "0e1e14ae5c669e3ce65c0c42cec78e7d5bcf33e8473b5725bed3df3dc71eefae"
+  },
+  "offline_layout/proposal/manifest.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal/manifest.json",
+    "sha256": "5f95a6e5f1c4f5fa1e68c5e8f6773f0976a82f3d1d9da9f801e0f73eb728188a"
+  },
+  "offline_layout/proposal/static_lint.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal/static_lint.log",
+    "sha256": "a490a925a99b5c13b01d404141eebc59b25c56d8e4f7ed43e5b29ce6fc1746d6"
+  },
+  "offline_layout/proposal_font23/static_lint.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font23/static_lint.log",
+    "sha256": "e1eabf2d1c7efe208054c778f8dd5206b1f0da6eeeea8b927b81a04a49f3aa9e"
+  },
+  "offline_layout/proposal_font24/static_lint.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font24/static_lint.log",
+    "sha256": "984013416fcf9da294bb3493f736e361e06f3961406b33c4a7c656d84b50c075"
+  },
+  "offline_layout/proposal/files/ui/run_end/reference_result/reference_result.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal/files/ui/run_end/reference_result/reference_result.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "offline_layout/proposal/files/ui/run_end/reference_result/photo_button/photo_button.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal/files/ui/run_end/reference_result/photo_button/photo_button.tscn",
+    "sha256": "be49f91af1c54cc2662de029aa2bd863a069bb27d5bea5af0b5506a30d500004"
+  },
+  "offline_layout/proposal/files/ui/run_end/reference_result/photo_button/art/photo_icon.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal/files/ui/run_end/reference_result/photo_button/art/photo_icon.png",
+    "sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "offline_layout/proposal_font23/files/ui/run_end/reference_result/reference_result.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font23/files/ui/run_end/reference_result/reference_result.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "offline_layout/proposal_font23/files/ui/run_end/reference_result/photo_button/photo_button.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font23/files/ui/run_end/reference_result/photo_button/photo_button.tscn",
+    "sha256": "057c0e52c8cc9296398441555e8fa993688e99219bb253ceb7fe1507bb11e853"
+  },
+  "offline_layout/proposal_font23/files/ui/run_end/reference_result/photo_button/art/photo_icon.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font23/files/ui/run_end/reference_result/photo_button/art/photo_icon.png",
+    "sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "offline_layout/proposal_font24/files/ui/run_end/reference_result/reference_result.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font24/files/ui/run_end/reference_result/reference_result.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "offline_layout/proposal_font24/files/ui/run_end/reference_result/photo_button/photo_button.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font24/files/ui/run_end/reference_result/photo_button/photo_button.tscn",
+    "sha256": "890a1105adc83760a20811de525d459d8e40868b46c231033a810be953983faf"
+  },
+  "offline_layout/proposal_font24/files/ui/run_end/reference_result/photo_button/art/photo_icon.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/proposal_font24/files/ui/run_end/reference_result/photo_button/art/photo_icon.png",
+    "sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "trial_source/ui/run_end/reference_result/photo_button/capture_photo_states.gd": {
+    "source": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/source/ui/run_end/reference_result/photo_button/capture_photo_states.gd",
+    "sha256": "6665bf1d0c9b7be04e26041932fa624fc6e8451736c3ba4cf399b7678d2bee91"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "status": "eight_states_input_geometry_exports_passed_pending_visual_review",
+  "source_commit": "1df45b7c9d2cf3381a7e019967c93e366a9b1be6",
+  "steps": [
+    {
+      "name": "scoped_lint",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "initial_import",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "alpha_import",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "imported_pixels",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "scoped_check",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "inspect_baseline",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "inspect_photo_prefab",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "baseline",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "inspect_candidate",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate_lint",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "result_tests",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "photo_f6",
+      "exit": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate",
+      "exit": 0,
+      "errors": []
+    }
+  ],
+  "scope": "Same native Button normal/focus/pressed/disabled at two sizes: baseline8 then candidate8, input intents and exact exports; no production writes",
+  "production_guard": {
+    "ui/run_end/reference_result/reference_result.tscn": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336",
+    "ui/run_end/reference_result/reference_result.gd": "12cf550833a257dcc763495e0b00eefc6aab221f27a18c041c6d8b47f3ad0667",
+    "ui/run_end/reference_result/test_result_view.gd": "d1ec207b7c7954b82346db3752395c1a7f18db4af22eca7d9d513788723fe9da"
+  },
+  "checks": [
+    {
+      "file": "photo_normal_1280.png",
+      "changed_pixels": 3012,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    },
+    {
+      "file": "photo_focus_1280.png",
+      "changed_pixels": 3016,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    },
+    {
+      "file": "photo_pressed_1280.png",
+      "changed_pixels": 3015,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    },
+    {
+      "file": "photo_disabled_1280.png",
+      "changed_pixels": 3014,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    },
+    {
+      "file": "photo_normal_1672.png",
+      "changed_pixels": 5585,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    },
+    {
+      "file": "photo_focus_1672.png",
+      "changed_pixels": 5582,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    },
+    {
+      "file": "photo_pressed_1672.png",
+      "changed_pixels": 5584,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    },
+    {
+      "file": "photo_disabled_1672.png",
+      "changed_pixels": 5580,
+      "outside_Photo": 0,
+      "geometry_data_input_passed": true
+    }
+  ],
+  "production_unchanged": true
+}

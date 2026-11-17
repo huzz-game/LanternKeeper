@@ -1,0 +1,226 @@
+{
+  "status": "technical_pass_visual_position_rejected",
+  "engine_started": false,
+  "bounds_convention": "half-open physical image pixels, no alignment or recoloring",
+  "thresholds": "R>=red, G>=green, R>B+30 within explicit diagnostic ROIs; bright core only, excludes dark shadow",
+  "images": {
+    "reference": {
+      "path": "docs/production/reference/result_victory_landscape_proposal.png",
+      "sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+      "size": [
+        1672,
+        941
+      ],
+      "measurements": {
+        "icon": {
+          "roi": [
+            375,
+            714,
+            424,
+            756
+          ],
+          "levels": [
+            {
+              "red": 170,
+              "green": 110,
+              "bounds": [
+                378,
+                717,
+                420,
+                751
+              ]
+            },
+            {
+              "red": 190,
+              "green": 130,
+              "bounds": [
+                378,
+                717,
+                420,
+                751
+              ]
+            },
+            {
+              "red": 210,
+              "green": 150,
+              "bounds": [
+                379,
+                717,
+                420,
+                750
+              ]
+            }
+          ]
+        },
+        "text": {
+          "roi": [
+            435,
+            715,
+            606,
+            752
+          ],
+          "levels": [
+            {
+              "red": 170,
+              "green": 110,
+              "bounds": [
+                443,
+                719,
+                596,
+                748
+              ]
+            },
+            {
+              "red": 190,
+              "green": 130,
+              "bounds": [
+                443,
+                719,
+                596,
+                748
+              ]
+            },
+            {
+              "red": 210,
+              "green": 150,
+              "bounds": [
+                443,
+                719,
+                595,
+                748
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "actual": {
+      "path": "build/result_landscape/photo_button_candidate/trial_7f2b56dc/candidate/photo_normal_1672.png",
+      "sha256": "8a4e1b849a7f87ab7f5f55d0f85d19a246caab5c4a2350d96a1e2107a72a8b1c",
+      "size": [
+        1672,
+        941
+      ],
+      "measurements": {
+        "icon": {
+          "roi": [
+            362,
+            714,
+            411,
+            756
+          ],
+          "levels": [
+            {
+              "red": 170,
+              "green": 110,
+              "bounds": [
+                366,
+                717,
+                407,
+                750
+              ]
+            },
+            {
+              "red": 190,
+              "green": 130,
+              "bounds": [
+                367,
+                717,
+                407,
+                750
+              ]
+            },
+            {
+              "red": 210,
+              "green": 150,
+              "bounds": [
+                367,
+                717,
+                407,
+                750
+              ]
+            }
+          ]
+        },
+        "text": {
+          "roi": [
+            435,
+            715,
+            606,
+            752
+          ],
+          "levels": [
+            {
+              "red": 170,
+              "green": 110,
+              "bounds": [
+                449,
+                723,
+                590,
+                750
+              ]
+            },
+            {
+              "red": 190,
+              "green": 130,
+              "bounds": [
+                449,
+                723,
+                589,
+                750
+              ]
+            },
+            {
+              "red": 210,
+              "green": 150,
+              "bounds": [
+                449,
+                724,
+                589,
+                749
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "source_crop_canvas": [
+    375,
+    714,
+    424,
+    756
+  ],
+  "outer_shadow_note": "Source crop canvas includes authored shadow allowance; dark outline cannot be uniquely separated from flattened wood. Do not call 49x42 the gold body dimensions.",
+  "findings": {
+    "icon_left_actual_minus_reference": -12,
+    "text_left_actual_minus_reference": 6,
+    "reference_visible_gap": 23,
+    "actual_visible_gap": 42,
+    "reference_text_bright_core_size": [
+      153,
+      29
+    ],
+    "actual_text_bright_core_size": [
+      141,
+      27
+    ]
+  },
+  "engine_source": {
+    "url": "https://raw.githubusercontent.com/godotengine/godot/ed1daf0bf/scene/gui/button.cpp",
+    "sha256": "8fd726a156dd72dfcca68044e8d3823c313c4fe66a856cc15fd8503ed01337cd",
+    "icon_size_lines": [
+      325,
+      350
+    ],
+    "icon_position_lines": [
+      353,
+      388
+    ],
+    "text_space_lines": [
+      391,
+      426
+    ],
+    "finding": "LEFT icon follows content_margin_left. CENTER text is centered independently in remaining width. CENTER icon does not reserve horizontal text space."
+  }
+}

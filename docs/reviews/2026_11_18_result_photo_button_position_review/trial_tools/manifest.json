@@ -1,0 +1,29 @@
+{
+  "status": "offline_candidate_not_engine_validated_not_production",
+  "base_host_sha256": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336",
+  "source_rgb_exact": true,
+  "coverage_exact": true,
+  "native_texture_size": [
+    49,
+    42
+  ],
+  "button_minimum_size": [
+    236,
+    47
+  ],
+  "icon_sizing": "Native expand_icon preserves aspect; max width37=floor(49*1280/1672), so the body cannot exceed approved native scale; actual draw rect pending engine.",
+  "production_files": {
+    "ui/run_end/reference_result/reference_result.tscn": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f",
+    "ui/run_end/reference_result/photo_button/photo_button.tscn": "40acb00e39a25222593468e64a9a36bf72624ad11f17c296311ebb6eb119ab38",
+    "ui/run_end/reference_result/photo_button/art/photo_icon.png": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "input_behavior": "Original native Button, path/unique name, scene connection, keyboard/gamepad/mouse behavior retained; no new input code or child hit targets.",
+  "import_required": "Generate import sidecar in next released window, then explicitly set process/fix_alpha_border=false before final reimport/capture; audit imported RGBA versus source.",
+  "limitations": [
+    "Authored coverage, not recovered original alpha.",
+    "Mixed dark wood/outer-shadow RGB may leave a seam.",
+    "Native filtering must be reviewed at both actual resolutions.",
+    "Centered icon/text composition and four draw states still require engine evidence."
+  ],
+  "engine_started": false
+}

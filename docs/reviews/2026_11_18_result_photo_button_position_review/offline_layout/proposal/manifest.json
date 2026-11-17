@@ -1,0 +1,33 @@
+{
+  "status": "offline_layout_proposal_not_engine_verified_not_production",
+  "engine_started": false,
+  "changes": {
+    "alignment": "LEFT",
+    "icon_alignment": "unchanged LEFT",
+    "h_separation": [
+      8,
+      14
+    ],
+    "style_horizontal_margins": [
+      20,
+      29
+    ]
+  },
+  "style_copy_source_sha256": "1da30ff9fa048bbaf32991e831b5503e78ea02dc1ecd64577c07836c1fe59881",
+  "style_preservation": "Four original native StyleBoxTexture states copied verbatim except left/right content margins. Texture region, modulate, top/bottom margins, inherited focus remain unchanged.",
+  "prediction_1672": {
+    "icon_shift_x_approx": 11.75625,
+    "text_shift_x_approx": -6.53125
+  },
+  "limitations": [
+    "Matches reference starting positions approximately; not mathematical group centering.",
+    "Font remains22. Reference glyph width/height and vertical position differ.",
+    "Engine pixel rounding, all draw states, inputs and minimum geometry must be rechecked.",
+    "Original49x42 texture rounds to37x32 logical in native Button, causing slight aspect rounding already present in previous candidate."
+  ],
+  "files": {
+    "ui/run_end/reference_result/reference_result.tscn": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f",
+    "ui/run_end/reference_result/photo_button/photo_button.tscn": "be49f91af1c54cc2662de029aa2bd863a069bb27d5bea5af0b5506a30d500004",
+    "ui/run_end/reference_result/photo_button/art/photo_icon.png": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  }
+}

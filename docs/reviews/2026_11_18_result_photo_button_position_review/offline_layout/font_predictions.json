@@ -1,0 +1,126 @@
+{
+  "status": "offline_predictions_not_engine_captures",
+  "engine_started": false,
+  "font": "Noto Sans SC existing variable font, existing weight550",
+  "font_sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+  "method": "Pillow FreeType metrics plus calibrated actual22 bright bounds. Godot TextServer rasterization and pixel rounding may differ.",
+  "target_reference_bounds": [
+    443,
+    719,
+    596,
+    748
+  ],
+  "variants": [
+    {
+      "font_size": 22,
+      "pillow_advance": 110.0,
+      "pillow_glyph_bbox": [
+        0,
+        7,
+        110,
+        29
+      ],
+      "pillow_ascent_descent": [
+        26,
+        7
+      ],
+      "predicted_bright_bounds_1672": [
+        442.46875,
+        723.0,
+        583.46875,
+        750.0
+      ],
+      "vertical_margins": {
+        "normal_hover_disabled": [
+          7,
+          7
+        ],
+        "pressed": [
+          9,
+          5
+        ]
+      },
+      "icon_vertical_shift": 0
+    },
+    {
+      "font_size": 23,
+      "pillow_advance": 115.0,
+      "pillow_glyph_bbox": [
+        0,
+        7,
+        115,
+        30
+      ],
+      "pillow_ascent_descent": [
+        27,
+        7
+      ],
+      "predicted_bright_bounds_1672": [
+        442.46875,
+        722.346875,
+        589.8778409090909,
+        750.5741477272727
+      ],
+      "vertical_margins": {
+        "normal_hover_disabled": [
+          7,
+          7
+        ],
+        "pressed": [
+          9,
+          5
+        ]
+      },
+      "icon_vertical_shift": 0,
+      "scene_sha256": "057c0e52c8cc9296398441555e8fa993688e99219bb253ceb7fe1507bb11e853"
+    },
+    {
+      "font_size": 24,
+      "pillow_advance": 120.0,
+      "pillow_glyph_bbox": [
+        0,
+        7,
+        120,
+        31
+      ],
+      "pillow_ascent_descent": [
+        28,
+        7
+      ],
+      "predicted_bright_bounds_1672": [
+        442.46875,
+        721.69375,
+        596.2869318181818,
+        751.1482954545455
+      ],
+      "vertical_margins": {
+        "normal_hover_disabled": [
+          7,
+          7
+        ],
+        "pressed": [
+          9,
+          5
+        ]
+      },
+      "icon_vertical_shift": 0,
+      "scene_sha256": "890a1105adc83760a20811de525d459d8e40868b46c231033a810be953983faf"
+    }
+  ],
+  "vertical_tradeoff": {
+    "font24_top5_bottom9_prediction": [
+      442.46875,
+      719.0812500000001,
+      596.2869318181818,
+      748.5357954545456
+    ],
+    "icon_also_moves_y": -2.6125,
+    "decision": "Do not choose this shared-margin adjustment: it shifts the already near-reference icon upward. First engine choice is24 with original7/7 normal margins; glyph width is closest, vertical mismatch remains explicitly open."
+  },
+  "next_window_proposal": [
+    "Preserve old trial unchanged.",
+    "Validate frozen position22 normal at both sizes as causal control.",
+    "Validate font24 original vertical margins at both sizes in four native states, with same input/export/geometry/import gates.",
+    "No font23 engine batch unless24 evidence justifies it. No production merge before visual review."
+  ]
+}
