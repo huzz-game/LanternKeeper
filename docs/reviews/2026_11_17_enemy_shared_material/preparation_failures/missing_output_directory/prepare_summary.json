@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "status": "failed",
+  "runs": [],
+  "scope": "one baseline and one shared-material candidate; screening only",
+  "started": 1794929174.6121247,
+  "import_metadata_changes": {
+    "baseline": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    }
+  },
+  "error": "RuntimeError('Unresolved warnings: 1')",
+  "ended": 1794929205.6019547,
+  "wall_seconds": 30.989830017089844
+}

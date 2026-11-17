@@ -1,0 +1,148 @@
+{
+  "ok": true,
+  "status": "completed",
+  "runs": [
+    {
+      "label": "baseline",
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_stress_ab_20261117\\baseline",
+        "--resolution",
+        "1280x720",
+        "--rendering-method",
+        "gl_compatibility",
+        "--disable-vsync",
+        "--max-fps",
+        "0",
+        "--script",
+        "res://tools/profile_rendered_night.gd",
+        "--",
+        "{\"case\": \"stress_180_fixture\", \"seed\": 1117, \"warmup_seconds\": 10.0, \"sample_seconds\": 20.0, \"report_path\": \"C:\\\\Users\\\\wps\\\\AppData\\\\Local\\\\Temp\\\\lantern_instance_stress_ab_20261117\\\\reports_ready\\\\baseline.json\", \"screenshot_path\": \"C:\\\\Users\\\\wps\\\\AppData\\\\Local\\\\Temp\\\\lantern_instance_stress_ab_20261117\\\\reports_ready\\\\baseline.png\"}"
+      ],
+      "ok": true,
+      "frame_ms": {
+        "count": 956,
+        "max": 62.43,
+        "mean": 20.9238410041841,
+        "min": 6.954,
+        "p50": 18.078,
+        "p95": 34.89,
+        "p99": 49.807,
+        "percentile_method": "nearest_rank"
+      },
+      "draw_calls": {
+        "count": 956,
+        "max": 503.0,
+        "mean": 446.665271966527,
+        "min": 412.0,
+        "p50": 446.0,
+        "p95": 482.0,
+        "p99": 491.0,
+        "percentile_method": "nearest_rank"
+      },
+      "render_cpu_ms": {
+        "available": true,
+        "count": 956,
+        "max": 19.4449996948242,
+        "mean": 8.78134100357359,
+        "min": 4.76900005340576,
+        "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+        "p50": 8.05900001525879,
+        "p95": 13.8179998397827,
+        "p99": 15.3660001754761,
+        "percentile_method": "nearest_rank"
+      },
+      "render_gpu_ms": {
+        "available": false,
+        "count": 956,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "percentile_method": "nearest_rank"
+      },
+      "population_records": 77
+    },
+    {
+      "label": "candidate",
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_stress_ab_20261117\\candidate",
+        "--resolution",
+        "1280x720",
+        "--rendering-method",
+        "gl_compatibility",
+        "--disable-vsync",
+        "--max-fps",
+        "0",
+        "--script",
+        "res://tools/profile_rendered_night.gd",
+        "--",
+        "{\"case\": \"stress_180_fixture\", \"seed\": 1117, \"warmup_seconds\": 10.0, \"sample_seconds\": 20.0, \"report_path\": \"C:\\\\Users\\\\wps\\\\AppData\\\\Local\\\\Temp\\\\lantern_instance_stress_ab_20261117\\\\reports_ready\\\\candidate.json\", \"screenshot_path\": \"C:\\\\Users\\\\wps\\\\AppData\\\\Local\\\\Temp\\\\lantern_instance_stress_ab_20261117\\\\reports_ready\\\\candidate.png\"}"
+      ],
+      "ok": true,
+      "frame_ms": {
+        "count": 1108,
+        "max": 55.394,
+        "mean": 18.0553916967509,
+        "min": 6.899,
+        "p50": 16.398,
+        "p95": 31.207,
+        "p99": 39.66,
+        "percentile_method": "nearest_rank"
+      },
+      "draw_calls": {
+        "count": 1108,
+        "max": 400.0,
+        "mean": 331.885379061372,
+        "min": 284.0,
+        "p50": 334.0,
+        "p95": 373.0,
+        "p99": 389.0,
+        "percentile_method": "nearest_rank"
+      },
+      "render_cpu_ms": {
+        "available": true,
+        "count": 1108,
+        "max": 16.0860004425049,
+        "mean": 7.60800271602314,
+        "min": 3.79299998283386,
+        "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+        "p50": 7.10300016403198,
+        "p95": 12.6180000305176,
+        "p99": 14.1680002212524,
+        "percentile_method": "nearest_rank"
+      },
+      "render_gpu_ms": {
+        "available": false,
+        "count": 1108,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "note": "Zero-only samples mean unsupported or unavailable; not zero render cost",
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "percentile_method": "nearest_rank"
+      },
+      "population_records": 77
+    }
+  ],
+  "scope": "one baseline and one shared-material candidate; screening only",
+  "started": 1794929427.685179,
+  "ended": 1794929512.8749025,
+  "wall_seconds": 85.1897234916687
+}

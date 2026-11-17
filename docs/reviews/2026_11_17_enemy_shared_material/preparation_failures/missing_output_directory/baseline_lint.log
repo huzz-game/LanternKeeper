@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "project_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_stress_ab_20261117\\baseline",
+  "counts": {
+    "total": 1,
+    "errors": 0,
+    "warnings": 1,
+    "parse_errors": 0
+  },
+  "categories": {
+    "godot3_api": 0,
+    "godot3_shader": 0,
+    "inference": 0,
+    "node_ref": 0,
+    "unique_name": 0,
+    "signal_target": 0,
+    "missing_resource": 0,
+    "input_action": 0,
+    "group_ref": 0,
+    "res_path": 1,
+    "animation_ref": 0
+  },
+  "scan_summary": {
+    "gd": 111,
+    "tscn": 89,
+    "tres": 132,
+    "shader": 4,
+    "project_godot": 1,
+    "scene_script_pairs": 77,
+    "node_paths_checked": 168,
+    "skipped_dynamic_paths": 0,
+    "skipped_gdignore_dirs": 3
+  },
+  "suppressions": {
+    "total": 0,
+    "used": 0,
+    "unused": []
+  },
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "category": "res_path",
+      "rule": "res_path_missing",
+      "message": "The literal `res://build/result_landscape/` does not exist on disk (no file and no directory). Nothing here proves it is loaded, so this is a warning \u2014 but a `res://` string in a script is almost always a path that is about to be opened, and the load will return null.",
+      "file": "res://ui/run_end/reference_result/capture.gd",
+      "line": 7,
+      "suggested_fix": "Create `res://build/result_landscape/`, fix the path, or \u2014 if the file is produced at runtime \u2014 write it through `FileAccess.open(\u2026, FileAccess.WRITE)` / `ResourceSaver.save()`, which the linter recognises and stops reporting. `# lint:ignore res_path` on the line silences it for good."
+    }
+  ]
+}

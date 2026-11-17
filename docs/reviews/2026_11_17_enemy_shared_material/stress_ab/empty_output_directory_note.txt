@@ -1,0 +1,1 @@
+Both isolated copies receive identical empty build/result_landscape directory required by ui/run_end/reference_result/capture.gd output path. No source modification; build excluded from source manifest. Initial lint failure preserved in reports_retry. No samples in that attempt.

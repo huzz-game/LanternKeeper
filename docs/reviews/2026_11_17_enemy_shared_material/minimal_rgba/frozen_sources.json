@@ -1,0 +1,6 @@
+{
+  "assets/shaders/actor_flash.gdshader": "06f022e681abffdde54cf4c23219e34a5002e5c6cdbbcc03b8989c7144871320",
+  "entities/enemies/shadows/shadow_enemy.gd": "aeddb552d393679cf207f982bd5d96d68aa6908f61e914ecec3cefc483359a67",
+  "entities/enemies/shadows/shadow_enemy.tscn": "d780f69dd90f5513e74bb867c04e6826ec89af96e07b75853089bf52e6db9555",
+  "entities/enemies/shadow/animations/move.png": "cc998ec73709606350da05e8df0b7df949798efe82d9925b1f04052eb17ece1b"
+}

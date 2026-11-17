@@ -1,0 +1,14 @@
+{
+  "scene_path": "res://entities/enemies/shadows/shadow_enemy.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "Sprite2D",
+      "properties": {
+        "material": {
+          "__resource": "res://entities/enemies/shadows/enemy_instance_flash.tres"
+        }
+      }
+    }
+  ]
+}

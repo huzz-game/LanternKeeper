@@ -1,0 +1,111 @@
+{
+  "runs": [
+    {
+      "label": "import",
+      "command": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_probe_20261117",
+        "--editor",
+        "--import",
+        "--quit"
+      ],
+      "returncode": 0,
+      "log": "import.log"
+    },
+    {
+      "label": "local",
+      "command": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_probe_20261117",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--resolution",
+        "640x192",
+        "--disable-vsync",
+        "res://local.tscn"
+      ],
+      "returncode": 0,
+      "log": "local.log"
+    },
+    {
+      "label": "shared",
+      "command": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_instance_probe_20261117",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--resolution",
+        "640x192",
+        "--disable-vsync",
+        "res://shared.tscn"
+      ],
+      "returncode": 0,
+      "log": "shared.log"
+    }
+  ],
+  "started": 1794928786.0416307,
+  "pixels": [
+    {
+      "phase": 0,
+      "size": [
+        192,
+        640,
+        4
+      ],
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_pixels": 0,
+      "nonzero_alpha": 34896
+    },
+    {
+      "phase": 1,
+      "size": [
+        192,
+        640,
+        4
+      ],
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_pixels": 0,
+      "nonzero_alpha": 40500
+    },
+    {
+      "phase": 2,
+      "size": [
+        192,
+        640,
+        4
+      ],
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_pixels": 0,
+      "nonzero_alpha": 40500
+    }
+  ],
+  "positive_control_changed_pixels": 23278,
+  "finished": 1794928795.5526254
+}

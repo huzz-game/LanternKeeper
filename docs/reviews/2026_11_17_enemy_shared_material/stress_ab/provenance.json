@@ -1,0 +1,18 @@
+{
+  "baseline_report": "E:\\code\\huzz-game\\LanternKeeper\\build\\rendered_profile\\20261117_230653_25368",
+  "baseline_source": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_rendered_profile_dzy4fac2\\source",
+  "exact_baseline_manifest_match": true,
+  "candidate_scope": [
+    "enemy material shared",
+    "enemy edge/flash instance parameters",
+    "new enemy-only shader with original fragment formula"
+  ],
+  "excluded": [
+    "parameter caching",
+    "conditional redraw",
+    "hero changes",
+    "physics changes",
+    "foliage changes"
+  ],
+  "scene_operation_pending": true
+}

@@ -1,0 +1,4 @@
+Not implemented in live production. Pending minimum support test.
+Parameter caching: store last submitted edge_light/flash_amount per enemy; submit only if unequal; setup must initialize GPU values and cache together; pooling reset and reduce_flashing toggles must be covered. Do not quantize interpolated reveal/flash values.
+Conditional redraw: retain dirty state for previous nonempty draw list; redraw throughout active entry cue and once when it expires; setup/release must clear old draw state, including immediate reacquire. No change to mover, transform, Y-sort, shader formula, cue alpha, or lifetime.
+Independent shader probe: original fragment body identical. Only two float declarations become instance uniforms. Same four immutable nodes and atlas region. Phase0 all zero, phase1 mixed, phase2 permutation. Compare every RGBA pixel, verify positive visual effect versus phase0, and verify shared material identity. No claim of runtime speed from this tiny test.

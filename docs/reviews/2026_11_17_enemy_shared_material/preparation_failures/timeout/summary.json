@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "status": "failed",
+  "runs": [],
+  "scope": "one baseline and one shared-material candidate; screening only",
+  "started": 1794929039.3442435,
+  "error": "TimeoutExpired(['D:\\\\software\\\\Godot_v4.7.2-stable_win64\\\\Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'C:\\\\Users\\\\wps\\\\AppData\\\\Local\\\\Temp\\\\lantern_instance_stress_ab_20261117\\\\candidate', '--import'], 20)",
+  "ended": 1794929067.687362,
+  "wall_seconds": 28.34311842918396,
+  "coordination_note": "Preparation may overlap trailing QA headless run per coordinator correction. No warmup or samples were started; runs is empty.",
+  "failure_note": "20 second import cap expired. Scene operation succeeded. Import stdout was held in subprocess buffer and was not preserved by the original timeout handler; no claim of a clean import log.",
+  "process_cleanup": "Get-Process Godot* returned no processes after timeout."
+}

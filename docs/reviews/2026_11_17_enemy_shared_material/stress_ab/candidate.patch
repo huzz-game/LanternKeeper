@@ -1,0 +1,110 @@
+--- baseline/entities/enemies/shadows/enemy_instance_flash.gdshader
++++ candidate/entities/enemies/shadows/enemy_instance_flash.gdshader
+@@ -0,0 +1,17 @@
++// Adapted from the bundled MIT/Apache Godot flash template; per-scene material.
++shader_type canvas_item;
++instance uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
++uniform vec4 flash_color : source_color = vec4(1.0, 0.96, 0.84, 1.0);
++instance uniform float edge_light : hint_range(0.0, 1.0) = 0.0;
++void fragment() {
++	vec4 base = COLOR;
++	vec2 offset = TEXTURE_PIXEL_SIZE * 12.0;
++	float edge = max(max(texture(TEXTURE, UV + vec2(offset.x, 0.0)).a,
++		texture(TEXTURE, UV - vec2(offset.x, 0.0)).a),
++		max(texture(TEXTURE, UV + vec2(0.0, offset.y)).a,
++		texture(TEXTURE, UV - vec2(0.0, offset.y)).a));
++	float rim = max(0.0, edge - base.a) * edge_light;
++	base.rgb = mix(base.rgb, vec3(1.0, 0.72, 0.30), rim);
++	base.a = max(base.a, rim);
++	COLOR = vec4(mix(base.rgb, flash_color.rgb, flash_amount), base.a);
++}
+--- baseline/entities/enemies/shadows/enemy_instance_flash.gdshader.uid
++++ candidate/entities/enemies/shadows/enemy_instance_flash.gdshader.uid
+@@ -0,0 +1 @@
++uid://cxh47k21c3365
+--- baseline/entities/enemies/shadows/enemy_instance_flash.tres
++++ candidate/entities/enemies/shadows/enemy_instance_flash.tres
+@@ -0,0 +1,6 @@
++[gd_resource type="ShaderMaterial" format=3]
++
++[ext_resource type="Shader" path="res://entities/enemies/shadows/enemy_instance_flash.gdshader" id="1"]
++
++[resource]
++shader = ExtResource("1")
+--- baseline/entities/enemies/shadows/shadow_enemy.gd
++++ candidate/entities/enemies/shadows/shadow_enemy.gd
+@@ -81,8 +81,8 @@
+ 	sprite.scale = Vector2.ONE * _rest_scale
+ 	sprite.rotation = 0.0
+ 	sprite.modulate = Color(0.42, 0.38, 0.65, 0.9)
+-	(sprite.material as ShaderMaterial).set_shader_parameter("flash_amount", 0.0)
+-	(sprite.material as ShaderMaterial).set_shader_parameter("edge_light", 0.0)
++	sprite.set_instance_shader_parameter("flash_amount", 0.0)
++	sprite.set_instance_shader_parameter("edge_light", 0.0)
+ 	visible = true
+ 
+ 
+@@ -143,11 +143,11 @@
+ 	sprite.position.y = sin(age * 4.0 + float(get_index())) * 2.0
+ 	sprite.flip_h = target.x < position.x
+ 	sprite.modulate = Color(0.76, 0.74, 0.94, 1.0).lerp(Color(1.0, 0.91, 0.83), _reveal)
+-	(sprite.material as ShaderMaterial).set_shader_parameter("edge_light", _reveal)
++	sprite.set_instance_shader_parameter("edge_light", _reveal)
+ 	var squash: float = sin(age * 8.0) * 0.035 + flash_left * 1.4
+ 	var pop: float = smoothstep(0.0, 0.22, age)
+ 	sprite.scale = Vector2(1.0 + squash, 1.0 - squash) * _rest_scale * pop
+-	(sprite.material as ShaderMaterial).set_shader_parameter("flash_amount",
++	sprite.set_instance_shader_parameter("flash_amount",
+ 		flash_left / 0.09 * (0.18 if Settings.reduce_flashing else 0.85))
+ 	queue_redraw()
+ 
+--- baseline/entities/enemies/shadows/shadow_enemy.tscn
++++ candidate/entities/enemies/shadows/shadow_enemy.tscn
+@@ -1,20 +1,11 @@
+ [gd_scene format=3]
+ 
+ [ext_resource type="Script" path="res://entities/enemies/shadows/shadow_enemy.gd" id="1"]
+-[ext_resource type="Shader" path="res://assets/shaders/actor_flash.gdshader" id="2_lu81a"]
++[ext_resource type="Material" path="res://entities/enemies/shadows/enemy_instance_flash.tres" id="2_mybl3"]
+ [ext_resource type="Texture2D" path="res://entities/enemies/shadow/animations/rest_pose.tres" id="3_mybl3"]
+ [ext_resource type="PackedScene" path="res://components/sprite_frame_animator/sprite_frame_animator.tscn" id="4_h15jf"]
+-[ext_resource type="Script" path="res://components/sprite_frame_animator/sprite_frame_animator.gd" id="5_gfhi0"]
+ [ext_resource type="SpriteFrames" path="res://entities/enemies/shadow/animations/frames.tres" id="6_tufvf"]
+ [ext_resource type="PackedScene" path="res://components/world_mover/world_mover.tscn" id="7_gfhi0"]
+-[ext_resource type="Script" path="res://components/world_mover/world_mover.gd" id="8_tufvf"]
+-
+-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gfhi0"]
+-resource_local_to_scene = true
+-shader = ExtResource("2_lu81a")
+-shader_parameter/flash_amount = null
+-shader_parameter/flash_color = null
+-shader_parameter/edge_light = null
+ 
+ [node name="ShadowEnemy" type="Node2D" unique_id=1316668466]
+ texture_filter = 2
+@@ -22,22 +13,17 @@
+ 
+ [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1301278679]
+ texture_filter = 2
+-material = SubResource("ShaderMaterial_gfhi0")
++material = ExtResource("2_mybl3")
+ scale = Vector2(0.20554456, 0.20554456)
+ texture = ExtResource("3_mybl3")
+ offset = Vector2(0, -112)
+ 
+-[node name="FrameAnimator" type="Node" parent="." unique_id=1909314134 instance=ExtResource("4_h15jf")]
+-script = ExtResource("5_gfhi0")
++[node name="FrameAnimator" parent="." unique_id=1909314134 instance=ExtResource("4_h15jf")]
+ target_path = NodePath("../Sprite2D")
+ library = ExtResource("6_tufvf")
+ fallback_animation = &"move"
+ 
+-[node name="WorldMover" type="CharacterBody2D" parent="." unique_id=1918406610 instance=ExtResource("7_gfhi0")]
+-disable_mode = 2
+-collision_layer = 0
+-motion_mode = 1
+-script = ExtResource("8_tufvf")
++[node name="WorldMover" parent="." unique_id=1918406610 instance=ExtResource("7_gfhi0")]
+ 
+ [node name="Shadow" type="Polygon2D" parent="." unique_id=914824891]
+ z_index = -1

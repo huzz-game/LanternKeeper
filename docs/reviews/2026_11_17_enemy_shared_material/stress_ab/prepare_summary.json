@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "status": "prepared_only_no_samples",
+  "runs": [],
+  "scope": "one baseline and one shared-material candidate; screening only",
+  "started": 1794929227.8250186,
+  "import_metadata_changes": {
+    "baseline": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "candidate": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    }
+  },
+  "changed_files": [
+    "entities/enemies/shadows/enemy_instance_flash.gdshader",
+    "entities/enemies/shadows/enemy_instance_flash.gdshader.uid",
+    "entities/enemies/shadows/enemy_instance_flash.tres",
+    "entities/enemies/shadows/shadow_enemy.gd",
+    "entities/enemies/shadows/shadow_enemy.tscn"
+  ],
+  "ended": 1794929311.277856,
+  "wall_seconds": 83.4528374671936
+}
