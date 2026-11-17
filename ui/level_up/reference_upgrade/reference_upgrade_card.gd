@@ -9,7 +9,7 @@ const PURPLE: Texture2D = preload("res://ui/level_up/reference_upgrade/art/purpl
 @onready var _frame: TextureRect = $Frame
 @onready var _icon: TextureRect = $Icon
 @onready var _name: Label = $Name
-@onready var _level: Label = $Details/Level
+@onready var _level: ReferenceUpgradeRank = $Details/Level
 @onready var _description: Label = $Details/Description
 @onready var _recipe: Label = $Details/Recipe
 @onready var _badge: Label = $Badge
@@ -25,12 +25,19 @@ func present(data: Dictionary) -> void:
 	_recipe.text = str(data.get("recipe", ""))
 	_recipe.visible = not _recipe.text.is_empty()
 	var rank: int = int(data.get("level", 0))
-	_level.text = "觉醒" if awakened else "等级 %d" % rank if rank > 0 else "新获得"
+	var level_caption: String = "觉醒" if awakened else "等级 %d" % rank \
+		if rank > 0 else "新获得"
+	var marked_rank: int = 5 if awakened else clampi(rank, 0, 5)
+	_level.present(marked_rank)
+	_level.visible = kind in ["art", "wick", "awaken"]
 	var supplied_icon: Texture2D = data.get("icon_texture", null) as Texture2D
 	_icon.texture = supplied_icon if supplied_icon != null else ICONS.texture_for(
 		str(data.get("art_id", data.get("id", ""))))
 	disabled = not bool(data.get("available", true))
-	tooltip_text = "%s\n%s\n%s" % [_name.text, _description.text, _recipe.text]
+	tooltip_text = "%s · %s\n%s\n%s" \
+		% [_name.text, level_caption, _description.text, _recipe.text]
+	accessibility_name = _name.text + " · " + level_caption
+	accessibility_description = _description.text + "\n" + _recipe.text
 	_update_highlight()
 
 

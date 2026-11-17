@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "classification": "mismatch",
+  "reference": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\gdd\\images\\ui_04_levelup_cards.jpg",
+    "sha256": "ef4ef20bb534c36751efc26e6157273666e94e070ff1fbcc86b3704c75dc1afd",
+    "size": [
+      1376,
+      768
+    ],
+    "mode": "RGB",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\upgrade_levels\\typed_fixture_verified\\1280x720\\actual_choices.png",
+    "sha256": "ac99883119f28730386dad5197d003af9208c71b888ee20fc2accba5763ccca1",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "transform": {
+    "kind": "explicit_reference_letterbox",
+    "filter": "LANCZOS",
+    "scale": 0.9302325581395349,
+    "from": [
+      1376,
+      768
+    ],
+    "to": [
+      1280,
+      720
+    ],
+    "resized_content": [
+      1280,
+      714
+    ],
+    "rounding": "nearest raster pixel",
+    "padding_ltrb": [
+      0,
+      3,
+      0,
+      3
+    ],
+    "padding_rgba": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "padding_excluded_from_metrics": false
+  },
+  "thresholds": {
+    "max_mae": 0.25,
+    "max_rmse": 1.0,
+    "min_ssim": 0.999,
+    "pixel_tolerance": 2,
+    "max_changed_fraction": 0.001,
+    "max_tile_mae": 1.0,
+    "max_tile_changed_fraction": 0.01
+  },
+  "thresholds_changed_from_default": false,
+  "excluded_fraction": 0.0,
+  "unmasked_coverage": 1.0,
+  "exclusions": [],
+  "global": {
+    "mae": 45.019809027777775,
+    "rmse": 65.38943530987767,
+    "psnr_db": 11.820651870710574,
+    "psnr_infinite": false,
+    "alpha_mae": 2.125,
+    "max_channel_error": 255.0,
+    "exact_equal": false,
+    "changed_pixels": 919856,
+    "changed_fraction": 0.9981076388888889,
+    "compared_pixels": 921600,
+    "coverage": 1.0,
+    "ssim": {
+      "mean": 0.38885371499077925,
+      "minimum": -0.9178824179762702,
+      "p05": -0.29664030744116365,
+      "window_size": 7,
+      "valid_windows": 909636,
+      "total_windows": 909636,
+      "method": "uniform local luminance SSIM, population moments, valid windows only"
+    },
+    "max_tile_mae": 132.1328125,
+    "max_tile_changed_fraction": 1.0,
+    "tile_size": 32,
+    "worst_tiles": [
+      {
+        "rect": [
+          256,
+          64,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 132.1328125,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          992,
+          64,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 128.47786458333334,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          576,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 112.31412760416667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          128,
+          576,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 111.83561197916667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          704,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 111.80403645833333,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          672,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 111.248046875,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          544,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 110.65201822916667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          640,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 109.70442708333333,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          608,
+          256,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 109.43196614583333,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          960,
+          256,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 108.50260416666667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          672,
+          256,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 108.02376302083333,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          608,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 107.95833333333333,
+        "changed_fraction": 1.0
+      }
+    ],
+    "failures": [
+      "mae=45.019809 > max_mae=0.25",
+      "rmse=65.389435 > max_rmse=1.0",
+      "changed_fraction=0.99810764 > max_changed_fraction=0.001",
+      "max_tile_mae=132.13281 > max_tile_mae=1.0",
+      "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+      "ssim=0.38885371 < min_ssim=0.999"
+    ],
+    "passed": false
+  },
+  "regions": [],
+  "runtime": {
+    "python": "3.12.14",
+    "pillow": "12.3.0",
+    "numpy": "2.5.5"
+  },
+  "policy": {
+    "max_excluded_fraction": 0.2,
+    "automatic_alignment": false,
+    "automatic_cropping": false,
+    "pixel_units": "unmanaged sRGB-like 0..255 encoded RGB; alpha checked separately",
+    "semantic_equivalence_proven": false,
+    "same_game_state_verified_by_tool": false
+  },
+  "command": [
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+    "E:\\code\\huzz-game\\LanternKeeper\\tools\\visual_compare.py",
+    "docs/gdd/images/ui_04_levelup_cards.jpg",
+    "build/reports/upgrade_levels/typed_fixture_verified/1280x720/actual_choices.png",
+    "--out",
+    "build/reports/upgrade_levels/reference_comparison",
+    "--letterbox-reference"
+  ],
+  "artifacts": {
+    "overlay": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\upgrade_levels\\reference_comparison\\overlay.png",
+      "sha256": "7b56fcc23fd58d6e49c7a4ba97d8cd2b2af650213f19ecb71e872706ba8fba4a"
+    },
+    "difference": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\upgrade_levels\\reference_comparison\\difference.png",
+      "sha256": "52b017673e7dad8a43e5d599d5b472149124953a1efb97db4c53449a4cc7a191"
+    },
+    "heatmap": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\upgrade_levels\\reference_comparison\\heatmap.png",
+      "sha256": "b7cab16bc99b6f173babe59c3a9f30ee79943f15a5fe9dd43f2b1a044ca3fb7e"
+    },
+    "coverage_mask": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\upgrade_levels\\reference_comparison\\coverage_mask.png",
+      "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449"
+    }
+  },
+  "heatmap_legend": {
+    "red": "max RGBA channel difference multiplied by 8, capped at 255",
+    "blue": "explicitly excluded; raw difference.png still includes these pixels"
+  }
+}

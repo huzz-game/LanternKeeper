@@ -1,0 +1,19 @@
+{
+  "scene_path": "res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn",
+  "actions": [
+    {
+      "type": "remove_node",
+      "node_path": "root/Details/Level"
+    },
+    {
+      "type": "instantiate_scene",
+      "instance_scene_path": "res://ui/level_up/reference_upgrade/rank_pips.tscn",
+      "parent_node_path": "root/Details",
+      "node_name": "Level",
+      "index": 0,
+      "properties": {
+        "layout_mode": 2
+      }
+    }
+  ]
+}

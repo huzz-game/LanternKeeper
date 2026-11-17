@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-18",
+  "tool": "OpenAI built-in image_gen",
+  "raw_output": "exec-abdebb05-bf7a-4303-b578-9b2acf9ded1c.png",
+  "prompt": "Create a production-ready transparent UI sprite atlas derived from the attached approved game upgrade-card reference. Extract/reconstruct ONLY the two small diamond-shaped rank pips seen in the bottom cream panels. Exactly TWO objects, horizontally aligned, same size: left is the filled golden faceted diamond, right is the empty dark warm-brown diamond. Match the reference shape, warm dark-brown outline, bevel, faceted four-triangle lighting, golden upper-left highlight, amber lower-right shadow; the empty pip is solid dark brown with a subtle bevel, NOT a hollow outline. Straight-on orthographic 2D UI, diamond vertices vertical/horizontal, each approximately 140x160 pixels, center locations at 25% and 75% canvas width and 50% height, lots of transparent separation. Transparent alpha everywhere outside the two pips, no cream backing, no lettering, no cards, no title, no other symbols, no cast shadow beyond narrow natural edge antialiasing, no glow clouds. This is faithful asset extraction for an existing game UI, not a redesign. Output one small landscape atlas.",
+  "transparent_background": true,
+  "reference": "docs/gdd/images/ui_04_levelup_cards.jpg",
+  "reference_sha256": "ef4ef20bb534c36751efc26e6157273666e94e070ff1fbcc86b3704c75dc1afd",
+  "path": "ui/level_up/reference_upgrade/art/rank_pips.png",
+  "sha256": "94e179613de03b454c5dc551db25bddca380d52ea85889e0a59799faad6254af",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "alpha_range": [
+    0,
+    255
+  ],
+  "processing": "Original generated RGBA bytes copied unchanged. AtlasTexture regions select the two pips; no image pixels edited. Tiny alpha<=8 noise outside the visible pips is excluded by atlas bounds.",
+  "atlas_rectangles": {
+    "filled": [
+      288,
+      246,
+      354,
+      386
+    ],
+    "empty": [
+      1129,
+      246,
+      355,
+      386
+    ]
+  },
+  "acceptance": "Asset generation is not full-screen visual acceptance."
+}

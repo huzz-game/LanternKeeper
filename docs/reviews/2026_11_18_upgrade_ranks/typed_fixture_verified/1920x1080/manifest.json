@@ -1,0 +1,1200 @@
+{
+	"captures": [
+		{
+			"controls": [
+				{
+					"path": "/root/LanternKeeper/UI/NightShell",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Dim",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "ColorRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title",
+					"rect": [
+						375.0,
+						24.0,
+						530.0,
+						144.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title/Text",
+					"rect": [
+						375.0,
+						17.0,
+						530.0,
+						151.0
+					],
+					"text": "升级",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards",
+					"rect": [
+						160.0,
+						175.0,
+						960.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "蒲公英 · 等级 1\n飘向暗处，落地伤敌并开花\n觉醒搭配 · 风铃",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Frame",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Icon",
+					"rect": [
+						210.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Name",
+					"rect": [
+						199.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "蒲公英",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/One",
+					"rect": [
+						223.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Two",
+					"rect": [
+						259.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Three",
+					"rect": [
+						295.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Four",
+					"rect": [
+						331.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Five",
+					"rect": [
+						367.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Description",
+					"rect": [
+						202.0,
+						513.0,
+						216.0,
+						23.0
+					],
+					"text": "飘向暗处，落地伤敌并开花",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Recipe",
+					"rect": [
+						202.0,
+						536.0,
+						216.0,
+						20.0
+					],
+					"text": "觉醒搭配 · 风铃",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Focus",
+					"rect": [
+						260.0,
+						585.0,
+						100.0,
+						30.0
+					],
+					"text": "◆ 选择 ◆",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "萤弹 · 等级 2\n追踪最近影团，逐级增加萤弹\n觉醒搭配 · 聚萤瓶",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Frame",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Icon",
+					"rect": [
+						540.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Name",
+					"rect": [
+						529.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "萤弹",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/One",
+					"rect": [
+						553.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Two",
+					"rect": [
+						589.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Three",
+					"rect": [
+						625.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Four",
+					"rect": [
+						661.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Five",
+					"rect": [
+						697.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Description",
+					"rect": [
+						532.0,
+						513.0,
+						216.0,
+						23.0
+					],
+					"text": "追踪最近影团，逐级增加萤弹",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Recipe",
+					"rect": [
+						532.0,
+						536.0,
+						216.0,
+						20.0
+					],
+					"text": "觉醒搭配 · 聚萤瓶",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "回旋星 · 等级 1\n贯穿影团，飞到远处后折返\n觉醒搭配 · 星图",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Frame",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Icon",
+					"rect": [
+						870.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Name",
+					"rect": [
+						859.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "回旋星",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/One",
+					"rect": [
+						883.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Two",
+					"rect": [
+						919.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Three",
+					"rect": [
+						955.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Four",
+					"rect": [
+						991.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Five",
+					"rect": [
+						1027.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Description",
+					"rect": [
+						862.0,
+						513.0,
+						216.0,
+						23.0
+					],
+					"text": "贯穿影团，飞到远处后折返",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Recipe",
+					"rect": [
+						862.0,
+						536.0,
+						216.0,
+						20.0
+					],
+					"text": "觉醒搭配 · 星图",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer",
+					"rect": [
+						537.0,
+						617.0,
+						206.0,
+						90.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll",
+					"rect": [
+						537.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "重抽 · 剩余 1 次",
+					"type": "Button"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll/Count",
+					"rect": [
+						599.0,
+						614.0,
+						27.0,
+						35.0
+					],
+					"text": "1",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Skip",
+					"rect": [
+						653.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "跳过本次升级",
+					"type": "Button"
+				}
+			],
+			"file": "actual_choices.png",
+			"fixture": "Actual seeded RNG upgrade choices; not a natural level-up",
+			"focus": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+			"focus_stable": true,
+			"logical_size": [
+				1280.0,
+				720.0
+			],
+			"page": "actual_choices",
+			"paused": true
+		},
+		{
+			"controls": [
+				{
+					"path": "/root/LanternKeeper/UI/NightShell",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "Control"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Dim",
+					"rect": [
+						0.0,
+						0.0,
+						1280.0,
+						720.0
+					],
+					"tooltip": "",
+					"type": "ColorRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title",
+					"rect": [
+						375.0,
+						24.0,
+						530.0,
+						144.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Title/Text",
+					"rect": [
+						375.0,
+						17.0,
+						530.0,
+						151.0
+					],
+					"text": "升级",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards",
+					"rect": [
+						160.0,
+						175.0,
+						960.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "萤弹 · 等级 1\n追踪最近影团，逐级增加萤弹\n觉醒搭配 · 聚萤瓶",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Frame",
+					"rect": [
+						160.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Icon",
+					"rect": [
+						210.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Name",
+					"rect": [
+						199.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "萤弹",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level",
+					"rect": [
+						202.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/One",
+					"rect": [
+						223.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Two",
+					"rect": [
+						259.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Three",
+					"rect": [
+						295.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Four",
+					"rect": [
+						331.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Level/Five",
+					"rect": [
+						367.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Description",
+					"rect": [
+						202.0,
+						513.0,
+						216.0,
+						23.0
+					],
+					"text": "追踪最近影团，逐级增加萤弹",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Details/Recipe",
+					"rect": [
+						202.0,
+						536.0,
+						216.0,
+						20.0
+					],
+					"text": "觉醒搭配 · 聚萤瓶",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First/Focus",
+					"rect": [
+						260.0,
+						585.0,
+						100.0,
+						30.0
+					],
+					"text": "◆ 选择 ◆",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "长明芯 · 等级 3\n受控等级展示\n",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Frame",
+					"rect": [
+						490.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Icon",
+					"rect": [
+						540.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Name",
+					"rect": [
+						529.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "长明芯",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level",
+					"rect": [
+						532.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/One",
+					"rect": [
+						553.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Two",
+					"rect": [
+						589.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Three",
+					"rect": [
+						625.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Four",
+					"rect": [
+						661.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Level/Five",
+					"rect": [
+						697.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Second/Details/Description",
+					"rect": [
+						532.0,
+						513.0,
+						216.0,
+						23.0
+					],
+					"text": "受控等级展示",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"text": "",
+					"tooltip": "萤河 · 觉醒\n受控觉醒展示\n",
+					"type": "Button"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Frame",
+					"rect": [
+						820.0,
+						175.0,
+						300.0,
+						440.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Icon",
+					"rect": [
+						870.0,
+						230.0,
+						199.0,
+						187.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Name",
+					"rect": [
+						859.0,
+						431.0,
+						220.0,
+						44.0
+					],
+					"text": "萤河",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						94.0
+					],
+					"tooltip": "",
+					"type": "VBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level",
+					"rect": [
+						862.0,
+						479.0,
+						216.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/One",
+					"rect": [
+						883.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Two",
+					"rect": [
+						919.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Three",
+					"rect": [
+						955.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Four",
+					"rect": [
+						991.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Level/Five",
+					"rect": [
+						1027.0,
+						479.0,
+						30.0,
+						34.0
+					],
+					"tooltip": "",
+					"type": "TextureRect"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Details/Description",
+					"rect": [
+						862.0,
+						513.0,
+						216.0,
+						23.0
+					],
+					"text": "受控觉醒展示",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/Third/Badge",
+					"rect": [
+						1013.0,
+						196.0,
+						82.0,
+						44.0
+					],
+					"text": "觉醒",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer",
+					"rect": [
+						537.0,
+						617.0,
+						206.0,
+						90.0
+					],
+					"tooltip": "",
+					"type": "HBoxContainer"
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll",
+					"rect": [
+						537.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "重抽 · 剩余 1 次",
+					"type": "Button"
+				},
+				{
+					"line_count": 1,
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Reroll/Count",
+					"rect": [
+						599.0,
+						614.0,
+						27.0,
+						35.0
+					],
+					"text": "1",
+					"tooltip": "",
+					"type": "Label",
+					"visible_line_count": 1
+				},
+				{
+					"path": "/root/LanternKeeper/UI/NightShell/Upgrade/Footer/Skip",
+					"rect": [
+						653.0,
+						617.0,
+						90.0,
+						90.0
+					],
+					"text": "",
+					"tooltip": "跳过本次升级",
+					"type": "Button"
+				}
+			],
+			"file": "rank_fixtures.png",
+			"fixture": "Controlled rank 1, rank 3 and awakened views; no gameplay grants",
+			"focus": "/root/LanternKeeper/UI/NightShell/Upgrade/Cards/First",
+			"focus_stable": true,
+			"logical_size": [
+				1280.0,
+				720.0
+			],
+			"page": "rank_fixtures",
+			"paused": true
+		}
+	]
+}

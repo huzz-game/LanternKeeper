@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "capture_1280x720",
+      "seconds": 7.955,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "E:\\code\\huzz-game\\LanternKeeper",
+        "--resolution",
+        "1280x720",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://build/reports/upgrade_levels/capture.gd"
+      ],
+      "cwd": "E:\\code\\huzz-game\\LanternKeeper",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "capture_1920x1080",
+      "seconds": 9.301,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "E:\\code\\huzz-game\\LanternKeeper",
+        "--resolution",
+        "1920x1080",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://build/reports/upgrade_levels/capture.gd"
+      ],
+      "cwd": "E:\\code\\huzz-game\\LanternKeeper",
+      "report": {
+        "ok": true
+      }
+    },
+    {
+      "name": "main",
+      "seconds": 5.127,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        ".agents/skills/godot/scripts/debug/run_project.py",
+        "E:\\code\\huzz-game\\LanternKeeper",
+        "--quit-after",
+        "300",
+        "--timeout",
+        "90"
+      ],
+      "cwd": "E:\\code\\huzz-game\\LanternKeeper",
+      "report": {
+        "ok": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 4.95,
+        "command": [
+          "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--debug",
+          "--ignore-error-breaks",
+          "--path",
+          "E:\\code\\huzz-game\\LanternKeeper",
+          "--quit-after",
+          "300"
+        ],
+        "counts": {
+          "total": 0,
+          "errors": 0,
+          "parse_errors": 0,
+          "warnings": 0,
+          "info": 0
+        },
+        "diagnostics": []
+      }
+    }
+  ],
+  "isolated_workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_upgrade_verified_sookeucd",
+  "scope": "Live project, owned files hashed; not an immutable full-project snapshot",
+  "owned_files": {
+    "ui/level_up/reference_upgrade/reference_upgrade_card.gd": "e856d11724258c5e8dcce5fb6df051cc373fe231b400e9ef5cf9d53977c534d4",
+    "ui/level_up/reference_upgrade/reference_upgrade_card.tscn": "7c202850525ceb10aca66a10aa09442b72b384be1b0a4eaedfe8e5692a1fecbf",
+    "ui/level_up/reference_upgrade/test_reference_upgrade.gd": "c3b214a9318da7c7db29c56d0fd67c7f949fa4a9ac96a2539bc443a14f6ff8ea"
+  },
+  "fixture_failure_preserved": "../capture_1280x720.log"
+}

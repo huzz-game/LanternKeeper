@@ -126,3 +126,12 @@ PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.p
 
 - `ui/run_end/reference_result/art/title_plates_v2.png`：OpenAI built-in image_gen生成及编辑的透明空白牌匾，原始输出 `exec-933a0640-aa04-43b9-8701-4be2ab70d02c.png`；同目录 `title_plates_v2_manifest.json` 保留提示、父输出、原稿和输出SHA。字由实际Godot字体渲染。
 - `ui/run_end/reference_result/fonts/result_title_serif.ttf`：Google Noto Serif SC 的修改子集，重命名 **Lantern Result Serif**，SIL OFL 1.1；授权原文 `fonts/ofl.txt`。`fonts/sources.json`、`fonts/README.md`、`fonts/rebuild_subset.py` 保留上游链接、源字体SHA、fontTools版本、可重现命令及三状态实际标题字符覆盖。修改后SHA为 `6f4a7fcf083862754f91ae294f0eaea81561727cc84d9d63d747af2315df288b`，163888字节，仅用于结算标题；正文保留原Noto Sans SC。
+
+### 2026-11-18 升级卡等级宝石
+
+- `ui/level_up/reference_upgrade/art/rank_pips.png`：OpenAI built-in image_gen，
+  以已批准的 `docs/gdd/images/ui_04_levelup_cards.jpg` 为参考生成透明金色/棕色菱形。
+  原始输出 `exec-abdebb05-bf7a-4303-b578-9b2acf9ded1c.png` 字节保持不变；
+  两个 AtlasTexture 仅引用各自区域，不修改 PNG 像素。完整提示、原稿/输出 SHA、
+  透明度和图集坐标保存在同目录 `rank_pips_manifest.json`。
+  这是预生成 AI 界面素材，按项目已有 AI 内容披露规则登记。

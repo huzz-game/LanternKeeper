@@ -14,7 +14,16 @@ func test_real_data_and_intent_are_bound_to_visible_card_index() -> void:
 	assert_eq(view.get_node("Cards/First/Name").text, "萤弹")
 	assert_eq(view.get_node("Cards/First/Details/Description").text, "真实说明")
 	assert_eq(view.get_node("Cards/First/Details/Recipe").text, "真实配方")
-	assert_eq(view.get_node("Cards/First/Details/Level").text, "等级 3")
+	assert_eq(view.get_node("Cards/First/Details/Level").rank, 3)
+	assert_eq(view.get_node("Cards/First/Details/Level/Three").texture,
+		ReferenceUpgradeRank.FILLED)
+	assert_eq(view.get_node("Cards/First/Details/Level/Four").texture,
+		ReferenceUpgradeRank.EMPTY)
+	assert_string_contains(view.get_node("Cards/First").tooltip_text, "等级 3")
+	assert_string_contains(view.get_node("Cards/First").accessibility_name, "等级 3")
+	assert_eq(view.get_node("Cards/Second/Details/Level").rank, 5)
+	assert_eq(view.get_node("Cards/Second/Details/Level/Five").texture,
+		ReferenceUpgradeRank.FILLED)
 	assert_not_null(view.get_node("Cards/First/Icon").texture)
 	assert_true(view.get_node("Cards/Second/Badge").visible)
 	assert_false(view.get_node("Cards/Third").visible)
@@ -61,3 +70,6 @@ func test_fill_does_not_pause_game_or_mutate_payload() -> void:
 	assert_eq(view.process_mode, Node.PROCESS_MODE_ALWAYS)
 	assert_eq(view.get_node("Footer/Reroll/Count").text, "0")
 	assert_true(view.get_node("Cards/First/Frame").texture.resource_path.ends_with("purple.tres"))
+	var lens: Array[Dictionary] = [{"id": "wide", "name": "散光镜", "kind": "lens"}]
+	view.fill(lens, 0)
+	assert_false(view.get_node("Cards/First/Details/Level").visible)

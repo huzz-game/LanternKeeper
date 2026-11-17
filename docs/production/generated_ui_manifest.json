@@ -10,7 +10,8 @@
     "ui/run_end/reference_result/art/manifest.json",
     "ui/run_end/reference_result/art/transparency_revision.json",
     "ui/run_end/reference_result/art/footer_icons_manifest.json",
-    "ui/run_end/reference_result/art/title_plates_v2_manifest.json"
+    "ui/run_end/reference_result/art/title_plates_v2_manifest.json",
+    "ui/level_up/reference_upgrade/art/rank_pips_manifest.json"
   ],
   "assets": [
     {
@@ -68,6 +69,10 @@
     {
       "path": "ui/run_end/reference_result/art/title_plates_v2.png",
       "sha256": "cd57c0b2fc7b84a429c6ab455b5e4ca2d2cca883b501d5813f5d56ee13f9464f"
+    },
+    {
+      "path": "ui/level_up/reference_upgrade/art/rank_pips.png",
+      "sha256": "94e179613de03b454c5dc551db25bddca380d52ea85889e0a59799faad6254af"
     }
   ]
 }
