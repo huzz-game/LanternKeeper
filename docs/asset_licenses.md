@@ -110,7 +110,13 @@ MiniMax H3 阿萤待机动画（16 张生成帧与 1 张输入帧）、两套地
 | `ui/common/window_close/window_close.svg` | 项目自行编写的共用金色关闭图标 | 同上；交互依据 `docs/production/ui_navigation_rules.md` |
 | `ui/run_end/reference_result/art/result_parts.png` | OpenAI imagegen 从批准的结算状态参考生成透明生产部件；装备身份仍复用原有图标 | `ui/run_end/reference_result/art/manifest.json` 含参考及输出哈希、原始输出位置、提示词 |
 | `ui/run_end/reference_result/art/stat_icons.png`、`slot_outline.png` | OpenAI imagegen 分离统计图标和透明空框，修复原裁片带不透明底板的问题 | 同目录 `transparency_revision.json`；未替换装备图标 |
+| `ui/run_end/reference_result/art/footer_icons.png` | 2026-11-18 OpenAI built-in image_gen，按已批准保存失败/可复活参考生成透明8图标，供结算底栏动作与状态使用 | 同目录 `footer_icons_manifest.json`，含提示、区域、原始输出及SHA；原始输出 `exec-dcecbbdb-3e97-46d4-80ac-77d9a2b82316.png` |
 | `stages/meadow/ground_cover/low_leaves_*.png` | OpenAI imagegen 生成两种低矮叶簇；运行图仅作透明边界裁切、等比缩放与图集拼装 | `assets/_source/openai/low_leaves/provenance.json`、`prompts.json` |
 
 这些追加来源不是新的第三方素材包。低矮叶簇来自 imagegen；PixelLab 的土壤、岩石、
 角色和敌人仍实际接入，不能将叶簇误记为 PixelLab 输出。来源登记与严格视觉验收分别记录。
+
+PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.pixellab.ai/termsofservice)
+页面标注更新于2026-10-30；第1.3、3.3条允许生成输出用于商业项目及修改、分发，
+禁止未经许可用于训练其他模型。这里记录服务对输出用途的许可，不以服务许可代替
+项目各素材的输入来源登记。底栏追加图标仍归类为预生成AI图像，发行披露保持一致。
