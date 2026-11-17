@@ -1,0 +1,1 @@
+{"passed": false, "classification": "mismatch", "mae": 30.795022770916276, "ssim": 0.44289966328003283, "coverage": 1.0, "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\direct_trial_f121f069\\compare_direct_shadow_save_failed\\report.json"}

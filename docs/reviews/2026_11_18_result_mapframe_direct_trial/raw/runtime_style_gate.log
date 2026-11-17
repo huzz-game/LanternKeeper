@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "pairs": [
+    {
+      "file": "controlled_full_victory_1280.png",
+      "stored_property_count": 30,
+      "expected_changes": {
+        "shadow_size": [
+          "3",
+          "0"
+        ]
+      }
+    },
+    {
+      "file": "controlled_full_save_failed_1280.png",
+      "stored_property_count": 30,
+      "expected_changes": {
+        "shadow_size": [
+          "3",
+          "0"
+        ]
+      }
+    },
+    {
+      "file": "controlled_full_victory_1672.png",
+      "stored_property_count": 30,
+      "expected_changes": {
+        "shadow_size": [
+          "3",
+          "0"
+        ]
+      }
+    },
+    {
+      "file": "controlled_full_save_failed_1672.png",
+      "stored_property_count": 30,
+      "expected_changes": {
+        "shadow_size": [
+          "3",
+          "0"
+        ]
+      }
+    }
+  ]
+}

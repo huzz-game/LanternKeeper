@@ -1,0 +1,61 @@
+{
+  "status": "captured_8_geometry_style_pass_pending_visual_review",
+  "source": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\direct_trial_f121f069\\source",
+  "prior_trial": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\retry_b026172f",
+  "freeze": "8cb77392990709ceeda585b773dd2b895ce1f8a1",
+  "scope": "8 direct-prefab frames; original baseline reused; geometry and all stored StyleBox properties checked",
+  "steps": [
+    {
+      "name": "lint",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "import",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "direct_rim_parent",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "direct_rim_overlay",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "direct_rim",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "direct_shadow_parent",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "direct_shadow_overlay",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "direct_shadow",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "runtime_geometry_gate",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "runtime_style_gate",
+      "exit": 0,
+      "diagnostic_errors": []
+    }
+  ],
+  "engine_started": true,
+  "production_owned_unchanged": true
+}

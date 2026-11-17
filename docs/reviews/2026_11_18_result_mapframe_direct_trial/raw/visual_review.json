@@ -1,0 +1,117 @@
+{
+  "status": "GEOMETRY_STYLE_EXPORT_PASS_VISUAL_REVIEW_PENDING",
+  "whole_screen_reference_gate": "FAIL",
+  "engine_released": true,
+  "production_modified": false,
+  "region_results": [
+    {
+      "stage": "direct_rim",
+      "file": "controlled_full_victory_1280.png",
+      "changed_pixels_vs_previous_rim": 0,
+      "changed_bbox": null,
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    },
+    {
+      "stage": "direct_rim",
+      "file": "controlled_full_save_failed_1280.png",
+      "changed_pixels_vs_previous_rim": 0,
+      "changed_bbox": null,
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    },
+    {
+      "stage": "direct_rim",
+      "file": "controlled_full_victory_1672.png",
+      "changed_pixels_vs_previous_rim": 0,
+      "changed_bbox": null,
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    },
+    {
+      "stage": "direct_rim",
+      "file": "controlled_full_save_failed_1672.png",
+      "changed_pixels_vs_previous_rim": 0,
+      "changed_bbox": null,
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    },
+    {
+      "stage": "direct_shadow",
+      "file": "controlled_full_victory_1280.png",
+      "changed_pixels_vs_previous_rim": 8710,
+      "changed_bbox": [
+        58,
+        152,
+        668,
+        538
+      ],
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    },
+    {
+      "stage": "direct_shadow",
+      "file": "controlled_full_save_failed_1280.png",
+      "changed_pixels_vs_previous_rim": 8710,
+      "changed_bbox": [
+        58,
+        152,
+        668,
+        538
+      ],
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    },
+    {
+      "stage": "direct_shadow",
+      "file": "controlled_full_victory_1672.png",
+      "changed_pixels_vs_previous_rim": 15303,
+      "changed_bbox": [
+        76,
+        199,
+        873,
+        703
+      ],
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    },
+    {
+      "stage": "direct_shadow",
+      "file": "controlled_full_save_failed_1672.png",
+      "changed_pixels_vs_previous_rim": 15303,
+      "changed_bbox": [
+        76,
+        199,
+        873,
+        703
+      ],
+      "pixels_changed_outside_shadow_rect": 0,
+      "style_storage_property_count": 30
+    }
+  ],
+  "strict_reference_results": {
+    "direct_rim_victory": {
+      "passed": false,
+      "mae": 29.597591426881376
+    },
+    "direct_rim_save_failed": {
+      "passed": false,
+      "mae": 30.77727361709268
+    },
+    "direct_shadow_victory": {
+      "passed": false,
+      "mae": 29.61004827061374
+    },
+    "direct_shadow_save_failed": {
+      "passed": false,
+      "mae": 30.795022770916276
+    }
+  },
+  "limitations": [
+    "Controlled UI fixture, not natural gameplay or release evidence.",
+    "1672 victory blank PhotoStatus focus outline remains from baseline.",
+    "1280 save_failed long feedback remains clipped from baseline.",
+    "Placeholder photo glyph is unchanged; separate candidate pending.",
+    "Rim and reconstructed shadow appearance still require root visual review."
+  ]
+}

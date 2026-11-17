@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_left_rgb.png" id="TL"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_right_rgb.png" id="TR"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_left_rgb.png" id="BL"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_right_rgb.png" id="BR"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_rgb.png" id="Top"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_rgb.png" id="Bottom"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/left_rgb.png" id="Left"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/right_rgb.png" id="Right"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/reconstructed_shadow_diagnostic.png" id="Shadow"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/top_left.tres" id="TLM"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/top_right.tres" id="TRM"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/bottom_left.tres" id="BLM"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/bottom_right.tres" id="BRM"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/top.tres" id="TopM"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/bottom.tres" id="BottomM"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/left.tres" id="LeftM"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/right.tres" id="RightM"]
+
+[node name="FrameDecoration" type="Control"]
+layout_mode = 1
+offset_right = 604.0
+offset_bottom = 378.0
+mouse_filter = 2
+
+[node name="Shadow" type="TextureRect" parent="."]
+layout_mode = 1
+visible = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -9.186603
+offset_top = -9.186603
+offset_right = 9.186603
+offset_bottom = 9.186603
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("Shadow")
+
+[node name="TopLeft" type="TextureRect" parent="."]
+offset_right = 45.933014
+offset_bottom = 45.933014
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("TL")
+material = ExtResource("TLM")
+
+[node name="TopRight" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -45.933014
+offset_bottom = 45.933014
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("TR")
+material = ExtResource("TRM")
+
+[node name="BottomLeft" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -45.933014
+offset_right = 45.933014
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("BL")
+material = ExtResource("BLM")
+
+[node name="BottomRight" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.933014
+offset_top = -45.933014
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("BR")
+material = ExtResource("BRM")
+
+[node name="Top" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 45.933014
+offset_right = -45.933014
+offset_bottom = 10.717703
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("Top")
+material = ExtResource("TopM")
+
+[node name="Bottom" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.933014
+offset_top = -10.717703
+offset_right = -45.933014
+offset_bottom = 0.765550
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("Bottom")
+material = ExtResource("BottomM")
+
+[node name="Left" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_top = 45.933014
+offset_right = 11.483253
+offset_bottom = -45.933014
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("Left")
+material = ExtResource("LeftM")
+
+[node name="Right" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.483253
+offset_top = 45.933014
+offset_bottom = -45.933014
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("Right")
+material = ExtResource("RightM")

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "pairs": [
+    {
+      "file": "controlled_full_victory_1280.png",
+      "runtime_nodes_checked": 10,
+      "geometry_exact": true,
+      "visibility_delta_only": "Shadow false -> true"
+    },
+    {
+      "file": "controlled_full_save_failed_1280.png",
+      "runtime_nodes_checked": 10,
+      "geometry_exact": true,
+      "visibility_delta_only": "Shadow false -> true"
+    },
+    {
+      "file": "controlled_full_victory_1672.png",
+      "runtime_nodes_checked": 10,
+      "geometry_exact": true,
+      "visibility_delta_only": "Shadow false -> true"
+    },
+    {
+      "file": "controlled_full_save_failed_1672.png",
+      "runtime_nodes_checked": 10,
+      "geometry_exact": true,
+      "visibility_delta_only": "Shadow false -> true"
+    }
+  ]
+}

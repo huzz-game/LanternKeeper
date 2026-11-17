@@ -1,0 +1,11 @@
+--- rim_only/host.tscn
++++ rim_shadow/host.tscn
+@@ -62,7 +62,7 @@
+ corner_radius_top_right = 18
+ corner_radius_bottom_right = 18
+ corner_radius_bottom_left = 18
+-shadow_size = 3
++shadow_size = 0
+ 
+ [sub_resource type="AtlasTexture" id="AtlasTexture_slugd"]
+ atlas = ExtResource("5_dcva3")
