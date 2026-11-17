@@ -1,0 +1,122 @@
+[
+  {
+    "file": "reports_visual/baseline/world_cycle_0_candidate.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175564
+  },
+  {
+    "file": "reports_visual/baseline/world_cycle_0_reference.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175564
+  },
+  {
+    "file": "reports_visual/baseline/world_cycle_9_candidate.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175017
+  },
+  {
+    "file": "reports_visual/baseline/world_cycle_9_reference.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175017
+  },
+  {
+    "file": "reports_visual/candidate/world_cycle_0_candidate.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175564
+  },
+  {
+    "file": "reports_visual/candidate/world_cycle_0_reference.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175564
+  },
+  {
+    "file": "reports_visual/candidate/world_cycle_9_candidate.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175017
+  },
+  {
+    "file": "reports_visual/candidate/world_cycle_9_reference.png",
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGBA",
+    "nonzero_bbox": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "unique_colors": 175017
+  }
+]

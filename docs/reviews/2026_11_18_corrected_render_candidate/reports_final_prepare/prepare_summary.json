@@ -1,0 +1,30 @@
+{
+  "ok": false,
+  "source_commit": "ff72e8fdcd9a5d5f409fb834922773a882f19745",
+  "scope": "corrected current-version candidate prepared; no new performance samples",
+  "baseline_tests": {
+    "scripts": 17,
+    "tests": 97,
+    "passed": 97,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "candidate_tests": {
+    "scripts": 17,
+    "tests": 97,
+    "passed": 97,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "error": "FileNotFoundError(2, 'No such file or directory')"
+}

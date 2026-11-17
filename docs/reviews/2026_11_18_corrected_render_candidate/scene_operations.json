@@ -1,0 +1,34 @@
+[
+  {
+    "scene_path": "res://entities/enemies/shadows/shadow_enemy.tscn",
+    "actions": [
+      {
+        "type": "configure_node",
+        "node_path": "Sprite2D",
+        "properties": {
+          "material": {
+            "__resource": "res://entities/enemies/shadows/enemy_instance_flash.tres"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scene_path": "res://game/night/night_world.tscn",
+    "actions": [
+      {
+        "type": "instantiate_scene",
+        "node_name": "ShadowBatches",
+        "parent_node_path": "root",
+        "instance_scene_path": "res://components/enemy_shadow_batches/batches.tscn",
+        "index": 5,
+        "properties": {
+          "enabled": true,
+          "pool_path": "../EnemyPool",
+          "hero_path": "../LanternHero",
+          "trail_path": "../TrailRecorder"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "ok": true,
+  "scope": "Fixed-FPS actual main scene visual/lifecycle checks only; no performance",
+  "commands": [
+    {
+      "label": "baseline",
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_corrected_final_ab_20261118\\baseline",
+        "--resolution",
+        "1280x720",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--debug",
+        "--ignore-error-breaks",
+        "--verbose",
+        "--script",
+        "res://tools/shadow_batch_probe/integration.gd"
+      ]
+    },
+    {
+      "label": "candidate",
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_corrected_final_ab_20261118\\candidate",
+        "--resolution",
+        "1280x720",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--debug",
+        "--ignore-error-breaks",
+        "--verbose",
+        "--script",
+        "res://tools/shadow_batch_probe/integration.gd"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "baseline_toggle_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "candidate_toggle_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "production_vs_corrected_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "baseline_toggle_9",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "candidate_toggle_9",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "production_vs_corrected_9",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
