@@ -117,6 +117,9 @@ Camera zoom 为 1.15，整格图框约为 124–156 屏幕像素；实际有色�
 
 ### 等级圆点
 
+**后续已决：用户明确接受保留五个等级点。本轮及后续保持五点，不采用三点/半填方案。**
+以下记录原始冲突的分析背景，已不再是等待决定的事项。
+
 目标每槽为三圆点，当前五圆点。`docs/gdd/06_arsenal.md` 第5、15–16行明确：
 灯术/灯芯上限5级，觉醒条件为灯术满5级；`ability_slot.gd` 当前如实显示五级。
 
@@ -155,3 +158,61 @@ Camera zoom 为 1.15，整格图框约为 124–156 屏幕像素；实际有色�
    同时跑真实输入与技能冷却检查，确认改图层之后 hitbox、数值填充与视觉一致。
 
 这份清单提供下一轮实施入口，不宣称参数已经验证，也不把场景随机差异当成遮罩豁免。
+
+## 本轮实际执行记录
+
+运行时代码已提交 `fe66d5b`，仅修改 `living_meadow.gdshader`、
+`lantern_aura.gdshader`、`bloom_field.gd`，三文件已释放给总控继续整合。
+没有修改灯油/伤害/射程数值、判定半径、新演员、HUD、构筑或五级圆点。
+
+- 草坡圈外蓝紫底色提亮；暖光衰减区变宽，断续外弧稍柔和。
+- 为灯附近增加局部柔和暖核，外层径向判定中心保持原位。
+- 洞穴保留原来的地表暗色和地表暖光增量，并关闭新增局部暖核；
+  共用光晕的柔化仍适用洞穴，需要与洞穴场景一起复核。
+- 草坡花簇由108–136缩为86–107世界单位，尺寸选择与图案选择分离。
+  粉花/奶黄花图案加权；位置哈希做混合，出现比例由约1/3改为2/5。
+  这只改变绘制，地图花格和进度完全未改；fixture仍为1311格、32.0068%。
+- 洞穴花簇保留原尺寸、出现规则、青色帧和色调。
+
+| 阶段 | 实机截图 | 比较报告 | MAE | SSIM | 判定 |
+|---|---|---|---:|---:|---|
+| 演员整合基线 | 报告内记录输入哈希 | `build/visual_acceptance/actors_integrated/report.json` | 27.0329 | 0.521617 | mismatch |
+| 暖光第一步 | `build/reports/visual_light_01/combat.png` | `build/visual_acceptance/light_01/report.json` | 24.3607 | 0.534719 | mismatch |
+| 蓝紫底色与局部暖核 | `build/reports/visual_light_02/combat.png` | `build/visual_acceptance/light_02/report.json` | 24.4150 | 0.530375 | mismatch |
+| 小花簇与亮点加权 | `build/reports/visual_flora_03/combat.png` | `build/visual_acceptance/flora_03/report.json` | 24.3421 | 0.533206 | mismatch |
+| 打散位置与适量补密度，最终 | `build/reports/visual_flora_04/combat.png` | `build/visual_acceptance/flora_04/report.json` | 24.2780 | 0.530836 | mismatch |
+
+所有比较沿用 `tools/visual_acceptance/combat_regions.json`、原始目标、原有阈值和
+`--letterbox-reference`；未添加排除区。指标没有单调改善，选型依据仍包含场景可读性，
+不把任何一个分数解释为完成率或已经通过。
+
+最终三个17×17窗口的RGB中位数：
+
+| 坐标 | 目标 | 本轮最终 |
+|---|---|---|
+| `(720,325)` | `#FCBB5F` | `#FDBA5F` |
+| `(690,388)` | `#D69753` | `#D19B56` |
+| `(940,355)` | `#1F224C` | `#1F224D` |
+
+### 局部验证与未解决的整合问题
+
+- `visual_shader_validate.json`、`visual_bloom_validate.json`：均0错误0警告，
+  分别验证 `assets/shaders`、`game/bloom`；脚本lint仍覆盖项目。
+- `visual_flora_tests.json`：7/7 `test_night_polish` 通过，开花、圈光和技能规则未回归。
+- `visual_flora_smoke.json`：BloomField运行通过；NightWorld那次运行撞到总控修改中的
+  `_tick_boss_cast` 方法尚未落盘，保留原失败记录，不把它重标为通过。
+- 整项目validate当时读入 `build/reports/ui_suite/.../editor_settings-4.7.tres`，
+  报EditorSettings只能编辑器实例化。`build/.gdignore`本来就存在，但第三方
+  validator的递归扫描不尊重它。总控最终应验证不含build的冻结源码快照。
+- 独立 `tools/capture_light_states.gd` 覆盖草坡/洞穴各0%、25%、100%油量和小太阳，
+  加一幅大面积花地，共9状态。记录到 `build/reports/light_states/manifest.json`。
+  半径约为80、140、200、320；可视半径与真实判定半径断言差小于1世界单位。
+- 第一轮状态捕获完整产出9张图，但退出被音乐资源泄漏判失败：
+  `light_states/engine.log`明确指向 `sanctuary_theme.wav`、AudioStreamWAV/
+  AudioStreamPlaybackWAV。已交总控修复；不能用截图成功代替退出诊断通过。
+  最终重跑另存 `engine_final.log`，不覆盖这份失败证据。
+- 最终9状态重跑完成，`engine_final.log`退出0、无ERROR/WARNING；
+  此次包含最终花簇散布，2212格大面积花地也完成渲染。一次干净退出不能单独证明
+  全项目音乐生命周期问题已彻底解决，总控仍需自己的重复及自然游玩验收。
+
+视觉三文件交接完成；最终正式版仍需总控完成全局门禁及目标图验收。
