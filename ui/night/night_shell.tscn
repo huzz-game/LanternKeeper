@@ -3,20 +3,104 @@
 [ext_resource type="Script" path="res://ui/night/night_shell.gd" id="1"]
 [ext_resource type="Theme" path="res://ui/theme/night_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://ui/menus/village/village.png" id="3"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_main_menu/reference_main_menu.tscn" id="4_esv2l"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_track.tres" id="4_nu8lf"]
 [ext_resource type="PackedScene" path="res://ui/night/ability_slot.tscn" id="4_tuxy6"]
+[ext_resource type="FontFile" path="res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf" id="5_2ai4w"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_health.tres" id="5_eb0p5"]
 [ext_resource type="Script" path="res://ui/night/ability_slot.gd" id="5_mat0b"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_fuel.tres" id="6_1jnqj"]
 [ext_resource type="PackedScene" path="res://ui/night/flower_map.tscn" id="6_5rdk8"]
+[ext_resource type="Script" path="res://ui/menus/reference_main_menu/reference_main_menu.gd" id="6_mdkjv"]
 [ext_resource type="Script" path="res://ui/night/flower_map.gd" id="7_mgpoi"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_xp.tres" id="7_qe6wt"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_prepare/reference_prepare.tscn" id="7_xm04k"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_prepare/art/prepare_elements.png" id="8_cigmq"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_dawn.tres" id="8_esv2l"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="9_5g5l6"]
 [ext_resource type="Shader" path="res://assets/shaders/reference_hud.gdshader" id="9_eb0p5"]
 [ext_resource type="Texture2D" path="res://ui/night/art/reference_hud.png" id="10_1jnqj"]
+[ext_resource type="Script" path="res://ui/menus/reference_prepare/reference_prepare.gd" id="10_10w23"]
+[ext_resource type="PackedScene" path="res://ui/level_up/reference_upgrade/reference_upgrade.tscn" id="11_5g5l6"]
+[ext_resource type="Script" path="res://ui/level_up/reference_upgrade/reference_upgrade.gd" id="12_10w23"]
 [ext_resource type="StyleBox" path="res://ui/theme/empty_style.tres" id="13_qe6wt"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb0p5"]
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.91, 0.56, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = -5.0
+expand_margin_top = -5.0
+expand_margin_right = -5.0
+expand_margin_bottom = -5.0
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font = ExtResource("5_2ai4w")
+default_font_size = 22
+Button/styles/focus = SubResource("Focus")
+Label/colors/font_color = Color(1, 0.89, 0.58, 1)
+Label/colors/font_shadow_color = Color(0.19, 0.08, 0.02, 0.9)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncnay"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.95, 0.65, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(1, 0.76, 0.3, 0.35)
+shadow_size = 8
+
+[sub_resource type="AtlasTexture" id="Header"]
+atlas = ExtResource("8_cigmq")
+region = Rect2(1185, 30, 462, 103)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="SmallHover"]
+texture = SubResource("Header")
+modulate_color = Color(1.15, 1.1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="SmallNormal"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+texture = SubResource("Header")
+
+[sub_resource type="StyleBoxTexture" id="SmallPressed"]
+texture = SubResource("Header")
+modulate_color = Color(0.82, 0.75, 0.65, 1)
+
+[sub_resource type="Theme" id="Theme"]
+default_font = ExtResource("9_5g5l6")
+default_font_size = 22
+Button/colors/font_color = Color(0.25, 0.11, 0.035, 1)
+Button/colors/font_focus_color = Color(0.2, 0.08, 0.02, 1)
+Button/colors/font_hover_color = Color(0.2, 0.08, 0.02, 1)
+Button/colors/font_pressed_color = Color(0.2, 0.08, 0.02, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_ncnay")
+Button/styles/hover = SubResource("SmallHover")
+Button/styles/normal = SubResource("SmallNormal")
+Button/styles/pressed = SubResource("SmallPressed")
+Label/colors/font_color = Color(1, 0.92, 0.72, 1)
+Label/colors/font_shadow_color = Color(0.07, 0.04, 0.12, 1)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ncnay"]
 resource_local_to_scene = true
 shader = ExtResource("9_eb0p5")
 shader_parameter/health = null
@@ -26,7 +110,7 @@ shader_parameter/dawn = null
 shader_parameter/active_ready = null
 shader_parameter/ultimate_charge = null
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1jnqj"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_pc0v8"]
 viewport_path = NodePath("SubViewport")
 
 [node name="NightShell" type="Control" unique_id=1097903763]
@@ -50,6 +134,31 @@ texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="Menu" type="Control" parent="." unique_id=366685525 instance=ExtResource("4_esv2l")]
+process_mode = 3
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("MenuTheme")
+script = ExtResource("6_mdkjv")
+
+[node name="Prepare" type="Control" parent="." unique_id=1651807750 instance=ExtResource("7_xm04k")]
+process_mode = 3
+visible = false
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme")
+script = ExtResource("10_10w23")
+
 [node name="Currency" type="Label" parent="." unique_id=1756539165]
 unique_name_in_owner = true
 layout_mode = 0
@@ -72,128 +181,6 @@ offset_top = -42.0
 offset_right = 1230.0
 theme_override_font_sizes/font_size = 15
 text = "灯守 · 让每一夜开花"
-
-[node name="Menu" type="MarginContainer" parent="." unique_id=412048532]
-layout_mode = 0
-offset_left = 66.0
-offset_top = 55.0
-offset_right = 416.0
-offset_bottom = 625.0
-
-[node name="VBox" type="VBoxContainer" parent="Menu" unique_id=431243200]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Eyebrow" type="Label" parent="Menu/VBox" unique_id=1646328378]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
-theme_override_font_sizes/font_size = 17
-text = "L A N T E R N   K E E P E R"
-
-[node name="Title" type="Label" parent="Menu/VBox" unique_id=592444448]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "灯 守"
-
-[node name="Subtitle" type="Label" parent="Menu/VBox" unique_id=1426164880]
-layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "提一盏灯，让夜晚开花。"
-
-[node name="Space" type="Control" parent="Menu/VBox" unique_id=525013450]
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-
-[node name="PlayButton" type="Button" parent="Menu/VBox" unique_id=1082744861]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 60)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "出发  →"
-
-[node name="VillageButton" type="Button" parent="Menu/VBox" unique_id=1908694653]
-layout_mode = 2
-text = "萤乡"
-
-[node name="BookButton" type="Button" parent="Menu/VBox" unique_id=323752567]
-layout_mode = 2
-text = "书屋"
-
-[node name="OptionsButton" type="Button" parent="Menu/VBox" unique_id=1065208835]
-layout_mode = 2
-text = "设置"
-
-[node name="QuitButton" type="Button" parent="Menu/VBox" unique_id=690076488]
-layout_mode = 2
-text = "离开"
-
-[node name="Prepare" type="PanelContainer" parent="." unique_id=1113655400]
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -580.0
-offset_top = -280.0
-offset_right = 580.0
-offset_bottom = 290.0
-
-[node name="VBox" type="VBoxContainer" parent="Prepare" unique_id=946071449]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Prepare/VBox" unique_id=1183189591]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "出 征"
-
-[node name="HeroCards" type="HBoxContainer" parent="Prepare/VBox" unique_id=2044284052]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 170)
-layout_mode = 2
-
-[node name="CharacterDetail" type="Label" parent="Prepare/VBox" unique_id=1638112805]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 68)
-layout_mode = 2
-text = "阿萤 · 提灯学徒
-萤火回复提升 50%"
-
-[node name="Choices" type="HBoxContainer" parent="Prepare/VBox" unique_id=978310825]
-layout_mode = 2
-
-[node name="MapButton" type="Button" parent="Prepare/VBox/Choices" unique_id=114240097]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "萤火草坡  ↔"
-
-[node name="DepthButton" type="Button" parent="Prepare/VBox/Choices" unique_id=1749308]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "夜深 1  ↻"
-
-[node name="ModeButton" type="Button" parent="Prepare/VBox/Choices" unique_id=1768775470]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "标准夜  ↔"
-
-[node name="Footer" type="HBoxContainer" parent="Prepare/VBox" unique_id=1051269467]
-layout_mode = 2
-size_flags_vertical = 10
-
-[node name="Back" type="Button" parent="Prepare/VBox/Footer" unique_id=1398431647]
-layout_mode = 2
-text = "← 返回"
-
-[node name="DepartButton" type="Button" parent="Prepare/VBox/Footer" unique_id=505197385]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 58)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "点亮这一夜  →"
 
 [node name="Shop" type="PanelContainer" parent="." unique_id=1549085822]
 visible = false
@@ -349,6 +336,17 @@ text = "首夜引导"
 layout_mode = 2
 text = "← 返回"
 
+[node name="Upgrade" type="Control" parent="." unique_id=1872214988 instance=ExtResource("11_5g5l6")]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_10w23")
+
 [node name="HUD" type="Control" parent="." unique_id=1692163395]
 visible = false
 anchors_preset = 0
@@ -483,7 +481,7 @@ offset_bottom = 360.0
 mouse_filter = 2
 
 [node name="Artwork" type="TextureRect" parent="HUD/ReferenceLayout" unique_id=1313073335]
-material = SubResource("ShaderMaterial_eb0p5")
+material = SubResource("ShaderMaterial_ncnay")
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
@@ -628,50 +626,6 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Upgrade" type="PanelContainer" parent="." unique_id=910194407]
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -480.0
-offset_top = -285.0
-offset_right = 480.0
-offset_bottom = 285.0
-
-[node name="VBox" type="VBoxContainer" parent="Upgrade" unique_id=1795377452]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Upgrade/VBox" unique_id=1122822320]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "灯 火 升 华"
-horizontal_alignment = 1
-
-[node name="Caption" type="Label" parent="Upgrade/VBox" unique_id=1726871155]
-layout_mode = 2
-text = "选一束光，走出属于你的路"
-horizontal_alignment = 1
-
-[node name="UpgradeCards" type="HBoxContainer" parent="Upgrade/VBox" unique_id=203667538]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Footer" type="HBoxContainer" parent="Upgrade/VBox" unique_id=1532203795]
-layout_mode = 2
-alignment = 1
-
-[node name="RerollButton" type="Button" parent="Upgrade/VBox/Footer" unique_id=697947068]
-unique_name_in_owner = true
-layout_mode = 2
-text = "重抽  1"
-
-[node name="Skip" type="Button" parent="Upgrade/VBox/Footer" unique_id=275357823]
-layout_mode = 2
-text = "跳过  · 灯火 +10"
-
 [node name="Pause" type="PanelContainer" parent="." unique_id=708790840]
 visible = false
 layout_mode = 0
@@ -742,7 +696,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
 mouse_filter = 2
-texture = SubResource("ViewportTexture_1jnqj")
+texture = SubResource("ViewportTexture_pc0v8")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("7_mgpoi")
@@ -803,16 +757,8 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[connection signal="pressed" from="Menu/VBox/PlayButton" to="." method="_on_pressed" binds= ["prepare"]]
-[connection signal="pressed" from="Menu/VBox/VillageButton" to="." method="_on_pressed" binds= ["shop"]]
-[connection signal="pressed" from="Menu/VBox/BookButton" to="." method="_on_pressed" binds= ["codex"]]
-[connection signal="pressed" from="Menu/VBox/OptionsButton" to="." method="_on_pressed" binds= ["settings"]]
-[connection signal="pressed" from="Menu/VBox/QuitButton" to="." method="_on_pressed" binds= ["quit"]]
-[connection signal="pressed" from="Prepare/VBox/Choices/MapButton" to="." method="_on_pressed" binds= ["map"]]
-[connection signal="pressed" from="Prepare/VBox/Choices/DepthButton" to="." method="_on_pressed" binds= ["depth"]]
-[connection signal="pressed" from="Prepare/VBox/Choices/ModeButton" to="." method="_on_pressed" binds= ["mode"]]
-[connection signal="pressed" from="Prepare/VBox/Footer/Back" to="." method="_on_pressed" binds= ["menu"]]
-[connection signal="pressed" from="Prepare/VBox/Footer/DepartButton" to="." method="_on_pressed" binds= ["start"]]
+[connection signal="command_requested" from="Menu" to="." method="_on_page_command_requested"]
+[connection signal="command_requested" from="Prepare" to="." method="_on_page_command_requested"]
 [connection signal="pressed" from="Shop/VBox/ShopBack" to="." method="_on_pressed" binds= ["menu"]]
 [connection signal="pressed" from="Book/VBox/BookBack" to="." method="_on_pressed" binds= ["menu"]]
 [connection signal="value_changed" from="Options/VBox/MasterSlider" to="." method="_on_slider_changed" binds= ["master"]]
@@ -824,11 +770,10 @@ stretch_mode = 5
 [connection signal="pressed" from="Options/VBox/KeyBindings" to="." method="_on_pressed" binds= ["key_bindings"]]
 [connection signal="toggled" from="Options/VBox/GuidanceCheck" to="." method="_on_toggled" binds= ["guidance"]]
 [connection signal="pressed" from="Options/VBox/Back" to="." method="_on_pressed" binds= ["settings_back"]]
+[connection signal="command_requested" from="Upgrade" to="." method="_on_page_command_requested"]
 [connection signal="pressed" from="HUD/ReferenceLayout/SkillButton" to="." method="_on_pressed" binds= ["active"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
-[connection signal="pressed" from="Upgrade/VBox/Footer/RerollButton" to="." method="_on_pressed" binds= ["reroll"]]
-[connection signal="pressed" from="Upgrade/VBox/Footer/Skip" to="." method="_on_pressed" binds= ["skip"]]
 [connection signal="pressed" from="Pause/VBox/ResumeButton" to="." method="_on_pressed" binds= ["resume"]]
 [connection signal="pressed" from="Pause/VBox/SettingsButton" to="." method="_on_pressed" binds= ["settings"]]
 [connection signal="pressed" from="Pause/VBox/EndButton" to="." method="_on_pressed" binds= ["abandon"]]

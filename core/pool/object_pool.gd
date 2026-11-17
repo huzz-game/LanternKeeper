@@ -73,7 +73,8 @@ func in_use_count() -> int:
 
 
 func _activate_node(node: Node) -> void:
-	node.process_mode = Node.PROCESS_MODE_INHERIT
+	# Match release's deferred change so same-frame reuse ends in the newest state.
+	node.set_deferred(&"process_mode", Node.PROCESS_MODE_INHERIT)
 	if node is CanvasItem:
 		(node as CanvasItem).visible = true
 	if node.has_method(&"on_pool_acquired"):

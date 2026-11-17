@@ -1,0 +1,31 @@
+{
+  "generator": "OpenAI imagegen",
+  "date": "2026-11-17",
+  "source_records": [
+    "docs/production/main_menu_handoff.md",
+    "docs/production/prepare_handoff.md",
+    "docs/production/upgrade_handoff.md"
+  ],
+  "assets": [
+    {
+      "path": "ui/menus/reference_main_menu/art/background.png",
+      "sha256": "8a068d06d1db81125153e822b7a72beeb7d9f78cc34208a8319d55740af03c9b"
+    },
+    {
+      "path": "ui/menus/reference_main_menu/art/menu_elements.png",
+      "sha256": "c7ce9b1fc93b315c692555039e5169cf02a82fae3ea6d70ab92a2b1d3a85b0e5"
+    },
+    {
+      "path": "ui/menus/reference_prepare/art/background.png",
+      "sha256": "ac3dfd7f3417f4b2cfc9c5f6f1db828aa228927c828f6dd48d5ddbc778cda720"
+    },
+    {
+      "path": "ui/menus/reference_prepare/art/prepare_elements.png",
+      "sha256": "b666c6434b21c5cf4f602e3d3670877a8918ed0b3ec1b0631eeee80c9453fecb"
+    },
+    {
+      "path": "ui/level_up/reference_upgrade/art/upgrade_parts.png",
+      "sha256": "70d05d0e601b469bd4123d5055a718fa8a75bfd0d9d4944e479143dfbba8c008"
+    }
+  ]
+}

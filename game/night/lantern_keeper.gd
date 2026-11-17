@@ -115,8 +115,11 @@ func _on_command_requested(action: String, value: String) -> void:
 				ui.post_notice("击败夜魇获得灯芯碎片，解锁更多灯灵")
 			_show_prepare()
 		"map":
-			if NightProfile.wins > 0:
-				selected_map = "crystal" if selected_map == "meadow" else "meadow"
+			var requested_map: String = value
+			if requested_map.is_empty():
+				requested_map = "crystal" if selected_map == "meadow" else "meadow"
+			if requested_map == "meadow" or (requested_map == "crystal" and NightProfile.wins > 0):
+				selected_map = requested_map
 				selected_depth = 1
 			else:
 				ui.post_notice("迎来一次黎明后，晶石洞开放")
@@ -251,7 +254,7 @@ func _show_menu() -> void:
 
 
 func _refresh_profile() -> void:
-	ui.currency.text = "✦ %d 星砂     ◇ %d 灯芯碎片" % [NightProfile.stardust, NightProfile.shards]
+	ui.present_profile(NightProfile.stardust, NightProfile.shards)
 	ui.status.text = "灯守 · v0.5.0  |  键盘 / 手柄移动 · %s 灯术 · %s 大招" \
 		% [Settings.key_label(&"flare"), Settings.key_label(&"ultimate")] \
 		if NightProfile.last_error.is_empty() else NightProfile.last_error
@@ -261,18 +264,18 @@ func _show_prepare() -> void:
 	page = "prepare"
 	var cards: Array[Dictionary] = []
 	for entry: Dictionary in CONTENT.characters:
-		var owned: bool = NightProfile.unlocked.has(str(entry.id))
-		var label: String = str(entry.name) + ("  ✓" if str(entry.id) == selected_hero else "")
-		cards.append({"id": entry.id, "heading": label, "body": str(entry.subtitle) + "\n" \
-			+ (str(entry.passive) if owned else "解锁  ◇ %d" % int(entry.cost))})
-	ui.populate(ui.hero_cards, cards, "hero")
+		var card: Dictionary = entry.duplicate()
+		card["owned"] = NightProfile.unlocked.has(str(entry.id))
+		card["selected"] = str(entry.id) == selected_hero
+		cards.append(card)
 	var character: Dictionary = CONTENT.find_entry(CONTENT.characters, selected_hero)
-	ui.character_detail.text = "%s · %s\n%s  %s     %s  %s" \
-		% [str(character.name), str(character.passive), Settings.key_label(&"flare"),
-			str(character.active), Settings.key_label(&"ultimate"), str(character.ultimate)]
-	ui.map_button.text = ("萤火草坡" if selected_map == "meadow" else "晶石洞") + "  ↔"
-	ui.depth_button.text = "夜深 %d  ↻" % selected_depth
-	ui.mode_button.text = "长夜  ↔" if long_night else "标准夜  ↔"
+	ui.present_prepare({"heroes": cards, "map_id": selected_map,
+		"map_name": "萤火草坡" if selected_map == "meadow" else "晶石洞",
+		"crystal_unlocked": NightProfile.wins > 0, "depth": selected_depth,
+		"mode": "长夜" if long_night else "标准夜",
+		"active": "%s  %s" % [Settings.key_label(&"flare"), str(character.active)],
+		"ultimate": "%s  %s" % [Settings.key_label(&"ultimate"), str(character.ultimate)],
+		"can_start": NightProfile.unlocked.has(selected_hero)})
 	ui.show_page("prepare")
 
 
@@ -337,20 +340,18 @@ func _on_choices_requested() -> void:
 		var choice: Dictionary = _choices[index]
 		var kind: String = str(choice.kind)
 		var label: String = str(choice.name)
-		var suffix: String = ""
+		var next_rank: int = 0
 		if kind == "awaken":
 			label = str(choice.awaken)
-			suffix = "\n✦ 觉醒"
 		elif kind == "art" or kind == "wick":
 			var rank: int = session.arts.get(str(choice.id), 0) if kind == "art" \
 				else session.rank(str(choice.id))
-			suffix = "\n" + "◆".repeat(rank + 1) + "◇".repeat(4 - rank)
-		cards.append({"id": str(index), "heading": str(choice.icon) + "  " + label + suffix,
-			"body": str(choice.description) + _recipe_hint(choice), "art_id": str(choice.id)})
+			next_rank = rank + 1
+		cards.append({"art_id": str(choice.id), "name": label, "level": next_rank,
+			"description": str(choice.description), "kind": kind,
+			"recipe": _recipe_hint(choice).strip_edges()})
 	ui.show_page("upgrade", true)
-	ui.populate(ui.upgrade_cards, cards, "upgrade")
-	ui.reroll_button.text = "重抽  %d" % session.rerolls
-	ui.reroll_button.disabled = session.rerolls <= 0
+	ui.present_choices(cards, session.rerolls)
 
 
 func _continue_after_choice() -> void:

@@ -1,0 +1,10 @@
+{
+  "regions": [
+    {"name": "health_and_oil", "rect": [0, 0, 380, 175]},
+    {"name": "level_xp_and_dawn", "rect": [420, 0, 445, 115]},
+    {"name": "bloom_and_pause", "rect": [1040, 15, 240, 110]},
+    {"name": "wooden_build_slots", "rect": [0, 590, 360, 130]},
+    {"name": "active_and_ultimate", "rect": [1000, 515, 280, 205]},
+    {"name": "world_character_and_lighting", "rect": [0, 175, 1280, 340]}
+  ]
+}

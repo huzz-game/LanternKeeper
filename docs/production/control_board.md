@@ -18,8 +18,9 @@
 |---|---|---|
 | 规划 PixelLab 视频素材地图 | PixelLab 生成、视角与透明帧检查、角色敌人地形接入 | assets_status.md |
 | 制定游戏商业化推进路线图 | 现有战斗视觉、HUD、特效打磨收尾 | polish_status.md |
-| input_settings 子代理 | settings.gd、新 ui/input_settings/、独立按键测试 | 子代理结果与代码 |
-| gameplay_audit 子代理 | 商业缺口审查、night_profile.gd 的失败事务与独立测试 | gameplay_audit.md |
+| input_settings 子代理 | 输入重绑与发布门禁已交付；冻结快照三种子自然首夜测试 | tools/playtest_nights.py |
+| gameplay_audit 子代理 | 事务、引导、主菜单与升级已交付；最终玩法审查 | final_gameplay_audit.md |
+| visual_acceptance 子代理 | 图像比较、参考清单、选角独立场景已交付 | visual_acceptance.md 与 prepare_handoff.md |
 | 总控 | 整合入口、Boss 身份修复、教程、发行门禁、源项目包、综合验收 | release_gate.py 与 build/release_reports/ |
 
 共享脚本必须在上一工作线释放后修改。不得覆盖、回滚或提交其它工作线尚未完成的改动。
@@ -40,3 +41,12 @@
 
 真实新玩家的首夜理解率、圈光成功率和多局留存；实体手柄；其它硬件/手机性能；Steam 平台配置。
 这些项目不会仅凭自动测试标记通过。
+
+## 最新集成证据（尚未视觉终验）
+
+- 菜单、选角、升级静态 PackedScene 已接入 NightShell；真实角色解锁、地图锁定、等级、配方、重抽余次来自模型。
+- 最新根级 lint 和 validate 均为 0 error / 0 warning；60 项测试全通过，随后新增升级按钮集成测试，应用专项 6 项全通过。
+- 主菜单 → 选角 → 开局 → 移动 → 暂停 → 恢复 → 灯术的实际输入场景通过；场景 inspect 确认实例路径和静态连接。
+- 对象池同帧回收再取用的 deferred process_mode 竞态修复，有跨帧回归测试。花海与装饰层级调整后根节点战斗特效可见。
+- 新 PixelLab 演员战斗 fixture 比较：MAE 27.0329、SSIM 0.5216、覆盖 100%，仍为 mismatch。不能据此标为通过或完成百分比。
+- 自然游玩与技术发行检查仍由独立冻结快照产出，不借用受控 fixture 的胜利、数值或升级作为证据。

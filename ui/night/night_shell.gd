@@ -16,14 +16,7 @@ var _active_page: String = "menu"
 @onready var backdrop: TextureRect = $Backdrop
 @onready var currency: Label = %Currency
 @onready var status: Label = %Status
-@onready var hero_cards: HBoxContainer = %HeroCards
 @onready var shop_cards: GridContainer = %ShopCards
-@onready var upgrade_cards: HBoxContainer = %UpgradeCards
-@onready var character_detail: Label = %CharacterDetail
-@onready var map_button: Button = %MapButton
-@onready var depth_button: Button = %DepthButton
-@onready var mode_button: Button = %ModeButton
-@onready var depart_button: Button = %DepartButton
 @onready var codex: RichTextLabel = %Codex
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var fuel_bar: ProgressBar = %FuelBar
@@ -43,7 +36,6 @@ var _active_page: String = "menu"
 @onready var retry_button: Button = %RetryButton
 @onready var return_button: Button = %ReturnButton
 @onready var photo_button: Button = %PhotoButton
-@onready var reroll_button: Button = %RerollButton
 @onready var master_slider: HSlider = %MasterSlider
 @onready var music_slider: HSlider = %MusicSlider
 @onready var effects_slider: HSlider = %EffectsSlider
@@ -80,14 +72,14 @@ func show_page(page: String, keep_world: bool = false) -> void:
 		notice.hide()
 	for key: String in _pages:
 		_pages[key].visible = key == page or (keep_world and key == "hud")
-	backdrop.visible = not keep_world and page != "hud"
+	backdrop.visible = not keep_world and page not in ["hud", "menu", "prepare"]
 	currency.visible = backdrop.visible
 	status.visible = backdrop.visible
 	match page:
 		"menu":
-			%PlayButton.grab_focus()
+			$Menu.call("focus_default")
 		"prepare":
-			depart_button.grab_focus()
+			$Prepare.call("focus_default")
 		"pause":
 			%ResumeButton.grab_focus()
 		"result":
@@ -107,6 +99,23 @@ func post_notice(text: String) -> void:
 	notice.text = text
 	_notice_left = 5.0
 	notice.visible = true
+
+
+func present_profile(stardust: int, shards: int) -> void:
+	currency.text = "✦ %d 星砂     ◇ %d 灯芯碎片" % [stardust, shards]
+	$Menu.call("present_profile", stardust, shards)
+
+
+func present_prepare(data: Dictionary) -> void:
+	$Prepare.call("fill", data)
+
+
+func present_choices(cards: Array[Dictionary], rerolls: int) -> void:
+	$Upgrade.call("fill", cards, rerolls)
+
+
+func _on_page_command_requested(action: String, value: String) -> void:
+	command_requested.emit(action, value)
 
 
 func populate(container: Container, cards: Array[Dictionary], action: String) -> void:

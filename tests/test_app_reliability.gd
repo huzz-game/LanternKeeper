@@ -95,3 +95,43 @@ func test_guidance_only_counts_successful_casts_and_can_be_disabled() -> void:
 	app._on_command_requested("guidance", "0")
 	assert_false(app._guide.is_active())
 	assert_false(Settings.first_night_guidance)
+
+
+func test_prepare_respects_map_identity_and_unlock_state() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	NightProfile.wins = 0
+	app._show_prepare()
+	app._on_command_requested("map", "crystal")
+	assert_eq(app.selected_map, "meadow")
+	NightProfile.wins = 1
+	app._on_command_requested("map", "crystal")
+	assert_eq(app.selected_map, "crystal")
+	app._on_command_requested("map", "crystal")
+	assert_eq(app.selected_map, "crystal", "Selecting the same map must not toggle it")
+	app._on_command_requested("map", "unknown")
+	assert_eq(app.selected_map, "crystal")
+	app._on_command_requested("map", "meadow")
+	assert_eq(app.selected_map, "meadow")
+	assert_eq(app.page, "prepare")
+
+
+func test_upgrade_view_uses_real_choices_and_resumes_after_selection() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	app.start_run(2941)
+	app.session.pending_levels = 1
+	app._on_choices_requested()
+	var overlay: Control = app.ui.get_node("Upgrade") as Control
+	assert_true(get_tree().paused)
+	assert_false(app.world.running)
+	var rerolls_before: int = app.session.rerolls
+	overlay.get_node("Footer/Reroll").pressed.emit()
+	assert_eq(app.session.rerolls, rerolls_before - 1)
+	assert_eq(app.page, "upgrade")
+	var first: Dictionary = app._choices[0]
+	var expected_name: String = str(first.awaken) if first.kind == "awaken" else str(first.name)
+	assert_eq(overlay.get_node("Cards/First/Name").text, expected_name)
+	overlay.get_node("Cards/First").pressed.emit()
+	assert_eq(app.session.pending_levels, 0)
+	assert_eq(app.page, "hud")
+	assert_false(get_tree().paused)
+	assert_true(app.world.running)
