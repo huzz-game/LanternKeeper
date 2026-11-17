@@ -1,4 +1,4 @@
-"""Capture eleven integrated UI states at two sizes from a verified frozen source copy."""
+"""Capture twelve integrated UI states at two sizes from a verified frozen source copy."""
 from __future__ import annotations
 
 import hashlib
@@ -16,11 +16,15 @@ from release_gate import make_snapshot, isolated_environment, tree_manifest, imp
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_PAGES = {"menu", "shop", "book", "prepare", "pause", "settings", "input_settings",
-                  "upgrade", "result", "result_revive", "result_save_failed"}
+                  "upgrade", "result", "result_victory", "result_revive", "result_save_failed"}
 REFERENCES = {
     "menu": "docs/gdd/images/ui_01_main_menu.jpg",
     "prepare": "docs/gdd/images/ui_02_hero_select.jpg",
     "upgrade": "docs/gdd/images/ui_04_levelup_cards.jpg",
+    "settings": "docs/production/reference/settings_close_only_revision.png",
+    "result_victory": "docs/production/reference/result_victory_landscape_proposal.png",
+    "result_revive": "docs/production/reference/result_revive_landscape_proposal.png",
+    "result_save_failed": "docs/production/reference/result_save_failed_landscape_proposal.png",
 }
 
 
@@ -68,6 +72,10 @@ def main() -> int:
             command = [str(godot), "--path", str(snapshot), "--resolution", size,
                        "--fixed-fps", "60", "--debug", "--ignore-error-breaks", "--verbose",
                        "--script", "res://tools/capture_ui_suite.gd"]
+            for variable, flag in (("LANTERN_RENDERING_DRIVER", "--rendering-driver"),
+                                   ("LANTERN_AUDIO_DRIVER", "--audio-driver")):
+                if os.environ.get(variable):
+                    command.extend([flag, os.environ[variable]])
             report["commands"].append(command)
             run(command, env, output / "engine.log", 90)
             data = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
@@ -114,7 +122,9 @@ def main() -> int:
             raise RuntimeError("Frozen source mutated during rendered capture")
         report["layout_checks_passed"] = all(
             not capture["layout_findings"] for size in report["sizes"] for capture in size["captures"])
-        report["ok"] = True
+        report["ok"] = report["layout_checks_passed"]
+        if not report["ok"]:
+            report["failure"] = "Visible text layout checks failed; inspect per-state findings"
     except (RuntimeError, subprocess.TimeoutExpired) as error:
         report["failure"] = str(error)
     (folder / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -16,7 +16,10 @@ var _choices: Array[Dictionary] = []
 var _settings_origin: String = "menu"
 var _settings_opener: Control
 var _bindings_opener: Control
+var _page_openers: Dictionary[String, Control] = {}
+var _pause_opener: Control
 var _last_victory: bool = false
+var _result_can_revive: bool = false
 var _hud_left: float = 0.0
 var _guide: RefCounted = FIRST_NIGHT_GUIDE.new()
 var _guide_last_position: Vector2 = Vector2.ZERO
@@ -102,7 +105,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif page == "settings":
 			_on_command_requested("settings_back", "")
 		elif page in ["prepare", "shop", "codex"]:
-			_show_menu()
+			_close_menu_page()
 		get_viewport().set_input_as_handled()
 	elif page == "hud" and event.is_action_pressed(&"flare"):
 		_use_active()
@@ -115,9 +118,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_command_requested(action: String, value: String) -> void:
 	match action:
 		"prepare":
+			_page_openers["prepare"] = get_viewport().gui_get_focus_owner()
 			_show_prepare()
 		"menu":
-			_show_menu()
+			_close_menu_page()
 		"hero":
 			if NightProfile.unlocked.has(value) or NightProfile.unlock_character(value):
 				selected_hero = value
@@ -143,6 +147,7 @@ func _on_command_requested(action: String, value: String) -> void:
 		"start":
 			start_run()
 		"shop":
+			_page_openers["shop"] = get_viewport().gui_get_focus_owner()
 			_show_shop()
 		"buy":
 			if NightProfile.buy_building(value):
@@ -152,6 +157,7 @@ func _on_command_requested(action: String, value: String) -> void:
 				ui.post_notice(NightProfile.last_error)
 			_show_shop()
 		"codex":
+			_page_openers["codex"] = get_viewport().gui_get_focus_owner()
 			_show_codex()
 		"pause":
 			_pause()
@@ -218,15 +224,14 @@ func _on_command_requested(action: String, value: String) -> void:
 				session.fuel = minf(session.max_fuel(), session.fuel + 10.0)
 				_continue_after_choice()
 		"revive":
-			if page == "result" and world.revive():
+			if page == "result" and _result_can_revive and world.revive():
 				_resume()
 		"return", "retry":
 			if page == "result":
 				NightProfile.settle(session, _last_victory)
 				if not session.settled:
-					ui.discard_button.show()
-					ui.result_info.text = "进度尚未保存\n\n" + NightProfile.last_error \
-						+ "\n\n修复后再次选择返回或重试，奖励只会领取一次。"
+					_result_can_revive = false
+					_present_result()
 					_refresh_profile()
 					return
 				if action == "retry":
@@ -234,7 +239,7 @@ func _on_command_requested(action: String, value: String) -> void:
 				else:
 					_show_menu()
 		"discard_unsaved":
-			if page == "result" and not session.settled and ui.discard_button.visible:
+			if page == "result" and not session.settled and not _result_can_revive:
 				_show_menu()
 				ui.post_notice("已返回萤乡；本局奖励未保存，原有进度未改动。")
 		"abandon":
@@ -369,6 +374,8 @@ func _equipment_entries(owned: Dictionary, kind: String) -> Array[Dictionary]:
 func _pause() -> void:
 	if session == null:
 		return
+	if page == "hud":
+		_pause_opener = get_viewport().gui_get_focus_owner()
 	world.running = false
 	get_tree().paused = true
 	page = "pause"
@@ -383,6 +390,7 @@ func _resume() -> void:
 	ui.show_page("hud", true)
 	get_tree().paused = false
 	world.running = true
+	_restore_focus(_pause_opener)
 
 
 func _on_choices_requested() -> void:
@@ -430,24 +438,23 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 	page = "result"
 	_last_victory = victory
 	session.max_bloom = maxf(session.max_bloom, world.field.ratio())
-	var can_revive: bool = not victory and allow_revive and session.revives < 1
-	if not can_revive:
+	_result_can_revive = not victory and allow_revive and session.revives < 1
+	if not _result_can_revive:
 		NightProfile.settle(session, victory)
-	var saved_status: String = " · 结束本局后领取" if can_revive else " · 已存档"
-	if not can_revive and not session.settled:
-		saved_status = "\n尚未保存：" + NightProfile.last_error + "\n返回或重试时再次保存"
-	ui.result_title.text = "黎 明 降 临" if victory else "灯火暂歇"
-	ui.result_info.text = "%s\n\n%02d:%02d    花开 %d%%    净化 %d\n\n✦ %d 星砂%s" \
-		% ["今晚的花，记得你的光。" if victory else "村民提着灯，等你回家。",
-			floori(session.elapsed / 60.0), int(session.elapsed) % 60,
-			roundi(session.max_bloom * 100), session.kills, session.reward(victory),
-			saved_status]
-	ui.revive_button.visible = can_revive
-	ui.discard_button.visible = not can_revive and not session.settled
-	ui.photo_button.visible = true
-	ui.flower_map.present(world.field.progress, world.field.cave)
+	_present_result()
 	ui.show_page("result", true)
 	_refresh_profile()
+
+
+func _present_result() -> void:
+	ui.present_result({"victory": _last_victory, "elapsed": session.elapsed,
+		"bloom_ratio": session.max_bloom, "kills": session.kills,
+		"reward": session.reward(_last_victory), "saved": session.settled,
+		"can_revive": _result_can_revive, "save_error": NightProfile.last_error,
+		"can_discard_unsaved": not _result_can_revive and not session.settled,
+		"progress": world.field.progress, "cave": world.field.cave,
+		"arts": _equipment_entries(session.arts, "art"),
+		"wicks": _equipment_entries(session.wicks, "wick")})
 
 
 func _on_input_settings_closed() -> void:
@@ -460,6 +467,12 @@ func _on_input_settings_closed() -> void:
 func _restore_focus(control: Control) -> void:
 	if is_instance_valid(control) and control.is_visible_in_tree():
 		control.grab_focus()
+
+
+func _close_menu_page() -> void:
+	var opener: Control = _page_openers.get(page)
+	_show_menu()
+	_restore_focus(opener)
 
 
 func _start_guide() -> void:
@@ -527,8 +540,16 @@ func _wick_description() -> String:
 
 
 func _save_flower_map() -> void:
-	var image: Image = ui.flower_map.snapshot()
+	if page != "result" or session == null:
+		return
+	var image: Image = ui.result_snapshot()
+	if image == null:
+		ui.present_photo_status("没有可保存的花海图")
+		return
 	var path: String = "user://flower_map_%d.png" % session.seed_value
 	var error: Error = image.save_png(path)
-	ui.post_notice("花海图已保存：" + ProjectSettings.globalize_path(path) \
-		if error == OK else "花海图保存失败，请检查磁盘权限")
+	if error == OK:
+		ui.present_photo_status("花海图已保存（悬停查看位置）",
+			ProjectSettings.globalize_path(path))
+	else:
+		ui.present_photo_status("花海图保存失败，请检查磁盘权限")

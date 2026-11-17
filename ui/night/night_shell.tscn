@@ -8,11 +8,7 @@
 [ext_resource type="PackedScene" path="res://ui/night/ability_slot.tscn" id="4_tuxy6"]
 [ext_resource type="FontFile" path="res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf" id="5_2ai4w"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_health.tres" id="5_eb0p5"]
-[ext_resource type="Script" path="res://ui/night/ability_slot.gd" id="5_mat0b"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_fuel.tres" id="6_1jnqj"]
-[ext_resource type="PackedScene" path="res://ui/night/flower_map.tscn" id="6_5rdk8"]
-[ext_resource type="Script" path="res://ui/menus/reference_main_menu/reference_main_menu.gd" id="6_mdkjv"]
-[ext_resource type="Script" path="res://ui/night/flower_map.gd" id="7_mgpoi"]
 [ext_resource type="StyleBox" path="res://ui/theme/hud_xp.tres" id="7_qe6wt"]
 [ext_resource type="PackedScene" path="res://ui/menus/reference_prepare/reference_prepare.tscn" id="7_xm04k"]
 [ext_resource type="Texture2D" path="res://ui/menus/reference_prepare/art/prepare_elements.png" id="8_cigmq"]
@@ -20,14 +16,14 @@
 [ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="9_5g5l6"]
 [ext_resource type="Shader" path="res://assets/shaders/reference_hud.gdshader" id="9_eb0p5"]
 [ext_resource type="Texture2D" path="res://ui/night/art/reference_hud.png" id="10_1jnqj"]
-[ext_resource type="Script" path="res://ui/menus/reference_prepare/reference_prepare.gd" id="10_10w23"]
 [ext_resource type="PackedScene" path="res://ui/level_up/reference_upgrade/reference_upgrade.tscn" id="11_5g5l6"]
-[ext_resource type="Script" path="res://ui/level_up/reference_upgrade/reference_upgrade.gd" id="12_10w23"]
 [ext_resource type="StyleBox" path="res://ui/theme/empty_style.tres" id="13_qe6wt"]
+[ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="21_5g5l6"]
 [ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="21_10w23"]
 [ext_resource type="PackedScene" path="res://ui/touch_controls/night_touch_controls/touch_actions.tscn" id="21_r7mbx"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_options/reference_options.tscn" id="22_10w23"]
 [ext_resource type="PackedScene" path="res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn" id="22_n6ggp"]
-[ext_resource type="Script" path="res://ui/touch_controls/night_touch_controls/night_touch_controls.gd" id="23_u8ur2"]
+[ext_resource type="PackedScene" path="res://ui/run_end/reference_result/reference_result.tscn" id="24_ncnay"]
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -114,9 +110,6 @@ shader_parameter/dawn = null
 shader_parameter/active_ready = null
 shader_parameter/ultimate_charge = null
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_n6ggp"]
-viewport_path = NodePath("SubViewport")
-
 [node name="NightShell" type="Control" unique_id=1097903763]
 texture_filter = 4
 layout_mode = 3
@@ -138,30 +131,14 @@ texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Menu" type="Control" parent="." unique_id=366685525 instance=ExtResource("4_esv2l")]
-process_mode = 3
-texture_filter = 2
+[node name="Menu" parent="." unique_id=366685525 instance=ExtResource("4_esv2l")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 theme = SubResource("MenuTheme")
-script = ExtResource("6_mdkjv")
 
-[node name="Prepare" type="Control" parent="." unique_id=1651807750 instance=ExtResource("7_xm04k")]
-process_mode = 3
+[node name="Prepare" parent="." unique_id=1651807750 instance=ExtResource("7_xm04k")]
 visible = false
-texture_filter = 4
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 theme = SubResource("Theme")
-script = ExtResource("10_10w23")
 
 [node name="Currency" type="Label" parent="." unique_id=1756539165]
 unique_name_in_owner = true
@@ -338,33 +315,25 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 13
 
-[node name="Slot1" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=741024201 instance=ExtResource("4_tuxy6")]
+[node name="Slot1" parent="HUD/ReferenceLayout/BuildSlots" unique_id=741024201 instance=ExtResource("4_tuxy6")]
 custom_minimum_size = Vector2(62, 82)
 layout_mode = 2
-mouse_filter = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
-script = ExtResource("5_mat0b")
 
-[node name="Slot2" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=142015003 instance=ExtResource("4_tuxy6")]
+[node name="Slot2" parent="HUD/ReferenceLayout/BuildSlots" unique_id=142015003 instance=ExtResource("4_tuxy6")]
 custom_minimum_size = Vector2(62, 82)
 layout_mode = 2
-mouse_filter = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
-script = ExtResource("5_mat0b")
 
-[node name="Slot3" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=335874425 instance=ExtResource("4_tuxy6")]
+[node name="Slot3" parent="HUD/ReferenceLayout/BuildSlots" unique_id=335874425 instance=ExtResource("4_tuxy6")]
 custom_minimum_size = Vector2(62, 82)
 layout_mode = 2
-mouse_filter = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
-script = ExtResource("5_mat0b")
 
-[node name="Slot4" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=767477446 instance=ExtResource("4_tuxy6")]
+[node name="Slot4" parent="HUD/ReferenceLayout/BuildSlots" unique_id=767477446 instance=ExtResource("4_tuxy6")]
 custom_minimum_size = Vector2(62, 82)
 layout_mode = 2
-mouse_filter = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
-script = ExtResource("5_mat0b")
 
 [node name="SkillButton" type="Button" parent="HUD/ReferenceLayout" unique_id=720638199]
 unique_name_in_owner = true
@@ -465,22 +434,13 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TouchActions" type="Node2D" parent="HUD/ReferenceLayout" unique_id=1088257545 instance=ExtResource("21_r7mbx")]
-visible = false
+[node name="TouchActions" parent="HUD/ReferenceLayout" unique_id=1088257545 instance=ExtResource("21_r7mbx")]
 
-[node name="NightTouchControls" type="Control" parent="HUD" unique_id=1805616073 instance=ExtResource("22_n6ggp")]
-process_mode = 3
-custom_minimum_size = Vector2(160, 160)
+[node name="NightTouchControls" parent="HUD" unique_id=1805616073 instance=ExtResource("22_n6ggp")]
 anchors_preset = 0
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 28.0
 offset_top = -360.0
-offset_right = 188.0
 offset_bottom = -200.0
-grow_vertical = 0
-mouse_filter = 2
-script = ExtResource("23_u8ur2")
+force_show = false
 gameplay_enabled = false
 
 [node name="Shop" type="PanelContainer" parent="." unique_id=1549085822]
@@ -499,21 +459,26 @@ theme = ExtResource("21_10w23")
 [node name="VBox" type="VBoxContainer" parent="Shop" unique_id=690128430]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Shop/VBox" unique_id=694592516]
+[node name="Header" type="HBoxContainer" parent="Shop/VBox" unique_id=912325739]
 layout_mode = 2
+
+[node name="Title" type="Label" parent="Shop/VBox/Header" unique_id=694592516]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
 text = "萤 乡  ·  再点亮一扇窗"
+
+[node name="ShopBack" parent="Shop/VBox/Header" unique_id=611409725 instance=ExtResource("21_5g5l6")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "关闭萤乡建设"
+accessibility_name = "关闭萤乡建设"
 
 [node name="ShopCards" type="GridContainer" parent="Shop/VBox" unique_id=1715130863]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 columns = 4
-
-[node name="ShopBack" type="Button" parent="Shop/VBox" unique_id=1125535060]
-unique_name_in_owner = true
-layout_mode = 2
-text = "← 回到萤乡"
 
 [node name="Book" type="PanelContainer" parent="." unique_id=1708520788]
 visible = false
@@ -531,10 +496,20 @@ theme = ExtResource("21_10w23")
 [node name="VBox" type="VBoxContainer" parent="Book" unique_id=432452883]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Book/VBox" unique_id=1965922862]
+[node name="Header" type="HBoxContainer" parent="Book/VBox" unique_id=1963161506]
 layout_mode = 2
+
+[node name="Title" type="Label" parent="Book/VBox/Header" unique_id=1965922862]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
 text = "书 屋  ·  夜里的发现"
+
+[node name="BookBack" parent="Book/VBox/Header" unique_id=1143101317 instance=ExtResource("21_5g5l6")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "关闭书屋"
+accessibility_name = "关闭书屋"
 
 [node name="Codex" type="RichTextLabel" parent="Book/VBox" unique_id=1989952217]
 unique_name_in_owner = true
@@ -543,122 +518,13 @@ size_flags_vertical = 3
 bbcode_enabled = true
 text = "点亮第一夜，记录你的发现。"
 
-[node name="BookBack" type="Button" parent="Book/VBox" unique_id=1894056108]
-unique_name_in_owner = true
-layout_mode = 2
-text = "← 返回"
-
-[node name="Options" type="PanelContainer" parent="." unique_id=750297345]
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -310.0
-offset_top = -330.0
-offset_right = 310.0
-offset_bottom = 330.0
-theme = ExtResource("21_10w23")
-
-[node name="VBox" type="VBoxContainer" parent="Options" unique_id=952201762]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Options/VBox" unique_id=1837247225]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "设 置"
-
-[node name="Scroll" type="ScrollContainer" parent="Options/VBox" unique_id=1601227738]
-layout_mode = 2
-size_flags_vertical = 3
-horizontal_scroll_mode = 0
-
-[node name="Content" type="VBoxContainer" parent="Options/VBox/Scroll" unique_id=2145963401]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="MasterLabel" type="Label" parent="Options/VBox/Scroll/Content" unique_id=1396858029]
-layout_mode = 2
-text = "总音量"
-
-[node name="MasterSlider" type="HSlider" parent="Options/VBox/Scroll/Content" unique_id=100158330]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-max_value = 1.0
-step = 0.05
-value = 0.85
-
-[node name="MusicLabel" type="Label" parent="Options/VBox/Scroll/Content" unique_id=1289197413]
-layout_mode = 2
-text = "音乐"
-
-[node name="MusicSlider" type="HSlider" parent="Options/VBox/Scroll/Content" unique_id=2131847280]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-max_value = 1.0
-step = 0.05
-value = 0.7
-
-[node name="EffectsLabel" type="Label" parent="Options/VBox/Scroll/Content" unique_id=778868503]
-layout_mode = 2
-text = "音效"
-
-[node name="EffectsSlider" type="HSlider" parent="Options/VBox/Scroll/Content" unique_id=579929137]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-max_value = 1.0
-step = 0.05
-value = 0.85
-
-[node name="ShakeLabel" type="Label" parent="Options/VBox/Scroll/Content" unique_id=639474242]
-layout_mode = 2
-text = "震屏强度"
-
-[node name="ShakeSlider" type="HSlider" parent="Options/VBox/Scroll/Content" unique_id=1502079657]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-max_value = 1.0
-step = 0.1
-value = 0.6
-
-[node name="FlashCheck" type="CheckButton" parent="Options/VBox/Scroll/Content" unique_id=372600927]
-unique_name_in_owner = true
-layout_mode = 2
-text = "减弱闪光"
-
-[node name="FullscreenCheck" type="CheckButton" parent="Options/VBox/Scroll/Content" unique_id=52583985]
-unique_name_in_owner = true
-layout_mode = 2
-text = "全屏"
-
-[node name="KeyBindings" type="Button" parent="Options/VBox/Scroll/Content" unique_id=616144159]
-layout_mode = 2
-text = "键位设置"
-
-[node name="GuidanceCheck" type="CheckButton" parent="Options/VBox/Scroll/Content" unique_id=1213312603]
-unique_name_in_owner = true
-layout_mode = 2
-text = "首夜引导"
-
-[node name="Back" type="Button" parent="Options/VBox" unique_id=969025733]
-layout_mode = 2
-text = "← 返回"
-
-[node name="Upgrade" type="Control" parent="." unique_id=1872214988 instance=ExtResource("11_5g5l6")]
-process_mode = 3
+[node name="Options" parent="." unique_id=1997655575 instance=ExtResource("22_10w23")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("12_10w23")
+
+[node name="Upgrade" parent="." unique_id=1872214988 instance=ExtResource("11_5g5l6")]
+visible = false
+layout_mode = 1
 
 [node name="Pause" type="PanelContainer" parent="." unique_id=708790840]
 visible = false
@@ -676,10 +542,20 @@ theme = ExtResource("21_10w23")
 [node name="VBox" type="VBoxContainer" parent="Pause" unique_id=1682333145]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Pause/VBox" unique_id=805825948]
+[node name="Header" type="HBoxContainer" parent="Pause/VBox" unique_id=172580178]
 layout_mode = 2
+
+[node name="Title" type="Label" parent="Pause/VBox/Header" unique_id=805825948]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 36
 text = "歇一会儿"
+
+[node name="Close" parent="Pause/VBox/Header" unique_id=1532986371 instance=ExtResource("21_5g5l6")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "关闭暂停，继续这一夜"
+accessibility_name = "关闭暂停，继续这一夜"
 
 [node name="PauseInfo" type="Label" parent="Pause/VBox" unique_id=1869907559]
 unique_name_in_owner = true
@@ -702,79 +578,9 @@ text = "设置"
 layout_mode = 2
 text = "结束并结算"
 
-[node name="Result" type="PanelContainer" parent="." unique_id=1169828879]
+[node name="Result" parent="." unique_id=94400425 instance=ExtResource("24_ncnay")]
 visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -450.0
-offset_top = -310.0
-offset_right = 450.0
-offset_bottom = 310.0
-theme = ExtResource("21_10w23")
-
-[node name="VBox" type="VBoxContainer" parent="Result" unique_id=1370662478]
-layout_mode = 2
-
-[node name="ResultTitle" type="Label" parent="Result/VBox" unique_id=780602636]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 42
-text = "黎 明 降 临"
-horizontal_alignment = 1
-
-[node name="Summary" type="HBoxContainer" parent="Result/VBox" unique_id=1231408537]
-layout_mode = 2
-
-[node name="FlowerMap" type="TextureRect" parent="Result/VBox/Summary" unique_id=1123433279 instance=ExtResource("6_5rdk8")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 220)
-layout_mode = 2
-mouse_filter = 2
-texture = SubResource("ViewportTexture_n6ggp")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("7_mgpoi")
-
-[node name="ResultInfo" type="Label" parent="Result/VBox/Summary" unique_id=231749678]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 18
-text = "今晚的花，记得你的光。"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ReviveButton" type="Button" parent="Result/VBox" unique_id=1686477057]
-unique_name_in_owner = true
-layout_mode = 2
-text = "再点一盏灯  ·  本局一次"
-
-[node name="PhotoButton" type="Button" parent="Result/VBox" unique_id=732266545]
-unique_name_in_owner = true
-layout_mode = 2
-text = "保存花海图"
-
-[node name="RetryButton" type="Button" parent="Result/VBox" unique_id=513275149]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PrimaryButton"
-text = "再来一夜"
-
-[node name="ReturnButton" type="Button" parent="Result/VBox" unique_id=1490324179]
-unique_name_in_owner = true
-layout_mode = 2
-text = "回萤乡"
-
-[node name="DiscardButton" type="Button" parent="Result/VBox" unique_id=1921022955]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-tooltip_text = "放弃本局未能保存的奖励；已有存档保持不变。"
-text = "不保存本局，返回萤乡"
+layout_mode = 1
 
 [node name="Notice" type="Label" parent="." unique_id=1640298006]
 unique_name_in_owner = true
@@ -807,23 +613,12 @@ stretch_mode = 5
 [connection signal="pressed" from="HUD/ReferenceLayout/SkillButton" to="." method="_on_pressed" binds= ["active"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
-[connection signal="pressed" from="Shop/VBox/ShopBack" to="." method="_on_pressed" binds= ["menu"]]
-[connection signal="pressed" from="Book/VBox/BookBack" to="." method="_on_pressed" binds= ["menu"]]
-[connection signal="value_changed" from="Options/VBox/Scroll/Content/MasterSlider" to="." method="_on_slider_changed" binds= ["master"]]
-[connection signal="value_changed" from="Options/VBox/Scroll/Content/MusicSlider" to="." method="_on_slider_changed" binds= ["music"]]
-[connection signal="value_changed" from="Options/VBox/Scroll/Content/EffectsSlider" to="." method="_on_slider_changed" binds= ["effects"]]
-[connection signal="value_changed" from="Options/VBox/Scroll/Content/ShakeSlider" to="." method="_on_slider_changed" binds= ["shake"]]
-[connection signal="toggled" from="Options/VBox/Scroll/Content/FlashCheck" to="." method="_on_toggled" binds= ["flash"]]
-[connection signal="toggled" from="Options/VBox/Scroll/Content/FullscreenCheck" to="." method="_on_toggled" binds= ["fullscreen"]]
-[connection signal="pressed" from="Options/VBox/Scroll/Content/KeyBindings" to="." method="_on_pressed" binds= ["key_bindings"]]
-[connection signal="toggled" from="Options/VBox/Scroll/Content/GuidanceCheck" to="." method="_on_toggled" binds= ["guidance"]]
-[connection signal="pressed" from="Options/VBox/Back" to="." method="_on_pressed" binds= ["settings_back"]]
+[connection signal="pressed" from="Shop/VBox/Header/ShopBack" to="." method="_on_pressed" binds= ["menu"]]
+[connection signal="pressed" from="Book/VBox/Header/BookBack" to="." method="_on_pressed" binds= ["menu"]]
+[connection signal="command_requested" from="Options" to="." method="_on_page_command_requested"]
 [connection signal="command_requested" from="Upgrade" to="." method="_on_page_command_requested"]
+[connection signal="pressed" from="Pause/VBox/Header/Close" to="." method="_on_pressed" binds= ["resume"]]
 [connection signal="pressed" from="Pause/VBox/ResumeButton" to="." method="_on_pressed" binds= ["resume"]]
 [connection signal="pressed" from="Pause/VBox/SettingsButton" to="." method="_on_pressed" binds= ["settings"]]
 [connection signal="pressed" from="Pause/VBox/EndButton" to="." method="_on_pressed" binds= ["abandon"]]
-[connection signal="pressed" from="Result/VBox/ReviveButton" to="." method="_on_pressed" binds= ["revive"]]
-[connection signal="pressed" from="Result/VBox/PhotoButton" to="." method="_on_pressed" binds= ["photo"]]
-[connection signal="pressed" from="Result/VBox/RetryButton" to="." method="_on_pressed" binds= ["retry"]]
-[connection signal="pressed" from="Result/VBox/ReturnButton" to="." method="_on_pressed" binds= ["return"]]
-[connection signal="pressed" from="Result/VBox/DiscardButton" to="." method="_on_pressed" binds= ["discard_unsaved"]]
+[connection signal="action_requested" from="Result" to="." method="_on_result_action_requested"]

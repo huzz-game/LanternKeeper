@@ -162,6 +162,10 @@ class ReleaseGateTests(unittest.TestCase):
             gate.verify_output('{"ok": false}', 0, True)
         with self.assertRaises(RuntimeError):
             gate.verify_output("", 1, False)
+        with self.assertRaisesRegex(RuntimeError, "shutdown leak"):
+            gate.verify_output(json.dumps({"ok": True, "counts": {"info": 1},
+                "diagnostics": [{"severity": "info", "category": "exit_leak",
+                                 "raw": "ERROR: 2 resources still in use at exit"}]}), 0, True)
 
     def test_subprocess_environment_isolated_without_mutating_host_environment(self):
         previous = dict(os.environ)

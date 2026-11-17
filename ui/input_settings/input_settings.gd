@@ -100,6 +100,9 @@ func _on_reset_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
+	if not _capturing.is_empty():
+		_cancel_capture()
+		return
 	_capturing = &""
 	hide()
 	closed.emit()

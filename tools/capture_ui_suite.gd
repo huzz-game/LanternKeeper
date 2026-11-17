@@ -25,13 +25,13 @@ func _run() -> void:
 	await _activate(_app.ui.get_node("Menu/Actions/Shop") as Control)
 	assert(_app.page == "shop", "Menu shop activation did not open shop")
 	await _capture("shop", "Actual shop with fresh profile; no artificial currency")
-	await _activate(_app.ui.get_node("Shop/VBox/ShopBack") as Control)
+	await _activate(_app.ui.get_node("Shop/VBox/Header/ShopBack") as Control)
 	assert(_app.page == "menu", "Shop Back did not return to menu")
 	_activation_checks.append("shop_open_and_back_ui_accept")
 	await _activate(_app.ui.get_node("Menu/Actions/Book") as Control)
 	assert(_app.page == "codex", "Menu book activation did not open codex")
 	await _capture("book", "Actual codex with fresh profile discoveries")
-	await _activate(_app.ui.get_node("Book/VBox/BookBack") as Control)
+	await _activate(_app.ui.get_node("Book/VBox/Header/BookBack") as Control)
 	assert(_app.page == "menu", "Codex Back did not return to menu")
 	_activation_checks.append("book_open_and_back_ui_accept")
 	_app.call("_on_command_requested", "prepare", "")
@@ -43,15 +43,15 @@ func _run() -> void:
 	await _capture("pause", "Actual seeded run paused after 12 physics frames")
 	_app.call("_on_command_requested", "settings", "")
 	await _capture("settings", "Actual settings opened from pause; world retained")
-	await _activate(_app.ui.get_node("Options/VBox/Scroll/Content/KeyBindings") as Control)
+	await _activate(_app.ui.settings_action_control("key_bindings"))
 	assert(_app.input_settings.visible, "Key bindings button did not open overlay")
 	await _capture("input_settings", "Actual keyboard bindings overlay, default bindings")
-	await _activate(_app.input_settings.get_node("Center/Panel/Margin/Content/Footer/Back")
+	await _activate(_app.input_settings.get_node("Center/Panel/Margin/Content/Header/Back")
 		as Control)
 	assert(not _app.input_settings.visible, "Input Settings Back did not close overlay")
 	assert(_app.page == "settings" and paused, "Input Settings lost paused settings origin")
 	_activation_checks.append("input_settings_open_and_back_ui_accept")
-	await _activate(_app.ui.get_node("Options/VBox/Back") as Control)
+	await _activate(_app.ui.settings_action_control("settings_back"))
 	assert(_app.page == "pause", "Settings Back did not activate through ui_accept")
 	_activation_checks.append("settings_back_ui_accept")
 	_app.session.pending_levels = 1
@@ -61,29 +61,48 @@ func _run() -> void:
 	assert(_app.page == "hud", "Real upgrade choice did not resume the run")
 	_activation_checks.append("upgrade_first_ui_accept")
 	_app.call("_show_result", false, false)
+	for frame: int in range(3):
+		await process_frame
+	await RenderingServer.frame_post_draw
+	await _activate(_app.ui.result_action_control("photo") as Control)
+	var photo_path: String = "user://flower_map_%d.png" % _app.session.seed_value
+	assert(FileAccess.file_exists(photo_path), "Photo action did not create an image")
+	var photo: Image = Image.load_from_file(photo_path)
+	assert(photo != null and not photo.is_empty(), "Exported flower map is unreadable")
+	assert(_app.page == "result", "Photo export unexpectedly left result")
+	_activation_checks.append("result_photo_export_readback_ui_accept")
 	await _capture("result", "Controlled defeat settlement fixture; NOT natural loss or victory")
-	await _activate(_app.ui.return_button as Control)
+	await _activate(_app.ui.result_action_control("return") as Control)
 	assert(_app.page == "menu", "Settled result Return did not return to menu")
 	_activation_checks.append("settled_result_return_ui_accept")
 	_app.call("start_run", 1117)
+	_app.call("_show_result", true, false)
+	await _capture("result_victory",
+		"Controlled victory settlement with actual current run data; NOT natural victory")
+	await _activate(_app.ui.result_action_control("return") as Control)
+	assert(_app.page == "menu", "Victory Return did not return to menu")
+	_activation_checks.append("victory_result_return_ui_accept")
+	_app.call("start_run", 1117)
 	_app.call("_show_result", false, true)
-	assert(_app.ui.revive_button.visible, "Revive fixture did not expose revive button")
+	assert(_app.ui.result_action_control("revive").visible,
+		"Revive fixture did not expose revive button")
 	await _capture("result_revive", "Controlled revivable defeat; NOT natural player death")
-	await _activate(_app.ui.revive_button as Control)
+	await _activate(_app.ui.result_action_control("revive") as Control)
 	assert(_app.page == "hud" and _app.session.revives == 1, "Revive did not resume once")
 	_activation_checks.append("result_revive_ui_accept")
 	var profile: Node = root.get_node("NightProfile")
 	profile.set("read_only", true)
 	profile.set("last_error", "")
 	_app.call("_show_result", false, false)
-	await _activate(_app.ui.return_button as Control)
+	await _activate(_app.ui.result_action_control("return") as Control)
 	assert(_app.page == "result" and not _app.session.settled,
 		"Protected save failure must retain result and unsettled run")
-	assert(_app.ui.discard_button.visible, "Save failure must expose explicit discard")
+	assert(_app.ui.result_action_control("discard_unsaved").visible,
+		"Save failure must expose explicit discard")
 	await _capture("result_save_failed",
 		"Controlled read_only profile; real failed save and Return attempt; NOT disk-full test")
 	_activation_checks.append("failed_save_return_stays_on_result_ui_accept")
-	await _activate(_app.ui.discard_button as Control)
+	await _activate(_app.ui.result_action_control("discard_unsaved") as Control)
 	assert(_app.page == "menu", "Explicit discard did not return to menu")
 	_activation_checks.append("failed_save_explicit_discard_ui_accept")
 	profile.set("read_only", false)
@@ -100,10 +119,7 @@ func _run() -> void:
 	file.close()
 	_app.world.stop()
 	paused = false
-	_app.queue_free()
-	await process_frame
-	_app = null
-	quit()
+	await _app.call("_request_quit")
 
 
 func _capture(page: String, fixture: String) -> void:

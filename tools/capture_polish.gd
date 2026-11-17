@@ -54,7 +54,7 @@ func _run() -> void:
 	for i: int in range(15):
 		await process_frame
 	await _capture("result_polished")
-	var map_image: Image = app.ui.flower_map.snapshot()
+	var map_image: Image = app.ui.result_snapshot()
 	map_image.save_png("res://build/reports/flower_map_polished.png")
 	print("POLISH_CAPTURE " + JSON.stringify({"loops": model.loops,
 		"flowers": world.field.flower_count, "screenshots": 5}))

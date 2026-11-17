@@ -29,8 +29,8 @@ func test_failed_save_stays_on_results_and_retry_settles_once() -> void:
 	NightProfile.last_error = "未来版本保护测试"
 	app._show_result(true, false)
 	assert_false(app.session.settled)
-	assert_false(app.ui.result_info.text.contains("已存档"))
-	assert_true(app.ui.result_info.text.contains("尚未保存"))
+	assert_false(str(app.ui.get_result_data().save_status).contains("已存档"))
+	assert_true(str(app.ui.get_result_data().save_status).contains("尚未保存"))
 	var model: NightSession = app.session
 	app._on_command_requested("retry", "")
 	assert_eq(app.page, "result")
@@ -144,9 +144,9 @@ func test_failed_save_offers_explicit_exit_without_granting_rewards() -> void:
 	NightProfile.read_only = true
 	NightProfile.last_error = "未来版本保护测试"
 	app._show_result(true, false)
-	assert_true(app.ui.discard_button.visible)
+	assert_true(app.ui.result_action_control("discard_unsaved").visible)
 	assert_false(model.settled)
-	app.ui.discard_button.pressed.emit()
+	app.ui.result_action_control("discard_unsaved").pressed.emit()
 	assert_eq(app.page, "menu")
 	assert_false(model.settled)
 	assert_eq(NightProfile.runs, int(_profile_before.runs))
@@ -229,8 +229,7 @@ func test_cancel_closes_one_layer_and_restores_the_opening_control() -> void:
 	assert_true(get_tree().paused)
 	assert_eq(get_viewport().gui_get_focus_owner(), settings_button)
 	settings_button.pressed.emit()
-	var binding_button: Button = app.ui.get_node(
-		"Options/VBox/Scroll/Content/KeyBindings") as Button
+	var binding_button: Button = app.ui.settings_action_control("key_bindings")
 	binding_button.grab_focus()
 	binding_button.pressed.emit()
 	app.input_settings.up_button.pressed.emit()
@@ -275,3 +274,28 @@ func _send_cancel(gamepad: bool) -> void:
 			event = key
 		get_viewport().push_input(event, true)
 		Input.flush_buffered_events()
+
+
+func test_menu_children_restore_focus_and_upgrade_cancel_cannot_skip_choice() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	for button_name: String in ["Shop", "Book", "Settings"]:
+		var opener: Button = app.ui.get_node("Menu/Actions/" + button_name) as Button
+		opener.grab_focus()
+		opener.pressed.emit()
+		assert_ne(app.page, "menu")
+		_send_cancel(true)
+		await get_tree().process_frame
+		assert_eq(app.page, "menu")
+		assert_eq(get_viewport().gui_get_focus_owner(), opener)
+	app.start_run(4177)
+	app.session.pending_levels = 1
+	app._on_choices_requested()
+	var choices_before: Array[Dictionary] = app._choices.duplicate(true)
+	var rerolls_before: int = app.session.rerolls
+	_send_cancel(true)
+	await get_tree().process_frame
+	assert_eq(app.page, "upgrade")
+	assert_eq(app.session.pending_levels, 1)
+	assert_eq(app.session.rerolls, rerolls_before)
+	assert_eq(app._choices, choices_before)
+	assert_true(get_tree().paused)

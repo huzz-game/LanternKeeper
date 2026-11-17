@@ -177,6 +177,9 @@ def verify_output(output: str, code: int, structured: bool) -> dict:
                 "timed_out", "non_test_failures", "pending", "skipped"):
         if counts.get(key, 0):
             raise RuntimeError(f"Unresolved {key}: {counts[key]}")
+    for diagnostic in report.get("diagnostics", []):
+        if isinstance(diagnostic, dict) and diagnostic.get("category") == "exit_leak":
+            raise RuntimeError("Engine shutdown leak remains, even if classified as info")
     return report
 
 
@@ -424,6 +427,10 @@ def main() -> None:
                 ("menu_tests", "ui/menus/reference_main_menu"),
                 ("prepare_tests", "ui/menus/reference_prepare/checks"),
                 ("upgrade_tests", "ui/level_up/reference_upgrade"),
+                ("equipment_tests", "ui/common/equipment_slot/checks"),
+                ("options_tests", "ui/menus/reference_options/checks"),
+                ("result_tests", "ui/run_end/reference_result"),
+                ("touch_tests", "ui/touch_controls/night_touch_controls/tests"),
             ):
                 ui_tests = check(name, [sys.executable, str(skill / "test/run_tests.py"),
                                        str(snapshot), "--tests-dir", directory, "--strict"])

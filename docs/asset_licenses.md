@@ -99,3 +99,16 @@ MiniMax H3 阿萤待机动画（16 张生成帧与 1 张输入帧）、两套地
 运行时路径、生成任务、原始输出、提取记录及碰撞约定见
 [世界素材来源](production/world_view_assets.md)。角色与敌人继续使用已登记的 PixelLab 动画库。
 该登记不把历史地图评审样本或未接入图集称为当前地图，也不代表实机视觉已通过。
+
+## 横版设置、结算与低矮植被追加（2026-11-17）
+
+| 工程路径 | 来源与用途 | 来源记录 |
+|---|---|---|
+| `ui/menus/reference_options/icons/*.svg` | 项目自行编写的设置图标、开关与滑块；背景、框体与木质按钮复用已登记生成图集 | `docs/production/reference_options_implementation.md` |
+| `ui/menus/reference_options/art/settings_wood_button.png` | OpenAI imagegen 按批准设置稿生成独立透明空木按钮，替换原图集含留白裁片 | 同目录 `settings_wood_button_source.json` |
+| `ui/common/window_close/window_close.svg` | 项目自行编写的共用金色关闭图标 | 同上；交互依据 `docs/production/ui_navigation_rules.md` |
+| `ui/run_end/reference_result/art/result_parts.png` | OpenAI imagegen 从批准的结算状态参考生成透明生产部件；装备身份仍复用原有图标 | `ui/run_end/reference_result/art/manifest.json` 含参考及输出哈希、原始输出位置、提示词 |
+| `stages/meadow/ground_cover/low_leaves_*.png` | OpenAI imagegen 生成两种低矮叶簇；运行图仅作透明边界裁切、等比缩放与图集拼装 | `assets/_source/openai/low_leaves/provenance.json`、`prompts.json` |
+
+这些追加来源不是新的第三方素材包。低矮叶簇来自 imagegen；PixelLab 的土壤、岩石、
+角色和敌人仍实际接入，不能将叶簇误记为 PixelLab 输出。来源登记与严格视觉验收分别记录。

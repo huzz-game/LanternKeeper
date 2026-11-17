@@ -30,20 +30,8 @@ var _active_page: String = "menu"
 @onready var boss_label: Label = %BossLabel
 @onready var notice: Label = %Notice
 @onready var pause_info: Label = %PauseInfo
-@onready var result_title: Label = %ResultTitle
-@onready var result_info: Label = %ResultInfo
-@onready var revive_button: Button = %ReviveButton
-@onready var retry_button: Button = %RetryButton
-@onready var return_button: Button = %ReturnButton
-@onready var discard_button: Button = %DiscardButton
-@onready var photo_button: Button = %PhotoButton
-@onready var master_slider: HSlider = %MasterSlider
-@onready var music_slider: HSlider = %MusicSlider
-@onready var effects_slider: HSlider = %EffectsSlider
-@onready var shake_slider: HSlider = %ShakeSlider
-@onready var flash_check: CheckButton = %FlashCheck
-@onready var fullscreen_check: CheckButton = %FullscreenCheck
-@onready var flower_map: NightFlowerMap = %FlowerMap
+@onready var result_view: Control = $Result
+@onready var options_view: Control = $Options
 @onready var card_flight: TextureRect = $CardFlight
 @onready var reference_hud: TextureRect = $HUD/ReferenceLayout/Artwork
 @onready var level_badge: Label = $HUD/ReferenceLayout/LevelBadge
@@ -89,12 +77,9 @@ func show_page(page: String, keep_world: bool = false) -> void:
 		"pause":
 			%ResumeButton.grab_focus()
 		"result":
-			if revive_button.visible:
-				revive_button.grab_focus()
-			else:
-				retry_button.grab_focus()
+			result_view.call("focus_default")
 		"settings":
-			master_slider.grab_focus()
+			options_view.call("focus_default")
 		"codex":
 			%BookBack.grab_focus()
 		"shop":
@@ -184,13 +169,35 @@ func update_hud(data: Dictionary) -> void:
 
 
 func fill_settings(data: Dictionary) -> void:
-	master_slider.set_value_no_signal(float(data.master))
-	music_slider.set_value_no_signal(float(data.music))
-	effects_slider.set_value_no_signal(float(data.effects))
-	shake_slider.set_value_no_signal(float(data.shake))
-	flash_check.set_pressed_no_signal(bool(data.flash))
-	fullscreen_check.set_pressed_no_signal(bool(data.fullscreen))
-	%GuidanceCheck.set_pressed_no_signal(bool(data.get("guidance", true)))
+	options_view.call("fill", data)
+
+
+func present_result(data: Dictionary) -> void:
+	result_view.call("fill", data)
+
+
+func get_result_data() -> Dictionary:
+	return result_view.call("get_result_data") as Dictionary
+
+
+func result_action_control(action: String) -> Button:
+	return result_view.call("get_action_control", action) as Button
+
+
+func settings_action_control(action: String) -> Button:
+	return options_view.call("get_action_control", action) as Button
+
+
+func result_snapshot() -> Image:
+	return result_view.call("snapshot") as Image
+
+
+func present_photo_status(message: String, detail: String = "") -> void:
+	result_view.call("set_photo_status", message, detail)
+
+
+func _on_result_action_requested(action: String) -> void:
+	command_requested.emit(action, "")
 
 
 func _on_pressed(action: String) -> void:

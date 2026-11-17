@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/input_settings/input_settings.gd" id="1"]
 [ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="1_sxodk"]
+[ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="3_qxx5s"]
 
 [sub_resource type="StyleBoxFlat" id="KeyNormal"]
 content_margin_left = 16.0
@@ -72,11 +73,21 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Center/Panel/Margin/Content" unique_id=1316275931]
+[node name="Header" type="HBoxContainer" parent="Center/Panel/Margin/Content" unique_id=829171699]
 layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Content/Header" unique_id=1316275931]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
 text = "按键设置"
 horizontal_alignment = 1
+
+[node name="Back" parent="Center/Panel/Margin/Content/Header" unique_id=14993952 instance=ExtResource("3_qxx5s")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "关闭按键设置"
+accessibility_name = "关闭按键设置"
 
 [node name="Help" type="Label" parent="Center/Panel/Margin/Content" unique_id=1131501513]
 layout_mode = 2
@@ -99,6 +110,10 @@ text = "向上移动"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 38)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("KeyNormal")
 theme_override_styles/pressed = SubResource("KeyHover")
@@ -113,6 +128,10 @@ text = "向下移动"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 38)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("KeyNormal")
 theme_override_styles/pressed = SubResource("KeyHover")
@@ -127,6 +146,10 @@ text = "向左移动"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 38)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("KeyNormal")
 theme_override_styles/pressed = SubResource("KeyHover")
@@ -141,6 +164,10 @@ text = "向右移动"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 38)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("KeyNormal")
 theme_override_styles/pressed = SubResource("KeyHover")
@@ -155,6 +182,10 @@ text = "主动灯术"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 38)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("KeyNormal")
 theme_override_styles/pressed = SubResource("KeyHover")
@@ -169,6 +200,10 @@ text = "大招"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 38)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("KeyNormal")
 theme_override_styles/pressed = SubResource("KeyHover")
@@ -183,6 +218,10 @@ text = "暂停"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 38)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("KeyNormal")
 theme_override_styles/pressed = SubResource("KeyHover")
@@ -208,11 +247,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "恢复默认"
 
-[node name="Back" type="Button" parent="Center/Panel/Margin/Content/Footer" unique_id=18055002]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "完成"
-
+[connection signal="pressed" from="Center/Panel/Margin/Content/Header/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/Content/Bindings/MoveUp" to="." method="_on_binding_pressed" binds= [&"move_up"]]
 [connection signal="pressed" from="Center/Panel/Margin/Content/Bindings/MoveDown" to="." method="_on_binding_pressed" binds= [&"move_down"]]
 [connection signal="pressed" from="Center/Panel/Margin/Content/Bindings/MoveLeft" to="." method="_on_binding_pressed" binds= [&"move_left"]]
@@ -221,4 +256,3 @@ text = "完成"
 [connection signal="pressed" from="Center/Panel/Margin/Content/Bindings/Ultimate" to="." method="_on_binding_pressed" binds= [&"ultimate"]]
 [connection signal="pressed" from="Center/Panel/Margin/Content/Bindings/Pause" to="." method="_on_binding_pressed" binds= [&"pause"]]
 [connection signal="pressed" from="Center/Panel/Margin/Content/Footer/Reset" to="." method="_on_reset_pressed"]
-[connection signal="pressed" from="Center/Panel/Margin/Content/Footer/Back" to="." method="_on_back_pressed"]
