@@ -1,0 +1,24 @@
+# Godot 4+
+.godot/
+/android/
+*.translation
+export_credentials.cfg
+.godot/export_credentials.cfg
+
+# Build outputs
+/build/
+/export/
+*.apk
+*.aab
+*.ipa
+*.pck
+
+# Secrets
+*.keystore
+*.jks
+.env
+
+# OS / tooling
+.DS_Store
+__pycache__/
+*.pyc
