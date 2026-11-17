@@ -1,0 +1,627 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/night/night_shell.gd" id="1"]
+[ext_resource type="Theme" path="res://ui/theme/night_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://ui/menus/village/village.png" id="3"]
+
+[node name="NightShell" type="Control" unique_id=1097903763]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="." unique_id=150704184]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Currency" type="Label" parent="." unique_id=1756539165]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -450.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 58.0
+text = "✦ 0    ◇ 0"
+horizontal_alignment = 2
+
+[node name="Status" type="Label" parent="." unique_id=1181582443]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -42.0
+offset_right = 1230.0
+theme_override_font_sizes/font_size = 15
+text = "灯守 · 让每一夜开花"
+
+[node name="Menu" type="MarginContainer" parent="." unique_id=412048532]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 55.0
+offset_right = 416.0
+offset_bottom = 625.0
+
+[node name="VBox" type="VBoxContainer" parent="Menu" unique_id=431243200]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Eyebrow" type="Label" parent="Menu/VBox" unique_id=1646328378]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 17
+text = "L A N T E R N   K E E P E R"
+
+[node name="Title" type="Label" parent="Menu/VBox" unique_id=592444448]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "灯 守"
+
+[node name="Subtitle" type="Label" parent="Menu/VBox" unique_id=1426164880]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "提一盏灯，让夜晚开花。"
+
+[node name="Space" type="Control" parent="Menu/VBox" unique_id=525013450]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="Menu/VBox" unique_id=1082744861]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "出发  →"
+
+[node name="VillageButton" type="Button" parent="Menu/VBox" unique_id=1908694653]
+layout_mode = 2
+text = "萤乡"
+
+[node name="BookButton" type="Button" parent="Menu/VBox" unique_id=323752567]
+layout_mode = 2
+text = "书屋"
+
+[node name="OptionsButton" type="Button" parent="Menu/VBox" unique_id=1065208835]
+layout_mode = 2
+text = "设置"
+
+[node name="QuitButton" type="Button" parent="Menu/VBox" unique_id=690076488]
+layout_mode = 2
+text = "离开"
+
+[node name="Prepare" type="PanelContainer" parent="." unique_id=1113655400]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -280.0
+offset_right = 580.0
+offset_bottom = 290.0
+
+[node name="VBox" type="VBoxContainer" parent="Prepare" unique_id=946071449]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Prepare/VBox" unique_id=1183189591]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "出 征"
+
+[node name="HeroCards" type="HBoxContainer" parent="Prepare/VBox" unique_id=2044284052]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+
+[node name="CharacterDetail" type="Label" parent="Prepare/VBox" unique_id=1638112805]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+text = "阿萤 · 提灯学徒
+萤火回复提升 50%"
+
+[node name="Choices" type="HBoxContainer" parent="Prepare/VBox" unique_id=978310825]
+layout_mode = 2
+
+[node name="MapButton" type="Button" parent="Prepare/VBox/Choices" unique_id=114240097]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "萤火草坡  ↔"
+
+[node name="DepthButton" type="Button" parent="Prepare/VBox/Choices" unique_id=1749308]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "夜深 1  ↻"
+
+[node name="ModeButton" type="Button" parent="Prepare/VBox/Choices" unique_id=1768775470]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "标准夜  ↔"
+
+[node name="Footer" type="HBoxContainer" parent="Prepare/VBox" unique_id=1051269467]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="Back" type="Button" parent="Prepare/VBox/Footer" unique_id=1398431647]
+layout_mode = 2
+text = "← 返回"
+
+[node name="DepartButton" type="Button" parent="Prepare/VBox/Footer" unique_id=505197385]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "点亮这一夜  →"
+
+[node name="Shop" type="PanelContainer" parent="." unique_id=1549085822]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -280.0
+offset_right = 580.0
+offset_bottom = 290.0
+
+[node name="VBox" type="VBoxContainer" parent="Shop" unique_id=690128430]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Shop/VBox" unique_id=694592516]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "萤 乡  ·  再点亮一扇窗"
+
+[node name="ShopCards" type="GridContainer" parent="Shop/VBox" unique_id=1715130863]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="ShopBack" type="Button" parent="Shop/VBox" unique_id=1125535060]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← 回到萤乡"
+
+[node name="Book" type="PanelContainer" parent="." unique_id=1708520788]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_top = -275.0
+offset_right = 490.0
+offset_bottom = 280.0
+
+[node name="VBox" type="VBoxContainer" parent="Book" unique_id=432452883]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Book/VBox" unique_id=1965922862]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "书 屋  ·  夜里的发现"
+
+[node name="Codex" type="RichTextLabel" parent="Book/VBox" unique_id=1989952217]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "点亮第一夜，记录你的发现。"
+
+[node name="BookBack" type="Button" parent="Book/VBox" unique_id=1894056108]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← 返回"
+
+[node name="Options" type="PanelContainer" parent="." unique_id=750297345]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -290.0
+offset_right = 310.0
+offset_bottom = 290.0
+
+[node name="VBox" type="VBoxContainer" parent="Options" unique_id=952201762]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Options/VBox" unique_id=1837247225]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "设 置"
+
+[node name="MasterLabel" type="Label" parent="Options/VBox" unique_id=1396858029]
+layout_mode = 2
+text = "总音量"
+
+[node name="MasterSlider" type="HSlider" parent="Options/VBox" unique_id=100158330]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MusicLabel" type="Label" parent="Options/VBox" unique_id=1289197413]
+layout_mode = 2
+text = "音乐"
+
+[node name="MusicSlider" type="HSlider" parent="Options/VBox" unique_id=2131847280]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="EffectsLabel" type="Label" parent="Options/VBox" unique_id=778868503]
+layout_mode = 2
+text = "音效"
+
+[node name="EffectsSlider" type="HSlider" parent="Options/VBox" unique_id=579929137]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="ShakeLabel" type="Label" parent="Options/VBox" unique_id=639474242]
+layout_mode = 2
+text = "震屏强度"
+
+[node name="ShakeSlider" type="HSlider" parent="Options/VBox" unique_id=1502079657]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 0.6
+
+[node name="FlashCheck" type="CheckButton" parent="Options/VBox" unique_id=372600927]
+unique_name_in_owner = true
+layout_mode = 2
+text = "减弱闪光"
+
+[node name="FullscreenCheck" type="CheckButton" parent="Options/VBox" unique_id=52583985]
+unique_name_in_owner = true
+layout_mode = 2
+text = "全屏"
+
+[node name="Back" type="Button" parent="Options/VBox" unique_id=969025733]
+layout_mode = 2
+text = "← 返回"
+
+[node name="HUD" type="Control" parent="." unique_id=1692163395]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Top" type="HBoxContainer" parent="HUD" unique_id=646190958]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+
+[node name="Vitals" type="VBoxContainer" parent="HUD/Top" unique_id=1176718896]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HealthLabel" type="Label" parent="HUD/Top/Vitals" unique_id=1684773594]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "♥  生命"
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/Top/Vitals" unique_id=2097496829]
+unique_name_in_owner = true
+modulate = Color(1, 0.5, 0.6, 1)
+custom_minimum_size = Vector2(210, 12)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="FuelLabel" type="Label" parent="HUD/Top/Vitals" unique_id=109860611]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "✦  灯火"
+
+[node name="FuelBar" type="ProgressBar" parent="HUD/Top/Vitals" unique_id=1387716227]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 12)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="Progress" type="VBoxContainer" parent="HUD/Top" unique_id=634697182]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Stats" type="Label" parent="HUD/Top/Progress" unique_id=1396218052]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Lv.1       花开 0%       00:00"
+horizontal_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="HUD/Top/Progress" unique_id=1344007132]
+unique_name_in_owner = true
+modulate = Color(0.6, 1, 1, 1)
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+show_percentage = false
+
+[node name="DawnBar" type="ProgressBar" parent="HUD/Top/Progress" unique_id=1506551786]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+show_percentage = false
+
+[node name="DawnCaption" type="Label" parent="HUD/Top/Progress" unique_id=441433946]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "☾     花开，让黎明提前     ☀"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="HUD/Top" unique_id=1385352163]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Ⅱ  Esc"
+
+[node name="Bottom" type="HBoxContainer" parent="HUD" unique_id=367509101]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -76.0
+offset_right = -24.0
+offset_bottom = -22.0
+
+[node name="BuildLabel" type="Label" parent="HUD/Bottom" unique_id=154235331]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "✦ 萤弹  ◆◇◇◇◇"
+
+[node name="SkillButton" type="Button" parent="HUD/Bottom" unique_id=720638199]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "灯爆  Space"
+
+[node name="UltimateButton" type="Button" parent="HUD/Bottom" unique_id=1926459444]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+text = "小太阳  Q"
+
+[node name="Boss" type="VBoxContainer" parent="HUD" unique_id=511464759]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 118.0
+offset_right = 260.0
+
+[node name="BossLabel" type="Label" parent="HUD/Boss" unique_id=286136875]
+unique_name_in_owner = true
+layout_mode = 2
+text = "夜魇 · 大眼睛"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="HUD/Boss" unique_id=947601308]
+unique_name_in_owner = true
+modulate = Color(0.9, 0.5, 1, 1)
+custom_minimum_size = Vector2(520, 12)
+layout_mode = 2
+show_percentage = false
+
+[node name="Upgrade" type="PanelContainer" parent="." unique_id=910194407]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -220.0
+offset_right = 480.0
+offset_bottom = 220.0
+
+[node name="VBox" type="VBoxContainer" parent="Upgrade" unique_id=1795377452]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Upgrade/VBox" unique_id=1122822320]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "灯 火 升 华"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Upgrade/VBox" unique_id=1726871155]
+layout_mode = 2
+text = "选一束光，走出属于你的路"
+horizontal_alignment = 1
+
+[node name="UpgradeCards" type="HBoxContainer" parent="Upgrade/VBox" unique_id=203667538]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="Upgrade/VBox" unique_id=1532203795]
+layout_mode = 2
+alignment = 1
+
+[node name="RerollButton" type="Button" parent="Upgrade/VBox/Footer" unique_id=697947068]
+unique_name_in_owner = true
+layout_mode = 2
+text = "重抽  1"
+
+[node name="Skip" type="Button" parent="Upgrade/VBox/Footer" unique_id=275357823]
+layout_mode = 2
+text = "跳过  · 灯火 +10"
+
+[node name="Pause" type="PanelContainer" parent="." unique_id=708790840]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -250.0
+offset_right = 320.0
+offset_bottom = 250.0
+
+[node name="VBox" type="VBoxContainer" parent="Pause" unique_id=1682333145]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Pause/VBox" unique_id=805825948]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "歇一会儿"
+
+[node name="PauseInfo" type="Label" parent="Pause/VBox" unique_id=1869907559]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "光域 · 亮度 · 光迹"
+autowrap_mode = 2
+
+[node name="ResumeButton" type="Button" parent="Pause/VBox" unique_id=420059310]
+unique_name_in_owner = true
+layout_mode = 2
+text = "继续这一夜"
+
+[node name="SettingsButton" type="Button" parent="Pause/VBox" unique_id=1791546777]
+layout_mode = 2
+text = "设置"
+
+[node name="EndButton" type="Button" parent="Pause/VBox" unique_id=657927188]
+layout_mode = 2
+text = "结束并结算"
+
+[node name="Result" type="PanelContainer" parent="." unique_id=1169828879]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -260.0
+offset_right = 340.0
+offset_bottom = 260.0
+
+[node name="VBox" type="VBoxContainer" parent="Result" unique_id=1370662478]
+layout_mode = 2
+
+[node name="ResultTitle" type="Label" parent="Result/VBox" unique_id=780602636]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "黎 明 降 临"
+horizontal_alignment = 1
+
+[node name="ResultInfo" type="Label" parent="Result/VBox" unique_id=231749678]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "今晚的花，记得你的光。"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReviveButton" type="Button" parent="Result/VBox" unique_id=1686477057]
+unique_name_in_owner = true
+layout_mode = 2
+text = "再点一盏灯  ·  本局一次"
+
+[node name="PhotoButton" type="Button" parent="Result/VBox" unique_id=732266545]
+unique_name_in_owner = true
+layout_mode = 2
+text = "保存花海图"
+
+[node name="RetryButton" type="Button" parent="Result/VBox" unique_id=513275149]
+unique_name_in_owner = true
+layout_mode = 2
+text = "再来一夜"
+
+[node name="ReturnButton" type="Button" parent="Result/VBox" unique_id=1490324179]
+unique_name_in_owner = true
+layout_mode = 2
+text = "回萤乡"
+
+[node name="Notice" type="Label" parent="." unique_id=1640298006]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -530.0
+offset_top = -128.0
+offset_right = 530.0
+offset_bottom = -92.0
+theme_override_colors/font_color = Color(1, 0.87, 0.55, 1)
+text = "让夜晚开花"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Menu/VBox/PlayButton" to="." method="_on_pressed" binds= ["prepare"]]
+[connection signal="pressed" from="Menu/VBox/VillageButton" to="." method="_on_pressed" binds= ["shop"]]
+[connection signal="pressed" from="Menu/VBox/BookButton" to="." method="_on_pressed" binds= ["codex"]]
+[connection signal="pressed" from="Menu/VBox/OptionsButton" to="." method="_on_pressed" binds= ["settings"]]
+[connection signal="pressed" from="Menu/VBox/QuitButton" to="." method="_on_pressed" binds= ["quit"]]
+[connection signal="pressed" from="Prepare/VBox/Choices/MapButton" to="." method="_on_pressed" binds= ["map"]]
+[connection signal="pressed" from="Prepare/VBox/Choices/DepthButton" to="." method="_on_pressed" binds= ["depth"]]
+[connection signal="pressed" from="Prepare/VBox/Choices/ModeButton" to="." method="_on_pressed" binds= ["mode"]]
+[connection signal="pressed" from="Prepare/VBox/Footer/Back" to="." method="_on_pressed" binds= ["menu"]]
+[connection signal="pressed" from="Prepare/VBox/Footer/DepartButton" to="." method="_on_pressed" binds= ["start"]]
+[connection signal="pressed" from="Shop/VBox/ShopBack" to="." method="_on_pressed" binds= ["menu"]]
+[connection signal="pressed" from="Book/VBox/BookBack" to="." method="_on_pressed" binds= ["menu"]]
+[connection signal="value_changed" from="Options/VBox/MasterSlider" to="." method="_on_slider_changed" binds= ["master"]]
+[connection signal="value_changed" from="Options/VBox/MusicSlider" to="." method="_on_slider_changed" binds= ["music"]]
+[connection signal="value_changed" from="Options/VBox/EffectsSlider" to="." method="_on_slider_changed" binds= ["effects"]]
+[connection signal="value_changed" from="Options/VBox/ShakeSlider" to="." method="_on_slider_changed" binds= ["shake"]]
+[connection signal="toggled" from="Options/VBox/FlashCheck" to="." method="_on_toggled" binds= ["flash"]]
+[connection signal="toggled" from="Options/VBox/FullscreenCheck" to="." method="_on_toggled" binds= ["fullscreen"]]
+[connection signal="pressed" from="Options/VBox/Back" to="." method="_on_pressed" binds= ["settings_back"]]
+[connection signal="pressed" from="HUD/Top/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
+[connection signal="pressed" from="HUD/Bottom/SkillButton" to="." method="_on_pressed" binds= ["active"]]
+[connection signal="pressed" from="HUD/Bottom/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
+[connection signal="pressed" from="Upgrade/VBox/Footer/RerollButton" to="." method="_on_pressed" binds= ["reroll"]]
+[connection signal="pressed" from="Upgrade/VBox/Footer/Skip" to="." method="_on_pressed" binds= ["skip"]]
+[connection signal="pressed" from="Pause/VBox/ResumeButton" to="." method="_on_pressed" binds= ["resume"]]
+[connection signal="pressed" from="Pause/VBox/SettingsButton" to="." method="_on_pressed" binds= ["settings"]]
+[connection signal="pressed" from="Pause/VBox/EndButton" to="." method="_on_pressed" binds= ["abandon"]]
+[connection signal="pressed" from="Result/VBox/ReviveButton" to="." method="_on_pressed" binds= ["revive"]]
+[connection signal="pressed" from="Result/VBox/PhotoButton" to="." method="_on_pressed" binds= ["photo"]]
+[connection signal="pressed" from="Result/VBox/RetryButton" to="." method="_on_pressed" binds= ["retry"]]
+[connection signal="pressed" from="Result/VBox/ReturnButton" to="." method="_on_pressed" binds= ["return"]]

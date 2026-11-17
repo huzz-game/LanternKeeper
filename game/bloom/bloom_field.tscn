@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/bloom/bloom_field.gd" id="1"]
+
+[node name="BloomField" type="Node2D"]
+texture_filter = 2
+script = ExtResource("1")

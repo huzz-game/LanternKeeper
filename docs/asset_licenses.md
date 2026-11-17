@@ -2,6 +2,21 @@
 
 > 依据 `AGENTS.md` 第 2 节与第 8 节，所有入库音频、美术与字体素材均在此登记来源、生成工具与商用授权信息。
 
+## v0.5 新增登记（2026-11-17）
+
+| 路径 | 来源 | 授权/记录 |
+|---|---|---|
+| `entities/player/ah_ying/ah_ying.png` | 本轮 OpenAI imagegen 输出，阿萤 C 方案 | AI 生成图像；来源标识和生成方向见 `docs/v0_5_asset_generation.md`；发行时如实披露 |
+| `entities/player/ah_ying/lantern_friends.png` | 本轮 OpenAI imagegen 输出 | 同上；Godot AtlasTexture 切片，不引入外部角色素材 |
+| `entities/enemies/shadows/shadows.png` | 本轮 OpenAI imagegen 输出 | 同上；8 帧图集 |
+| `stages/meadow/ground_atlas.png` | 本轮 OpenAI imagegen 输出 | 同上；4 区块地面图集 |
+| `ui/menus/village/village.png` | 本轮 OpenAI imagegen 输出 | 同上；菜单背景 |
+| `assets/audio/music/flowers_at_dawn.wav` | 本项目编写曲谱，以仓库 MIT 工具合成 | 曲谱见 `tools/audio/flowers_at_dawn.json`，无外部录音采样 |
+| `assets/fonts/noto_sans_sc/noto_sans_sc.ttf` | [Google Fonts / Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) | SIL Open Font License 1.1；原文随字体保存在 `ofl.txt`，随分发包保留 |
+| Godot Windows runtime | [Godot 4.7.2 官方发布](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable) | MIT 与其第三方组件许可；原文在 `docs/licenses/` 并随分发包保留 |
+
+以下为既有资产登记，保留原记录。它们的账号授权描述来自既有项目文档，本轮未重新核验。
+
 ## 1. 背景音乐（BGM）
 
 | 工程内路径 | 原始母带存档（`.gdignore`） | 来源与生成模型 | 风格与参数 | 授权与披露说明 |

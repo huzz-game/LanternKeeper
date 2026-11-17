@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import shlex
 import shutil
 import subprocess
@@ -283,8 +284,12 @@ def installed_template_path(godot_bin: str) -> Path | None:
     completed = subprocess.run([godot_bin, "--version"], capture_output=True, text=True, check=False)
     if completed.returncode != 0:
         return None
-    parts = completed.stdout.strip().split(".")
-    version = ".".join(parts[:3]) if len(parts) >= 3 else completed.stdout.strip()
+    # Patch builds use 4.7.2.stable, while initial releases use 4.7.stable.
+    # The channel belongs in the directory name; official/mono/hash do not.
+    match = re.match(r"^(\d+\.\d+(?:\.\d+)?\.[^.]+)", completed.stdout.strip())
+    if not match:
+        return None
+    version = match.group(1)
     candidates = [
         Path.home() / "Library/Application Support/Godot/export_templates" / version,
         Path.home() / ".local/share/godot/export_templates" / version,

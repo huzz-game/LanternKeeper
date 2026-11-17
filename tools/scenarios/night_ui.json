@@ -1,0 +1,139 @@
+{
+  "scene_path": "res://game/night/lantern_keeper.tscn",
+  "viewport_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "settle_frames": 6,
+  "steps": [
+    {
+      "type": "dump_tree",
+      "node_path": "UI/NightShell/Menu",
+      "label": "main_menu"
+    },
+    {
+      "type": "screenshot",
+      "path": "res://build/reports/menu.png"
+    },
+    {
+      "type": "key",
+      "keycode": 4194309,
+      "pressed": true
+    },
+    {
+      "type": "key",
+      "keycode": 4194309,
+      "pressed": false
+    },
+    {
+      "type": "wait_frames",
+      "frames": 8
+    },
+    {
+      "type": "screenshot",
+      "path": "res://build/reports/prepare.png"
+    },
+    {
+      "type": "assert",
+      "property": "page",
+      "expected": "prepare"
+    },
+    {
+      "type": "key",
+      "keycode": 4194309,
+      "pressed": true
+    },
+    {
+      "type": "key",
+      "keycode": 4194309,
+      "pressed": false
+    },
+    {
+      "type": "wait_seconds",
+      "seconds": 6
+    },
+    {
+      "type": "screenshot",
+      "path": "res://build/reports/game.png"
+    },
+    {
+      "type": "assert",
+      "property": "page",
+      "expected": "hud"
+    },
+    {
+      "type": "key",
+      "physical_keycode": 68,
+      "pressed": true,
+      "frames": 12
+    },
+    {
+      "type": "key",
+      "physical_keycode": 68,
+      "pressed": false
+    },
+    {
+      "type": "assert",
+      "node_path": "NightWorld/LanternHero",
+      "property": "position:x",
+      "operator": "greater_than",
+      "expected": 10.0
+    },
+    {
+      "type": "key",
+      "keycode": 4194305,
+      "physical_keycode": 4194305,
+      "pressed": true
+    },
+    {
+      "type": "key",
+      "keycode": 4194305,
+      "physical_keycode": 4194305,
+      "pressed": false
+    },
+    {
+      "type": "assert",
+      "property": "page",
+      "expected": "pause"
+    },
+    {
+      "type": "screenshot",
+      "path": "res://build/reports/pause.png"
+    },
+    {
+      "type": "key",
+      "keycode": 4194305,
+      "physical_keycode": 4194305,
+      "pressed": true
+    },
+    {
+      "type": "key",
+      "keycode": 4194305,
+      "physical_keycode": 4194305,
+      "pressed": false
+    },
+    {
+      "type": "assert",
+      "property": "page",
+      "expected": "hud"
+    },
+    {
+      "type": "key",
+      "physical_keycode": 32,
+      "pressed": true
+    },
+    {
+      "type": "key",
+      "physical_keycode": 32,
+      "pressed": false
+    },
+    {
+      "type": "assert",
+      "node_path": "NightWorld",
+      "property": "active_left",
+      "operator": "greater_than",
+      "expected": 0.0
+    }
+  ],
+  "performance_frames": 60
+}

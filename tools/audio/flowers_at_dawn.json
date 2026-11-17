@@ -1,0 +1,83 @@
+{
+  "name": "flowers_at_dawn",
+  "tempo": 86,
+  "steps_per_beat": 4,
+  "beats_per_bar": 4,
+  "bars": 16,
+  "master_volume": 0.65,
+  "sample_rate": 44100,
+  "tracks": [
+    {
+      "name": "lantern_bells",
+      "wave": "sine",
+      "volume": 0.45,
+      "pan": 0.15,
+      "envelope": {
+        "attack": 0.008,
+        "decay": 0.22,
+        "sustain_level": 0.15,
+        "release": 0.55
+      },
+      "notes": "E5 - . - G5 - B5 - A5 - . - G5 - E5 - D5 - E5 - G5 - . - B5 - A5 - G5 - . - C6 - B5 - G5 - E5 - A5 - G5 - E5 - . - D5 - E5 - G5 - A5 - G5 - E5 - D5 - . -"
+    },
+    {
+      "name": "warm_pad",
+      "wave": "sine",
+      "volume": 0.24,
+      "pan": -0.25,
+      "envelope": {
+        "attack": 0.4,
+        "decay": 0.3,
+        "sustain_level": 0.5,
+        "release": 0.7
+      },
+      "notes": [
+        {
+          "note": "C3+E3+G3",
+          "len": 16
+        },
+        {
+          "note": "A2+C3+E3",
+          "len": 16
+        },
+        {
+          "note": "F2+A2+C3",
+          "len": 16
+        },
+        {
+          "note": "G2+B2+D3",
+          "len": 16
+        },
+        {
+          "note": "C3+E3+G3",
+          "len": 16
+        },
+        {
+          "note": "E3+G3+B3",
+          "len": 16
+        },
+        {
+          "note": "F3+A3+C4",
+          "len": 16
+        },
+        {
+          "note": "G3+B3+D4",
+          "len": 16
+        }
+      ]
+    },
+    {
+      "name": "firefly",
+      "wave": "triangle",
+      "volume": 0.08,
+      "pan": 0.45,
+      "envelope": {
+        "attack": 0.015,
+        "decay": 0.1,
+        "sustain_level": 0.1,
+        "release": 0.15
+      },
+      "notes": "C5 . G5 . E5 . G5 . A4 . E5 . C5 . E5 . F4 . C5 . A4 . C5 . G4 . D5 . B4 . D5 ."
+    }
+  ]
+}

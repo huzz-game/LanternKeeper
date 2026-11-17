@@ -2,6 +2,7 @@ extends Node
 ## 音频播放管理器：管理双曲目 BGM 切换（圣所慢节奏哥特弦乐 vs 深渊/Boss 高燃工业合成器）与 6 路 SFX 对象池。
 
 const BGM_STREAMS: Dictionary[StringName, AudioStream] = {
+	&"flowers": preload("res://assets/audio/music/flowers_at_dawn.wav"),
 	&"sanctuary": preload("res://assets/audio/music/sanctuary_theme.wav"),
 	&"abyss_battle": preload("res://assets/audio/music/abyss_battle_theme.wav"),
 }
@@ -19,11 +20,13 @@ var _players: Array[AudioStreamPlayer] = []
 var _next_index: int = 0
 var _bgm_enabled: bool = true
 var _current_bgm: StringName = &"sanctuary"
+var _pitch_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var _music_player: AudioStreamPlayer = %MusicPlayer
 
 
 func _ready() -> void:
+	_pitch_rng.seed = 3047
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for child in get_children():
 		var player := child as AudioStreamPlayer
@@ -66,7 +69,7 @@ func play_sfx(sfx_name: StringName, pitch_jitter: float = 0.04) -> void:
 	_next_index = (_next_index + 1) % _players.size()
 	player.stream = stream
 	if pitch_jitter > 0.0:
-		player.pitch_scale = randf_range(1.0 - pitch_jitter, 1.0 + pitch_jitter)
+		player.pitch_scale = _pitch_rng.randf_range(1.0 - pitch_jitter, 1.0 + pitch_jitter)
 	else:
 		player.pitch_scale = 1.0
 	player.play()

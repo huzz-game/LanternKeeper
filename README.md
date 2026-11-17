@@ -4,6 +4,30 @@
 
 基于 **Godot 4.7（GDScript，`gl_compatibility`）** 研发的温暖治愈风 2D 类幸存者 Roguelite 游戏，面向 **Steam（PC 买断）** 与 **iOS / Android 海外移动端**。
 
+## 当前可玩版本：v0.5.0（Steam / Windows 优先）
+
+主入口已切换为 `game/night/lantern_keeper.tscn`。新版实现了出征、战斗、升级、
+首领、黎明结算、永久养成、解锁和再次出征的完整循环；旧版暗黑场景保留用于回归。
+这是可分发测试版本，尚未通过 Steam 上架审核。
+
+- 直接运行：`build/windows/LanternKeeper.exe`，无需安装 Godot。
+- 可分享包：`build/LanternKeeper-v0.5.0-windows.zip`，解压后启动 EXE。
+- 操作：WASD / 方向键移动，Space 灯术，Q 大招，Esc 暂停；支持首个手柄的左摇杆、
+  十字键、X / Y / Start。菜单用鼠标或方向键 / Enter。
+- 提着灯移动开花；沿仍然亮着的光迹绕回去触发圈光；灯术自动攻击。
+- [版本范围、验证记录和后续发行工作](docs/v0_5_delivery.md)。
+
+Windows 源码运行和构建（PowerShell）：
+
+```powershell
+$env:GODOT_BIN = 'D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe'
+$env:PYTHONUTF8 = '1'
+python tools/night_tools.py import
+& $env:GODOT_BIN --path .
+# 需要同版本官方 Windows export templates；执行检查、导出、独立启动和 ZIP 打包。
+python tools/build_windows.py
+```
+
 ---
 
 ## 核心特色

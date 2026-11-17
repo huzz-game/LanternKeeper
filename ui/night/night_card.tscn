@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/night/night_card.gd" id="1"]
+[ext_resource type="Theme" path="res://ui/theme/night_theme.tres" id="2"]
+
+[node name="NightCard" type="Button" unique_id=1109272877]
+custom_minimum_size = Vector2(260, 170)
+size_flags_horizontal = 3
+theme = ExtResource("2")
+theme_override_constants/icon_max_width = 90
+text = "✦  萤弹
+
+追踪影团的温暖萤火"
+autowrap_mode = 2
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("1")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

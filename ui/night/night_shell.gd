@@ -1,0 +1,151 @@
+class_name NightShell
+extends Control
+## 无状态界面：展示控制器传入的数据，按钮仅发出意图。
+
+signal command_requested(action: String, value: String)
+
+const CARD: PackedScene = preload("res://ui/night/night_card.tscn")
+
+var _pages: Dictionary[String, Control] = {}
+var _notice_left: float = 0.0
+
+@onready var backdrop: TextureRect = $Backdrop
+@onready var currency: Label = %Currency
+@onready var status: Label = %Status
+@onready var hero_cards: HBoxContainer = %HeroCards
+@onready var shop_cards: GridContainer = %ShopCards
+@onready var upgrade_cards: HBoxContainer = %UpgradeCards
+@onready var character_detail: Label = %CharacterDetail
+@onready var map_button: Button = %MapButton
+@onready var depth_button: Button = %DepthButton
+@onready var mode_button: Button = %ModeButton
+@onready var depart_button: Button = %DepartButton
+@onready var codex: RichTextLabel = %Codex
+@onready var health_bar: ProgressBar = %HealthBar
+@onready var fuel_bar: ProgressBar = %FuelBar
+@onready var xp_bar: ProgressBar = %XPBar
+@onready var dawn_bar: ProgressBar = %DawnBar
+@onready var stats: Label = %Stats
+@onready var build_label: Label = %BuildLabel
+@onready var skill_button: Button = %SkillButton
+@onready var ultimate_button: Button = %UltimateButton
+@onready var boss_bar: ProgressBar = %BossBar
+@onready var boss_label: Label = %BossLabel
+@onready var notice: Label = %Notice
+@onready var pause_info: Label = %PauseInfo
+@onready var result_title: Label = %ResultTitle
+@onready var result_info: Label = %ResultInfo
+@onready var revive_button: Button = %ReviveButton
+@onready var retry_button: Button = %RetryButton
+@onready var return_button: Button = %ReturnButton
+@onready var photo_button: Button = %PhotoButton
+@onready var reroll_button: Button = %RerollButton
+@onready var master_slider: HSlider = %MasterSlider
+@onready var music_slider: HSlider = %MusicSlider
+@onready var effects_slider: HSlider = %EffectsSlider
+@onready var shake_slider: HSlider = %ShakeSlider
+@onready var flash_check: CheckButton = %FlashCheck
+@onready var fullscreen_check: CheckButton = %FullscreenCheck
+
+
+func _ready() -> void:
+	_pages = {"menu": $Menu, "prepare": $Prepare, "shop": $Shop,
+		"codex": $Book, "settings": $Options, "hud": $HUD,
+		"upgrade": $Upgrade, "pause": $Pause, "result": $Result}
+	show_page("menu")
+
+
+func _process(delta: float) -> void:
+	_notice_left = maxf(0.0, _notice_left - delta)
+	notice.visible = _notice_left > 0.0
+
+
+func show_page(page: String, keep_world: bool = false) -> void:
+	for key: String in _pages:
+		_pages[key].visible = key == page or (keep_world and key == "hud")
+	backdrop.visible = not keep_world and page != "hud"
+	currency.visible = backdrop.visible
+	status.visible = backdrop.visible
+	match page:
+		"menu":
+			%PlayButton.grab_focus()
+		"prepare":
+			depart_button.grab_focus()
+		"pause":
+			%ResumeButton.grab_focus()
+		"result":
+			if revive_button.visible:
+				revive_button.grab_focus()
+			else:
+				retry_button.grab_focus()
+		"settings":
+			master_slider.grab_focus()
+		"codex":
+			%BookBack.grab_focus()
+		"shop":
+			%ShopBack.grab_focus()
+
+
+func post_notice(text: String) -> void:
+	notice.text = text
+	_notice_left = 5.0
+	notice.visible = true
+
+
+func populate(container: Container, cards: Array[Dictionary], action: String) -> void:
+	for child: Node in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+	for entry: Dictionary in cards:
+		var card: NightCard = CARD.instantiate() as NightCard
+		container.add_child(card)
+		card.setup(str(entry.id), str(entry.heading), str(entry.body), bool(entry.get("enabled", true)))
+		card.selected.connect(_on_card_selected.bind(action))
+	if action == "upgrade" and container.get_child_count() > 0:
+		(container.get_child(0) as Control).grab_focus()
+
+
+func update_hud(data: Dictionary) -> void:
+	health_bar.max_value = float(data.max_health)
+	health_bar.value = float(data.health)
+	fuel_bar.max_value = float(data.max_fuel)
+	fuel_bar.value = float(data.fuel)
+	xp_bar.max_value = float(data.xp_required)
+	xp_bar.value = float(data.xp)
+	dawn_bar.value = float(data.dawn) * 100.0
+	stats.text = str(data.stats)
+	build_label.text = str(data.build)
+	skill_button.text = str(data.skill)
+	skill_button.disabled = not bool(data.skill_ready)
+	ultimate_button.text = str(data.ultimate)
+	ultimate_button.disabled = not bool(data.ultimate_ready)
+	boss_bar.visible = float(data.boss_hp) > 0.0
+	boss_label.visible = boss_bar.visible
+	boss_bar.max_value = maxf(1.0, float(data.boss_max))
+	boss_bar.value = float(data.boss_hp)
+	boss_label.text = str(data.boss_name)
+
+
+func fill_settings(data: Dictionary) -> void:
+	master_slider.set_value_no_signal(float(data.master))
+	music_slider.set_value_no_signal(float(data.music))
+	effects_slider.set_value_no_signal(float(data.effects))
+	shake_slider.set_value_no_signal(float(data.shake))
+	flash_check.set_pressed_no_signal(bool(data.flash))
+	fullscreen_check.set_pressed_no_signal(bool(data.fullscreen))
+
+
+func _on_pressed(action: String) -> void:
+	command_requested.emit(action, "")
+
+
+func _on_card_selected(id: String, action: String) -> void:
+	command_requested.emit(action, id)
+
+
+func _on_slider_changed(value: float, action: String) -> void:
+	command_requested.emit(action, str(value))
+
+
+func _on_toggled(value: bool, action: String) -> void:
+	command_requested.emit(action, "1" if value else "0")
