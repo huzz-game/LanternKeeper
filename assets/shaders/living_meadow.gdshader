@@ -3,6 +3,7 @@ render_mode unshaded;
 
 uniform sampler2D ground_atlas : source_color, filter_linear_mipmap;
 uniform sampler2D soil_texture : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D low_leaves_atlas : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D bloom_mask : filter_linear, repeat_disable;
 uniform vec2 lamp_position = vec2(0.0);
 uniform float lamp_radius = 200.0;
@@ -12,6 +13,29 @@ varying vec2 ground_position;
 
 float scatter_hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+vec4 ground_leaf_sample(vec2 point, float variant) {
+	float cell_size = mix(48.0, 64.0, variant);
+	vec2 patch = floor(point / cell_size);
+	float seed = scatter_hash(patch + variant * 71.0);
+	float other = scatter_hash(patch + 29.0);
+	float width = mix(18.5 + seed * 15.0, 35.0 + seed * 20.0, variant);
+	float inset = width * 0.52;
+	vec2 center = vec2(inset) + vec2(seed, other) * (cell_size - inset * 2.0);
+	vec2 local = fract(point / cell_size) * cell_size - center;
+	float angle = (other - 0.5) * 0.24;
+	local = mat2(vec2(cos(angle), -sin(angle)), vec2(sin(angle), cos(angle))) * local;
+	vec2 sample_uv = local / vec2(width, width * 0.75) + 0.5;
+	float inside = step(0.0, sample_uv.x) * step(sample_uv.x, 1.0)
+		* step(0.0, sample_uv.y) * step(sample_uv.y, 1.0);
+	// Transparent sprite gutters and an explicit guard prevent neighboring atlas bleed.
+	vec2 safe_uv = clamp(sample_uv, vec2(0.002), vec2(0.998));
+	vec4 foliage = texture(low_leaves_atlas, vec2((safe_uv.x + variant) * 0.5, safe_uv.y));
+	float band = 0.5 + 0.5 * sin(patch.x * 0.73 + sin(patch.y * 0.47) * 1.7);
+	float present = step(scatter_hash(patch + 137.0), mix(0.32 + band * 0.23, 0.90, variant));
+	foliage.a *= inside * present;
+	return foliage;
 }
 
 void vertex() {
@@ -43,17 +67,19 @@ void fragment() {
 	surface = mix(surface, soil, 0.70 * (1.0 - meadow * 0.20));
 	float grit = scatter_hash(floor(p / 2.0));
 	surface += (grit - 0.5) * vec3(0.030, 0.027, 0.023);
-	vec2 patch = floor(p / 48.0);
-	float seed = scatter_hash(patch);
-	vec2 local = fract(p / 48.0) * 48.0 - vec2(12.0 + seed * 24.0,
-		12.0 + scatter_hash(patch + 19.0) * 24.0);
-	float angle = seed * 6.283185;
-	local = mat2(vec2(cos(angle), -sin(angle)), vec2(sin(angle), cos(angle))) * local;
-	float leaf = 1.0 - smoothstep(0.75, 1.05, length(local / vec2(2.5, 6.0)));
-	leaf = max(leaf, 1.0 - smoothstep(0.75, 1.05,
-		length((local - vec2(4.0, 3.0)) / vec2(4.5, 2.0))));
-	leaf *= step(0.8, seed);
-	surface = mix(surface, mix(vec3(0.14, 0.18, 0.15), grass, meadow), leaf * 0.18);
+	if (cave >= 0.5) {
+		vec2 patch = floor(p / 48.0);
+		float seed = scatter_hash(patch);
+		vec2 local = fract(p / 48.0) * 48.0 - vec2(12.0 + seed * 24.0,
+			12.0 + scatter_hash(patch + 19.0) * 24.0);
+		float angle = seed * 6.283185;
+		local = mat2(vec2(cos(angle), -sin(angle)), vec2(sin(angle), cos(angle))) * local;
+		float leaf = 1.0 - smoothstep(0.75, 1.05, length(local / vec2(2.5, 6.0)));
+		leaf = max(leaf, 1.0 - smoothstep(0.75, 1.05,
+			length((local - vec2(4.0, 3.0)) / vec2(4.5, 2.0))));
+		leaf *= step(0.8, seed);
+		surface = mix(surface, mix(vec3(0.14, 0.18, 0.15), grass, meadow), leaf * 0.18);
+	}
 	vec3 soil_light = mix(vec3(0.26, 0.17, 0.045), vec3(0.16, 0.12, 0.05), cave);
 	vec3 leaf_light = mix(vec3(0.23, 0.20, 0.07), vec3(0.15, 0.17, 0.05), cave);
 	surface += light * mix(soil_light, leaf_light, meadow);
@@ -63,6 +89,19 @@ void fragment() {
 	float lamp_core = exp(-dot(core_offset, core_offset));
 	surface += lamp_core * light * vec3(0.22, 0.15, 0.045) * (1.0 - cave)
 		* mix(1.0, 0.4, meadow);
+	if (cave < 0.5) {
+		vec2 edge_step = vec2(36.0 / world_size, 0.0);
+		float nearby = max(growth, texture(bloom_mask, uv + edge_step).r);
+		nearby = max(nearby, texture(bloom_mask, uv - edge_step).r);
+		nearby = max(nearby, texture(bloom_mask, uv + edge_step.yx).r);
+		nearby = max(nearby, texture(bloom_mask, uv - edge_step.yx).r);
+		float leaf_bed = smoothstep(0.08, 0.85, nearby);
+		vec3 leaf_tint = mix(vec3(0.50, 0.62, 0.72), vec3(1.03, 0.98, 0.72), light);
+		vec4 sparse = ground_leaf_sample(p, 0.0);
+		vec4 fringe = ground_leaf_sample(p + vec2(19.0, 13.0), 1.0);
+		surface = mix(surface, sparse.rgb * leaf_tint, sparse.a * 0.90);
+		surface = mix(surface, fringe.rgb * leaf_tint, fringe.a * leaf_bed * 0.94);
+	}
 	float boundary = 1.0 - smoothstep(world_size * 0.48, world_size * 0.5,
 		max(abs(p.x), abs(p.y)));
 	COLOR = vec4(surface * mix(0.4, 1.0, boundary), 1.0);

@@ -1,0 +1,8 @@
+{
+  "assets/shaders/living_meadow.gdshader": "a88f84169404fcd3d99d8589d8d1040fa7a800d63e77c7f7a21f46f9559e6156",
+  "game/bloom/bloom_field.tscn": "6d03bd52a08e56893e4d82d9ebd3541ad320a2aa474da8a497b548302ed3e0a4",
+  "game/bloom/bloom_field.gd": "a0abaddfc0a9e5e3075587e60cce21989a1a6421940a0caa3a406d9db69c7ec2",
+  "stages/meadow/meadow_scenery.tscn": "4a5a79e2a46238e66f718bf920c157e3bbdb6384255781594762cabd39548826",
+  "assets/shaders/lantern_aura.gdshader": "9b61ca37f799b7d85129bf851ca4b646bdf0d1d07eb4f22e5cd7b7c5f0f77a22",
+  "stages/meadow/ground_cover/low_leaves_atlas.png": "a245dfc1610627421875760a962209b9ba5254a2da59abfc26e0b661edde3930"
+}

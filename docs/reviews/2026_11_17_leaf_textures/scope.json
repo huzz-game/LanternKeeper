@@ -1,0 +1,25 @@
+{
+  "scope": "RGBA low-leaf A/B trial only",
+  "review": "docs/production/ground_cover_asset_review.md",
+  "before_shader_sha256": "940f747f83f727d87efb6559e78198a6e5eb26d42975ef16b2fdc737aa7682d0",
+  "frozen": [
+    "48-70 mature flower size",
+    "4/5 mature flower sampling",
+    "1311/4096 controlled flower cells",
+    "ground and lamp light parameters",
+    "geometry and collision",
+    "HUD"
+  ],
+  "variants": 2,
+  "runtime_display_width_pixels_at_1672x941": {
+    "a": [
+      24,
+      44
+    ],
+    "b": [
+      45,
+      75
+    ]
+  },
+  "pending": "in-scene visual review; no claim of target match or performance"
+}

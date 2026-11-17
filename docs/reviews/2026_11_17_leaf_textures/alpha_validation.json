@@ -1,0 +1,48 @@
+{
+  "samples": [
+    {
+      "file": "stages\\meadow\\ground_cover\\low_leaves_a.png",
+      "size": [
+        256,
+        192
+      ],
+      "alpha_bounds": [
+        16,
+        53,
+        240,
+        139
+      ],
+      "transparent_margins": [
+        16,
+        53,
+        16,
+        53
+      ],
+      "all_margins_at_least16": true,
+      "sha256": "31b81ac854bbf51239243de65bc289e207e45cf8b03a4d82cc356627c709acf9"
+    },
+    {
+      "file": "stages\\meadow\\ground_cover\\low_leaves_b.png",
+      "size": [
+        256,
+        192
+      ],
+      "alpha_bounds": [
+        16,
+        62,
+        240,
+        130
+      ],
+      "transparent_margins": [
+        16,
+        62,
+        16,
+        62
+      ],
+      "all_margins_at_least16": true,
+      "sha256": "529ae38797af074a1cecb2351a1bc0c9eb221266488b818e0065b661b57c8908"
+    }
+  ],
+  "atlas_padding": "16 alpha-zero pixels each side per256x192 cell",
+  "ok": true
+}

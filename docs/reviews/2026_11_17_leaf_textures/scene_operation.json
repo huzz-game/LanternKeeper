@@ -1,0 +1,14 @@
+{
+  "scene_path": "res://game/bloom/bloom_field.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "Ground",
+      "indexed_properties": {
+        "material:shader_parameter/low_leaves_atlas": {
+          "__resource": "res://stages/meadow/ground_cover/low_leaves_atlas.png"
+        }
+      }
+    }
+  ]
+}

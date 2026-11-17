@@ -6,6 +6,9 @@ var output: String = "res://docs/reviews/2026_11_17_ground_cover"
 
 
 func _initialize() -> void:
+	if not OS.get_environment("LANTERN_WORLD_CAPTURE_OUT").is_empty():
+		output = OS.get_environment("LANTERN_WORLD_CAPTURE_OUT")
+	DirAccess.make_dir_recursive_absolute(output)
 	call_deferred("_run")
 
 

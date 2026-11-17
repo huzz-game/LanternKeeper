@@ -25,7 +25,8 @@ def main() -> int:
     env["APPDATA"] = str(isolated / "roaming")
     env["XDG_DATA_HOME"] = str(isolated / "data")
     env["LANTERN_WORLD_CAPTURE_OUT"] = str(OUTPUT)
-    command = [str(godot), "--path", str(ROOT), "--resolution", "1672x941",
+    resolution = os.environ.get("LANTERN_WORLD_CAPTURE_RESOLUTION", "1672x941")
+    command = [str(godot), "--path", str(ROOT), "--resolution", resolution,
                "--rendering-driver", "opengl3_angle", "--audio-driver", "Dummy",
                "--fixed-fps", "60", "--verbose", "--script", "res://tools/capture_world_view.gd"]
     started = time.time()
