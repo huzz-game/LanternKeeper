@@ -27,6 +27,11 @@ var knockback: Vector2 = Vector2.ZERO
 var destination: Vector2 = Vector2.ZERO
 var root_left: float = 0.0
 var slow_factor: float = 1.0
+var boss_windup_left: float = 0.0
+var boss_phase: int = 1
+var boss_target: Vector2 = Vector2.ZERO
+var boss_secondary_target: Vector2 = Vector2.ZERO
+var boss_has_secondary: bool = false
 var _reveal: float = 0.0
 var _was_lit: bool = false
 var _rest_scale: float = 1.0
@@ -49,6 +54,7 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	flash_left = 0.0
 	root_left = 0.0
 	slow_factor = 1.0
+	_reset_boss_cast()
 	_reveal = 0.0
 	_was_lit = false
 	_entry_left = 0.0
@@ -152,4 +158,13 @@ func on_pool_released() -> void:
 	knockback = Vector2.ZERO
 	root_left = 0.0
 	slow_factor = 1.0
+	_reset_boss_cast()
 	animator.reset()
+
+
+func _reset_boss_cast() -> void:
+	boss_windup_left = 0.0
+	boss_phase = 1
+	boss_target = Vector2.ZERO
+	boss_secondary_target = Vector2.ZERO
+	boss_has_secondary = false

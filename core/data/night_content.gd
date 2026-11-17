@@ -15,6 +15,21 @@ extends Resource
 @export var max_enemies: int = 180
 @export var spawn_interval: float = 1.0
 @export var tide_interval: float = 90.0
+@export var early_worm_depth: int = 6
+@export var early_worm_seconds: float = 60.0
+@export var boss_cycle_seconds: float = 6.0
+@export var boss_windup_seconds: float = 1.0
+@export var boss_second_phase_ratio: float = 0.5
+@export var boss_third_phase_depth: int = 8
+@export var boss_third_phase_ratio: float = 0.25
+@export var boss_eclipse_seconds: float = 2.0
+@export var boss_eclipse_multiplier: float = 0.5
+@export var boss_fog_seconds: float = 3.0
+@export var boss_fog_radius: float = 160.0
+@export var boss_fog_tick_seconds: float = 0.2
+@export var boss_ring_count: int = 6
+@export var boss_ring_radius: float = 310.0
+@export var boss_third_phase_worms: int = 3
 @export var ultimate_charge: float = 300.0
 @export var active_costs: Dictionary[String, float] = {
 	"ah_ying": 20.0, "hua_ling": 15.0, "xing_chuan": 20.0, "tong_hu": 15.0}

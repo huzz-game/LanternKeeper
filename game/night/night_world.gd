@@ -33,6 +33,7 @@ var _harvest_left: float = 6.0
 var _invulnerable_left: float = 0.0
 var _next_elite: float = 0.25
 var _tide_warned: bool = false
+var _early_worm_spawned: bool = false
 var _shake: float = 0.0
 var _impact_left: float = 0.0
 var _flare_boost_left: float = 0.0
@@ -46,6 +47,8 @@ var _constellations: Dictionary[String, bool] = {}
 var _fog_left: float = 0.0
 var _fog_tick: float = 0.0
 var _fog_center: Vector2 = Vector2.ZERO
+var _fog_lamp_center: Vector2 = Vector2.ZERO
+var _fog_has_lamp: bool = false
 
 @onready var field: BloomField = $BloomField
 @onready var trail: TrailRecorder = $TrailRecorder
@@ -100,6 +103,9 @@ func start(model: NightSession) -> void:
 	_constellations.clear()
 	_fog_left = 0.0
 	_fog_tick = 0.0
+	_fog_center = Vector2.ZERO
+	_fog_lamp_center = Vector2.ZERO
+	_fog_has_lamp = false
 	_shake = 0.0
 	_spawn_left = 0.8
 	_grid_left = 0.0
@@ -108,6 +114,7 @@ func start(model: NightSession) -> void:
 	_next_elite = 0.25
 	_invulnerable_left = 2.0
 	_tide_warned = false
+	_early_worm_spawned = false
 	visible = true
 	running = true
 	if session.depth >= 10:
@@ -127,6 +134,10 @@ func stop() -> void:
 	summons.clear()
 	visible = false
 	_impact_left = 0.0
+	_fog_left = 0.0
+	_fog_tick = 0.0
+	_fog_has_lamp = false
+	eclipse_left = 0.0
 	if hero != null:
 		hero.camera.offset = Vector2.ZERO
 
@@ -138,7 +149,7 @@ func effective_radius() -> float:
 	if _flare_boost_left > 0.0:
 		mult *= CONTENT.flare_radius_multiplier
 	if eclipse_left > 0.0:
-		mult *= 0.5
+		mult *= CONTENT.boss_eclipse_multiplier
 	for enemy: ShadowEnemy in enemies:
 		if enemy.alive and str(enemy.data.id) == "elite" \
 			and enemy.position.distance_squared_to(hero.position) < 14400.0:
@@ -148,7 +159,7 @@ func effective_radius() -> float:
 
 
 func _physics_process(delta: float) -> void:
-	if not running or session == null:
+	if not running or session == null or get_tree().paused:
 		return
 	if _impact_left > 0.0:
 		_impact_left = maxf(0.0, _impact_left - delta)
@@ -247,7 +258,15 @@ func _tick_spawning(delta: float) -> void:
 				max_type = 3
 			if session.dawn > 0.5:
 				max_type = 4
-			spawn_enemy(session.rng.randi_range(0, max_type))
+			var early_worm: bool = session.depth >= CONTENT.early_worm_depth \
+				and session.elapsed >= CONTENT.early_worm_seconds
+			var choice_limit: int = max_type + 1 if early_worm and max_type < 3 else max_type
+			var enemy_type: int = session.rng.randi_range(0, choice_limit)
+			if early_worm and (not _early_worm_spawned or enemy_type > max_type):
+				enemy_type = 3
+			var spawned: ShadowEnemy = spawn_enemy(enemy_type)
+			if early_worm and spawned != null and enemy_type == 3:
+				_early_worm_spawned = true
 	if session.dawn >= _next_elite and _next_elite < 0.8:
 		var elite_index: int = 5 if _next_elite < 0.4 else (8 if _next_elite < 0.7 else 9)
 		spawn_enemy(elite_index)
@@ -306,22 +325,8 @@ func _tick_enemies(delta: float, radius: float) -> void:
 					field.erode(enemy.position, 28.0)
 				enemy.behavior_left = 1.0
 			target = enemy.destination
-		elif enemy.is_boss() and enemy.behavior_left <= 0.0:
-			enemy.behavior_left = 6.0
-			burst(enemy.position, 150.0, Color(0.7, 0.45, 1.0))
-			if kind == "eye":
-				eclipse_left = 2.0
-				notice_posted.emit("夜魇闭眼 · 回到花地守住灯火")
-			else:
-				_fog_left = 3.0
-				_fog_tick = 0.0
-				_fog_center = hero.position
-				notice_posted.emit("迷雾侵蚀 · 点亮街灯")
-			if enemy.hp < enemy.maximum_hp * 0.5:
-				for n: int in range(6):
-					var ring_enemy: ShadowEnemy = spawn_enemy(0)
-					if ring_enemy != null:
-						ring_enemy.position = hero.position + Vector2.from_angle(n * TAU / 6.0) * 310.0
+		elif enemy.is_boss():
+			_tick_boss_cast(enemy, delta)
 		enemy.tick(delta, target, lit, field.is_flower(enemy.position))
 		if kind == "witch" and enemy.hp < enemy.maximum_hp * 0.5:
 			enemy.sprite.modulate.a = 0.22 if distance > radius * 0.5 else 1.0
@@ -360,6 +365,65 @@ func _tick_enemies(delta: float, radius: float) -> void:
 					return
 		if enemy == boss:
 			boss_hp = enemy.hp
+
+
+func _tick_boss_cast(enemy: ShadowEnemy, delta: float) -> void:
+	if not running or get_tree().paused or not enemy.alive:
+		return
+	if enemy.boss_windup_left > 0.0:
+		enemy.boss_windup_left = maxf(0.0, enemy.boss_windup_left - delta)
+		if enemy.boss_windup_left <= 0.0:
+			_resolve_boss_cast(enemy)
+	elif enemy.behavior_left <= 0.0:
+		_begin_boss_cast(enemy)
+
+
+func _begin_boss_cast(enemy: ShadowEnemy) -> void:
+	enemy.behavior_left = CONTENT.boss_cycle_seconds
+	enemy.boss_windup_left = CONTENT.boss_windup_seconds
+	enemy.boss_target = hero.position
+	enemy.boss_has_secondary = false
+	enemy.boss_phase = 1
+	if enemy.hp < enemy.maximum_hp * CONTENT.boss_second_phase_ratio:
+		enemy.boss_phase = 2
+	if session.depth >= CONTENT.boss_third_phase_depth \
+			and enemy.hp < enemy.maximum_hp * CONTENT.boss_third_phase_ratio:
+		enemy.boss_phase = 3
+	var phase_label: String = "三阶段 · " if enemy.boss_phase == 3 else ""
+	if str(enemy.data.id) == "witch":
+		if enemy.boss_phase == 3:
+			var closest: float = INF
+			for lamp: StreetLamp in lamps:
+				var distance: float = lamp.position.distance_squared_to(enemy.boss_target)
+				if lamp.lit and distance < closest:
+					closest = distance
+					enemy.boss_secondary_target = lamp.position
+					enemy.boss_has_secondary = true
+		notice_posted.emit(phase_label + "迷雾将至 · 离开紫色标记，守住街灯")
+	else:
+		notice_posted.emit(phase_label + "夜魇即将闭眼 · 回到花地，避开包围标记")
+	queue_redraw()
+
+
+func _resolve_boss_cast(enemy: ShadowEnemy) -> void:
+	if str(enemy.data.id) == "eye":
+		eclipse_left = CONTENT.boss_eclipse_seconds
+	else:
+		_fog_left = CONTENT.boss_fog_seconds
+		_fog_tick = 0.0
+		_fog_center = enemy.boss_target
+		_fog_has_lamp = enemy.boss_has_secondary
+		_fog_lamp_center = enemy.boss_secondary_target
+	if enemy.boss_phase >= 2:
+		for index: int in range(CONTENT.boss_ring_count):
+			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
+				and index < CONTENT.boss_third_phase_worms
+			var ring_enemy: ShadowEnemy = spawn_enemy(3 if worm_slot else 0)
+			if ring_enemy != null:
+				ring_enemy.position = enemy.boss_target + Vector2.from_angle(
+					index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
+	burst(enemy.position, 150.0, Color(0.7, 0.45, 1.0))
+	queue_redraw()
 
 
 func _tick_weapons(delta: float, radius: float) -> void:
@@ -731,6 +795,9 @@ func revive() -> bool:
 func _draw() -> void:
 	if session == null:
 		return
+	for enemy: ShadowEnemy in enemies:
+		if enemy.alive and enemy.boss_windup_left > 0.0:
+			_draw_boss_warning(enemy)
 	if session.arts.has("orbit"):
 		var count: int = CONTENT.sunwheel_count if session.awakened.has("orbit") \
 			else 2 + session.arts["orbit"]
@@ -751,6 +818,36 @@ func _draw() -> void:
 			if crystal.position.distance_to(hero.position) < effective_radius():
 				draw_line(crystal.position, crystal.position + Vector2.RIGHT * 288.0,
 					Color(0.55, 0.85, 1.0, 0.4), 8.0, true)
+
+
+func _draw_boss_warning(enemy: ShadowEnemy) -> void:
+	var progress: float = 1.0 - enemy.boss_windup_left / CONTENT.boss_windup_seconds
+	if str(enemy.data.id) == "witch":
+		_draw_warning_circle(enemy.boss_target, CONTENT.boss_fog_radius, progress,
+			Color(0.83, 0.65, 1.0))
+		if enemy.boss_has_secondary:
+			_draw_warning_circle(enemy.boss_secondary_target, CONTENT.boss_fog_radius,
+				progress, Color(0.83, 0.65, 1.0))
+	else:
+		_draw_warning_circle(enemy.position, float(enemy.data.size) * 0.65,
+			progress, Color(1.0, 0.78, 0.34))
+	if enemy.boss_phase >= 2:
+		for index: int in range(CONTENT.boss_ring_count):
+			var point: Vector2 = enemy.boss_target + Vector2.from_angle(
+				index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
+			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
+				and index < CONTENT.boss_third_phase_worms
+			_draw_warning_circle(point, 24.0, progress,
+				Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
+
+
+func _draw_warning_circle(center: Vector2, radius: float, progress: float, tint: Color) -> void:
+	# Steady outlines remain readable with reduced flashing; they never deal damage.
+	draw_circle(center, radius, Color(tint, 0.07))
+	draw_arc(center, radius, 0.0, TAU, 64, Color(tint, 0.25), 9.0, true)
+	draw_arc(center, radius, 0.0, TAU, 64, Color(tint, 0.8), 2.0, true)
+	draw_arc(center, radius + 5.0, -PI * 0.5, -PI * 0.5 + TAU * progress,
+		64, tint, 3.0, true)
 
 
 func _draw_ability(pos: Vector2, frame: int, size: float) -> void:
@@ -788,10 +885,14 @@ func _tick_character_effects(delta: float) -> void:
 		_fog_left = maxf(0.0, _fog_left - delta)
 		_fog_tick -= delta
 		if _fog_tick <= 0.0:
-			_fog_tick += 0.2
-			var radius: float = (1.0 - _fog_left / 3.0) * 160.0
+			_fog_tick += CONTENT.boss_fog_tick_seconds
+			var radius: float = (1.0 - _fog_left / CONTENT.boss_fog_seconds) \
+				* CONTENT.boss_fog_radius
 			field.erode(_fog_center, radius)
 			burst(_fog_center, radius, Color(0.5, 0.4, 0.75, 0.35))
+			if _fog_has_lamp:
+				field.erode(_fog_lamp_center, radius)
+				burst(_fog_lamp_center, radius, Color(0.5, 0.4, 0.75, 0.35))
 	if _dash_left > 0.0:
 		var step: float = minf(delta, _dash_left)
 		_dash_left = maxf(0.0, _dash_left - delta)
