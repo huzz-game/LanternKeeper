@@ -297,3 +297,79 @@ func test_title_subset_covers_actual_states_and_body_keeps_sans() -> void:
 				"Title subset lacks actual character: " + title.text[index])
 		assert_eq(title.get_theme_font("font"), title_font)
 		assert_eq((view.get_node("%TimeValue") as Label).get_theme_font("font"), body_font)
+
+
+func test_empty_photo_feedback_preserves_layout_and_skips_keyboard_focus() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	var cells: PackedFloat32Array = PackedFloat32Array()
+	cells.resize(4096)
+	view.call("fill", {"progress": cells, "saved": true, "victory": true})
+	await wait_frames(3)
+	var photo: Button = view.get_node("%Photo") as Button
+	var feedback: RichTextLabel = view.get_node("%PhotoStatus") as RichTextLabel
+	var photo_rect: Rect2 = photo.get_global_rect()
+	var feedback_rect: Rect2 = feedback.get_global_rect()
+	assert_true(feedback.visible)
+	assert_eq(feedback.focus_mode, Control.FOCUS_NONE)
+	photo.grab_focus()
+	send_key(KEY_TAB)
+	await wait_frames(2)
+	send_key(KEY_TAB, false)
+	assert_false(view.get_viewport().gui_get_focus_owner() == feedback)
+	var message: String = "花海图导出失败，请检查磁盘权限。".repeat(40)
+	view.call("set_photo_status", message, "C:/captures/flower_map.png")
+	await wait_frames(3)
+	assert_eq(feedback.text, message)
+	assert_eq(feedback.tooltip_text, "C:/captures/flower_map.png")
+	assert_true(feedback.scroll_active)
+	assert_eq(feedback.focus_mode, Control.FOCUS_ALL)
+	feedback.grab_focus()
+	assert_eq(view.get_viewport().gui_get_focus_owner(), feedback)
+	assert_eq(photo.get_global_rect(), photo_rect)
+	assert_eq(feedback.get_global_rect(), feedback_rect)
+	view.call("set_photo_status", "", "stale path must clear")
+	await wait_frames(3)
+	assert_eq(feedback.text, "")
+	assert_eq(feedback.tooltip_text, "")
+	assert_eq(feedback.focus_mode, Control.FOCUS_NONE)
+	assert_true(feedback.visible)
+	assert_eq(view.get_viewport().gui_get_focus_owner(), view.call("get_action_control", "retry"))
+	assert_eq(photo.get_global_rect(), photo_rect)
+	assert_eq(feedback.get_global_rect(), feedback_rect)
+
+
+func test_photo_feedback_focus_uses_new_result_state_after_fill() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	watch_signals(view)
+	view.call("fill", {"can_discard_unsaved": true, "save_error": "写入失败"})
+	view.call("set_photo_status", "花海图保存失败")
+	var feedback: RichTextLabel = view.get_node("%PhotoStatus") as RichTextLabel
+	await wait_frames(3)
+	feedback.grab_focus()
+	view.call("fill", {"saved": true, "victory": true})
+	await wait_frames(3)
+	assert_eq(view.get_viewport().gui_get_focus_owner(), view.get_node("%SavedRetry"))
+	assert_eq(feedback.text, "")
+	assert_eq(feedback.focus_mode, Control.FOCUS_NONE)
+	view.call("set_photo_status", "已导出")
+	feedback.grab_focus()
+	view.call("fill", {"can_revive": true, "saved": false})
+	await wait_frames(3)
+	assert_eq(view.get_viewport().gui_get_focus_owner(), view.get_node("%Revive"))
+	assert_eq(feedback.focus_mode, Control.FOCUS_NONE)
+	assert_signal_emit_count(view, "action_requested", 0)
+
+
+func test_photo_feedback_updates_do_not_steal_other_controls_focus() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	view.call("fill", {"saved": true, "victory": true})
+	await wait_frames(3)
+	var home: Button = view.call("get_action_control", "return") as Button
+	home.grab_focus()
+	view.call("set_photo_status", "花海图已保存", "C:/captures/flower_map.png")
+	assert_eq(view.get_viewport().gui_get_focus_owner(), home)
+	view.call("set_photo_status", "")
+	assert_eq(view.get_viewport().gui_get_focus_owner(), home)
+	view.call("fill", {"saved": true, "victory": true})
+	await wait_frames(3)
+	assert_eq(view.get_viewport().gui_get_focus_owner(), home)

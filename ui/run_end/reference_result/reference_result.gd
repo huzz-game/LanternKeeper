@@ -78,8 +78,6 @@ func fill(data: Dictionary) -> void:
 	_photo.disabled = not valid_map
 	if valid_map:
 		_map.present(_data.progress, bool(_data.get("cave", false)))
-	_photo_status.text = ""
-	_photo_status.tooltip_text = ""
 	_detail.text = "选择灯术或灯芯查看详情"
 	_revive.visible = bool(_data.get("can_revive", false))
 	_discard.visible = bool(_data.show_discard)
@@ -105,6 +103,7 @@ func fill(data: Dictionary) -> void:
 			_status.text += "\n[font_size=12]" + error_text.replace("[", "[lb]") \
 				+ "[/font_size]"
 		_status.text += "[/center]"
+	set_photo_status("")
 	# Fix focus after state transitions hide a previously focused action.
 	focused = get_viewport().gui_get_focus_owner()
 	if had_focus and (focused == null or not focused.is_visible_in_tree()):
@@ -134,8 +133,14 @@ func get_action_control(action: String) -> Button:
 
 
 func set_photo_status(message: String, detail: String = "") -> void:
+	var had_focus: bool = _photo_status.has_focus()
+	var has_message: bool = not message.is_empty()
 	_photo_status.text = message
-	_photo_status.tooltip_text = detail if not detail.is_empty() else message
+	_photo_status.tooltip_text = (detail if not detail.is_empty() else message) \
+		if has_message else ""
+	_photo_status.focus_mode = Control.FOCUS_ALL if has_message else Control.FOCUS_NONE
+	if had_focus and not has_message:
+		focus_default()
 
 
 func snapshot() -> Image:
