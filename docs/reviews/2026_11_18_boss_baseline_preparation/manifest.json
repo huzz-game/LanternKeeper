@@ -1,0 +1,30 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "candidate_manifest.json": {
+    "bytes": 1501,
+    "sha256": "b7dc077b95627b9c83c9dc5dffe157bdce3bd987dc6f6c4b00cc3d88f7b9aff1"
+  },
+  "execution_plan.json": {
+    "bytes": 4619,
+    "sha256": "87f5337b628e41671300aa205423a4d1bd7f557978fb9621d4b725253ccc1bb0"
+  },
+  "input_manifest.json": {
+    "bytes": 199618,
+    "sha256": "d74eb117e4ff9e118519280ac6a63c3805a996130c2b20fa5d596e332c85ff7f"
+  },
+  "production_manifest.json": {
+    "bytes": 198120,
+    "sha256": "3446ba0caa2c7ba01c65d7bc7c9ff5c49e78990ee7b8ad231338397a01a7c0fb"
+  },
+  "readme.md": {
+    "bytes": 3811,
+    "sha256": "692dc165a912a9a1d52a2ca41454661d7c3ddb95f3cc80939dbb988e02cddd3e"
+  },
+  "summary.json": {
+    "bytes": 671,
+    "sha256": "8fa7ae3469469acce7db230a4f9bf088eb955d9006ab828b228edeca1ca51a50"
+  }
+}
