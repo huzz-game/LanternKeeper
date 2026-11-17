@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-17",
+  "approval": "User explicitly approved original UI detail plus Ah Ying C / latest PixelLab character assets; latest attached combat target is authoritative.",
+  "files": {
+    "combat_target.png": {
+      "sha256": "0329df04abbed2bfa4bc00838730abe445ba163652ed80b8aad57087159602b9",
+      "role": "user_approved_reference"
+    },
+    "combat_before.png": {
+      "sha256": "4b5986709d6f878cd491f9d4e6d74dbe2d1c0a842509eda009ff35953b24ad41",
+      "role": "user_reported_runtime_before"
+    }
+  }
+}

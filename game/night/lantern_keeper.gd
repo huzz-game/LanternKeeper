@@ -2,6 +2,9 @@ extends Node
 ## 应用控制器：场景内静态信号由 tscn 连接，UI 不直接写模型。
 
 const CONTENT: NightContent = preload("res://core/data/night_content.tres")
+const FIRST_NIGHT_GUIDE: Script = preload("res://core/data/first_night_guide.gd")
+
+@export var pause_on_focus_loss: bool = true
 
 var session: NightSession
 var page: String = "menu"
@@ -13,15 +16,21 @@ var _choices: Array[Dictionary] = []
 var _settings_origin: String = "menu"
 var _last_victory: bool = false
 var _hud_left: float = 0.0
+var _guide: RefCounted = FIRST_NIGHT_GUIDE.new()
+var _guide_last_position: Vector2 = Vector2.ZERO
+var _guide_distance: float = 0.0
+var _guide_active_uses: int = 0
 
 @onready var world: NightWorld = $NightWorld
 @onready var ui: NightShell = $UI/NightShell
+@onready var input_settings: Control = $UI/InputSettings
 
 
 func _ready() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	world.stop()
+	_guide.guide_completed.connect(_on_guide_completed)
 	_refresh_profile()
 	ui.show_page("menu")
 	AudioManager.play_bgm(&"flowers")
@@ -35,13 +44,14 @@ func _exit_tree() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and page == "hud":
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and page == "hud" and pause_on_focus_loss:
 		_pause()
 
 
 func _process(delta: float) -> void:
 	if session == null:
 		return
+	_update_guide(delta)
 	_hud_left -= delta
 	if _hud_left > 0.0:
 		return
@@ -50,21 +60,30 @@ func _process(delta: float) -> void:
 	var seconds: int = int(session.elapsed) % 60
 	var build: String = _build_description()
 	ui.update_hud({"health": session.health, "max_health": session.max_health(),
+		"level": session.level, "bloom_ratio": world.field.ratio(),
+		"active_left": world.active_left,
+		"active_cooldown": CONTENT.active_cooldowns[str(session.character.id)],
+		"charge_fraction": session.charge / CONTENT.ultimate_charge,
 		"fuel": session.fuel, "max_fuel": session.max_fuel(), "xp": session.xp,
 		"xp_required": NightSession.xp_required(session.level), "dawn": session.dawn,
 		"stats": "Lv.%d     花开 %d%%     %02d:%02d     净化 %d" \
 			% [session.level, roundi(world.field.ratio() * 100), minutes, seconds, session.kills],
-		"build": build, "skill": "%s  %s" % [str(session.character.active),
-			"Space / X" if world.active_left <= 0.0 else "%.1fs" % world.active_left],
-		"skill_ready": page == "hud" and world.active_left <= 0.0 and session.fuel >= 20.0,
+		"build": build, "arts": session.arts, "awakened": session.awakened,
+		"skill": "%s  %s" % [str(session.character.active),
+			Settings.key_label(&"flare") + " / X" if world.active_left <= 0.0 \
+			else "%.1fs" % world.active_left],
+		"skill_ready": page == "hud" and world.active_left <= 0.0 \
+			and session.fuel >= CONTENT.active_costs[str(session.character.id)],
 		"ultimate": "%s  %s" % [str(session.character.ultimate),
-			"Q / Y" if session.charge >= CONTENT.ultimate_charge \
+			Settings.key_label(&"ultimate") + " / Y" if session.charge >= CONTENT.ultimate_charge \
 			else "%d%%" % roundi(session.charge / CONTENT.ultimate_charge * 100)],
 		"ultimate_ready": page == "hud" and session.charge >= CONTENT.ultimate_charge,
 		"boss_hp": world.boss_hp, "boss_max": world.boss_max, "boss_name": world.boss_name})
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if input_settings.visible:
+		return
 	if event.is_action_pressed(&"pause"):
 		if page == "hud":
 			_pause()
@@ -76,7 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_show_menu()
 		get_viewport().set_input_as_handled()
 	elif page == "hud" and event.is_action_pressed(&"flare"):
-		world.use_active()
+		_use_active()
 		get_viewport().set_input_as_handled()
 	elif page == "hud" and event.is_action_pressed(&"ultimate"):
 		world.use_ultimate()
@@ -116,6 +135,8 @@ func _on_command_requested(action: String, value: String) -> void:
 			if NightProfile.buy_building(value):
 				AudioManager.play_sfx(&"level_up", 0.0)
 				ui.post_notice("萤乡又亮起了一扇窗")
+			elif not NightProfile.last_error.is_empty():
+				ui.post_notice(NightProfile.last_error)
 			_show_shop()
 		"codex":
 			_show_codex()
@@ -128,13 +149,17 @@ func _on_command_requested(action: String, value: String) -> void:
 			page = "settings"
 			ui.fill_settings({"master": Settings.master_volume, "music": Settings.music_volume,
 				"effects": Settings.sfx_volume, "shake": Settings.screen_shake_scale,
-				"flash": Settings.reduce_flashing, "fullscreen": Settings.fullscreen})
+				"flash": Settings.reduce_flashing, "fullscreen": Settings.fullscreen,
+				"guidance": Settings.first_night_guidance})
 			ui.show_page("settings", _settings_origin == "pause")
 		"settings_back":
 			if _settings_origin == "pause":
 				_pause()
 			else:
 				_show_menu()
+		"key_bindings":
+			if page == "settings":
+				input_settings.call("open")
 		"master":
 			Settings.set_master_volume(float(value))
 		"music":
@@ -147,14 +172,24 @@ func _on_command_requested(action: String, value: String) -> void:
 			Settings.set_reduce_flashing(value == "1")
 		"fullscreen":
 			Settings.set_fullscreen(value == "1")
+		"guidance":
+			if Settings.set_first_night_guidance(value == "1"):
+				if value != "1":
+					_guide.skip()
+				elif session != null:
+					_start_guide()
 		"active":
-			world.use_active()
+			_use_active()
 		"ultimate":
 			world.use_ultimate()
 		"upgrade":
 			var index: int = int(value)
 			if page == "upgrade" and index >= 0 and index < _choices.size():
 				session.apply_choice(_choices[index])
+				if str(_choices[index].kind) == "awaken":
+					ui.post_notice("灯术觉醒 · " + str(_choices[index].awaken))
+					world.burst(world.hero.position, 260.0, Color(1.0, 0.85, 0.5))
+					world.hero.cast_feedback()
 				AudioManager.play_sfx(&"level_up", 0.0)
 				_continue_after_choice()
 		"reroll":
@@ -172,6 +207,11 @@ func _on_command_requested(action: String, value: String) -> void:
 		"return", "retry":
 			if page == "result":
 				NightProfile.settle(session, _last_victory)
+				if not session.settled:
+					ui.result_info.text = "进度尚未保存\n\n" + NightProfile.last_error \
+						+ "\n\n修复后再次选择返回或重试，奖励只会领取一次。"
+					_refresh_profile()
+					return
 				if action == "retry":
 					start_run()
 				else:
@@ -198,6 +238,7 @@ func start_run(seed_override: int = 0) -> void:
 	page = "hud"
 	ui.show_page("hud", true)
 	world.start(session)
+	_start_guide()
 	_hud_left = 0.0
 
 
@@ -211,7 +252,8 @@ func _show_menu() -> void:
 
 func _refresh_profile() -> void:
 	ui.currency.text = "✦ %d 星砂     ◇ %d 灯芯碎片" % [NightProfile.stardust, NightProfile.shards]
-	ui.status.text = "灯守 · v0.5.0  |  WASD / 手柄移动 · Space 灯术 · Q 大招" \
+	ui.status.text = "灯守 · v0.5.0  |  键盘 / 手柄移动 · %s 灯术 · %s 大招" \
+		% [Settings.key_label(&"flare"), Settings.key_label(&"ultimate")] \
 		if NightProfile.last_error.is_empty() else NightProfile.last_error
 
 
@@ -225,8 +267,9 @@ func _show_prepare() -> void:
 			+ (str(entry.passive) if owned else "解锁  ◇ %d" % int(entry.cost))})
 	ui.populate(ui.hero_cards, cards, "hero")
 	var character: Dictionary = CONTENT.find_entry(CONTENT.characters, selected_hero)
-	ui.character_detail.text = "%s · %s\nSpace  %s     Q  %s" \
-		% [str(character.name), str(character.passive), str(character.active), str(character.ultimate)]
+	ui.character_detail.text = "%s · %s\n%s  %s     %s  %s" \
+		% [str(character.name), str(character.passive), Settings.key_label(&"flare"),
+			str(character.active), Settings.key_label(&"ultimate"), str(character.ultimate)]
 	ui.map_button.text = ("萤火草坡" if selected_map == "meadow" else "晶石洞") + "  ↔"
 	ui.depth_button.text = "夜深 %d  ↻" % selected_depth
 	ui.mode_button.text = "长夜  ↔" if long_night else "标准夜  ↔"
@@ -252,13 +295,11 @@ func _show_codex() -> void:
 	var text: String = "[color=#ffd27a]星座[/color]\n黎明 %d 次 · 圈光 %d 次 · 花海纪录 %d%%\n\n" \
 		% [NightProfile.wins, NightProfile.total_loops, roundi(NightProfile.best_bloom * 100)]
 	for art: Dictionary in CONTENT.arts:
-		if NightProfile.discoveries.has(str(art.id)):
-			text += "[color=#ffd27a]%s %s[/color]  %s\n" % [art.icon, art.name, art.description]
-			if NightProfile.discoveries.has(str(art.id) + "_awaken"):
-				var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
-				text += "    %s + %s → %s\n" % [art.name, wick.name, art.awaken]
-		else:
-			text += "◇  尚未发现\n"
+		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
+		var discovered: bool = NightProfile.discoveries.has(str(art.id) + "_awaken")
+		text += "[color=#ffd27a]%s %s[/color]  %s\n" % [art.icon, art.name, art.description]
+		text += "    %s 五级 + %s → %s  %s\n\n" \
+			% [art.name, wick.name, art.awaken, "✦ 已觉醒" if discovered else "待点亮"]
 	text += "\n[color=#ffd27a]旅途提示[/color]\n光照开花，花地回复灯火。"
 	text += "\n让光迹闭合成圈，圈内开花并净化影团。"
 	text += "\n灯术满五级，持有对应灯芯，下次升级就有机会觉醒。"
@@ -305,7 +346,7 @@ func _on_choices_requested() -> void:
 				else session.rank(str(choice.id))
 			suffix = "\n" + "◆".repeat(rank + 1) + "◇".repeat(4 - rank)
 		cards.append({"id": str(index), "heading": str(choice.icon) + "  " + label + suffix,
-			"body": str(choice.description)})
+			"body": str(choice.description) + _recipe_hint(choice), "art_id": str(choice.id)})
 	ui.show_page("upgrade", true)
 	ui.populate(ui.upgrade_cards, cards, "upgrade")
 	ui.reroll_button.text = "重抽  %d" % session.rerolls
@@ -336,16 +377,73 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 	var can_revive: bool = not victory and allow_revive and session.revives < 1
 	if not can_revive:
 		NightProfile.settle(session, victory)
+	var saved_status: String = " · 结束本局后领取" if can_revive else " · 已存档"
+	if not can_revive and not session.settled:
+		saved_status = "\n尚未保存：" + NightProfile.last_error + "\n返回或重试时再次保存"
 	ui.result_title.text = "黎 明 降 临" if victory else "灯火暂歇"
 	ui.result_info.text = "%s\n\n%02d:%02d    花开 %d%%    净化 %d\n\n✦ %d 星砂%s" \
 		% ["今晚的花，记得你的光。" if victory else "村民提着灯，等你回家。",
 			floori(session.elapsed / 60.0), int(session.elapsed) % 60,
 			roundi(session.max_bloom * 100), session.kills, session.reward(victory),
-			" · 结束本局后领取" if can_revive else " · 已存档"]
+			saved_status]
 	ui.revive_button.visible = can_revive
 	ui.photo_button.visible = true
+	ui.flower_map.present(world.field.progress, world.field.cave)
 	ui.show_page("result", true)
 	_refresh_profile()
+
+
+func _on_input_settings_closed() -> void:
+	_refresh_profile()
+	_hud_left = 0.0
+	ui.show_page("settings", _settings_origin == "pause")
+
+
+func _start_guide() -> void:
+	_guide_distance = 0.0
+	_guide_active_uses = 0
+	_guide_last_position = world.hero.position
+	var message: String = _guide.start(Settings.first_night_guidance)
+	if not message.is_empty():
+		ui.post_notice(message)
+
+
+func _update_guide(delta: float) -> void:
+	if page != "hud" or not world.running or not _guide.is_active():
+		return
+	_guide_distance += world.hero.position.distance_to(_guide_last_position)
+	_guide_last_position = world.hero.position
+	var message: String = _guide.update(delta, {"distance_moved": _guide_distance,
+		"flowers_opened": world.field.flower_count, "level": session.level,
+		"loops": session.loops, "active_uses": _guide_active_uses, "running": true})
+	if not message.is_empty():
+		if _guide.stage == FIRST_NIGHT_GUIDE.Stage.USE_ACTIVE:
+			message += " · " + Settings.key_label(&"flare")
+		ui.post_notice(message)
+
+
+func _use_active() -> void:
+	var previous: float = world.active_left
+	world.use_active()
+	if previous <= 0.0 and world.active_left > 0.0:
+		_guide_active_uses += 1
+
+
+func _on_guide_completed() -> void:
+	Settings.set_first_night_guidance(false)
+
+
+func _recipe_hint(choice: Dictionary) -> String:
+	var id: String = str(choice.id)
+	if str(choice.kind) == "art":
+		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
+		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
+		return "\n觉醒搭配 · " + str(wick.name) + (" ✓" if session.wicks.has(str(wick.id)) else "")
+	if str(choice.kind) == "wick":
+		for art: Dictionary in CONTENT.arts:
+			if str(art.wick) == id:
+				return "\n觉醒搭配 · " + str(art.name) + (" ✓" if session.arts.has(str(art.id)) else "")
+	return ""
 
 
 func _build_description() -> String:
@@ -366,13 +464,7 @@ func _wick_description() -> String:
 
 
 func _save_flower_map() -> void:
-	var size: int = world.field.grid_width
-	var image: Image = Image.create(size, size, false, Image.FORMAT_RGB8)
-	for y: int in range(size):
-		for x: int in range(size):
-			var bloomed: bool = world.field.progress[y * size + x] >= 1.0
-			image.set_pixel(x, y, Color("7ee8c4") if bloomed else Color("1e1b4b"))
-	image.resize(768, 768, Image.INTERPOLATE_NEAREST)
+	var image: Image = ui.flower_map.snapshot()
 	var path: String = "user://flower_map_%d.png" % session.seed_value
 	var error: Error = image.save_png(path)
 	ui.post_notice("花海图已保存：" + ProjectSettings.globalize_path(path) \

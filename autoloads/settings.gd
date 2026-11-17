@@ -18,6 +18,7 @@ var show_damage_numbers: bool = true
 var reduce_flashing: bool = false
 var fullscreen: bool = false
 var always_show_touch_controls: bool = false
+var first_night_guidance: bool = true
 var keyboard_bindings: Dictionary[StringName, int] = {}
 var _default_keys: Dictionary[StringName, Array] = {}
 
@@ -41,6 +42,7 @@ func load_settings(path: String = SETTINGS_PATH) -> void:
 	reduce_flashing = bool(cfg.get_value("gameplay", "reduce_flashing", false))
 	fullscreen = bool(cfg.get_value("display", "fullscreen", false))
 	always_show_touch_controls = bool(cfg.get_value("input", "always_show_touch_controls", false))
+	first_night_guidance = bool(cfg.get_value("gameplay", "first_night_guidance", true))
 	_load_keyboard_bindings(cfg)
 
 
@@ -54,6 +56,7 @@ func save_settings(path: String = SETTINGS_PATH) -> bool:
 	cfg.set_value("gameplay", "reduce_flashing", reduce_flashing)
 	cfg.set_value("display", "fullscreen", fullscreen)
 	cfg.set_value("input", "always_show_touch_controls", always_show_touch_controls)
+	cfg.set_value("gameplay", "first_night_guidance", first_night_guidance)
 	for action: StringName in keyboard_bindings:
 		cfg.set_value("keyboard", str(action), keyboard_bindings[action])
 	return cfg.save(path) == OK
@@ -112,6 +115,15 @@ func set_fullscreen(enabled: bool) -> void:
 func set_always_show_touch_controls(enabled: bool) -> void:
 	always_show_touch_controls = enabled
 	save_settings()
+
+
+func set_first_night_guidance(enabled: bool) -> bool:
+	var previous: bool = first_night_guidance
+	first_night_guidance = enabled
+	if save_settings():
+		return true
+	first_night_guidance = previous
+	return false
 
 
 ## Only keyboard events are replaced; analog sticks and controller buttons survive.
