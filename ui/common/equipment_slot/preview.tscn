@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/common/equipment_slot/equipment_slot.tscn" id="Slot"]
+[ext_resource type="Script" path="res://ui/common/equipment_slot/preview.gd" id="Script"]
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="Theme"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/dandelion.tres" id="Dandelion"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/star.tres" id="Star"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/bottle.tres" id="Bottle"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/long_wick.tres" id="Wick"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/chart.tres" id="Chart"]
+
+[node name="EquipmentPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("Theme")
+script = ExtResource("Script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.055, 0.055, 0.12, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Column" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(448, 0)
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "装备槽组件检查"
+horizontal_alignment = 1
+
+[node name="Note" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "非暂停页面设计 · 悬停 / 方向键 / 手柄查看详情"
+horizontal_alignment = 1
+
+[node name="Slots" type="GridContainer" parent="Center/Column"]
+layout_mode = 2
+columns = 4
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 16
+
+[node name="ArtOne" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_right = NodePath("../ArtTwo")
+focus_neighbor_bottom = NodePath("../WickOne")
+
+[node name="Points" parent="Center/Column/Slots/ArtOne"]
+text = "●●●●●"
+
+[node name="Awakened" parent="Center/Column/Slots/ArtOne/Visual"]
+visible = true
+
+[node name="ArtTwo" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../ArtOne")
+focus_neighbor_right = NodePath("../ArtThree")
+focus_neighbor_bottom = NodePath("../WickTwo")
+
+[node name="Icon" parent="Center/Column/Slots/ArtTwo/Visual"]
+texture = ExtResource("Dandelion")
+
+[node name="Points" parent="Center/Column/Slots/ArtTwo"]
+text = "●●○○○"
+
+[node name="ArtThree" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../ArtTwo")
+focus_neighbor_right = NodePath("../ArtFour")
+focus_neighbor_bottom = NodePath("../WickThree")
+
+[node name="Icon" parent="Center/Column/Slots/ArtThree/Visual"]
+visible = false
+
+[node name="Empty" parent="Center/Column/Slots/ArtThree/Visual"]
+visible = true
+
+[node name="Points" parent="Center/Column/Slots/ArtThree"]
+text = "○○○○○"
+
+[node name="ArtFour" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../ArtThree")
+focus_neighbor_bottom = NodePath("../WickFour")
+
+[node name="Icon" parent="Center/Column/Slots/ArtFour/Visual"]
+texture = ExtResource("Star")
+
+[node name="Points" parent="Center/Column/Slots/ArtFour"]
+text = "●○○○○"
+
+[node name="WickOne" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ArtOne")
+focus_neighbor_right = NodePath("../WickTwo")
+
+[node name="Icon" parent="Center/Column/Slots/WickOne/Visual"]
+texture = ExtResource("Bottle")
+
+[node name="Points" parent="Center/Column/Slots/WickOne"]
+visible = false
+
+[node name="WickRank" parent="Center/Column/Slots/WickOne/Visual"]
+visible = true
+
+[node name="WickTwo" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ArtTwo")
+focus_neighbor_left = NodePath("../WickOne")
+focus_neighbor_right = NodePath("../WickThree")
+
+[node name="Icon" parent="Center/Column/Slots/WickTwo/Visual"]
+texture = ExtResource("Wick")
+
+[node name="Points" parent="Center/Column/Slots/WickTwo"]
+visible = false
+
+[node name="WickRank" parent="Center/Column/Slots/WickTwo/Visual"]
+visible = true
+text = "5"
+
+[node name="WickThree" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ArtThree")
+focus_neighbor_left = NodePath("../WickTwo")
+focus_neighbor_right = NodePath("../WickFour")
+
+[node name="Icon" parent="Center/Column/Slots/WickThree/Visual"]
+visible = false
+
+[node name="Empty" parent="Center/Column/Slots/WickThree/Visual"]
+visible = true
+
+[node name="Points" parent="Center/Column/Slots/WickThree"]
+visible = false
+
+[node name="WickFour" parent="Center/Column/Slots" instance=ExtResource("Slot")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ArtFour")
+focus_neighbor_left = NodePath("../WickThree")
+
+[node name="Icon" parent="Center/Column/Slots/WickFour/Visual"]
+texture = ExtResource("Chart")
+
+[node name="Points" parent="Center/Column/Slots/WickFour"]
+visible = false
+
+[node name="WickRank" parent="Center/Column/Slots/WickFour/Visual"]
+visible = true
+text = "2"
+
+[node name="Detail" type="Label" parent="Center/Column"]
+layout_mode = 2
+custom_minimum_size = Vector2(448, 95)
+theme_override_font_sizes/font_size = 20
+text = "萤弹\n追踪最近影团，逐级增加萤弹\n觉醒搭配 · 聚萤瓶"
+horizontal_alignment = 1
+
+[connection signal="detail_requested" from="Center/Column/Slots/ArtOne" to="." method="_on_detail_requested"]
+[connection signal="detail_requested" from="Center/Column/Slots/ArtTwo" to="." method="_on_detail_requested"]
+[connection signal="detail_requested" from="Center/Column/Slots/ArtThree" to="." method="_on_detail_requested"]
+[connection signal="detail_requested" from="Center/Column/Slots/ArtFour" to="." method="_on_detail_requested"]
+[connection signal="detail_requested" from="Center/Column/Slots/WickOne" to="." method="_on_detail_requested"]
+[connection signal="detail_requested" from="Center/Column/Slots/WickTwo" to="." method="_on_detail_requested"]
+[connection signal="detail_requested" from="Center/Column/Slots/WickThree" to="." method="_on_detail_requested"]
+[connection signal="detail_requested" from="Center/Column/Slots/WickFour" to="." method="_on_detail_requested"]
+
+[editable path="Center/Column/Slots/ArtOne"]
+[editable path="Center/Column/Slots/ArtTwo"]
+[editable path="Center/Column/Slots/ArtThree"]
+[editable path="Center/Column/Slots/ArtFour"]
+[editable path="Center/Column/Slots/WickOne"]
+[editable path="Center/Column/Slots/WickTwo"]
+[editable path="Center/Column/Slots/WickThree"]
+[editable path="Center/Column/Slots/WickFour"]
