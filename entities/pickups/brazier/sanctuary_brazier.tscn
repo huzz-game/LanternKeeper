@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/pickups/brazier/sanctuary_brazier.gd" id="1_brazier"]
+[ext_resource type="Texture2D" path="res://entities/pickups/brazier/brazier_sprite.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://components/light_radius/lantern_glow.png" id="3_glow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_brazier"]
+radius = 24.0
+
+[node name="SanctuaryBrazier" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_brazier")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_brazier")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.78, 0.35, 1)
+energy = 0.9
+texture = ExtResource("3_glow")
+texture_scale = 1.1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_tex")
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -36.0
+offset_right = 56.0
+offset_bottom = -16.0
+theme_type_variation = &"CaptionLabel"
+text = "圣火盆 [可点燃]"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

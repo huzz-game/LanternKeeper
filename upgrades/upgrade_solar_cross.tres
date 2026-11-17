@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://core/data/upgrade_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"solar_cross"
+display_name = "圣银回旋十字"
+description = "解锁或强化回旋十字：飞至光圈外缘折返贯穿敌人（满级配精钢矢合成【审判天轮】）"
+max_rank = 4
+stat_key = &"solar_cross_rank"
+stat_delta = 1.0

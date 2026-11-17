@@ -1,5 +1,5 @@
 extends Control
-## 出征整备界面：支持 3 名守夜人角色解锁/切换与 2 张地图选择。
+## 出征整备界面：支持 3 名守夜人角色解锁/切换、2 张地图选择与 3 阶守夜危级难度切换。
 
 const MAIN_MENU_SCENE: String = "res://ui/menus/main_menu/main_menu.tscn"
 const RUN_SCENE: String = "res://game/run.tscn"
@@ -12,6 +12,7 @@ const RUN_SCENE: String = "res://game/run.tscn"
 @onready var _stage_button_1: Button = %StageButton1
 @onready var _stage_button_2: Button = %StageButton2
 @onready var _stage_desc_label: Label = %StageDescLabel
+@onready var _difficulty_button: Button = %DifficultyButton
 @onready var _launch_button: Button = %LaunchButton
 
 
@@ -65,6 +66,8 @@ func _refresh_ui() -> void:
 	var sel_stage: StageData = GameState.get_selected_stage()
 	if sel_stage != null:
 		_stage_desc_label.text = sel_stage.description
+	if _difficulty_button != null:
+		_difficulty_button.text = "当前挑战: %s [点击切换]" % GameState.get_difficulty_name()
 
 
 func _select_or_unlock_character(index: int) -> void:
@@ -107,6 +110,13 @@ func _on_stage_1_pressed() -> void:
 
 func _on_stage_2_pressed() -> void:
 	_select_stage(1)
+
+
+func _on_difficulty_button_pressed() -> void:
+	GameState.selected_difficulty_tier = (GameState.selected_difficulty_tier % 3) + 1
+	AudioManager.play_sfx(&"pickup")
+	SaveService.save_game()
+	_refresh_ui()
 
 
 func _on_back_button_pressed() -> void:

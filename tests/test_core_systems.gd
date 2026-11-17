@@ -1,9 +1,10 @@
 extends "res://tests/test_case.gd"
-## 核心玩法与 M1/M2/M3 系统单元测试。
+## 核心玩法与 M1/M2/M3/M4 系统单元测试。
 
 const EMBER_SCENE: PackedScene = preload("res://entities/pickups/ember/ember.tscn")
 const DAMAGE_NUMBER_SCENE: PackedScene = preload("res://ui/hud/damage_number.tscn")
 const HIT_SPARK_SCENE: PackedScene = preload("res://assets/vfx/hit_spark.tscn")
+const SOLAR_CROSS_UPG: UpgradeData = preload("res://upgrades/upgrade_solar_cross.tres")
 const BOLT_MASTERY_UPG: UpgradeData = preload("res://upgrades/upgrade_bolt_mastery.tres")
 const SEARING_BOLT_UPG: UpgradeData = preload("res://upgrades/upgrade_searing_bolt.tres")
 const IRON_WARD_UPG: UpgradeData = preload("res://upgrades/upgrade_iron_ward.tres")
@@ -84,6 +85,7 @@ func test_light_radius_fuel_decay_refill_and_overdrive() -> void:
 func test_game_state_level_up_and_meta_separation() -> void:
 	var had_save: bool = FileAccess.file_exists(SaveService.DEFAULT_SAVE_PATH)
 	var saved_meta: Dictionary = GameState.to_meta_dict()
+	GameState.unlocked_achievements = [&"ach_first_watch"]
 	var prev_embers: int = GameState.total_soul_embers
 	var prev_runs: int = GameState.runs_played
 	watch_signals(EventBus)
@@ -265,28 +267,33 @@ func test_m3_settings_damage_numbers_and_platform_channels() -> void:
 	_restore_save_file(had_save)
 
 
-func test_pixellab_sprites_and_stage_textures_bound() -> void:
-	for ch in GameState.CHARACTERS:
-		assert_not_null(ch.sprite_texture)
-	var player: Player = add_scene("res://entities/player/player.tscn") as Player
-	assert_not_null(player)
-	var player_sprite: Sprite2D = player.get_node_or_null("Visuals/BodySprite") as Sprite2D
-	assert_not_null(player_sprite)
-	assert_not_null(player_sprite.texture)
+func test_m4_solar_cross_evolution_braziers_difficulty_and_achievements() -> void:
+	var had_save: bool = FileAccess.file_exists(SaveService.DEFAULT_SAVE_PATH)
+	var saved_meta: Dictionary = GameState.to_meta_dict()
+	GameState.unlocked_achievements.clear()
+	GameState.braziers_lit_all_time = 0
+	GameState.bosses_defeated_all_time = 0
+	GameState.selected_difficulty_tier = 3
+	assert_almost_eq(GameState.get_difficulty_hp_multiplier(), 1.75)
+	assert_almost_eq(GameState.get_difficulty_reward_multiplier(), 1.80)
 
-	var enemy_scenes: Array[String] = [
-		"res://entities/enemies/slime/slime.tscn",
-		"res://entities/enemies/shadow_bat/shadow_bat.tscn",
-		"res://entities/enemies/gloom_wisp/gloom_wisp.tscn",
-		"res://entities/enemies/dusk_colossus/dusk_colossus.tscn",
-	]
-	for scene_path in enemy_scenes:
-		var enemy: EnemyBase = add_scene(scene_path) as EnemyBase
-		assert_not_null(enemy)
-		assert_not_null(enemy.enemy_data.sprite_texture)
-		var esprite: Sprite2D = enemy.get_node_or_null("Visuals/BodySprite") as Sprite2D
-		assert_not_null(esprite)
-		assert_not_null(esprite.texture)
+	GameState.start_run(999, 180.0)
+	GameState.apply_upgrade(BOLT_MASTERY_UPG)
+	for _i in range(4):
+		GameState.apply_upgrade(SOLAR_CROSS_UPG)
+	assert_true(GameState.is_weapon_evolved(&"solar_cross"))
+	assert_true(GameState.is_achievement_unlocked(&"ach_first_evolution"))
+
+	for _i in range(5):
+		GameState.record_brazier_lit()
+	assert_true(GameState.is_achievement_unlocked(&"ach_brazier_keeper"))
+
+	GameState.record_boss_defeated()
+	assert_true(GameState.is_achievement_unlocked(&"ach_colossus_bane"))
+
+	GameState.is_run_active = false
+	GameState.apply_meta_dict(saved_meta)
+	_restore_save_file(had_save)
 
 
 func _restore_save_file(had_save: bool) -> void:

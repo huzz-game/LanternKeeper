@@ -1,5 +1,5 @@
 extends CanvasLayer
-## 局内无状态 HUD：监听 EventBus 更新生命、灯油、经验、武器栏、燃灯过载按钮与首领血条。
+## 局内无状态 HUD：监听 EventBus 更新生命、灯油、经验、4 把武器栏、燃灯过载按钮与首领血条。
 
 signal pause_requested
 signal flare_requested
@@ -143,6 +143,12 @@ func _refresh_arsenal_label() -> void:
 			parts.append("★破晓极光")
 		else:
 			parts.append("净火圣环Lv.%d" % nova_rk)
+	var cross_rk: int = roundi(GameState.get_stat(&"solar_cross_rank", 0.0))
+	if cross_rk > 0:
+		if GameState.is_weapon_evolved(&"solar_cross"):
+			parts.append("★审判天轮")
+		else:
+			parts.append("圣银十字Lv.%d" % cross_rk)
 	_arsenal_label.text = "武装: " + " | ".join(parts)
 
 

@@ -22,6 +22,9 @@
 [ext_resource type="PackedScene" path="res://entities/pickups/chest/relic_chest.tscn" id="20_chest"]
 [ext_resource type="PackedScene" path="res://ui/hud/damage_number.tscn" id="21_dmg"]
 [ext_resource type="PackedScene" path="res://assets/vfx/hit_spark.tscn" id="22_spark"]
+[ext_resource type="PackedScene" path="res://entities/enemies/abyss_herald/abyss_herald.tscn" id="23_herald"]
+[ext_resource type="PackedScene" path="res://entities/enemies/night_archbishop/night_archbishop.tscn" id="24_arch"]
+[ext_resource type="PackedScene" path="res://entities/projectiles/solar_cross/solar_cross.tscn" id="25_cross"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
@@ -81,6 +84,13 @@ scene = ExtResource("18_wisp")
 initial_size = 12
 container_path = NodePath("../../World/Enemies")
 
+[node name="HeraldPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("23_herald")
+initial_size = 8
+container_path = NodePath("../../World/Enemies")
+
 [node name="BossPool" type="Node" parent="Pools"]
 unique_name_in_owner = true
 script = ExtResource("6_pool")
@@ -88,11 +98,25 @@ scene = ExtResource("19_boss")
 initial_size = 2
 container_path = NodePath("../../World/Enemies")
 
+[node name="ArchbishopPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("24_arch")
+initial_size = 1
+container_path = NodePath("../../World/Enemies")
+
 [node name="ProjectilePool" type="Node" parent="Pools"]
 unique_name_in_owner = true
 script = ExtResource("6_pool")
 scene = ExtResource("9_bolt")
 initial_size = 30
+container_path = NodePath("../../World/Projectiles")
+
+[node name="SolarCrossPool" type="Node" parent="Pools"]
+unique_name_in_owner = true
+script = ExtResource("6_pool")
+scene = ExtResource("25_cross")
+initial_size = 12
 container_path = NodePath("../../World/Projectiles")
 
 [node name="EmberPool" type="Node" parent="Pools"]

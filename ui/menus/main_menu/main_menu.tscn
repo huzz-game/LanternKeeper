@@ -26,7 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(540, 440)
+custom_minimum_size = Vector2(560, 490)
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel"]
 
@@ -45,7 +45,7 @@ horizontal_alignment = 1
 
 [node name="MetaInfoLabel" type="Label" parent="Center/Panel/Margin/VBox"]
 unique_name_in_owner = true
-text = "灵魂火种: 0  |  已守夜: 0 局  |  最佳: 00:00
+text = "灵魂火种: 0  |  已守夜: 0 局  |  最佳: 00:00  |  成就: 0/8
 当前出战: 提灯守夜人 · 亚伦"
 horizontal_alignment = 1
 
@@ -53,12 +53,17 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 theme_type_variation = &"AccentButton"
 custom_minimum_size = Vector2(0, 48)
-text = "点燃提灯 (角色与关卡选择)"
+text = "点燃提灯 (角色 / 地图 / 危级选择)"
 
 [node name="MetaShopButton" type="Button" parent="Center/Panel/Margin/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 42)
 text = "圣所祭坛 (永久天赋强化)"
+
+[node name="CompendiumButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+text = "守夜典籍 (超武配方 / 魔物图鉴 / 成就)"
 
 [node name="OptionsButton" type="Button" parent="Center/Panel/Margin/VBox"]
 unique_name_in_owner = true
@@ -72,5 +77,6 @@ text = "退出游戏"
 
 [connection signal="pressed" from="Center/Panel/Margin/VBox/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/MetaShopButton" to="." method="_on_meta_shop_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/CompendiumButton" to="." method="_on_compendium_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/QuitButton" to="." method="_on_quit_button_pressed"]

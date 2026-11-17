@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/compendium/compendium_menu.gd" id="1_comp"]
+
+[node name="CompendiumMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_comp")
+
+[node name="BgRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.12, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 560)
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_type_variation = &"TitleLabel"
+text = "守夜典籍 — 超武配方、魔物图鉴与成就"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"CaptionLabel"
+text = "生涯统计 — 累计击杀: 0  |  点燃圣火盆: 0  |  击败首领: 0  |  已解锁成就: 0/8"
+horizontal_alignment = 1
+
+[node name="TabRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+
+[node name="RecipesTabButton" type="Button" parent="Center/Panel/Margin/VBox/TabRow"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+text = "超武合成配方 (4)"
+
+[node name="BestiaryTabButton" type="Button" parent="Center/Panel/Margin/VBox/TabRow"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+text = "魔物与圣火盆图鉴"
+
+[node name="AchievementsTabButton" type="Button" parent="Center/Panel/Margin/VBox/TabRow"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+text = "守夜里程碑成就 (8)"
+
+[node name="ContentLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(680, 320)
+size_flags_vertical = 3
+text = "超武配方加载中..."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"AccentButton"
+custom_minimum_size = Vector2(0, 44)
+text = "返回主菜单"
+
+[connection signal="pressed" from="Center/Panel/Margin/VBox/TabRow/RecipesTabButton" to="." method="_on_recipes_tab_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/TabRow/BestiaryTabButton" to="." method="_on_bestiary_tab_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/TabRow/AchievementsTabButton" to="." method="_on_achievements_tab_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/BackButton" to="." method="_on_back_button_pressed"]

@@ -26,7 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(680, 560)
+custom_minimum_size = Vector2(680, 610)
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel"]
 
@@ -34,7 +34,7 @@ custom_minimum_size = Vector2(680, 560)
 
 [node name="TitleLabel" type="Label" parent="Center/Panel/Margin/VBox"]
 theme_type_variation = &"TitleLabel"
-text = "出征整备 — 角色与守夜地"
+text = "出征整备 — 角色、地图与危级"
 horizontal_alignment = 1
 
 [node name="EmbersLabel" type="Label" parent="Center/Panel/Margin/VBox"]
@@ -83,6 +83,11 @@ theme_type_variation = &"CaptionLabel"
 text = "荒芜墓园，适合熟悉提灯视野与明暗机制（灵魂火种 1.0x）。"
 horizontal_alignment = 1
 
+[node name="DifficultyButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+text = "当前挑战: 危级 I · 标准守夜 (怪物HP 1.0x | 收益 1.0x) [点击切换]"
+
 [node name="BottomRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
 
 [node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox/BottomRow"]
@@ -102,5 +107,6 @@ text = "点燃提灯 · 立即出征"
 [connection signal="pressed" from="Center/Panel/Margin/VBox/CharButton3" to="." method="_on_char_3_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/StageRow/StageButton1" to="." method="_on_stage_1_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/StageRow/StageButton2" to="." method="_on_stage_2_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/DifficultyButton" to="." method="_on_difficulty_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/BottomRow/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/VBox/BottomRow/LaunchButton" to="." method="_on_launch_button_pressed"]

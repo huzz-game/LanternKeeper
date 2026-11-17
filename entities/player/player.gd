@@ -1,6 +1,6 @@
 class_name Player
 extends CharacterBody2D
-## 守夜人玩家主控：支持多角色配置、三把武器挂载、燃灯过载爆发技能、圣物宝箱拾取与复活。
+## 守夜人玩家主控：支持多角色配置、四把武器挂载、燃灯过载爆发、圣火盆点燃、圣物宝箱拾取与复活。
 
 signal player_damaged(amount: int)
 signal player_died
@@ -15,9 +15,10 @@ var _virtual_move: Vector2 = Vector2.ZERO
 var _is_dead: bool = false
 var _overflow_fuel_accum: float = 0.0
 var _flare_cooldown_left: float = 0.0
+var _walk_phase: float = 0.0
 
-@onready var _body_polygon: Polygon2D = $Visuals/BodyPolygon
 @onready var _body_sprite: Sprite2D = $Visuals/BodySprite
+@onready var _body_polygon: Polygon2D = $Visuals/BodyPolygon
 @onready var _health: Health = $Health
 @onready var _hurtbox: Hurtbox = $Hurtbox
 @onready var _light_radius: LightRadius = %LightRadius
@@ -25,6 +26,7 @@ var _flare_cooldown_left: float = 0.0
 @onready var _bolt_weapon: LanternBoltWeapon = %LanternBoltWeapon
 @onready var _orbit_weapon: CinderOrbitWeapon = %CinderOrbitWeapon
 @onready var _nova_weapon: SanctuaryNovaWeapon = %SanctuaryNovaWeapon
+@onready var _cross_weapon: SolarCrossWeapon = %SolarCrossWeapon
 
 
 func _ready() -> void:
@@ -51,11 +53,8 @@ func _initialize_from_character() -> void:
 	if character_data != null:
 		if _body_polygon != null:
 			_body_polygon.color = character_data.body_color
-		if _body_sprite != null and character_data.sprite_texture != null:
-			_body_sprite.texture = character_data.sprite_texture
-			_body_sprite.visible = true
-			if _body_polygon != null:
-				_body_polygon.visible = false
+		if _body_sprite != null:
+			_body_sprite.modulate = character_data.body_color.lightened(0.52)
 		var bonus_hp: int = roundi(GameState.get_stat(&"bonus_max_health", 0.0))
 		_health.reset(character_data.max_health + bonus_hp)
 		_light_radius.configure(
@@ -79,6 +78,11 @@ func set_projectile_pool(pool: ObjectPool) -> void:
 		_bolt_weapon.set_projectile_pool(pool)
 
 
+func set_solar_cross_pool(pool: ObjectPool) -> void:
+	if _cross_weapon != null:
+		_cross_weapon.set_projectile_pool(pool)
+
+
 func set_virtual_move_vector(vec: Vector2) -> void:
 	_virtual_move = vec.limit_length(1.0)
 
@@ -92,10 +96,21 @@ func trigger_flare() -> bool:
 	flare_cooldown_changed.emit(_flare_cooldown_left, FLARE_COOLDOWN_SEC)
 	var burst_radius: float = _light_radius.get_effective_radius() * 1.15
 	var burst_dmg: int = 28 + roundi(GameState.get_stat(&"damage_bonus", 0.0) * 2.0)
-	_deal_flare_aoe(burst_radius, burst_dmg)
+	_deal_flare_aoe(global_position, burst_radius, burst_dmg)
 	AudioManager.play_sfx(&"flare")
 	player_damaged.emit(0)
 	return true
+
+
+func ignite_brazier(brazier_pos: Vector2) -> void:
+	if _is_dead:
+		return
+	_light_radius.add_fuel(22.0)
+	_health.heal(8)
+	GameState.record_brazier_lit()
+	_deal_flare_aoe(brazier_pos, 160.0, 26)
+	AudioManager.play_sfx(&"flare")
+	player_damaged.emit(0)
 
 
 func drain_fuel(amount: float) -> void:
@@ -135,7 +150,7 @@ func revive_full() -> void:
 	_health.reset(_health.max_health)
 	_light_radius.add_fuel(_light_radius.max_fuel)
 	_hurtbox.set_enabled(true)
-	_deal_flare_aoe(_light_radius.get_effective_radius() * 1.25, 45)
+	_deal_flare_aoe(global_position, _light_radius.get_effective_radius() * 1.25, 45)
 	AudioManager.play_sfx(&"flare")
 
 
@@ -158,6 +173,9 @@ func apply_stat_modifiers() -> void:
 	if _nova_weapon != null:
 		_nova_weapon.set_target_range(eff_rad)
 		_nova_weapon.apply_stats()
+	if _cross_weapon != null:
+		_cross_weapon.set_target_range(eff_rad)
+		_cross_weapon.apply_stats()
 
 
 func apply_upgrade_effect(upgrade: UpgradeData) -> void:
@@ -172,9 +190,8 @@ func apply_upgrade_effect(upgrade: UpgradeData) -> void:
 	apply_stat_modifiers()
 
 
-func _deal_flare_aoe(radius: float, damage: int) -> void:
+func _deal_flare_aoe(origin: Vector2, radius: float, damage: int) -> void:
 	var max_dist_sq: float = radius * radius
-	var origin: Vector2 = global_position
 	for candidate in get_tree().get_nodes_in_group(&"enemies"):
 		var enemy := candidate as Node2D
 		if enemy == null or not enemy.visible:
@@ -187,7 +204,7 @@ func _deal_flare_aoe(radius: float, damage: int) -> void:
 				hb.take_hit(damage)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _is_dead or not GameState.is_run_active:
 		velocity = Vector2.ZERO
 		return
@@ -196,11 +213,17 @@ func _physics_process(_delta: float) -> void:
 	)
 	if input_vec.length_squared() < 0.01 and _virtual_move.length_squared() > 0.01:
 		input_vec = _virtual_move
-	if _body_sprite != null and absf(input_vec.x) > 0.05:
-		_body_sprite.flip_h = input_vec.x < 0.0
 	var base_speed: float = character_data.move_speed if character_data != null else 185.0
 	var speed_mult: float = GameState.get_stat(&"move_speed_multiplier", 1.0)
 	velocity = input_vec * base_speed * speed_mult
+	if _body_sprite != null:
+		if absf(velocity.x) > 4.0:
+			_body_sprite.flip_h = velocity.x < 0.0
+		if velocity.length_squared() > 9.0:
+			_walk_phase += delta * 12.0
+			_body_sprite.position.y = sin(_walk_phase) * 1.6
+		else:
+			_body_sprite.position.y = 0.0
 	move_and_slide()
 
 
@@ -250,3 +273,5 @@ func _on_light_radius_changed(new_radius: float) -> void:
 		_orbit_weapon.set_target_range(new_radius)
 	if _nova_weapon != null:
 		_nova_weapon.set_target_range(new_radius)
+	if _cross_weapon != null:
+		_cross_weapon.set_target_range(new_radius)

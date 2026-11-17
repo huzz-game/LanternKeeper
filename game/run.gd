@@ -1,5 +1,5 @@
 extends Node2D
-## 一局游戏组合根控制器：协调双关卡切换、Player、9 个对象池、WaveSpawner、顿帧震屏反馈与 UI 叠加层。
+## 一局游戏组合根控制器：协调双关卡切换、Player、12 个对象池、WaveSpawner、顿帧震屏反馈与 UI 叠加层。
 
 @export var stage_data: StageData = preload("res://stages/graveyard/graveyard_data.tres")
 
@@ -12,8 +12,11 @@ var _hit_stop_real_left: float = 0.0
 @onready var _slime_pool: ObjectPool = %SlimePool
 @onready var _bat_pool: ObjectPool = %BatPool
 @onready var _wisp_pool: ObjectPool = %WispPool
+@onready var _herald_pool: ObjectPool = %HeraldPool
 @onready var _boss_pool: ObjectPool = %BossPool
+@onready var _archbishop_pool: ObjectPool = %ArchbishopPool
 @onready var _projectile_pool: ObjectPool = %ProjectilePool
+@onready var _solar_cross_pool: ObjectPool = %SolarCrossPool
 @onready var _ember_pool: ObjectPool = %EmberPool
 @onready var _chest_pool: ObjectPool = %ChestPool
 @onready var _damage_number_pool: ObjectPool = %DamageNumberPool
@@ -33,6 +36,7 @@ func _ready() -> void:
 		stage_data = sel_stage
 	_apply_stage_selection()
 	_player.set_projectile_pool(_projectile_pool)
+	_player.set_solar_cross_pool(_solar_cross_pool)
 	var target_time: float = stage_data.victory_time if stage_data != null else 180.0
 	var seed_val: int = GameState.run_seed if GameState.run_seed > 0 else 1024
 	GameState.start_run(seed_val, target_time)
@@ -47,7 +51,9 @@ func _ready() -> void:
 		seed_val,
 		stage_data,
 		_damage_number_pool,
-		_hit_spark_pool
+		_hit_spark_pool,
+		_herald_pool,
+		_archbishop_pool
 	)
 	_virtual_joystick.refresh_visibility()
 	EventBus.upgrade_chosen.connect(_on_upgrade_chosen)

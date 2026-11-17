@@ -1,6 +1,6 @@
 class_name WaveSpawner
 extends Node2D
-## 局内波次导演：按时间曲线生成敌人与永夜巨像 Boss，管理火种、圣物宝箱、伤害飘字与击杀粒子对象池。
+## 局内波次导演：按时间曲线生成 4 类常规/精英怪与双阶段 Boss（暮光巨像 + 永夜大主教），联动危级难度倍率与对象池。
 
 signal boss_defeated(world_pos: Vector2)
 
@@ -10,7 +10,9 @@ var _target: Node2D = null
 var _slime_pool: ObjectPool = null
 var _bat_pool: ObjectPool = null
 var _wisp_pool: ObjectPool = null
+var _herald_pool: ObjectPool = null
 var _boss_pool: ObjectPool = null
+var _archbishop_pool: ObjectPool = null
 var _ember_pool: ObjectPool = null
 var _chest_pool: ObjectPool = null
 var _damage_number_pool: ObjectPool = null
@@ -31,13 +33,17 @@ func configure(
 		seed_value: int,
 		active_stage: StageData = null,
 		damage_number_pool: ObjectPool = null,
-		hit_spark_pool: ObjectPool = null
+		hit_spark_pool: ObjectPool = null,
+		herald_pool: ObjectPool = null,
+		archbishop_pool: ObjectPool = null
 ) -> void:
 	_target = target
 	_slime_pool = slime_pool
 	_bat_pool = bat_pool
 	_wisp_pool = wisp_pool
+	_herald_pool = herald_pool
 	_boss_pool = boss_pool
+	_archbishop_pool = archbishop_pool
 	_ember_pool = ember_pool
 	_chest_pool = chest_pool
 	_damage_number_pool = damage_number_pool
@@ -59,16 +65,20 @@ func _process(delta: float) -> void:
 		_spawn_one()
 
 
-func spawn_boss_now() -> EnemyBase:
-	if _boss_pool == null or _target == null:
+func spawn_boss_now(use_archbishop: bool = false) -> EnemyBase:
+	var chosen_boss_pool: ObjectPool = (
+		_archbishop_pool if use_archbishop and _archbishop_pool != null else _boss_pool
+	)
+	if chosen_boss_pool == null or _target == null:
 		return null
-	var boss := _boss_pool.acquire() as EnemyBase
+	var boss := chosen_boss_pool.acquire() as EnemyBase
 	if boss == null:
 		return null
 	var spawn_pos: Vector2 = _pick_spawn_position(360.0, 420.0)
-	var hp_scale: float = 1.0 + float(floori(GameState.elapsed_time / 75.0)) * 0.35
+	var diff_mult: float = GameState.get_difficulty_hp_multiplier()
+	var hp_scale: float = (1.0 + float(floori(GameState.elapsed_time / 75.0)) * 0.35) * diff_mult
 	_bind_enemy_signals(boss)
-	boss.setup_enemy(spawn_pos, _target, _boss_pool, hp_scale)
+	boss.setup_enemy(spawn_pos, _target, chosen_boss_pool, hp_scale)
 	return boss
 
 
@@ -94,8 +104,9 @@ func _check_scheduled_boss() -> void:
 		return
 	var trigger_t: float = stage_data.boss_spawn_times[_next_boss_index]
 	if GameState.elapsed_time >= trigger_t:
+		var is_second_boss: bool = _next_boss_index >= 1
 		_next_boss_index += 1
-		spawn_boss_now()
+		spawn_boss_now(is_second_boss)
 
 
 func _current_spawn_interval() -> float:
@@ -117,7 +128,8 @@ func _spawn_one() -> void:
 	if enemy == null:
 		return
 	var spawn_pos: Vector2 = _pick_spawn_position(340.0, 430.0)
-	var hp_scale: float = 1.0 + float(floori(GameState.elapsed_time / 60.0)) * 0.25
+	var diff_mult: float = GameState.get_difficulty_hp_multiplier()
+	var hp_scale: float = (1.0 + float(floori(GameState.elapsed_time / 60.0)) * 0.25) * diff_mult
 	_bind_enemy_signals(enemy)
 	enemy.setup_enemy(spawn_pos, _target, chosen_pool, hp_scale)
 
@@ -125,10 +137,13 @@ func _spawn_one() -> void:
 func _pick_regular_enemy_pool() -> ObjectPool:
 	var unlock_bat_t: float = stage_data.bat_unlock_time if stage_data != null else 25.0
 	var unlock_wisp_t: float = stage_data.wisp_unlock_time if stage_data != null else 55.0
+	var unlock_herald_t: float = unlock_wisp_t + 25.0
 	var roll: float = _rng.randf()
-	if GameState.elapsed_time >= unlock_wisp_t and _wisp_pool != null and roll < 0.24:
+	if GameState.elapsed_time >= unlock_herald_t and _herald_pool != null and roll < 0.16:
+		return _herald_pool
+	if GameState.elapsed_time >= unlock_wisp_t and _wisp_pool != null and roll < 0.36:
 		return _wisp_pool
-	if GameState.elapsed_time >= unlock_bat_t and _bat_pool != null and roll < 0.56:
+	if GameState.elapsed_time >= unlock_bat_t and _bat_pool != null and roll < 0.64:
 		return _bat_pool
 	return _slime_pool
 
@@ -184,6 +199,7 @@ func _on_enemy_died(
 		if ember != null:
 			ember.setup(world_pos, xp_value, fuel_value, _ember_pool)
 	if is_boss:
+		GameState.record_boss_defeated()
 		if _chest_pool != null:
 			var chest := _chest_pool.acquire() as RelicChestPickup
 			if chest != null:
