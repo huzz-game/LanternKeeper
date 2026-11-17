@@ -9,6 +9,7 @@ uniform vec2 lamp_position = vec2(0.0);
 uniform float lamp_radius = 200.0;
 uniform float world_size = 2048.0;
 uniform float cave = 0.0;
+uniform float boundary_fade : hint_range(0.0, 1.0) = 1.0;
 varying vec2 ground_position;
 
 float scatter_hash(vec2 p) {
@@ -104,5 +105,6 @@ void fragment() {
 	}
 	float boundary = 1.0 - smoothstep(world_size * 0.48, world_size * 0.5,
 		max(abs(p.x), abs(p.y)));
-	COLOR = vec4(surface * mix(0.4, 1.0, boundary), 1.0);
+	float boundary_shade = mix(0.4, 1.0, boundary);
+	COLOR = vec4(surface * mix(1.0, boundary_shade, boundary_fade), 1.0);
 }
