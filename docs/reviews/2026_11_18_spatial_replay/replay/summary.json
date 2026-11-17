@@ -1,0 +1,220 @@
+{
+  "ok": false,
+  "batches": [
+    {
+      "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\observed_replay_20261118_000758_21424\\batch_1\\playtest.json",
+      "ok": false,
+      "batch": 1,
+      "cases": [
+        [
+          "ah_ying",
+          "crystal",
+          1217
+        ],
+        [
+          "xing_chuan",
+          "crystal",
+          1219
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 1217,
+          "hero": "ah_ying",
+          "map": "crystal",
+          "technical_ok": false,
+          "result": null,
+          "error": "RuntimeError: QA wall timeout; process tree terminated",
+          "diagnostics": [],
+          "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\observed_replay_20261118_000758_21424\\batch_1\\seed_1217.log",
+          "event_count": 66,
+          "last_event": {
+            "bloom": 0.126,
+            "boss_hp": 5032.0,
+            "dawn": 0.8,
+            "enemies": 180,
+            "event": "progress",
+            "fuel": 5.4,
+            "health": 200.0,
+            "kills": 1933,
+            "level": 34,
+            "loops": 35,
+            "telemetry": {
+              "alive_enemies_within_effective_radius": 0,
+              "alive_enemy_count": 180,
+              "arts": {
+                "firefly": 5,
+                "prism": 5,
+                "pulse": 5,
+                "thorn": 5
+              },
+              "boss_base_speed": 45.0,
+              "boss_collision_blocked_now": false,
+              "boss_identity_changed_within_window": false,
+              "boss_instance_id": 137019527029,
+              "boss_net_displacement": [
+                -638.794921875,
+                -220.271545410156
+              ],
+              "boss_position": [
+                1096.36572265625,
+                558.429931640625
+              ],
+              "boss_root_left": 0.0,
+              "boss_sampled_path_distance": 675.705947101116,
+              "boss_slow_factor": 1.0,
+              "boss_within_effective_radius": false,
+              "circle_center": [
+                266.248931884766,
+                199.874969482422
+              ],
+              "driver_wall_seconds": 126.758543,
+              "effective_light_radius": 107.885480092657,
+              "enemies_closer_than_boss": 176,
+              "hero_blocked_frames": 901,
+              "hero_boss_distance": 789.727600097656,
+              "hero_collision_blocked_now": true,
+              "hero_net_displacement": [
+                0.0,
+                0.0
+              ],
+              "hero_position": [
+                349.772521972656,
+                301.003723144531
+              ],
+              "hero_sampled_path_distance": 0.0,
+              "hero_wall_normal": [
+                0.0,
+                1.0
+              ],
+              "movement_input": [
+                0.0,
+                -0.999999046325684
+              ],
+              "nearest_alive_enemy_distance": 331.333343505859,
+              "sampled_frames": 901,
+              "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+              "wicks": {
+                "bottle": 3,
+                "glass": 2,
+                "hearth": 5,
+                "ribbon": 2
+              },
+              "window_game_seconds": 15.016666666653,
+              "window_wall_seconds": 6.139359
+            },
+            "time": 450.33
+          },
+          "wall_seconds": 152.372
+        },
+        {
+          "seed": 1219,
+          "hero": "xing_chuan",
+          "map": "crystal",
+          "technical_ok": false,
+          "result": null,
+          "error": "RuntimeError: QA wall timeout; process tree terminated",
+          "diagnostics": [],
+          "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\observed_replay_20261118_000758_21424\\batch_1\\seed_1219.log",
+          "event_count": 53,
+          "last_event": {
+            "bloom": 0.169,
+            "boss_hp": 874.230512500001,
+            "dawn": 0.8,
+            "enemies": 177,
+            "event": "progress",
+            "fuel": 54.4,
+            "health": 125.0,
+            "kills": 1238,
+            "level": 24,
+            "loops": 40,
+            "telemetry": {
+              "alive_enemies_within_effective_radius": 0,
+              "alive_enemy_count": 177,
+              "arts": {
+                "orbit": 2,
+                "prism": 5,
+                "pulse": 4,
+                "star": 5
+              },
+              "boss_base_speed": 45.0,
+              "boss_collision_blocked_now": false,
+              "boss_identity_changed_within_window": false,
+              "boss_instance_id": 139301228541,
+              "boss_net_displacement": [
+                373.5556640625,
+                -445.589538574219
+              ],
+              "boss_position": [
+                941.338928222656,
+                -228.642730712891
+              ],
+              "boss_root_left": 0.0,
+              "boss_sampled_path_distance": 581.568084895611,
+              "boss_slow_factor": 1.0,
+              "boss_within_effective_radius": false,
+              "circle_center": [
+                406.108001708984,
+                174.317932128906
+              ],
+              "driver_wall_seconds": 125.10866,
+              "effective_light_radius": 134.82236934754,
+              "enemies_closer_than_boss": 163,
+              "hero_blocked_frames": 901,
+              "hero_boss_distance": 675.483276367188,
+              "hero_collision_blocked_now": true,
+              "hero_net_displacement": [
+                0.0,
+                0.0
+              ],
+              "hero_position": [
+                463.766235351563,
+                249.062194824219
+              ],
+              "hero_sampled_path_distance": 0.0,
+              "hero_wall_normal": [
+                0.56272554397583,
+                -0.826643764972687
+              ],
+              "movement_input": [
+                -0.562478959560394,
+                0.826811611652374
+              ],
+              "nearest_alive_enemy_distance": 184.257965087891,
+              "sampled_frames": 901,
+              "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+              "wicks": {
+                "chart": 1,
+                "glass": 2,
+                "hearth": 2,
+                "ribbon": 1
+              },
+              "window_game_seconds": 15.016666666653,
+              "window_wall_seconds": 7.600399
+            },
+            "time": 405.28
+          },
+          "wall_seconds": 152.323
+        }
+      ],
+      "max_batch_wall_seconds": 540,
+      "per_run_wall_limit": 150,
+      "profile_mode": "explicit_isolated_unlock_fixture",
+      "fixture_is_earned_progress": false,
+      "fresh_profile_per_case": true,
+      "input_fingerprint": "bca71329b5edebb68703abf1ee9b0e88a3280d32b6ab6352af6a81a19128294b",
+      "import_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "wall_seconds": 353.305
+    }
+  ],
+  "scope": "same-policy observation replay of original failed cases 1217 and 1219",
+  "original_1117_1119_results": "independent; not overwritten or combined",
+  "automatic_revives": 0,
+  "visual_approval": "not_evaluated",
+  "performance_caveat": "headless fixed-60; concurrent root import/export diagnostics; wall time is not performance evidence",
+  "wall_seconds": 353.308
+}

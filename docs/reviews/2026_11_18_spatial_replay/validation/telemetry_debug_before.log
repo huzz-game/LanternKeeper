@@ -1,0 +1,46 @@
+test_helper_is_clean_with_actual_debug_runtime_flags (tools.tests.test_playtest_observation.PlaytestObservationTests.test_helper_is_clean_with_actual_debug_runtime_flags) ... FAIL
+
+======================================================================
+FAIL: test_helper_is_clean_with_actual_debug_runtime_flags (tools.tests.test_playtest_observation.PlaytestObservationTests.test_helper_is_clean_with_actual_debug_runtime_flags)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\code\huzz-game\LanternKeeper\tools\tests\test_playtest_observation.py", line 42, in test_helper_is_clean_with_actual_debug_runtime_flags
+    self.assertIsNone(re.search(r"(?m)^(SCRIPT ERROR:|ERROR:|WARNING:)", output), output)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <re.Match object; span=(1061, 1069), match='WARNING:'> is not None : WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://debug_probe.gd remapped: res://debug_probe.gd
+Completed load for: 'res://debug_probe.gd' remapped 'res://debug_probe.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+{"boss_identity_changed_within_window":false,"boss_instance_id":0,"boss_net_displacement":null,"boss_position":null,"boss_sampled_path_distance":null,"hero_blocked_frames":0,"hero_net_displacement":[0.0,0.0],"hero_position":[0.0,0.0],"hero_sampled_path_distance":0.0,"sampled_frames":0,"window_game_seconds":1.0,"window_wall_seconds":1.0}
+Loaded system CA certificates
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://observation.gd:62)
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://observation.gd:63)
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://observation.gd:64)
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://observation.gd:95)
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://observation.gd:97)
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://observation.gd:98)
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://observation.gd:99)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.439s
+
+FAILED (failures=1)

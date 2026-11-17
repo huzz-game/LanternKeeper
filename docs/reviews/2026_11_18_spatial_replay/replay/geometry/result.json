@@ -1,0 +1,61 @@
+{
+  "method": "read-only test_move at observed positions in isolated original scene geometry; no gameplay run",
+  "results": [
+    {
+      "collider_global_position": [
+        380.0,
+        290.0
+      ],
+      "collider_relative_to_scenery": "EastRocks/Solid",
+      "contact_normal": [
+        0.0,
+        1.0
+      ],
+      "contact_point": [
+        349.772521972656,
+        291.0
+      ],
+      "footprint_radius": 10.0,
+      "game_time": 450.33,
+      "hit": true,
+      "input": [
+        0.0,
+        -0.999999046325684
+      ],
+      "query_position": [
+        349.772521972656,
+        301.003723144531
+      ],
+      "seed": 1217.0
+    },
+    {
+      "collider_global_position": [
+        380.0,
+        290.0
+      ],
+      "collider_relative_to_scenery": "EastRocks/Solid",
+      "contact_normal": [
+        0.56272554397583,
+        -0.826643764972687
+      ],
+      "contact_point": [
+        458.138305664063,
+        257.328216552734
+      ],
+      "footprint_radius": 10.0,
+      "game_time": 405.28,
+      "hit": true,
+      "input": [
+        -0.562478959560394,
+        0.826811611652374
+      ],
+      "query_position": [
+        463.766235351563,
+        249.062194824219
+      ],
+      "seed": 1219.0
+    }
+  ],
+  "source_hash_match": true,
+  "temporary_project": "C:\\Users\\wps\\AppData\\Local\\Temp\\qa_collision_geometry_ohcrkuag\\source"
+}

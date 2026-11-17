@@ -1,0 +1,81 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://probe.gd remapped: res://probe.gd
+Completed load for: 'res://probe.gd' remapped 'res://probe.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://stages/meadow/meadow_scenery.tscn remapped: res://stages/meadow/meadow_scenery.tscn
+Loading resource: res://stages/meadow/meadow_scenery.gd remapped: res://stages/meadow/meadow_scenery.gd
+Completed load for: 'res://stages/meadow/meadow_scenery.gd' remapped 'res://stages/meadow/meadow_scenery.gd' at thread -1
+Loading resource: res://stages/meadow/props/rock_cluster.tscn remapped: res://stages/meadow/props/rock_cluster.tscn
+Loading resource: res://stages/meadow/props/art/rock_cluster.png remapped: res://stages/meadow/props/art/rock_cluster.png
+Loading resource: res://.godot/imported/rock_cluster.png-65e4368fd611dc758225848680e7364f.ctex remapped: res://.godot/imported/rock_cluster.png-65e4368fd611dc758225848680e7364f.ctex
+Completed load for: 'res://stages/meadow/props/art/rock_cluster.png' remapped 'res://stages/meadow/props/art/rock_cluster.png' at thread -1
+Completed load for: 'res://stages/meadow/props/rock_cluster.tscn' remapped 'res://stages/meadow/props/rock_cluster.tscn' at thread -1
+Loading resource: res://stages/meadow/props/purple_tree.tscn remapped: res://stages/meadow/props/purple_tree.tscn
+Loading resource: res://stages/meadow/props/art/purple_tree.png remapped: res://stages/meadow/props/art/purple_tree.png
+Loading resource: res://.godot/imported/purple_tree.png-f21163171db1593d30cac116f7681bf6.ctex remapped: res://.godot/imported/purple_tree.png-f21163171db1593d30cac116f7681bf6.ctex
+Completed load for: 'res://stages/meadow/props/art/purple_tree.png' remapped 'res://stages/meadow/props/art/purple_tree.png' at thread -1
+Completed load for: 'res://stages/meadow/props/purple_tree.tscn' remapped 'res://stages/meadow/props/purple_tree.tscn' at thread -1
+Loading resource: res://stages/meadow/props/low_rock.tscn remapped: res://stages/meadow/props/low_rock.tscn
+Loading resource: res://stages/meadow/props/art/low_rock.png remapped: res://stages/meadow/props/art/low_rock.png
+Loading resource: res://.godot/imported/low_rock.png-88f973e7ad39425b140d56c8187272a8.ctex remapped: res://.godot/imported/low_rock.png-88f973e7ad39425b140d56c8187272a8.ctex
+Completed load for: 'res://stages/meadow/props/art/low_rock.png' remapped 'res://stages/meadow/props/art/low_rock.png' at thread -1
+Completed load for: 'res://stages/meadow/props/low_rock.tscn' remapped 'res://stages/meadow/props/low_rock.tscn' at thread -1
+Loading resource: res://stages/meadow/props/pixellab_rock.tscn remapped: res://stages/meadow/props/pixellab_rock.tscn
+Loading resource: res://stages/meadow/props/art/pixellab_rock.png remapped: res://stages/meadow/props/art/pixellab_rock.png
+Loading resource: res://.godot/imported/pixellab_rock.png-967962448033dafc377de0965f981223.ctex remapped: res://.godot/imported/pixellab_rock.png-967962448033dafc377de0965f981223.ctex
+Completed load for: 'res://stages/meadow/props/art/pixellab_rock.png' remapped 'res://stages/meadow/props/art/pixellab_rock.png' at thread -1
+Completed load for: 'res://stages/meadow/props/pixellab_rock.tscn' remapped 'res://stages/meadow/props/pixellab_rock.tscn' at thread -1
+Loading resource: res://stages/meadow/props/blue_shrub.tscn remapped: res://stages/meadow/props/blue_shrub.tscn
+Loading resource: res://stages/meadow/props/art/blue_shrub.png remapped: res://stages/meadow/props/art/blue_shrub.png
+Loading resource: res://.godot/imported/blue_shrub.png-70d126ea04bb838a88f9b73b7c7303db.ctex remapped: res://.godot/imported/blue_shrub.png-70d126ea04bb838a88f9b73b7c7303db.ctex
+Completed load for: 'res://stages/meadow/props/art/blue_shrub.png' remapped 'res://stages/meadow/props/art/blue_shrub.png' at thread -1
+Completed load for: 'res://stages/meadow/props/blue_shrub.tscn' remapped 'res://stages/meadow/props/blue_shrub.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_0.tscn remapped: res://stages/meadow/props/flat_stone_0.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_0.png remapped: res://stages/meadow/props/art/flat_stone_0.png
+Loading resource: res://.godot/imported/flat_stone_0.png-cea6e50494335e01404fab9072292943.ctex remapped: res://.godot/imported/flat_stone_0.png-cea6e50494335e01404fab9072292943.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_0.png' remapped 'res://stages/meadow/props/art/flat_stone_0.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_0.tscn' remapped 'res://stages/meadow/props/flat_stone_0.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_3.tscn remapped: res://stages/meadow/props/flat_stone_3.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_3.png remapped: res://stages/meadow/props/art/flat_stone_3.png
+Loading resource: res://.godot/imported/flat_stone_3.png-a333f3487f5c3447a594b4d49de25e9f.ctex remapped: res://.godot/imported/flat_stone_3.png-a333f3487f5c3447a594b4d49de25e9f.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_3.png' remapped 'res://stages/meadow/props/art/flat_stone_3.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_3.tscn' remapped 'res://stages/meadow/props/flat_stone_3.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_1.tscn remapped: res://stages/meadow/props/flat_stone_1.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_1.png remapped: res://stages/meadow/props/art/flat_stone_1.png
+Loading resource: res://.godot/imported/flat_stone_1.png-4d9d88b3cfc4e77203aef4d9c9f23c92.ctex remapped: res://.godot/imported/flat_stone_1.png-4d9d88b3cfc4e77203aef4d9c9f23c92.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_1.png' remapped 'res://stages/meadow/props/art/flat_stone_1.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_1.tscn' remapped 'res://stages/meadow/props/flat_stone_1.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_5.tscn remapped: res://stages/meadow/props/flat_stone_5.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_5.png remapped: res://stages/meadow/props/art/flat_stone_5.png
+Loading resource: res://.godot/imported/flat_stone_5.png-f9f1cc3dd5adaa071657ef19c28fe378.ctex remapped: res://.godot/imported/flat_stone_5.png-f9f1cc3dd5adaa071657ef19c28fe378.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_5.png' remapped 'res://stages/meadow/props/art/flat_stone_5.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_5.tscn' remapped 'res://stages/meadow/props/flat_stone_5.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_2.tscn remapped: res://stages/meadow/props/flat_stone_2.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_2.png remapped: res://stages/meadow/props/art/flat_stone_2.png
+Loading resource: res://.godot/imported/flat_stone_2.png-d42c10dce2bf8ea538b83d55f50b4b34.ctex remapped: res://.godot/imported/flat_stone_2.png-d42c10dce2bf8ea538b83d55f50b4b34.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_2.png' remapped 'res://stages/meadow/props/art/flat_stone_2.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_2.tscn' remapped 'res://stages/meadow/props/flat_stone_2.tscn' at thread -1
+Loading resource: res://stages/meadow/props/flat_stone_4.tscn remapped: res://stages/meadow/props/flat_stone_4.tscn
+Loading resource: res://stages/meadow/props/art/flat_stone_4.png remapped: res://stages/meadow/props/art/flat_stone_4.png
+Loading resource: res://.godot/imported/flat_stone_4.png-0da62822b14897b1b7407c4f21ce6543.ctex remapped: res://.godot/imported/flat_stone_4.png-0da62822b14897b1b7407c4f21ce6543.ctex
+Completed load for: 'res://stages/meadow/props/art/flat_stone_4.png' remapped 'res://stages/meadow/props/art/flat_stone_4.png' at thread -1
+Completed load for: 'res://stages/meadow/props/flat_stone_4.tscn' remapped 'res://stages/meadow/props/flat_stone_4.tscn' at thread -1
+Completed load for: 'res://stages/meadow/meadow_scenery.tscn' remapped 'res://stages/meadow/meadow_scenery.tscn' at thread -1
+Loading resource: res://components/world_mover/world_mover.tscn remapped: res://components/world_mover/world_mover.tscn
+Loading resource: res://components/world_mover/world_mover.gd remapped: res://components/world_mover/world_mover.gd
+Completed load for: 'res://components/world_mover/world_mover.gd' remapped 'res://components/world_mover/world_mover.gd' at thread -1
+Completed load for: 'res://components/world_mover/world_mover.tscn' remapped 'res://components/world_mover/world_mover.tscn' at thread -1
+GEOMETRY_QUERY_RESULT [{"collider_global_position":[380.0,290.0],"collider_relative_to_scenery":"EastRocks/Solid","contact_normal":[0.0,1.0],"contact_point":[349.772521972656,291.0],"footprint_radius":10.0,"game_time":450.33,"hit":true,"input":[0.0,-0.999999046325684],"query_position":[349.772521972656,301.003723144531],"seed":1217.0},{"collider_global_position":[380.0,290.0],"collider_relative_to_scenery":"EastRocks/Solid","contact_normal":[0.56272554397583,-0.826643764972687],"contact_point":[458.138305664063,257.328216552734],"footprint_radius":10.0,"game_time":405.28,"hit":true,"input":[-0.562478959560394,0.826811611652374],"query_position":[463.766235351563,249.062194824219],"seed":1219.0}]
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+

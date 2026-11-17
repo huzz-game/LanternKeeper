@@ -1,0 +1,59 @@
+{
+  "1": {
+    "added": [
+      ".agents/skills/godot/scripts/export/add_export_preset.gd",
+      ".agents/skills/godot/scripts/export/export_project.py",
+      ".agents/skills/godot/scripts/export/gltf_export.gd",
+      ".agents/skills/godot/scripts/export/serve_web.py",
+      "tools/playtest_observation.gd",
+      "tools/tests/test_capture_world_view.py",
+      "tools/tests/test_playtest_observation.py",
+      "ui/run_end/reference_result/result_meadow_scenery.gd",
+      "ui/run_end/reference_result/result_meadow_scenery.gd.uid"
+    ],
+    "removed": [],
+    "changed": [
+      "docs/production/reference_options_implementation.md",
+      "export_presets.cfg",
+      "tools/capture_world_view.gd",
+      "tools/capture_world_view.py",
+      "tools/playtest_nights.gd",
+      "tools/release_gate.py",
+      "tools/tests/README_playtest_configuration.md",
+      "tools/tests/test_release_gate.py",
+      "ui/run_end/reference_result/capture.gd",
+      "ui/run_end/reference_result/handoff.md",
+      "ui/run_end/reference_result/result_flower_map.gd",
+      "ui/run_end/reference_result/result_flower_map.tscn",
+      "ui/run_end/reference_result/test_result_view.gd"
+    ],
+    "changed_gameplay_paths": []
+  },
+  "2": {
+    "added": [
+      ".agents/skills/godot/scripts/export/add_export_preset.gd",
+      ".agents/skills/godot/scripts/export/export_project.py",
+      ".agents/skills/godot/scripts/export/gltf_export.gd",
+      ".agents/skills/godot/scripts/export/serve_web.py",
+      "tools/playtest_observation.gd",
+      "tools/tests/test_capture_world_view.py",
+      "tools/tests/test_playtest_observation.py",
+      "ui/run_end/reference_result/result_meadow_scenery.gd",
+      "ui/run_end/reference_result/result_meadow_scenery.gd.uid"
+    ],
+    "removed": [],
+    "changed": [
+      "tools/capture_world_view.gd",
+      "tools/capture_world_view.py",
+      "tools/playtest_nights.gd",
+      "tools/release_gate.py",
+      "tools/tests/README_playtest_configuration.md",
+      "tools/tests/test_release_gate.py",
+      "ui/run_end/reference_result/handoff.md",
+      "ui/run_end/reference_result/result_flower_map.gd",
+      "ui/run_end/reference_result/result_flower_map.tscn",
+      "ui/run_end/reference_result/test_result_view.gd"
+    ],
+    "changed_gameplay_paths": []
+  }
+}

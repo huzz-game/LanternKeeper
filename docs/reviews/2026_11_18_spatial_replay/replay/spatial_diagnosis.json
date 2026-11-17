@@ -1,0 +1,717 @@
+{
+  "scope": "same-seed same-input-policy observation replay; no gameplay fixes applied in frozen run",
+  "overall_ok": false,
+  "input_fingerprint": "bca71329b5edebb68703abf1ee9b0e88a3280d32b6ab6352af6a81a19128294b",
+  "source_comparison": "batch_1/original_source_comparison.json",
+  "original_gameplay_directories_changed": [],
+  "external_process_limit_seconds": 150,
+  "internal_driver_limit_seconds": 140,
+  "concurrent_work": "root import/export diagnosis; wall-time comparisons are not performance claims",
+  "batch_wall_seconds": 353.308,
+  "cases": [
+    {
+      "seed": 1217,
+      "technical_ok": false,
+      "termination": "RuntimeError: QA wall timeout; process tree terminated",
+      "game_diagnostics": [],
+      "last_observed_game_seconds": 450.33,
+      "last_observed_driver_wall_seconds": 126.758543,
+      "runner_plus_postcheck_wall_seconds": 152.372,
+      "boss_spawn_event": {
+        "event": "boss_spawned",
+        "health": 180.0,
+        "level": 31,
+        "loops": 35,
+        "time": 372.24999999999
+      },
+      "first_observer_frame_boss_position_reconstructed": [
+        535.645141601563,
+        -226.45425415039108
+      ],
+      "reconstruction_method": "first sampled position minus displacement since boss identity reset; first observed position, not asserted exact pre-physics spawn position",
+      "boss_samples": [
+        {
+          "game_seconds": 375.25,
+          "boss_hp": 5032.0,
+          "boss_position": [
+            490.776977539063,
+            -99.1282043457031
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "distance": 424.249694824219,
+          "effective_radius": 157.653074633254,
+          "boss_displacement_since_previous_sample": [
+            -44.8681640625,
+            127.326049804688
+          ],
+          "boss_path_distance": 135.000278949738,
+          "boss_blocked_now": false,
+          "hero_path_distance": 0.0,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "in_radius_targets": 0,
+          "nearest_enemy_distance": 227.081665039063,
+          "driver_wall_seconds": 94.454159
+        },
+        {
+          "game_seconds": 390.27,
+          "boss_hp": 5032.0,
+          "boss_position": [
+            1057.22534179688,
+            241.071044921875
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "distance": 709.986938476563,
+          "effective_radius": 126.086874487188,
+          "boss_displacement_since_previous_sample": [
+            566.448364257813,
+            340.199249267578
+          ],
+          "boss_path_distance": 664.711953386664,
+          "boss_blocked_now": false,
+          "hero_path_distance": 0.0,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "in_radius_targets": 0,
+          "nearest_enemy_distance": 219.334197998047,
+          "driver_wall_seconds": 101.027532
+        },
+        {
+          "game_seconds": 405.28,
+          "boss_hp": 5032.0,
+          "boss_position": [
+            1639.0478515625,
+            584.686340332031
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "distance": 1320.1162109375,
+          "effective_radius": 196.355775176605,
+          "boss_displacement_since_previous_sample": [
+            581.822509765625,
+            343.615295410156
+          ],
+          "boss_path_distance": 675.71363478899,
+          "boss_blocked_now": false,
+          "hero_path_distance": 0.0,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "in_radius_targets": 0,
+          "nearest_enemy_distance": 267.000518798828,
+          "driver_wall_seconds": 107.66636
+        },
+        {
+          "game_seconds": 420.3,
+          "boss_hp": 5032.0,
+          "boss_position": [
+            2220.87036132813,
+            928.280578613281
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "distance": 1973.44458007813,
+          "effective_radius": 125.059960053222,
+          "boss_displacement_since_previous_sample": [
+            581.822509765625,
+            343.59423828125
+          ],
+          "boss_path_distance": 675.702901780605,
+          "boss_blocked_now": false,
+          "hero_path_distance": 0.0,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "in_radius_targets": 0,
+          "nearest_enemy_distance": 196.401031494141,
+          "driver_wall_seconds": 114.285795
+        },
+        {
+          "game_seconds": 435.32,
+          "boss_hp": 5032.0,
+          "boss_position": [
+            1735.16064453125,
+            778.701477050781
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "distance": 1465.43359375,
+          "effective_radius": 121.090144803809,
+          "boss_displacement_since_previous_sample": [
+            -485.709716796875,
+            -149.5791015625
+          ],
+          "boss_path_distance": 675.713845431805,
+          "boss_blocked_now": false,
+          "hero_path_distance": 0.0,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "in_radius_targets": 0,
+          "nearest_enemy_distance": 343.253631591797,
+          "driver_wall_seconds": 120.619184
+        },
+        {
+          "game_seconds": 450.33,
+          "boss_hp": 5032.0,
+          "boss_position": [
+            1096.36572265625,
+            558.429931640625
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "distance": 789.727600097656,
+          "effective_radius": 107.885480092657,
+          "boss_displacement_since_previous_sample": [
+            -638.794921875,
+            -220.271545410156
+          ],
+          "boss_path_distance": 675.705947101116,
+          "boss_blocked_now": false,
+          "hero_path_distance": 0.0,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "in_radius_targets": 0,
+          "nearest_enemy_distance": 331.333343505859,
+          "driver_wall_seconds": 126.758543
+        }
+      ],
+      "first_fully_blocked_zero_motion_sample": {
+        "bloom": 0.235,
+        "boss_hp": 0.0,
+        "dawn": 0.349,
+        "enemies": 6,
+        "event": "progress",
+        "fuel": 81.7,
+        "health": 120.0,
+        "kills": 195,
+        "level": 13,
+        "loops": 35,
+        "telemetry": {
+          "alive_enemies_within_effective_radius": 0,
+          "alive_enemy_count": 6,
+          "arts": {
+            "firefly": 3,
+            "prism": 1,
+            "pulse": 4,
+            "thorn": 1
+          },
+          "boss_identity_changed_within_window": false,
+          "boss_instance_id": 0,
+          "boss_net_displacement": null,
+          "boss_position": null,
+          "boss_sampled_path_distance": null,
+          "boss_within_effective_radius": null,
+          "circle_center": [
+            266.248931884766,
+            199.874969482422
+          ],
+          "driver_wall_seconds": 25.747239,
+          "effective_light_radius": 188.48225661369,
+          "enemies_closer_than_boss": null,
+          "hero_blocked_frames": 900,
+          "hero_boss_distance": null,
+          "hero_collision_blocked_now": true,
+          "hero_net_displacement": [
+            0.0,
+            0.0
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "hero_sampled_path_distance": 0.0,
+          "hero_wall_normal": [
+            0.0,
+            1.0
+          ],
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "nearest_alive_enemy_distance": 265.004058837891,
+          "sampled_frames": 900,
+          "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+          "wicks": {
+            "bottle": 1,
+            "glass": 1,
+            "hearth": 1,
+            "ribbon": 1
+          },
+          "window_game_seconds": 15.0000000000119,
+          "window_wall_seconds": 2.457077
+        },
+        "time": 165.12
+      },
+      "fully_blocked_zero_motion_sample_count": 20,
+      "baseline_progress_equality": {
+        "matched_samples": 31,
+        "different_or_missing_sample_times": [],
+        "comparison": "all original progress fields after removing only new telemetry; up to replay termination"
+      },
+      "last_observation": {
+        "bloom": 0.126,
+        "boss_hp": 5032.0,
+        "dawn": 0.8,
+        "enemies": 180,
+        "event": "progress",
+        "fuel": 5.4,
+        "health": 200.0,
+        "kills": 1933,
+        "level": 34,
+        "loops": 35,
+        "telemetry": {
+          "alive_enemies_within_effective_radius": 0,
+          "alive_enemy_count": 180,
+          "arts": {
+            "firefly": 5,
+            "prism": 5,
+            "pulse": 5,
+            "thorn": 5
+          },
+          "boss_base_speed": 45.0,
+          "boss_collision_blocked_now": false,
+          "boss_identity_changed_within_window": false,
+          "boss_instance_id": 137019527029,
+          "boss_net_displacement": [
+            -638.794921875,
+            -220.271545410156
+          ],
+          "boss_position": [
+            1096.36572265625,
+            558.429931640625
+          ],
+          "boss_root_left": 0.0,
+          "boss_sampled_path_distance": 675.705947101116,
+          "boss_slow_factor": 1.0,
+          "boss_within_effective_radius": false,
+          "circle_center": [
+            266.248931884766,
+            199.874969482422
+          ],
+          "driver_wall_seconds": 126.758543,
+          "effective_light_radius": 107.885480092657,
+          "enemies_closer_than_boss": 176,
+          "hero_blocked_frames": 901,
+          "hero_boss_distance": 789.727600097656,
+          "hero_collision_blocked_now": true,
+          "hero_net_displacement": [
+            0.0,
+            0.0
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "hero_sampled_path_distance": 0.0,
+          "hero_wall_normal": [
+            0.0,
+            1.0
+          ],
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "nearest_alive_enemy_distance": 331.333343505859,
+          "sampled_frames": 901,
+          "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+          "wicks": {
+            "bottle": 3,
+            "glass": 2,
+            "hearth": 5,
+            "ribbon": 2
+          },
+          "window_game_seconds": 15.016666666653,
+          "window_wall_seconds": 6.139359
+        },
+        "time": 450.33
+      }
+    },
+    {
+      "seed": 1219,
+      "technical_ok": false,
+      "termination": "RuntimeError: QA wall timeout; process tree terminated",
+      "game_diagnostics": [],
+      "last_observed_game_seconds": 405.28,
+      "last_observed_driver_wall_seconds": 125.10866,
+      "runner_plus_postcheck_wall_seconds": 152.323,
+      "boss_spawn_event": {
+        "event": "boss_spawned",
+        "health": 125.0,
+        "level": 23,
+        "loops": 40,
+        "time": 373.516666666656
+      },
+      "first_observer_frame_boss_position_reconstructed": [
+        703.9498901367185,
+        757.6858520507815
+      ],
+      "reconstruction_method": "first sampled position minus displacement since boss identity reset; first observed position, not asserted exact pre-physics spawn position",
+      "boss_samples": [
+        {
+          "game_seconds": 375.25,
+          "boss_hp": 5032.0,
+          "boss_position": [
+            670.664123535156,
+            687.146179199219
+          ],
+          "hero_position": [
+            463.7822265625,
+            249.073089599609
+          ],
+          "distance": 484.466888427734,
+          "effective_radius": 160.0,
+          "boss_displacement_since_previous_sample": [
+            -33.2857666015625,
+            -70.5396728515625
+          ],
+          "boss_path_distance": 77.9986526966095,
+          "boss_blocked_now": false,
+          "hero_path_distance": 17.6347817161004,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            -0.562999784946442,
+            0.826457023620605
+          ],
+          "in_radius_targets": 3,
+          "nearest_enemy_distance": 101.648719787598,
+          "driver_wall_seconds": 109.902859
+        },
+        {
+          "game_seconds": 390.27,
+          "boss_hp": 1424.7954505,
+          "boss_position": [
+            567.783264160156,
+            216.946792602539
+          ],
+          "hero_position": [
+            463.766235351563,
+            249.062194824219
+          ],
+          "distance": 108.862030029297,
+          "effective_radius": 154.769510299438,
+          "boss_displacement_since_previous_sample": [
+            -102.880859375,
+            -470.199401855469
+          ],
+          "boss_path_distance": 549.589527316391,
+          "boss_blocked_now": false,
+          "hero_path_distance": 17.3730572334243,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            -0.562478959560394,
+            0.826811611652374
+          ],
+          "in_radius_targets": 3,
+          "nearest_enemy_distance": 102.150009155273,
+          "driver_wall_seconds": 117.508261
+        },
+        {
+          "game_seconds": 405.28,
+          "boss_hp": 874.230512500001,
+          "boss_position": [
+            941.338928222656,
+            -228.642730712891
+          ],
+          "hero_position": [
+            463.766235351563,
+            249.062194824219
+          ],
+          "distance": 675.483276367188,
+          "effective_radius": 134.82236934754,
+          "boss_displacement_since_previous_sample": [
+            373.5556640625,
+            -445.589538574219
+          ],
+          "boss_path_distance": 581.568084895611,
+          "boss_blocked_now": false,
+          "hero_path_distance": 0.0,
+          "hero_blocked_frames": 901,
+          "sampled_frames": 901,
+          "movement_input": [
+            -0.562478959560394,
+            0.826811611652374
+          ],
+          "in_radius_targets": 0,
+          "nearest_enemy_distance": 184.257965087891,
+          "driver_wall_seconds": 125.10866
+        }
+      ],
+      "first_fully_blocked_zero_motion_sample": {
+        "bloom": 0.219,
+        "boss_hp": 0.0,
+        "dawn": 0.443,
+        "enemies": 53,
+        "event": "progress",
+        "fuel": 90.7,
+        "health": 105.0,
+        "kills": 275,
+        "level": 14,
+        "loops": 40,
+        "telemetry": {
+          "alive_enemies_within_effective_radius": 1,
+          "alive_enemy_count": 53,
+          "arts": {
+            "orbit": 1,
+            "prism": 4,
+            "pulse": 2,
+            "star": 3
+          },
+          "boss_identity_changed_within_window": false,
+          "boss_instance_id": 0,
+          "boss_net_displacement": null,
+          "boss_position": null,
+          "boss_sampled_path_distance": null,
+          "boss_within_effective_radius": null,
+          "circle_center": [
+            406.108001708984,
+            174.317932128906
+          ],
+          "driver_wall_seconds": 35.075993,
+          "effective_light_radius": 155.414484629078,
+          "enemies_closer_than_boss": null,
+          "hero_blocked_frames": 900,
+          "hero_boss_distance": null,
+          "hero_collision_blocked_now": true,
+          "hero_net_displacement": [
+            0.0,
+            0.0
+          ],
+          "hero_position": [
+            463.787750244141,
+            249.07682800293
+          ],
+          "hero_sampled_path_distance": 0.0,
+          "hero_wall_normal": [
+            0.562987387180328,
+            -0.826465487480164
+          ],
+          "movement_input": [
+            -0.563179612159729,
+            0.826334536075592
+          ],
+          "nearest_alive_enemy_distance": 154.748733520508,
+          "sampled_frames": 900,
+          "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+          "wicks": {
+            "chart": 1,
+            "glass": 2,
+            "hearth": 1
+          },
+          "window_game_seconds": 15.0000000000119,
+          "window_wall_seconds": 3.28216
+        },
+        "time": 210.12
+      },
+      "fully_blocked_zero_motion_sample_count": 8,
+      "baseline_progress_equality": {
+        "matched_samples": 28,
+        "different_or_missing_sample_times": [],
+        "comparison": "all original progress fields after removing only new telemetry; up to replay termination"
+      },
+      "last_observation": {
+        "bloom": 0.169,
+        "boss_hp": 874.230512500001,
+        "dawn": 0.8,
+        "enemies": 177,
+        "event": "progress",
+        "fuel": 54.4,
+        "health": 125.0,
+        "kills": 1238,
+        "level": 24,
+        "loops": 40,
+        "telemetry": {
+          "alive_enemies_within_effective_radius": 0,
+          "alive_enemy_count": 177,
+          "arts": {
+            "orbit": 2,
+            "prism": 5,
+            "pulse": 4,
+            "star": 5
+          },
+          "boss_base_speed": 45.0,
+          "boss_collision_blocked_now": false,
+          "boss_identity_changed_within_window": false,
+          "boss_instance_id": 139301228541,
+          "boss_net_displacement": [
+            373.5556640625,
+            -445.589538574219
+          ],
+          "boss_position": [
+            941.338928222656,
+            -228.642730712891
+          ],
+          "boss_root_left": 0.0,
+          "boss_sampled_path_distance": 581.568084895611,
+          "boss_slow_factor": 1.0,
+          "boss_within_effective_radius": false,
+          "circle_center": [
+            406.108001708984,
+            174.317932128906
+          ],
+          "driver_wall_seconds": 125.10866,
+          "effective_light_radius": 134.82236934754,
+          "enemies_closer_than_boss": 163,
+          "hero_blocked_frames": 901,
+          "hero_boss_distance": 675.483276367188,
+          "hero_collision_blocked_now": true,
+          "hero_net_displacement": [
+            0.0,
+            0.0
+          ],
+          "hero_position": [
+            463.766235351563,
+            249.062194824219
+          ],
+          "hero_sampled_path_distance": 0.0,
+          "hero_wall_normal": [
+            0.56272554397583,
+            -0.826643764972687
+          ],
+          "movement_input": [
+            -0.562478959560394,
+            0.826811611652374
+          ],
+          "nearest_alive_enemy_distance": 184.257965087891,
+          "sampled_frames": 901,
+          "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+          "wicks": {
+            "chart": 1,
+            "glass": 2,
+            "hearth": 2,
+            "ribbon": 1
+          },
+          "window_game_seconds": 15.016666666653,
+          "window_wall_seconds": 7.600399
+        },
+        "time": 405.28
+      }
+    }
+  ],
+  "geometry": {
+    "method": "read-only test_move at observed positions in isolated original scene geometry; no gameplay run",
+    "results": [
+      {
+        "collider_global_position": [
+          380.0,
+          290.0
+        ],
+        "collider_relative_to_scenery": "EastRocks/Solid",
+        "contact_normal": [
+          0.0,
+          1.0
+        ],
+        "contact_point": [
+          349.772521972656,
+          291.0
+        ],
+        "footprint_radius": 10.0,
+        "game_time": 450.33,
+        "hit": true,
+        "input": [
+          0.0,
+          -0.999999046325684
+        ],
+        "query_position": [
+          349.772521972656,
+          301.003723144531
+        ],
+        "seed": 1217.0
+      },
+      {
+        "collider_global_position": [
+          380.0,
+          290.0
+        ],
+        "collider_relative_to_scenery": "EastRocks/Solid",
+        "contact_normal": [
+          0.56272554397583,
+          -0.826643764972687
+        ],
+        "contact_point": [
+          458.138305664063,
+          257.328216552734
+        ],
+        "footprint_radius": 10.0,
+        "game_time": 405.28,
+        "hit": true,
+        "input": [
+          -0.562478959560394,
+          0.826811611652374
+        ],
+        "query_position": [
+          463.766235351563,
+          249.062194824219
+        ],
+        "seed": 1219.0
+      }
+    ],
+    "source_hash_match": true,
+    "temporary_project": "C:\\Users\\wps\\AppData\\Local\\Temp\\qa_collision_geometry_ohcrkuag\\source"
+  },
+  "findings": [
+    {
+      "type": "observed",
+      "text": "1217 hero remains at (349.7725,301.0037), pushing upward with zero sampled path distance and every sampled frame blocked across sustained windows. 1219 remains near (463.7662,249.0622), initially jittering/short sliding while blocked, then records zero path distance while pushing southwest."
+    },
+    {
+      "type": "geometry_verified",
+      "text": "Both observed hero footprints collide with MeadowScenery/EastRocks/Solid. The probe loads original hash-matched scenery and WorldMover only, and performs non-mutating test_move from observed transforms. Production path maps to NightWorld/MeadowScenery/EastRocks/Solid."
+    },
+    {
+      "type": "observed",
+      "text": "1217 boss takes a wide outward detour, reaching (2220.8704,928.2806) at 420.30 seconds, then returns; by 450.33 it remains 789.73 from the immobile hero and has full 5032 HP. This does not prove indefinite outward motion."
+    },
+    {
+      "type": "observed",
+      "text": "1219 boss approaches to 108.86 at 390.27 seconds and loses health. By 405.28 it is 675.48 away with 874.23 HP, outside effective radius 134.82; hero path distance is zero and radius target count is zero. Replay ends before later original observations."
+    },
+    {
+      "type": "code_supported_explanation",
+      "text": "The unchanged input policy has no obstacle escape or boss approach mode. The frozen enemy policy retains a wall tangent until the entire direct path to the hero is clear. Logs and geometry support a spatial engagement failure involving blocked player motion and boss detours. Current production enemy fixes, if any, were not present in the frozen replay."
+    },
+    {
+      "type": "limit",
+      "text": "Radius candidate counts are not per-weapon hit counts. No individual damage-event trace was collected. Exact obstacle contact of the boss itself was not queried. Timeouts remain failures; no victory or balance conclusion is substituted."
+    }
+  ],
+  "startup_failure_directory": "../observed_replay_20261118_000523_29416",
+  "startup_failure_note": "Observation helper warnings only; no gameplay entered. Preserved independently and fixed in 8a6427e before this replay."
+}

@@ -1,0 +1,18 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://ui/theme/main_theme.tres remapped: res://ui/theme/main_theme.tres
+Completed load for: 'res://ui/theme/main_theme.tres' remapped 'res://ui/theme/main_theme.tres' at thread -1
+Loading resource: res://default_bus_layout.tres remapped: res://default_bus_layout.tres
+Completed load for: 'res://default_bus_layout.tres' remapped 'res://default_bus_layout.tres' at thread -1
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://tools/playtest_nights.gd remapped: res://tools/playtest_nights.gd
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://tools/playtest_observation.gd:62)
+WARNING: Values of the ternary operator are not mutually compatible.
+   at: GDScript::reload (res://tools/playtest_observation.gd:63)

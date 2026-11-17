@@ -1,0 +1,130 @@
+{
+  "startup_failure/batch_1/clean_import.log": {
+    "bytes": 34083,
+    "sha256": "f824bb9d8ffddd5d49b704ec20342d8dc201f639185abcb61401ab6f70f491f5"
+  },
+  "startup_failure/batch_1/driver_check.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "startup_failure/batch_1/input_manifest.json": {
+    "bytes": 185782,
+    "sha256": "8c9c01641e70f676af291d061d1922a02b3b568911bb5ce6ce4934be0244c2e5"
+  },
+  "startup_failure/batch_1/original_source_comparison.json": {
+    "bytes": 2357,
+    "sha256": "05aafc15191d2d781a8676086bf9839ae461cc252a4c9eda1c3c9568a7440e9b"
+  },
+  "startup_failure/batch_1/playtest.json": {
+    "bytes": 1882,
+    "sha256": "8822195aaf83321970755de96e08f3d3cdea898ac9a34e78aaa3ce126db3fa9e"
+  },
+  "startup_failure/batch_1/seed_1217.log": {
+    "bytes": 1163,
+    "sha256": "9e4c2d8524d4711f1cc79cd567de17f8ecc463e646c00b2554a6ff156a73ff52"
+  },
+  "startup_failure/batch_1/seed_1219.log": {
+    "bytes": 1163,
+    "sha256": "9e4c2d8524d4711f1cc79cd567de17f8ecc463e646c00b2554a6ff156a73ff52"
+  },
+  "startup_failure/batch_1/source_manifest.json": {
+    "bytes": 185782,
+    "sha256": "8c9c01641e70f676af291d061d1922a02b3b568911bb5ce6ce4934be0244c2e5"
+  },
+  "startup_failure/summary.json": {
+    "bytes": 2699,
+    "sha256": "66eeebbd83d16a37deb1bd8cb4a3c6bb6431094757b6b0d1163613e542ec7e12"
+  },
+  "replay/batch_1/clean_import.log": {
+    "bytes": 34296,
+    "sha256": "7ccc36afe507d0d8ff8a52be463682f635bcb174e141cd1baaf331585d956240"
+  },
+  "replay/batch_1/driver_check.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "replay/batch_1/input_manifest.json": {
+    "bytes": 186119,
+    "sha256": "1ccf9014f50ba8d69bffd7c1406f9079b52905458e127d9ff301a28219938c87"
+  },
+  "replay/batch_1/original_source_comparison.json": {
+    "bytes": 3517,
+    "sha256": "92c4ad57c879afeffc0f80eab5004e4083a058800f4ed28dc23214082f0e16c4"
+  },
+  "replay/batch_1/playtest.json": {
+    "bytes": 6277,
+    "sha256": "668a6b8b645c2f3db7223508614e3e380bdc91f2ee21fda422ffa2e3b7c1bbc7"
+  },
+  "replay/batch_1/seed_1217.log": {
+    "bytes": 127351,
+    "sha256": "12c81a3a64dd36d2aa7743049e2f922c88e0eb4c623374172d4a8b45a46d945a"
+  },
+  "replay/batch_1/seed_1219.log": {
+    "bytes": 122177,
+    "sha256": "dc54348002d934787a8d41171bffca48b84d6ae8f1a0e87abd860804ea8a2548"
+  },
+  "replay/batch_1/source_manifest.json": {
+    "bytes": 186119,
+    "sha256": "1ccf9014f50ba8d69bffd7c1406f9079b52905458e127d9ff301a28219938c87"
+  },
+  "replay/geometry/import.log": {
+    "bytes": 4497,
+    "sha256": "45bb729268a5ed47a77d1e1be2c972a141b982414c001441b9fce69a93c2033e"
+  },
+  "replay/geometry/probe.gd": {
+    "bytes": 1792,
+    "sha256": "0b2af6b42319a3f96e161168a7ca8f127c93e482242c10d202cf56702b9e49e5"
+  },
+  "replay/geometry/queries.json": {
+    "bytes": 445,
+    "sha256": "d52d3bda5cd42521429d488807ede15c9ee51d80bbeb3169e8fd844b13f84802"
+  },
+  "replay/geometry/query.log": {
+    "bytes": 10027,
+    "sha256": "0f3171bbb7955a61d2ddd909b00a9fddea838c672adea032c1ef8485ebe23254"
+  },
+  "replay/geometry/result.json": {
+    "bytes": 1436,
+    "sha256": "560f8b64f314e9579bc2c48577e1f70aceec093f36dd76aacb07b2edc70868ea"
+  },
+  "replay/geometry/source_hashes.json": {
+    "bytes": 2928,
+    "sha256": "43fb59d803b8c2c213a0cfa597ae21bf0c9614593b2fb15284f60b3a97de1faf"
+  },
+  "replay/spatial_diagnosis.json": {
+    "bytes": 24244,
+    "sha256": "9295dc0dd4650a446c6fe7abc8ea0b8aa8f76b38f79788aff7cb2b82fec92713"
+  },
+  "replay/summary.json": {
+    "bytes": 7679,
+    "sha256": "ed8bdac74119519624872d0fba91ee2c615d3156381c733012f2c1c993dd58b5"
+  },
+  "sources/tools/playtest_nights.gd": {
+    "bytes": 17102,
+    "sha256": "1d036b84257eb7ff294b3a010250cff5c827bf42744e8ae07ab7e2b5e491ba7a"
+  },
+  "sources/tools/playtest_observation.gd": {
+    "bytes": 3890,
+    "sha256": "b96382c02992f5ee326a2120badf15296c73e1c6eaae7823deec02ffeaac2981"
+  },
+  "sources/tools/playtest_nights.py": {
+    "bytes": 12386,
+    "sha256": "9c08019cec46bac516e8ed582218bf57f874d1b89492b4e36ecaa71e2a68ebc7"
+  },
+  "sources/observation_before_debug_fix.gd": {
+    "bytes": 3689,
+    "sha256": "cf0f80bfb9c9bb09d74a8eb1a5a3a0e645223ce75a4cbcfd9eab0e5de2194d99"
+  },
+  "validation/telemetry_debug_before.log": {
+    "bytes": 3003,
+    "sha256": "35333de04b6fecaabe676a5ac94619cd38a04c032a573f2d16966b3d1f03ac7c"
+  },
+  "validation/telemetry_debug_after.log": {
+    "bytes": 847,
+    "sha256": "337c06055a5ecd331b4386c06a919b66f64df8ec61c9ee4d9606ba6f06892026"
+  },
+  "sources/run_observed_replay.py": {
+    "bytes": 6181,
+    "sha256": "68f2f91ba5e5fdefe1886841987ffc7868f8ab8284966d1c642bd8c96e2a461e"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Same-policy spatial observation replay of failed seeds 1217 and 1219",
+  "entrypoint": "replay/spatial_diagnosis.json",
+  "overall_ok": false,
+  "startup_failure": "Independent helper-warning startup rejection; no gameplay entered; corrected in 8a6427e",
+  "replay": "Both cases hit unchanged 150s external limits; no battle warnings/errors; no terminal victory/defeat report",
+  "source_fingerprint": "bca71329b5edebb68703abf1ee9b0e88a3280d32b6ab6352af6a81a19128294b",
+  "physics_query": "replay/geometry/result.json confirms both heroes contact original hash-matched EastRocks/Solid using non-mutating test_move",
+  "observed_sequence_matches_original": {
+    "1217": 31,
+    "1219": 28,
+    "different_samples": 0
+  },
+  "unchanged_original_evidence": "../2026_11_17_extended_natural_qa/",
+  "scope": "No input, upgrade, balance or victory-rule changes; current production fixes were not included in the frozen replay. Concurrent root import/export diagnosis means wall timing is not performance evidence.",
+  "evidence_preservation": "Every archived raw report/log/source listed in archive_manifest.json is stored with -text to prevent Git newline normalization."
+}

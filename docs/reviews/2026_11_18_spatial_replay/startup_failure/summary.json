@@ -1,0 +1,74 @@
+{
+  "ok": false,
+  "batches": [
+    {
+      "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\observed_replay_20261118_000523_29416\\batch_1\\playtest.json",
+      "ok": false,
+      "batch": 1,
+      "cases": [
+        [
+          "ah_ying",
+          "crystal",
+          1217
+        ],
+        [
+          "xing_chuan",
+          "crystal",
+          1219
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 1217,
+          "hero": "ah_ying",
+          "map": "crystal",
+          "technical_ok": false,
+          "result": null,
+          "error": "RuntimeError: QA stopped at first engine diagnostic; inspect log",
+          "diagnostics": [
+            "WARNING: Values of the ternary operator are not mutually compatible.",
+            "WARNING: Values of the ternary operator are not mutually compatible."
+          ],
+          "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\observed_replay_20261118_000523_29416\\batch_1\\seed_1217.log",
+          "event_count": 0,
+          "last_event": null,
+          "wall_seconds": 3.107
+        },
+        {
+          "seed": 1219,
+          "hero": "xing_chuan",
+          "map": "crystal",
+          "technical_ok": false,
+          "result": null,
+          "error": "RuntimeError: QA stopped at first engine diagnostic; inspect log",
+          "diagnostics": [
+            "WARNING: Values of the ternary operator are not mutually compatible.",
+            "WARNING: Values of the ternary operator are not mutually compatible."
+          ],
+          "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\playtest_reports\\observed_replay_20261118_000523_29416\\batch_1\\seed_1219.log",
+          "event_count": 0,
+          "last_event": null,
+          "wall_seconds": 3.289
+        }
+      ],
+      "max_batch_wall_seconds": 540,
+      "per_run_wall_limit": 150,
+      "profile_mode": "explicit_isolated_unlock_fixture",
+      "fixture_is_earned_progress": false,
+      "fresh_profile_per_case": true,
+      "input_fingerprint": "5377c3d5e26f66371e249f454b79d0b22aa7c01ba72725d31f0186e4ab47deea",
+      "import_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "wall_seconds": 56.664
+    }
+  ],
+  "scope": "same-policy observation replay of original failed cases 1217 and 1219",
+  "original_1117_1119_results": "independent; not overwritten or combined",
+  "automatic_revives": 0,
+  "visual_approval": "not_evaluated",
+  "performance_caveat": "headless fixed-60; concurrent root import/export diagnostics; wall time is not performance evidence",
+  "wall_seconds": 56.667
+}
