@@ -82,8 +82,8 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	sprite.scale = Vector2.ONE * _rest_scale
 	sprite.rotation = 0.0
 	sprite.modulate = Color(0.42, 0.38, 0.65, 0.9)
-	(sprite.material as ShaderMaterial).set_shader_parameter("flash_amount", 0.0)
-	(sprite.material as ShaderMaterial).set_shader_parameter("edge_light", 0.0)
+	sprite.set_instance_shader_parameter("flash_amount", 0.0)
+	sprite.set_instance_shader_parameter("edge_light", 0.0)
 	visible = true
 
 
@@ -149,11 +149,11 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	sprite.position.y = sin(age * 4.0 + float(get_index())) * 2.0
 	sprite.flip_h = target.x < position.x
 	sprite.modulate = Color(0.76, 0.74, 0.94, 1.0).lerp(Color(1.0, 0.91, 0.83), _reveal)
-	(sprite.material as ShaderMaterial).set_shader_parameter("edge_light", _reveal)
+	sprite.set_instance_shader_parameter("edge_light", _reveal)
 	var squash: float = sin(age * 8.0) * 0.035 + flash_left * 1.4
 	var pop: float = smoothstep(0.0, 0.22, age)
 	sprite.scale = Vector2(1.0 + squash, 1.0 - squash) * _rest_scale * pop
-	(sprite.material as ShaderMaterial).set_shader_parameter("flash_amount",
+	sprite.set_instance_shader_parameter("flash_amount",
 		flash_left / 0.09 * (0.18 if Settings.reduce_flashing else 0.85))
 	queue_redraw()
 
