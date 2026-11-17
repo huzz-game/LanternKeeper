@@ -6,3 +6,5 @@
 [resource]
 shader = ExtResource("Shader")
 shader_parameter/grain_texture = ExtResource("Grain")
+
+shader_parameter/top_highlight_strength = 1.0
