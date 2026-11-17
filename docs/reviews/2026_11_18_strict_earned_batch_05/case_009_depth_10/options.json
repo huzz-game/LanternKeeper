@@ -1,0 +1,56 @@
+{
+  "mode": "earned",
+  "depth": 10,
+  "seed": 1126,
+  "isolated_user_root": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_strict_earned_7i5xq07l\\users\\earned\\userdata",
+  "expected_profile": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 9,
+    "shards": 73,
+    "stardust": 3226,
+    "total_loops": 608,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 9
+  },
+  "unlock_after": "hua_ling"
+}

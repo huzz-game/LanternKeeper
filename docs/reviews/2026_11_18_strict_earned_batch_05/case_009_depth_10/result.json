@@ -1,0 +1,2857 @@
+{
+  "boss_seen": true,
+  "bosses_defeated": 1,
+  "character_purchase": {
+    "already_owned": true,
+    "attempted": false,
+    "cost": 8,
+    "requested": "hua_ling"
+  },
+  "circle_radius": 105.0,
+  "completed": true,
+  "dawn": 1.0,
+  "decisions": [
+    {
+      "health": 92.0,
+      "id": "bottle",
+      "index": 1,
+      "kind": "wick",
+      "level": 2,
+      "offered": [
+        "art:pulse",
+        "wick:bottle",
+        "art:dandelion"
+      ],
+      "time": 15.63
+    },
+    {
+      "health": 76.0,
+      "id": "prism",
+      "index": 0,
+      "kind": "art",
+      "level": 3,
+      "offered": [
+        "art:prism",
+        "art:thorn",
+        "wick:glass"
+      ],
+      "time": 19.93
+    },
+    {
+      "health": 76.0,
+      "id": "bottle",
+      "index": 1,
+      "kind": "wick",
+      "level": 4,
+      "offered": [
+        "wick:wind",
+        "wick:bottle",
+        "wick:chart"
+      ],
+      "time": 24.17
+    },
+    {
+      "health": 76.0,
+      "id": "star",
+      "index": 2,
+      "kind": "art",
+      "level": 5,
+      "offered": [
+        "lens:wide",
+        "wick:long_wick",
+        "art:star"
+      ],
+      "time": 31.62
+    },
+    {
+      "health": 76.0,
+      "id": "star",
+      "index": 1,
+      "kind": "art",
+      "level": 6,
+      "offered": [
+        "wick:shears",
+        "art:star",
+        "wick:hearth"
+      ],
+      "time": 42.65
+    },
+    {
+      "health": 76.0,
+      "id": "lantern",
+      "index": 0,
+      "kind": "art",
+      "level": 7,
+      "offered": [
+        "art:lantern",
+        "wick:wind",
+        "wick:long_wick"
+      ],
+      "time": 54.9
+    },
+    {
+      "health": 76.0,
+      "id": "firefly",
+      "index": 2,
+      "kind": "art",
+      "level": 8,
+      "offered": [
+        "art:lantern",
+        "wick:chart",
+        "art:firefly"
+      ],
+      "time": 66.73
+    },
+    {
+      "health": 76.0,
+      "id": "ribbon",
+      "index": 0,
+      "kind": "wick",
+      "level": 9,
+      "offered": [
+        "wick:ribbon",
+        "wick:oil",
+        "art:prism"
+      ],
+      "time": 83.75
+    },
+    {
+      "health": 76.0,
+      "id": "prism",
+      "index": 2,
+      "kind": "art",
+      "level": 10,
+      "offered": [
+        "wick:bottle",
+        "wick:long_wick",
+        "art:prism"
+      ],
+      "time": 103.88
+    },
+    {
+      "health": 76.0,
+      "id": "chart",
+      "index": 0,
+      "kind": "wick",
+      "level": 11,
+      "offered": [
+        "wick:chart",
+        "wick:bell",
+        "wick:bottle"
+      ],
+      "time": 126.97
+    },
+    {
+      "health": 96.0,
+      "id": "long_wick",
+      "index": 0,
+      "kind": "wick",
+      "level": 12,
+      "offered": [
+        "wick:long_wick",
+        "wick:shears",
+        "wick:chart"
+      ],
+      "time": 142.82
+    },
+    {
+      "health": 96.0,
+      "id": "star",
+      "index": 0,
+      "kind": "art",
+      "level": 13,
+      "offered": [
+        "art:star",
+        "wick:bottle",
+        "art:prism"
+      ],
+      "time": 143.05
+    },
+    {
+      "health": 100.0,
+      "id": "ribbon",
+      "index": 0,
+      "kind": "wick",
+      "level": 14,
+      "offered": [
+        "wick:ribbon",
+        "wick:chart",
+        "wick:bottle"
+      ],
+      "time": 145.18
+    },
+    {
+      "health": 100.0,
+      "id": "prism",
+      "index": 2,
+      "kind": "art",
+      "level": 15,
+      "offered": [
+        "lens:focus",
+        "wick:long_wick",
+        "art:prism"
+      ],
+      "time": 146.68
+    },
+    {
+      "health": 100.0,
+      "id": "firefly",
+      "index": 1,
+      "kind": "art",
+      "level": 16,
+      "offered": [
+        "wick:bottle",
+        "art:firefly",
+        "art:prism"
+      ],
+      "time": 182.93
+    },
+    {
+      "health": 100.0,
+      "id": "firefly",
+      "index": 1,
+      "kind": "art",
+      "level": 17,
+      "offered": [
+        "art:prism",
+        "art:firefly",
+        "art:lantern"
+      ],
+      "time": 202.95
+    },
+    {
+      "health": 100.0,
+      "id": "firefly",
+      "index": 2,
+      "kind": "art",
+      "level": 18,
+      "offered": [
+        "wick:chart",
+        "art:lantern",
+        "art:firefly"
+      ],
+      "time": 214.95
+    },
+    {
+      "health": 100.0,
+      "id": "firefly",
+      "index": 0,
+      "kind": "awaken",
+      "level": 19,
+      "offered": [
+        "awaken:firefly",
+        "art:lantern",
+        "wick:ribbon"
+      ],
+      "time": 232.95
+    },
+    {
+      "health": 100.0,
+      "id": "bottle",
+      "index": 0,
+      "kind": "wick",
+      "level": 20,
+      "offered": [
+        "wick:bottle",
+        "wick:long_wick",
+        "wick:ribbon"
+      ],
+      "time": 263.82
+    },
+    {
+      "health": 100.0,
+      "id": "prism",
+      "index": 2,
+      "kind": "art",
+      "level": 21,
+      "offered": [
+        "wick:chart",
+        "art:lantern",
+        "art:prism"
+      ],
+      "time": 265.23
+    },
+    {
+      "health": 100.0,
+      "id": "lantern",
+      "index": 1,
+      "kind": "art",
+      "level": 22,
+      "offered": [
+        "wick:chart",
+        "art:lantern",
+        "wick:bottle"
+      ],
+      "time": 271.5
+    },
+    {
+      "health": 100.0,
+      "id": "prism",
+      "index": 2,
+      "kind": "art",
+      "level": 23,
+      "offered": [
+        "wick:long_wick",
+        "wick:chart",
+        "art:prism"
+      ],
+      "time": 271.67
+    },
+    {
+      "health": 100.0,
+      "id": "star",
+      "index": 0,
+      "kind": "art",
+      "level": 24,
+      "offered": [
+        "art:star",
+        "wick:ribbon",
+        "wick:bottle"
+      ],
+      "time": 280.65
+    },
+    {
+      "health": 100.0,
+      "id": "star",
+      "index": 0,
+      "kind": "art",
+      "level": 25,
+      "offered": [
+        "art:star",
+        "lens:wide",
+        "wick:bottle"
+      ],
+      "time": 294.32
+    },
+    {
+      "health": 100.0,
+      "id": "star",
+      "index": 0,
+      "kind": "awaken",
+      "level": 26,
+      "offered": [
+        "awaken:star",
+        "wick:ribbon",
+        "wick:long_wick"
+      ],
+      "time": 305.88
+    },
+    {
+      "health": 100.0,
+      "id": "lantern",
+      "index": 0,
+      "kind": "art",
+      "level": 27,
+      "offered": [
+        "art:lantern",
+        "wick:bottle",
+        "wick:ribbon"
+      ],
+      "time": 314.6
+    },
+    {
+      "health": 100.0,
+      "id": "ribbon",
+      "index": 0,
+      "kind": "wick",
+      "level": 28,
+      "offered": [
+        "wick:ribbon",
+        "wick:chart",
+        "wick:bottle"
+      ],
+      "time": 329.15
+    },
+    {
+      "health": 100.0,
+      "id": "lantern",
+      "index": 2,
+      "kind": "art",
+      "level": 29,
+      "offered": [
+        "wick:ribbon",
+        "wick:long_wick",
+        "art:lantern"
+      ],
+      "time": 345.13
+    },
+    {
+      "health": 100.0,
+      "id": "bottle",
+      "index": 0,
+      "kind": "wick",
+      "level": 30,
+      "offered": [
+        "wick:bottle",
+        "wick:long_wick",
+        "wick:chart"
+      ],
+      "time": 355.95
+    },
+    {
+      "health": 100.0,
+      "id": "ribbon",
+      "index": 1,
+      "kind": "wick",
+      "level": 31,
+      "offered": [
+        "wick:long_wick",
+        "wick:ribbon",
+        "wick:bottle"
+      ],
+      "time": 369.27
+    },
+    {
+      "health": 100.0,
+      "id": "lantern",
+      "index": 2,
+      "kind": "art",
+      "level": 32,
+      "offered": [
+        "wick:ribbon",
+        "wick:long_wick",
+        "art:lantern"
+      ],
+      "time": 377.25
+    },
+    {
+      "health": 100.0,
+      "id": "lantern",
+      "index": 0,
+      "kind": "awaken",
+      "level": 33,
+      "offered": [
+        "awaken:lantern",
+        "wick:long_wick",
+        "wick:chart"
+      ],
+      "time": 385.25
+    },
+    {
+      "health": 100.0,
+      "id": "bottle",
+      "index": 0,
+      "kind": "wick",
+      "level": 34,
+      "offered": [
+        "wick:bottle",
+        "wick:ribbon",
+        "wick:chart"
+      ],
+      "time": 393.75
+    },
+    {
+      "health": 100.0,
+      "id": "ribbon",
+      "index": 0,
+      "kind": "wick",
+      "level": 35,
+      "offered": [
+        "wick:ribbon",
+        "wick:chart",
+        "wick:long_wick"
+      ],
+      "time": 401.13
+    },
+    {
+      "health": 100.0,
+      "id": "long_wick",
+      "index": 0,
+      "kind": "wick",
+      "level": 36,
+      "offered": [
+        "wick:long_wick",
+        "wick:chart",
+        "restore:heal"
+      ],
+      "time": 401.28
+    },
+    {
+      "health": 100.0,
+      "id": "long_wick",
+      "index": 0,
+      "kind": "wick",
+      "level": 37,
+      "offered": [
+        "wick:long_wick",
+        "wick:chart",
+        "restore:heal"
+      ],
+      "time": 401.85
+    },
+    {
+      "health": 100.0,
+      "id": "chart",
+      "index": 0,
+      "kind": "wick",
+      "level": 38,
+      "offered": [
+        "wick:chart",
+        "wick:long_wick",
+        "restore:heal"
+      ],
+      "time": 402.47
+    },
+    {
+      "health": 100.0,
+      "id": "chart",
+      "index": 0,
+      "kind": "wick",
+      "level": 39,
+      "offered": [
+        "wick:chart",
+        "wick:long_wick",
+        "restore:heal"
+      ],
+      "time": 403.43
+    },
+    {
+      "health": 100.0,
+      "id": "long_wick",
+      "index": 0,
+      "kind": "wick",
+      "level": 40,
+      "offered": [
+        "wick:long_wick",
+        "wick:chart",
+        "restore:heal"
+      ],
+      "time": 404.18
+    },
+    {
+      "health": 100.0,
+      "id": "long_wick",
+      "index": 0,
+      "kind": "wick",
+      "level": 41,
+      "offered": [
+        "wick:long_wick",
+        "wick:chart",
+        "restore:heal"
+      ],
+      "time": 409.92
+    },
+    {
+      "health": 100.0,
+      "id": "chart",
+      "index": 0,
+      "kind": "wick",
+      "level": 42,
+      "offered": [
+        "wick:chart",
+        "restore:heal"
+      ],
+      "time": 411.32
+    },
+    {
+      "health": 100.0,
+      "id": "chart",
+      "index": 0,
+      "kind": "wick",
+      "level": 43,
+      "offered": [
+        "wick:chart",
+        "restore:heal"
+      ],
+      "time": 413.53
+    },
+    {
+      "health": 100.0,
+      "id": "heal",
+      "index": 0,
+      "kind": "restore",
+      "level": 44,
+      "offered": [
+        "restore:heal"
+      ],
+      "time": 428.63
+    },
+    {
+      "health": 100.0,
+      "id": "heal",
+      "index": 0,
+      "kind": "restore",
+      "level": 45,
+      "offered": [
+        "restore:heal"
+      ],
+      "time": 443.82
+    },
+    {
+      "health": 100.0,
+      "id": "heal",
+      "index": 0,
+      "kind": "restore",
+      "level": 46,
+      "offered": [
+        "restore:heal"
+      ],
+      "time": 452.15
+    }
+  ],
+  "depth": 10,
+  "earned": 572,
+  "earned_progress_chain": true,
+  "expected_reward": 572,
+  "fixture_is_earned_progress": false,
+  "fuel": 99.9925,
+  "health": 100.0,
+  "hero": "ah_ying",
+  "initial_state": {
+    "arts": {
+      "firefly": 1
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "elapsed": 0.0,
+    "fuel": 50.0,
+    "health": 100.0,
+    "level": 1,
+    "max_fuel": 100.0,
+    "max_health": 100.0,
+    "wicks": {},
+    "xp": 0
+  },
+  "kills": 2444,
+  "level": 46,
+  "loaded_profile": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 9,
+    "shards": 73,
+    "stardust": 3226,
+    "total_loops": 608,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 9
+  },
+  "loops": 35,
+  "map": "meadow",
+  "max_bloom": 0.25341796875,
+  "mode": "earned",
+  "observations": [
+    {
+      "bloom": 0.0,
+      "boss_hp": 0.0,
+      "dawn": 0.0,
+      "enemies": 0,
+      "fuel": 50.0,
+      "health": 100.0,
+      "kills": 0,
+      "level": 1,
+      "loops": 0,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 0,
+        "arts": {
+          "firefly": 1
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          -105.0,
+          0.0
+        ],
+        "driver_wall_seconds": 0.057433,
+        "effective_light_radius": 164.852813742386,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          0.0,
+          0.0
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          0.0,
+          0.0
+        ],
+        "nearest_alive_enemy_distance": null,
+        "sampled_frames": 1,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {},
+        "window_game_seconds": 0.0,
+        "window_wall_seconds": 0.057433
+      },
+      "time": 0.0
+    },
+    {
+      "bloom": 0.041,
+      "boss_hp": 0.0,
+      "dawn": 0.026,
+      "enemies": 13,
+      "fuel": 31.8,
+      "health": 92.0,
+      "kills": 2,
+      "level": 1,
+      "loops": 3,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 5,
+        "alive_enemy_count": 13,
+        "arts": {
+          "firefly": 1
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          -105.0,
+          0.0
+        ],
+        "driver_wall_seconds": 1.854043,
+        "effective_light_radius": 147.643181474558,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          -51.1828079223633,
+          -99.6506271362305
+        ],
+        "hero_position": [
+          -51.1828079223633,
+          -99.6506271362305
+        ],
+        "hero_sampled_path_distance": 2700.0001077652,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          -0.945907652378082,
+          -0.324436068534851
+        ],
+        "nearest_alive_enemy_distance": 33.460865020752,
+        "sampled_frames": 912,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {},
+        "window_game_seconds": 15.0000000000003,
+        "window_wall_seconds": 1.79661
+      },
+      "time": 15.0
+    },
+    {
+      "bloom": 0.131,
+      "boss_hp": 0.0,
+      "dawn": 0.054,
+      "enemies": 6,
+      "fuel": 56.5,
+      "health": 76.0,
+      "kills": 24,
+      "level": 4,
+      "loops": 7,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 6,
+        "arts": {
+          "firefly": 1,
+          "prism": 1
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          -35.0924758911133,
+          -3.59698295593262
+        ],
+        "driver_wall_seconds": 4.228245,
+        "effective_light_radius": 170.213746180945,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          16.6372222900391,
+          -6.52993011474609
+        ],
+        "hero_position": [
+          -34.5455856323242,
+          -106.180557250977
+        ],
+        "hero_sampled_path_distance": 2694.00022935867,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          -0.99980092048645,
+          -0.0199522636830807
+        ],
+        "nearest_alive_enemy_distance": 282.209869384766,
+        "sampled_frames": 917,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2
+        },
+        "window_game_seconds": 15.0166666666659,
+        "window_wall_seconds": 2.374202
+      },
+      "time": 30.02
+    },
+    {
+      "bloom": 0.131,
+      "boss_hp": 0.0,
+      "dawn": 0.084,
+      "enemies": 11,
+      "fuel": 67.8,
+      "health": 76.0,
+      "kills": 35,
+      "level": 6,
+      "loops": 11,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 2,
+        "alive_enemy_count": 11,
+        "arts": {
+          "firefly": 1,
+          "prism": 1,
+          "star": 2
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          30.2533721923828,
+          -28.6951961517334
+        ],
+        "driver_wall_seconds": 6.722171,
+        "effective_light_radius": 178.779755010833,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          24.2151145935059,
+          -16.7305603027344
+        ],
+        "hero_position": [
+          -10.3304719924927,
+          -122.911117553711
+        ],
+        "hero_sampled_path_distance": 2697.00021123886,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          -0.9241042137146,
+          0.382140606641769
+        ],
+        "nearest_alive_enemy_distance": 122.838760375977,
+        "sampled_frames": 917,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2
+        },
+        "window_game_seconds": 15.0166666666658,
+        "window_wall_seconds": 2.493926
+      },
+      "time": 45.03
+    },
+    {
+      "bloom": 0.131,
+      "boss_hp": 0.0,
+      "dawn": 0.114,
+      "enemies": 7,
+      "fuel": 89.5,
+      "health": 76.0,
+      "kills": 55,
+      "level": 7,
+      "loops": 15,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 7,
+        "arts": {
+          "firefly": 1,
+          "lantern": 1,
+          "prism": 1,
+          "star": 2
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          76.6679458618164,
+          -81.0945053100586
+        ],
+        "driver_wall_seconds": 9.224455,
+        "effective_light_radius": 193.526913108747,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          6.14834022521973,
+          105.136726379395
+        ],
+        "hero_position": [
+          -4.18213176727295,
+          -17.774393081665
+        ],
+        "hero_sampled_path_distance": 2700.00018501282,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          0.609193563461304,
+          0.793021559715271
+        ],
+        "nearest_alive_enemy_distance": 250.461227416992,
+        "sampled_frames": 917,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2
+        },
+        "window_game_seconds": 15.0166666666658,
+        "window_wall_seconds": 2.502284
+      },
+      "time": 60.05
+    },
+    {
+      "bloom": 0.11,
+      "boss_hp": 0.0,
+      "dawn": 0.143,
+      "enemies": 10,
+      "fuel": 81.4,
+      "health": 76.0,
+      "kills": 69,
+      "level": 8,
+      "loops": 18,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 1,
+        "alive_enemy_count": 10,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 1,
+          "star": 2
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          76.6679458618164,
+          -81.0945053100586
+        ],
+        "driver_wall_seconds": 11.7928,
+        "effective_light_radius": 244.703006364471,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          110.835807800293,
+          34.7846450805664
+        ],
+        "hero_position": [
+          106.653678894043,
+          17.0102519989014
+        ],
+        "hero_sampled_path_distance": 2700.00029754639,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          0.960498034954071,
+          -0.278286874294281
+        ],
+        "nearest_alive_enemy_distance": 209.780075073242,
+        "sampled_frames": 913,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2
+        },
+        "window_game_seconds": 15.0166666666658,
+        "window_wall_seconds": 2.568345
+      },
+      "time": 75.07
+    },
+    {
+      "bloom": 0.157,
+      "boss_hp": 0.0,
+      "dawn": 0.173,
+      "enemies": 12,
+      "fuel": 81.8,
+      "health": 76.0,
+      "kills": 84,
+      "level": 9,
+      "loops": 22,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 12,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 1,
+          "star": 2
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          145.326538085938,
+          -94.7325897216797
+        ],
+        "driver_wall_seconds": 14.428717,
+        "effective_light_radius": 245.130433287793,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          123.116889953613,
+          -53.4943084716797
+        ],
+        "hero_position": [
+          229.770568847656,
+          -36.484058380127
+        ],
+        "hero_sampled_path_distance": 2700.00030326843,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          0.579783260822296,
+          -0.814770817756653
+        ],
+        "nearest_alive_enemy_distance": 291.614807128906,
+        "sampled_frames": 917,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "ribbon": 1
+        },
+        "window_game_seconds": 15.0166666666658,
+        "window_wall_seconds": 2.635917
+      },
+      "time": 90.08
+    },
+    {
+      "bloom": 0.145,
+      "boss_hp": 0.0,
+      "dawn": 0.204,
+      "enemies": 15,
+      "fuel": 84.0,
+      "health": 76.0,
+      "kills": 98,
+      "level": 10,
+      "loops": 26,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 15,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 2,
+          "star": 2
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          208.336685180664,
+          -64.2412567138672
+        ],
+        "driver_wall_seconds": 17.500236,
+        "effective_light_radius": 246.935931102015,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          80.6446228027344,
+          -37.9389839172363
+        ],
+        "hero_position": [
+          310.415191650391,
+          -74.4230422973633
+        ],
+        "hero_sampled_path_distance": 2700.00024080276,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          -0.08469258248806,
+          -0.996407151222229
+        ],
+        "nearest_alive_enemy_distance": 442.091888427734,
+        "sampled_frames": 917,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "ribbon": 1
+        },
+        "window_game_seconds": 15.0166666666658,
+        "window_wall_seconds": 3.071519
+      },
+      "time": 105.1
+    },
+    {
+      "bloom": 0.127,
+      "boss_hp": 0.0,
+      "dawn": 0.234,
+      "enemies": 20,
+      "fuel": 99.7,
+      "health": 76.0,
+      "kills": 111,
+      "level": 10,
+      "loops": 30,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 2,
+        "alive_enemy_count": 20,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 2,
+          "star": 2
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          278.308776855469,
+          -66.2176513671875
+        ],
+        "driver_wall_seconds": 20.894911,
+        "effective_light_radius": 199.842396504743,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          53.8629455566406,
+          -47.7177200317383
+        ],
+        "hero_position": [
+          364.278137207031,
+          -122.140762329102
+        ],
+        "hero_sampled_path_distance": 2703.0000371933,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          -0.531864106655121,
+          -0.8468297123909
+        ],
+        "nearest_alive_enemy_distance": 198.989334106445,
+        "sampled_frames": 917,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "ribbon": 1
+        },
+        "window_game_seconds": 15.0166666666658,
+        "window_wall_seconds": 3.394675
+      },
+      "time": 120.12
+    },
+    {
+      "bloom": 0.114,
+      "boss_hp": 0.0,
+      "dawn": 0.263,
+      "enemies": 25,
+      "fuel": 99.9,
+      "health": 76.0,
+      "kills": 127,
+      "level": 11,
+      "loops": 34,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 1,
+        "alive_enemy_count": 25,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 2,
+          "star": 2
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          278.308776855469,
+          -66.2176513671875
+        ],
+        "driver_wall_seconds": 23.94675,
+        "effective_light_radius": 199.954991559335,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 0,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": false,
+        "hero_net_displacement": [
+          -102.776275634766,
+          -45.2757720947266
+        ],
+        "hero_position": [
+          261.501861572266,
+          -167.416534423828
+        ],
+        "hero_sampled_path_distance": 2697.00003862381,
+        "hero_wall_normal": [
+          0.0,
+          0.0
+        ],
+        "movement_input": [
+          -0.988778054714203,
+          0.149392053484917
+        ],
+        "nearest_alive_enemy_distance": 189.03923034668,
+        "sampled_frames": 916,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "ribbon": 1
+        },
+        "window_game_seconds": 15.0000000000052,
+        "window_wall_seconds": 3.051839
+      },
+      "time": 135.12
+    },
+    {
+      "bloom": 0.163,
+      "boss_hp": 0.0,
+      "dawn": 0.293,
+      "enemies": 17,
+      "fuel": 98.0,
+      "health": 100.0,
+      "kills": 154,
+      "level": 15,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 17,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 27.108878,
+        "effective_light_radius": 214.70236362593,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 551,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          189.275817871094,
+          117.420272827148
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 1055.03522518277,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 215.074432373047,
+        "sampled_frames": 904,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 3.162128
+      },
+      "time": 150.12
+    },
+    {
+      "bloom": 0.149,
+      "boss_hp": 0.0,
+      "dawn": 0.324,
+      "enemies": 17,
+      "fuel": 70.3,
+      "health": 100.0,
+      "kills": 174,
+      "level": 15,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 1,
+        "alive_enemy_count": 17,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 29.999793,
+        "effective_light_radius": 195.026526705041,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 900,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 186.199722290039,
+        "sampled_frames": 900,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 2.890915
+      },
+      "time": 165.12
+    },
+    {
+      "bloom": 0.135,
+      "boss_hp": 0.0,
+      "dawn": 0.354,
+      "enemies": 27,
+      "fuel": 52.0,
+      "health": 100.0,
+      "kills": 200,
+      "level": 15,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 27,
+        "arts": {
+          "firefly": 2,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 32.916181,
+        "effective_light_radius": 179.858135568826,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 900,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 217.176422119141,
+        "sampled_frames": 900,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 2.916388
+      },
+      "time": 180.12
+    },
+    {
+      "bloom": 0.115,
+      "boss_hp": 0.0,
+      "dawn": 0.384,
+      "enemies": 32,
+      "fuel": 47.3,
+      "health": 100.0,
+      "kills": 237,
+      "level": 16,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 5,
+        "alive_enemy_count": 32,
+        "arts": {
+          "firefly": 3,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 35.959477,
+        "effective_light_radius": 228.133916701586,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 900,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 154.582855224609,
+        "sampled_frames": 900,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 3.043296
+      },
+      "time": 195.12
+    },
+    {
+      "bloom": 0.068,
+      "boss_hp": 0.0,
+      "dawn": 0.413,
+      "enemies": 21,
+      "fuel": 74.0,
+      "health": 100.0,
+      "kills": 292,
+      "level": 17,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 5,
+        "alive_enemy_count": 21,
+        "arts": {
+          "firefly": 4,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 39.025038,
+        "effective_light_radius": 257.254424253738,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 900,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 211.166870117188,
+        "sampled_frames": 900,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 3.065561
+      },
+      "time": 210.12
+    },
+    {
+      "bloom": 0.071,
+      "boss_hp": 0.0,
+      "dawn": 0.441,
+      "enemies": 20,
+      "fuel": 88.5,
+      "health": 100.0,
+      "kills": 339,
+      "level": 18,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 3,
+        "alive_enemy_count": 20,
+        "arts": {
+          "firefly": 5,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 41.739878,
+        "effective_light_radius": 270.800942828089,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 900,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 147.584762573242,
+        "sampled_frames": 900,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 2.71484
+      },
+      "time": 225.12
+    },
+    {
+      "bloom": 0.069,
+      "boss_hp": 0.0,
+      "dawn": 0.468,
+      "enemies": 18,
+      "fuel": 98.9,
+      "health": 100.0,
+      "kills": 387,
+      "level": 19,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 18,
+        "arts": {
+          "firefly": 5,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 44.456923,
+        "effective_light_radius": 215.275454668453,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 900,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 346.474548339844,
+        "sampled_frames": 900,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 2.717045
+      },
+      "time": 240.12
+    },
+    {
+      "bloom": 0.065,
+      "boss_hp": 0.0,
+      "dawn": 0.496,
+      "enemies": 15,
+      "fuel": 89.6,
+      "health": 100.0,
+      "kills": 440,
+      "level": 19,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 15,
+        "arts": {
+          "firefly": 5,
+          "lantern": 1,
+          "prism": 3,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 47.093915,
+        "effective_light_radius": 209.099788166083,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 900,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 247.625732421875,
+        "sampled_frames": 900,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 2,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0000000000119,
+        "window_wall_seconds": 2.636992
+      },
+      "time": 255.12
+    },
+    {
+      "bloom": 0.06,
+      "boss_hp": 0.0,
+      "dawn": 0.523,
+      "enemies": 29,
+      "fuel": 75.9,
+      "health": 100.0,
+      "kills": 482,
+      "level": 21,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 7,
+        "alive_enemy_count": 29,
+        "arts": {
+          "firefly": 5,
+          "lantern": 1,
+          "prism": 4,
+          "star": 3
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 49.741183,
+        "effective_light_radius": 199.291568790599,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 99.5215530395508,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 3,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.0166666666545,
+        "window_wall_seconds": 2.647268
+      },
+      "time": 270.13
+    },
+    {
+      "bloom": 0.055,
+      "boss_hp": 0.0,
+      "dawn": 0.55,
+      "enemies": 18,
+      "fuel": 99.5,
+      "health": 100.0,
+      "kills": 581,
+      "level": 24,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 18,
+        "arts": {
+          "firefly": 5,
+          "lantern": 2,
+          "prism": 5,
+          "star": 4
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 52.59573,
+        "effective_light_radius": 215.654479411741,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 222.424957275391,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 3,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 2.854547
+      },
+      "time": 285.15
+    },
+    {
+      "bloom": 0.057,
+      "boss_hp": 0.0,
+      "dawn": 0.577,
+      "enemies": 21,
+      "fuel": 99.8,
+      "health": 100.0,
+      "kills": 670,
+      "level": 25,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 21,
+        "arts": {
+          "firefly": 5,
+          "lantern": 2,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 55.496449,
+        "effective_light_radius": 215.839520641881,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 258.749633789063,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 3,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 2.900719
+      },
+      "time": 300.17
+    },
+    {
+      "bloom": 0.058,
+      "boss_hp": 0.0,
+      "dawn": 0.605,
+      "enemies": 24,
+      "fuel": 99.9,
+      "health": 100.0,
+      "kills": 785,
+      "level": 27,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 24,
+        "arts": {
+          "firefly": 5,
+          "lantern": 3,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 58.563083,
+        "effective_light_radius": 280.692559742495,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 326.666748046875,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 3,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 2
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 3.066634
+      },
+      "time": 315.18
+    },
+    {
+      "bloom": 0.057,
+      "boss_hp": 0.0,
+      "dawn": 0.632,
+      "enemies": 28,
+      "fuel": 99.9,
+      "health": 100.0,
+      "kills": 881,
+      "level": 28,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 1,
+        "alive_enemy_count": 28,
+        "arts": {
+          "firefly": 5,
+          "lantern": 3,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 61.608998,
+        "effective_light_radius": 280.749448416125,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 279.583404541016,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 3,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 3
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 3.045915
+      },
+      "time": 330.2
+    },
+    {
+      "bloom": 0.058,
+      "boss_hp": 0.0,
+      "dawn": 0.659,
+      "enemies": 28,
+      "fuel": 100.0,
+      "health": 100.0,
+      "kills": 999,
+      "level": 29,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 4,
+        "alive_enemy_count": 28,
+        "arts": {
+          "firefly": 5,
+          "lantern": 4,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 64.891004,
+        "effective_light_radius": 280.8,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 201.959060668945,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 3,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 3
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 3.282006
+      },
+      "time": 345.22
+    },
+    {
+      "bloom": 0.052,
+      "boss_hp": 0.0,
+      "dawn": 0.686,
+      "enemies": 42,
+      "fuel": 99.9,
+      "health": 100.0,
+      "kills": 1143,
+      "level": 30,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 2,
+        "alive_enemy_count": 42,
+        "arts": {
+          "firefly": 5,
+          "lantern": 4,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 68.227155,
+        "effective_light_radius": 215.965975533703,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 206.737258911133,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 4,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 3
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 3.336151
+      },
+      "time": 360.23
+    },
+    {
+      "bloom": 0.056,
+      "boss_hp": 0.0,
+      "dawn": 0.713,
+      "enemies": 61,
+      "fuel": 100.0,
+      "health": 100.0,
+      "kills": 1298,
+      "level": 31,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 1,
+        "alive_enemy_count": 61,
+        "arts": {
+          "firefly": 5,
+          "lantern": 4,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 72.36858,
+        "effective_light_radius": 216.0,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 214.549713134766,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 4,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 4
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 4.141425
+      },
+      "time": 375.25
+    },
+    {
+      "bloom": 0.057,
+      "boss_hp": 0.0,
+      "dawn": 0.74,
+      "enemies": 52,
+      "fuel": 99.9,
+      "health": 100.0,
+      "kills": 1522,
+      "level": 33,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 1,
+        "alive_enemy_count": 52,
+        "arts": {
+          "firefly": 5,
+          "lantern": 5,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 76.948538,
+        "effective_light_radius": 215.96111416625,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 210.260345458984,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 4,
+          "chart": 1,
+          "long_wick": 1,
+          "ribbon": 4
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 4.579958
+      },
+      "time": 390.27
+    },
+    {
+      "bloom": 0.057,
+      "boss_hp": 0.0,
+      "dawn": 0.767,
+      "enemies": 62,
+      "fuel": 99.9,
+      "health": 100.0,
+      "kills": 1720,
+      "level": 40,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 5,
+        "alive_enemy_count": 62,
+        "arts": {
+          "firefly": 5,
+          "lantern": 5,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 81.740023,
+        "effective_light_radius": 263.946530975579,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 213.908218383789,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 5,
+          "chart": 3,
+          "long_wick": 4,
+          "ribbon": 5
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 4.791485
+      },
+      "time": 405.28
+    },
+    {
+      "bloom": 0.187,
+      "boss_hp": 0.0,
+      "dawn": 0.799,
+      "enemies": 56,
+      "fuel": 99.9,
+      "health": 100.0,
+      "kills": 1985,
+      "level": 43,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 1,
+        "alive_enemy_count": 56,
+        "arts": {
+          "firefly": 5,
+          "lantern": 5,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": false,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 87.402517,
+        "effective_light_radius": 279.892865840095,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 254.916793823242,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 5,
+          "chart": 5,
+          "long_wick": 5,
+          "ribbon": 5
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 5.662494
+      },
+      "time": 420.3
+    },
+    {
+      "bloom": 0.148,
+      "boss_hp": 104.374999999996,
+      "dawn": 0.8,
+      "enemies": 59,
+      "fuel": 99.6,
+      "health": 100.0,
+      "kills": 2092,
+      "level": 44,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 12,
+        "alive_enemy_count": 59,
+        "arts": {
+          "firefly": 5,
+          "lantern": 5,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_base_speed": 40.0,
+        "boss_collision_blocked_now": false,
+        "boss_identity_changed_within_window": true,
+        "boss_instance_id": 166916527277,
+        "boss_net_displacement": [
+          308.359313964844,
+          264.274810791016
+        ],
+        "boss_position": [
+          334.436218261719,
+          -149.703643798828
+        ],
+        "boss_root_left": 0.0,
+        "boss_sampled_path_distance": 406.111612290144,
+        "boss_slow_factor": 1.0,
+        "boss_within_effective_radius": true,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 92.39551,
+        "effective_light_radius": 363.532670006129,
+        "enemies_closer_than_boss": 1,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": 153.221725463867,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 149.915252685547,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 5,
+          "chart": 5,
+          "long_wick": 5,
+          "ribbon": 5
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 4.992993
+      },
+      "time": 435.32
+    },
+    {
+      "bloom": 0.119,
+      "boss_hp": 0.0,
+      "dawn": 0.99,
+      "enemies": 110,
+      "fuel": 100.0,
+      "health": 100.0,
+      "kills": 2335,
+      "level": 45,
+      "loops": 35,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 54,
+        "alive_enemy_count": 110,
+        "arts": {
+          "firefly": 5,
+          "lantern": 5,
+          "prism": 5,
+          "star": 5
+        },
+        "boss_identity_changed_within_window": true,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          346.137634277344,
+          -83.5163192749023
+        ],
+        "driver_wall_seconds": 98.504802,
+        "effective_light_radius": 363.983619385704,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          450.777679443359,
+          -49.9962577819824
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          0.0,
+          1.0
+        ],
+        "movement_input": [
+          0.0,
+          -0.999999165534973
+        ],
+        "nearest_alive_enemy_distance": 207.667953491211,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 5,
+          "chart": 5,
+          "long_wick": 5,
+          "ribbon": 5
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 6.109292
+      },
+      "time": 450.33
+    }
+  ],
+  "profile_after": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 10,
+    "shards": 87,
+    "stardust": 3798,
+    "total_loops": 643,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 10
+  },
+  "profile_after_settlement": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 10,
+    "shards": 87,
+    "stardust": 3798,
+    "total_loops": 643,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 10
+  },
+  "profile_at_start": {
+    "best_bloom": 0.279541015625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 9,
+    "shards": 73,
+    "stardust": 3226,
+    "total_loops": 608,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 9
+  },
+  "profile_changes": {},
+  "reason": "victory",
+  "returned_to_menu": true,
+  "revives": 0,
+  "seed": 1126,
+  "settled": true,
+  "strategy": "small_circle_with_near_enemy_avoidance",
+  "time": 455.47,
+  "unlock_fixture": false,
+  "user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_strict_earned_7i5xq07l/users/earned/userdata/Godot/app_userdata/Lantern Keeper",
+  "victory": true,
+  "wall_seconds": 100.832237
+}
