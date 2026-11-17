@@ -75,10 +75,65 @@ func _init():
     _run.call_deferred(instance, params)
 
 func _run(instance: Object, params: Dictionary) -> void:
+    # Godot 4.7.2 can retain unrelated static/self-referencing scripts when an
+    # inherited PackedScene loads its base before the overriding derived script.
+    # Warm only scripts declared by the operation's scene inputs, and keep them
+    # alive until execute() returns. No scene instances or user callbacks run.
+    var scene_scripts: Array[Script] = []
+    _warm_scene_inputs(params, scene_scripts, {})
     await instance.execute(params)
+    scene_scripts.clear()
     # Any op that logged an error exits 1 so shell callers and CI can gate on the
     # exit code instead of parsing stderr.
     quit(1 if utils_script.had_errors else 0)
+
+func _warm_scene_inputs(params: Dictionary, held: Array[Script], seen: Dictionary) -> void:
+    for key: String in ["scene_path", "instance_scene_path"]:
+        var value: Variant = params.get(key, "")
+        if not value is String or str(value).is_empty():
+            continue
+        var path: String = str(value).replace("\\", "/")
+        if not path.begins_with("res://") and not path.is_absolute_path():
+            path = "res://" + path
+        if path.get_extension().to_lower() in ["tscn", "scn"]:
+            _warm_declared_scripts(path, held, seen)
+    var actions: Variant = params.get("actions", [])
+    if actions is Array:
+        for action: Variant in actions:
+            if action is Dictionary:
+                _warm_scene_inputs(action, held, seen)
+
+func _warm_declared_scripts(path: String, held: Array[Script], seen: Dictionary) -> void:
+    if seen.has(path) or not ResourceLoader.exists(path):
+        return
+    seen[path] = true
+    var nested: Array[String] = []
+    for entry: String in ResourceLoader.get_dependencies(path):
+        var dependency: String = _declared_dependency_path(entry)
+        if dependency.is_empty() or seen.has(dependency):
+            continue
+        var extension: String = dependency.get_extension().to_lower()
+        if extension == "gd":
+            seen[dependency] = true
+            var script: Resource = load(dependency)
+            if script is Script:
+                held.append(script as Script)
+        elif extension in ["tscn", "scn", "tres", "res"]:
+            nested.append(dependency)
+    # Derived scripts in this scene must load before an inherited base scene.
+    for dependency: String in nested:
+        _warm_declared_scripts(dependency, held, seen)
+
+func _declared_dependency_path(entry: String) -> String:
+    var parts: PackedStringArray = entry.split("::", false)
+    for index: int in range(parts.size() - 1, -1, -1):
+        if parts[index].begins_with("res://") or parts[index].is_absolute_path():
+            return parts[index]
+    if not parts.is_empty() and parts[0].begins_with("uid://"):
+        var uid: int = ResourceUID.text_to_id(parts[0])
+        if uid != ResourceUID.INVALID_ID and ResourceUID.has_id(uid):
+            return ResourceUID.get_id_path(uid)
+    return ""
 
 func _unknown_operation_message(operation: String) -> String:
     # Never a bare "Unknown operation": say which real names are close and how to

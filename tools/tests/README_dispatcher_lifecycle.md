@@ -1,0 +1,71 @@
+# Dispatcher inherited-scene shutdown regression
+
+Verified with Godot 4.7.2 stable on Windows, 2026-11-17.
+
+## Cause and scope
+
+A resource-loading order defect is reproducible without the game, autoloads, or the
+scene-operation implementation. A PackedScene inherits a base scene and overrides
+its script with a derived GDScript that accesses static state. If the base scene
+loads before the derived script, an unrelated preloaded script that references its
+own static state can remain referenced at engine shutdown. In the production
+project the reported leftovers were `utils.gd` and `SeededRng.gd`; they are symptoms
+of that loading-order path, not evidence that gameplay leaked a live RNG instance.
+
+The standalone repro is retained under
+`build/reports/dispatcher_lifecycle/minimal_project/`. It contains only a small
+project.godot, a base/derived script and scene pair, a five-line helper with a static
+boolean and a function returning it, and a deferred SceneTree loader. No production
+code or autoload is needed. On the tested engine it reports the helper GDScript and
+its native class reference at shutdown (2 objects, 1 resource). Loading only the
+base scene or loading the derived script before its PackedScene exits cleanly.
+
+## Experiments
+
+Raw verbose logs, including all original errors and warnings, are retained in
+`build/reports/dispatcher_lifecycle/`.
+
+| Experiment | Result on tested engine |
+| --- | --- |
+| Original inspect_scene, properties false/true, configuration false/true, twice each | 8/8 leak 6 objects / 2 scripts |
+| Release operation reference before quit | Same leak |
+| Wait one or two frames; defer quit | Same leak |
+| Minimal SceneTree loader, original inherited touch scene | Same leak; dispatcher not required |
+| Load original derived script directly | Clean |
+| Probe-only removal of static state | Clean; production source unchanged |
+| Probe-only @static_unload or CACHE_MODE_IGNORE | Same leak |
+| Load declared derived script before scene | Clean |
+| No-autoload minimal project, inherited/static | Leak 2 objects / helper script |
+| No-autoload project, base only or script preloaded first | Clean |
+| Old dispatcher against new regression tests | Three failing subcases, no test errors |
+| Fixed dispatcher against five regression methods | All pass |
+| Fixed inspect_scene on actual touch scene, properties false/true | Both clean |
+| Fixed scene_batch instancing actual touch scene into disposable host | Clean |
+
+## Workaround
+
+The dispatcher preloads only GDScripts declared by `scene_path` and
+`instance_scene_path` inputs, including those inside scene_batch actions. Within
+each declared resource dependency graph, scripts are loaded before nested scenes
+or resources, and kept referenced through execution. A visited set prevents
+cycles. This does not instantiate scenes, invoke gameplay callbacks, scan the
+project or global class list, change production scripts, filter diagnostics, or
+sleep. Script static initialization occurs when those declared scripts load, as
+it would during the requested operation. Unrelated malformed scripts are ignored.
+
+This is a targeted tool workaround, not a claimed engine-level fix. Keep the
+regression tests when upgrading Godot, and revisit the workaround once the engine
+can run the retained minimal reproduction without it.
+
+## Regression command
+
+```powershell
+$env:GODOT_BIN = "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe"
+python -m unittest tools.tests.test_dispatcher_lifecycle -v
+```
+
+The tests create a disposable project without autoloads; APPDATA, LOCALAPPDATA and
+XDG paths are isolated. Every process has a 25-second timeout. Tests cover inherited
+and plain scenes, static state, property inspection modes, scene_batch, malformed
+unrelated scripts, and the original nonzero failure behavior for missing scenes.
+The uid_utils .gdignore fix is independent and was not modified.
