@@ -2,6 +2,10 @@
 
 更新时间：2026-11-17。负责当前 PixelLab 素材对话。
 
+最新实际接入核对：[PixelLab 运行时交接表](pixellab_runtime_handoff.md)。
+当前 NightWorld 为 17 库 / 27 动作；晶石、宝箱动画仅 gallery 使用；
+本批 PixelLab 地形、独立 tiles 和地图布局均未接入运行时。资源清单不等于接入清单。
+
 **演员同步稳定，可冻结源码运行三种子自然首夜 QA。**
 四个生产场景均已静态加入 `FrameAnimator` 并绑定 `target_path`；已 import，
 独立生产演员 5/5 集成测试和主入口 180 帧运行通过，无 null Animator 或 SCRIPT ERROR。

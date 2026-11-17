@@ -1,0 +1,381 @@
+{
+  "date": "2026-11-17",
+  "method": "Read-only static res:// reference traversal from NightWorld; no code or scene mutations",
+  "root": "game/night/night_world.tscn",
+  "libraries": [
+    {
+      "actor": "ah_ying",
+      "library": "entities/player/ah_ying/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "walk",
+        "cast",
+        "idle"
+      ]
+    },
+    {
+      "actor": "bat",
+      "library": "entities/enemies/bat/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "chest",
+      "library": "entities/pickups/chest/animations/frames.tres",
+      "reachable_from_night_world": false,
+      "clips": [
+        "open"
+      ]
+    },
+    {
+      "actor": "crystal",
+      "library": "entities/pickups/crystal/animations/frames.tres",
+      "reachable_from_night_world": false,
+      "clips": [
+        "shimmer"
+      ]
+    },
+    {
+      "actor": "dandelion",
+      "library": "entities/projectiles/dandelion/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "float"
+      ]
+    },
+    {
+      "actor": "elite",
+      "library": "entities/enemies/elite/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "eye",
+      "library": "entities/enemies/eye/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "blink",
+        "move"
+      ]
+    },
+    {
+      "actor": "firefly",
+      "library": "entities/projectiles/firefly/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "flutter"
+      ]
+    },
+    {
+      "actor": "hua_ling",
+      "library": "entities/player/hua_ling/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "idle",
+        "walk",
+        "cast"
+      ]
+    },
+    {
+      "actor": "mist",
+      "library": "entities/enemies/mist/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "moth",
+      "library": "entities/enemies/moth/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "scissors",
+      "library": "entities/enemies/scissors/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "shadow",
+      "library": "entities/enemies/shadow/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "shield",
+      "library": "entities/enemies/shield/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "street_lamp",
+      "library": "entities/pickups/street_lamp/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "flicker"
+      ]
+    },
+    {
+      "actor": "tong_hu",
+      "library": "entities/player/tong_hu/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "idle",
+        "walk",
+        "cast"
+      ]
+    },
+    {
+      "actor": "witch",
+      "library": "entities/enemies/witch/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move",
+        "cast"
+      ]
+    },
+    {
+      "actor": "worm",
+      "library": "entities/enemies/worm/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "move"
+      ]
+    },
+    {
+      "actor": "xing_chuan",
+      "library": "entities/player/xing_chuan/animations/frames.tres",
+      "reachable_from_night_world": true,
+      "clips": [
+        "idle",
+        "walk",
+        "cast"
+      ]
+    }
+  ],
+  "runtime_library_count": 17,
+  "runtime_clip_count": 27,
+  "source_sha256": {
+    "game/night/night_world.tscn": "a6b51ecad12ce9497c5cfced56bff12fafa4eb882212acbc5f476b4364327ea6",
+    "game/night/night_world.gd": "077609c31bd3722f3ba544180d3e34ac6e4c1020fdffaad1eb95c595c303bd85",
+    "game/bloom/bloom_field.tscn": "ce71c86baa821a6c11cc00c113556aae589ee65ff8bb4db44c3a88e7676b3d6c",
+    "game/bloom/bloom_field.gd": "a6bfdab5894e70bbf715aeffe89d254d7777479556ca3854ac04aac95da06836",
+    "stages/meadow/meadow_scenery.tscn": "776ee12d04b98c7a9039725fd8b03d0f58dbfb3e26d8b081a73a5724a90aebde",
+    "stages/meadow/meadow_scenery.gd": "255a2c0b187014673d78f8c5fccaf5f9ab2e86498b3bd630717a533ea4328ce4"
+  },
+  "map_textures": [
+    "stages/meadow/flower_clumps_broad.png",
+    "stages/meadow/ground_atlas.png",
+    "stages/meadow/world_props.png"
+  ],
+  "reference_edges": {
+    "game/night/night_world.tscn": [
+      "assets/vfx/bloom_burst.tscn",
+      "core/pool/object_pool.gd",
+      "entities/enemies/shadows/shadow_enemy.tscn",
+      "entities/pickups/glimmer/glimmer.tscn",
+      "entities/pickups/street_lamp/street_lamp.gd",
+      "entities/pickups/street_lamp/street_lamp.tscn",
+      "entities/player/ah_ying/lantern_hero.gd",
+      "entities/player/ah_ying/lantern_hero.tscn",
+      "entities/projectiles/glimmer_shot/glimmer_shot.tscn",
+      "game/bloom/bloom_field.gd",
+      "game/bloom/bloom_field.tscn",
+      "game/bloom/trail_recorder.gd",
+      "game/bloom/trail_recorder.tscn",
+      "game/night/night_world.gd",
+      "stages/meadow/flower_clumps_broad.png",
+      "stages/meadow/meadow_scenery.gd",
+      "stages/meadow/meadow_scenery.tscn",
+      "stages/meadow/world_props.png"
+    ],
+    "stages/meadow/meadow_scenery.tscn": [
+      "stages/meadow/meadow_scenery.gd",
+      "stages/meadow/world_props.png"
+    ],
+    "stages/meadow/meadow_scenery.gd": [],
+    "game/night/night_world.gd": [
+      "assets/vfx/ability_icons.png",
+      "core/data/night_content.tres"
+    ],
+    "core/data/night_content.tres": [
+      "core/data/night_content.gd"
+    ],
+    "core/data/night_content.gd": [],
+    "game/bloom/trail_recorder.tscn": [
+      "assets/shaders/trail_additive.tres",
+      "assets/shaders/trail_feather.tres",
+      "game/bloom/trail_recorder.gd"
+    ],
+    "game/bloom/trail_recorder.gd": [],
+    "assets/shaders/trail_feather.tres": [],
+    "assets/shaders/trail_additive.tres": [],
+    "game/bloom/bloom_field.tscn": [
+      "assets/shaders/living_meadow.gdshader",
+      "game/bloom/bloom_field.gd",
+      "stages/meadow/flower_clumps_broad.png",
+      "stages/meadow/ground_atlas.png"
+    ],
+    "game/bloom/bloom_field.gd": [
+      "stages/meadow/ground_atlas.png"
+    ],
+    "assets/shaders/living_meadow.gdshader": [],
+    "entities/projectiles/glimmer_shot/glimmer_shot.tscn": [
+      "components/sprite_frame_animator/sprite_frame_animator.gd",
+      "components/sprite_frame_animator/sprite_frame_animator.tscn",
+      "entities/projectiles/firefly/animations/frames.tres",
+      "entities/projectiles/firefly/animations/rest_pose.tres",
+      "entities/projectiles/glimmer_shot/glimmer_shot.gd"
+    ],
+    "entities/projectiles/glimmer_shot/glimmer_shot.gd": [
+      "assets/vfx/ability_icons.png",
+      "entities/projectiles/dandelion/animations/frames.tres",
+      "entities/projectiles/firefly/animations/frames.tres"
+    ],
+    "entities/projectiles/firefly/animations/frames.tres": [
+      "entities/projectiles/firefly/animations/flutter.png"
+    ],
+    "entities/projectiles/dandelion/animations/frames.tres": [
+      "entities/projectiles/dandelion/animations/float.png"
+    ],
+    "entities/projectiles/firefly/animations/rest_pose.tres": [
+      "entities/projectiles/firefly/animations/flutter.png"
+    ],
+    "components/sprite_frame_animator/sprite_frame_animator.tscn": [
+      "components/sprite_frame_animator/sprite_frame_animator.gd"
+    ],
+    "components/sprite_frame_animator/sprite_frame_animator.gd": [],
+    "entities/player/ah_ying/lantern_hero.tscn": [
+      "assets/shaders/actor_flash.gdshader",
+      "assets/shaders/lantern_aura.gdshader",
+      "components/sprite_frame_animator/sprite_frame_animator.gd",
+      "components/sprite_frame_animator/sprite_frame_animator.tscn",
+      "entities/player/ah_ying/animations/frames.tres",
+      "entities/player/ah_ying/animations/rest_pose.tres",
+      "entities/player/ah_ying/lantern_hero.gd"
+    ],
+    "entities/player/ah_ying/lantern_hero.gd": [
+      "entities/player/ah_ying/animations/frames.tres",
+      "entities/player/hua_ling/animations/frames.tres",
+      "entities/player/tong_hu/animations/frames.tres",
+      "entities/player/xing_chuan/animations/frames.tres"
+    ],
+    "entities/player/xing_chuan/animations/frames.tres": [
+      "entities/player/xing_chuan/animations/cast.png",
+      "entities/player/xing_chuan/animations/idle.png",
+      "entities/player/xing_chuan/animations/walk.png"
+    ],
+    "entities/player/tong_hu/animations/frames.tres": [
+      "entities/player/tong_hu/animations/cast.png",
+      "entities/player/tong_hu/animations/idle.png",
+      "entities/player/tong_hu/animations/walk.png"
+    ],
+    "entities/player/hua_ling/animations/frames.tres": [
+      "entities/player/hua_ling/animations/cast.png",
+      "entities/player/hua_ling/animations/idle.png",
+      "entities/player/hua_ling/animations/walk.png"
+    ],
+    "entities/player/ah_ying/animations/frames.tres": [
+      "entities/player/ah_ying/animations/cast.png",
+      "entities/player/ah_ying/animations/idle.png",
+      "entities/player/ah_ying/animations/walk.png"
+    ],
+    "entities/player/ah_ying/animations/rest_pose.tres": [
+      "entities/player/ah_ying/animations/idle.png"
+    ],
+    "assets/shaders/lantern_aura.gdshader": [],
+    "assets/shaders/actor_flash.gdshader": [],
+    "entities/pickups/street_lamp/street_lamp.tscn": [
+      "components/sprite_frame_animator/sprite_frame_animator.gd",
+      "components/sprite_frame_animator/sprite_frame_animator.tscn",
+      "entities/pickups/street_lamp/animations/frames.tres",
+      "entities/pickups/street_lamp/animations/rest_pose.tres",
+      "entities/pickups/street_lamp/street_lamp.gd"
+    ],
+    "entities/pickups/street_lamp/street_lamp.gd": [],
+    "entities/pickups/street_lamp/animations/rest_pose.tres": [
+      "entities/pickups/street_lamp/animations/flicker.png"
+    ],
+    "entities/pickups/street_lamp/animations/frames.tres": [
+      "entities/pickups/street_lamp/animations/flicker.png"
+    ],
+    "entities/pickups/glimmer/glimmer.tscn": [
+      "entities/pickups/glimmer/glimmer.gd"
+    ],
+    "entities/pickups/glimmer/glimmer.gd": [],
+    "entities/enemies/shadows/shadow_enemy.tscn": [
+      "assets/shaders/actor_flash.gdshader",
+      "components/sprite_frame_animator/sprite_frame_animator.gd",
+      "components/sprite_frame_animator/sprite_frame_animator.tscn",
+      "entities/enemies/shadow/animations/frames.tres",
+      "entities/enemies/shadow/animations/rest_pose.tres",
+      "entities/enemies/shadows/shadow_enemy.gd"
+    ],
+    "entities/enemies/shadows/shadow_enemy.gd": [
+      "entities/enemies/bat/animations/frames.tres",
+      "entities/enemies/elite/animations/frames.tres",
+      "entities/enemies/eye/animations/frames.tres",
+      "entities/enemies/mist/animations/frames.tres",
+      "entities/enemies/moth/animations/frames.tres",
+      "entities/enemies/scissors/animations/frames.tres",
+      "entities/enemies/shadow/animations/frames.tres",
+      "entities/enemies/shield/animations/frames.tres",
+      "entities/enemies/witch/animations/frames.tres",
+      "entities/enemies/worm/animations/frames.tres"
+    ],
+    "entities/enemies/worm/animations/frames.tres": [
+      "entities/enemies/worm/animations/move.png"
+    ],
+    "entities/enemies/witch/animations/frames.tres": [
+      "entities/enemies/witch/animations/cast.png",
+      "entities/enemies/witch/animations/move.png"
+    ],
+    "entities/enemies/shield/animations/frames.tres": [
+      "entities/enemies/shield/animations/move.png"
+    ],
+    "entities/enemies/shadow/animations/frames.tres": [
+      "entities/enemies/shadow/animations/move.png"
+    ],
+    "entities/enemies/scissors/animations/frames.tres": [
+      "entities/enemies/scissors/animations/move.png"
+    ],
+    "entities/enemies/moth/animations/frames.tres": [
+      "entities/enemies/moth/animations/move.png"
+    ],
+    "entities/enemies/mist/animations/frames.tres": [
+      "entities/enemies/mist/animations/move.png"
+    ],
+    "entities/enemies/eye/animations/frames.tres": [
+      "entities/enemies/eye/animations/blink.png",
+      "entities/enemies/eye/animations/move.png"
+    ],
+    "entities/enemies/elite/animations/frames.tres": [
+      "entities/enemies/elite/animations/move.png"
+    ],
+    "entities/enemies/bat/animations/frames.tres": [
+      "entities/enemies/bat/animations/move.png"
+    ],
+    "entities/enemies/shadow/animations/rest_pose.tres": [
+      "entities/enemies/shadow/animations/move.png"
+    ],
+    "core/pool/object_pool.gd": [],
+    "assets/vfx/bloom_burst.tscn": [
+      "assets/vfx/bloom_burst.gd"
+    ],
+    "assets/vfx/bloom_burst.gd": []
+  },
+  "mapping_change": "JSON parsed values identical to HEAD; only content_id key order changed"
+}
