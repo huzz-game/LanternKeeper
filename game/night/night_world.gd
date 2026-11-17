@@ -297,7 +297,7 @@ func spawn_enemy(index: int, required: bool = false) -> ShadowEnemy:
 	var angle: float = session.rng.randf_range(0.0, TAU)
 	var pos: Vector2 = hero.position + Vector2.from_angle(angle) * 560.0
 	pos = pos.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
-	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
+	var multiplier: float = _enemy_health_multiplier()
 	enemy.setup(CONTENT.enemies[index], pos, multiplier)
 	if not _place_enemy(enemy, pos):
 		_enemy_pool.release(enemy)
@@ -306,18 +306,64 @@ func spawn_enemy(index: int, required: bool = false) -> ShadowEnemy:
 	return enemy
 
 
+func _enemy_health_multiplier() -> float:
+	return 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
+
+
 func _place_enemy(enemy: ShadowEnemy, desired: Vector2) -> bool:
 	for attempt: int in range(65):
-		var candidate: Vector2 = desired
-		if attempt > 0:
-			var ring: int = floori(float(attempt - 1) / 16.0) + 1
-			candidate += Vector2.from_angle(float(attempt - 1) * TAU / 16.0) * ring * 45.0
-		candidate = candidate.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
+		var candidate: Vector2 = _enemy_placement_candidate(desired, attempt)
 		if enemy.mover.is_clear_at(to_global(candidate)):
 			enemy.position = candidate
 			enemy.mover.force_update_transform()
 			return true
 	return false
+
+
+func _enemy_placement_candidate(desired: Vector2, attempt: int) -> Vector2:
+	var candidate: Vector2 = desired
+	if attempt > 0:
+		var ring: int = floori(float(attempt - 1) / 16.0) + 1
+		candidate += Vector2.from_angle(float(attempt - 1) * TAU / 16.0) * ring * 45.0
+	return candidate.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
+
+
+func _plan_boss_ring(enemy: ShadowEnemy) -> void:
+	enemy.boss_ring_positions.clear()
+	enemy.boss_ring_kinds.clear()
+	if enemy.boss_phase < 2:
+		return
+	for index: int in range(CONTENT.boss_ring_count):
+		var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
+			and index < CONTENT.boss_third_phase_worms
+		var kind: int = 3 if worm_slot else 0
+		var radius: float = ShadowEnemy.collision_radius_for(CONTENT.enemies[kind])
+		var desired: Vector2 = enemy.boss_target + Vector2.from_angle(
+			index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
+		for attempt: int in range(65):
+			var point: Vector2 = _enemy_placement_candidate(desired, attempt)
+			# All shadow enemies use the same prefab mover mask and margin.
+			if enemy.mover.is_circle_clear_at(to_global(point), radius):
+				enemy.boss_ring_positions.append(point)
+				enemy.boss_ring_kinds.append(kind)
+				break
+
+
+func _spawn_boss_ring_slot(kind: int, point: Vector2) -> void:
+	if enemies.size() >= CONTENT.max_enemies:
+		return
+	var summoned: ShadowEnemy = _enemy_pool.acquire() as ShadowEnemy
+	if summoned == null:
+		return
+	# Preserve the old per-acquisition random draw; it no longer chooses a fallback.
+	session.rng.randf_range(0.0, TAU)
+	var multiplier: float = _enemy_health_multiplier()
+	summoned.setup(CONTENT.enemies[kind], point, multiplier)
+	if not summoned.mover.is_clear_at(to_global(point)):
+		_enemy_pool.release(summoned)
+		return
+	summoned.mover.force_update_transform()
+	enemies.append(summoned)
 
 
 func _tick_enemies(delta: float, radius: float) -> void:
@@ -355,8 +401,8 @@ func _tick_enemies(delta: float, radius: float) -> void:
 					and enemy.position.x < crystal.position.x + 288.0:
 					enemy.root_left = 2.0
 					break
-		if field.cave and enemy.behavior_left <= 0.0 and not enemy.is_boss():
-			enemy.behavior_left = 0.6
+		if field.cave and enemy.crystal_probe_left <= 0.0 and not enemy.is_boss():
+			enemy.crystal_probe_left = 0.6
 			for crystal: Node2D in crystals:
 				if crystal.position.distance_to(hero.position) < radius \
 					and absf(enemy.position.y - crystal.position.y) < 30.0 \
@@ -406,6 +452,7 @@ func _begin_boss_cast(enemy: ShadowEnemy) -> void:
 	if session.depth >= CONTENT.boss_third_phase_depth \
 			and enemy.hp < enemy.maximum_hp * CONTENT.boss_third_phase_ratio:
 		enemy.boss_phase = 3
+	_plan_boss_ring(enemy)
 	var phase_label: String = "三阶段 · " if enemy.boss_phase == 3 else ""
 	if str(enemy.data.id) == "witch":
 		if enemy.boss_phase == 3:
@@ -431,14 +478,10 @@ func _resolve_boss_cast(enemy: ShadowEnemy) -> void:
 		_fog_center = enemy.boss_target
 		_fog_has_lamp = enemy.boss_has_secondary
 		_fog_lamp_center = enemy.boss_secondary_target
-	if enemy.boss_phase >= 2:
-		for index: int in range(CONTENT.boss_ring_count):
-			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
-				and index < CONTENT.boss_third_phase_worms
-			var ring_enemy: ShadowEnemy = spawn_enemy(3 if worm_slot else 0)
-			if ring_enemy != null:
-				_place_enemy(ring_enemy, enemy.boss_target + Vector2.from_angle(
-					index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius)
+	for index: int in range(enemy.boss_ring_positions.size()):
+		_spawn_boss_ring_slot(enemy.boss_ring_kinds[index], enemy.boss_ring_positions[index])
+	enemy.boss_ring_positions.clear()
+	enemy.boss_ring_kinds.clear()
 	burst(enemy.position, 150.0, Color(0.7, 0.45, 1.0))
 	queue_redraw()
 
@@ -843,14 +886,10 @@ func _draw_boss_warning(enemy: ShadowEnemy) -> void:
 	else:
 		_draw_warning_circle(enemy.position, float(enemy.data.size) * 0.65,
 			progress, Color(1.0, 0.78, 0.34))
-	if enemy.boss_phase >= 2:
-		for index: int in range(CONTENT.boss_ring_count):
-			var point: Vector2 = enemy.boss_target + Vector2.from_angle(
-				index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
-			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
-				and index < CONTENT.boss_third_phase_worms
-			_draw_warning_circle(point, 24.0, progress,
-				Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
+	for index: int in range(enemy.boss_ring_positions.size()):
+		var worm_slot: bool = enemy.boss_ring_kinds[index] == 3
+		_draw_warning_circle(enemy.boss_ring_positions[index], 24.0, progress,
+			Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
 
 
 func _draw_warning_circle(center: Vector2, radius: float, progress: float, tint: Color) -> void:

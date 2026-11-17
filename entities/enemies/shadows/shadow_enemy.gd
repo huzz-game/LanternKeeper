@@ -22,6 +22,7 @@ var alive: bool = false
 var age: float = 0.0
 var attack_left: float = 0.0
 var behavior_left: float = 0.0
+var crystal_probe_left: float = 0.0
 var flash_left: float = 0.0
 var knockback: Vector2 = Vector2.ZERO
 var destination: Vector2 = Vector2.ZERO
@@ -32,6 +33,8 @@ var boss_phase: int = 1
 var boss_target: Vector2 = Vector2.ZERO
 var boss_secondary_target: Vector2 = Vector2.ZERO
 var boss_has_secondary: bool = false
+var boss_ring_positions: PackedVector2Array = PackedVector2Array()
+var boss_ring_kinds: PackedInt32Array = PackedInt32Array()
 var _reveal: float = 0.0
 var _was_lit: bool = false
 var _rest_scale: float = 1.0
@@ -56,6 +59,7 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	age = 0.0
 	attack_left = 0.6
 	behavior_left = 2.0
+	crystal_probe_left = 2.0
 	flash_left = 0.0
 	root_left = 0.0
 	slow_factor = 1.0
@@ -77,7 +81,7 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	sprite.offset = Vector2(128.0 - bounds.get_center().x, 128.0 - bounds.end.y)
 	sprite.position = Vector2.ZERO
 	sprite.flip_h = false
-	mover.set_radius(clampf(float(data.size) * 0.16, 7.0, 22.0))
+	mover.set_radius(collision_radius_for(data))
 	shadow.scale = Vector2.ONE * float(data.size) / 48.0
 	sprite.scale = Vector2.ONE * _rest_scale
 	sprite.rotation = 0.0
@@ -85,6 +89,10 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	sprite.set_instance_shader_parameter("flash_amount", 0.0)
 	sprite.set_instance_shader_parameter("edge_light", 0.0)
 	visible = true
+
+
+static func collision_radius_for(entry: Dictionary) -> float:
+	return clampf(float(entry.size) * 0.16, 7.0, 22.0)
 
 
 func is_boss() -> bool:
@@ -102,6 +110,7 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	age += delta
 	attack_left -= delta
 	behavior_left -= delta
+	crystal_probe_left -= delta
 	_previous_behavior_left = behavior_left
 	animator.advance(delta)
 	flash_left = maxf(0.0, flash_left - delta)
@@ -186,6 +195,7 @@ func on_pool_acquired() -> void:
 
 
 func on_pool_released() -> void:
+	crystal_probe_left = 0.0
 	alive = false
 	visible = false
 	knockback = Vector2.ZERO
@@ -204,3 +214,5 @@ func _reset_boss_cast() -> void:
 	boss_target = Vector2.ZERO
 	boss_secondary_target = Vector2.ZERO
 	boss_has_secondary = false
+	boss_ring_positions.clear()
+	boss_ring_kinds.clear()

@@ -8,6 +8,7 @@ extends CharacterBody2D
 
 var blocked: bool = false
 var wall_normal: Vector2 = Vector2.ZERO
+var _query_circle: CircleShape2D = CircleShape2D.new()
 
 @onready var footprint: CollisionShape2D = $Footprint
 
@@ -40,10 +41,19 @@ func set_radius(radius: float) -> void:
 
 
 func is_clear_at(world_position: Vector2) -> bool:
+	return _is_shape_clear_at(world_position, footprint.shape)
+
+
+func is_circle_clear_at(world_position: Vector2, radius: float) -> bool:
+	_query_circle.radius = maxf(1.0, radius)
+	return _is_shape_clear_at(world_position, _query_circle)
+
+
+func _is_shape_clear_at(world_position: Vector2, shape: Shape2D) -> bool:
 	# Pool activation is deferred. Query the world directly even while this body's
 	# process mode is still disabled and its RID has not rejoined the space.
 	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
-	query.shape = footprint.shape
+	query.shape = shape
 	query.transform = Transform2D(0.0, world_position)
 	query.collision_mask = collision_mask
 	query.margin = collision_margin
