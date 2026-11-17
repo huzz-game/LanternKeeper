@@ -1,0 +1,36 @@
+{
+  "status": "offline_candidate_unrendered",
+  "source": "docs/production/reference/result_victory_landscape_proposal.png",
+  "source_sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+  "source_mode": "RGB",
+  "alpha_origin": "Explicit authored geometric coverage. Original alpha is unavailable.",
+  "coordinates": "Local coordinates within each source crop, continuous pixel edges.",
+  "coverage_raster": "8x supersampled polygons, box coverage reduction; source RGB is never recolored.",
+  "parts": {
+    "top_left": {
+      "source_rect": [79,201,60,60],
+      "polygon": [[60,2],[43,2],[35,3],[28,5],[22,8],[16,12],[11,17],[7,23],[4,29],[2,36],[2,60],[10,60],[10,52],[12,44],[15,38],[19,33],[23,30],[28,29],[32,29],[33,24],[36,19],[40,15],[46,11],[52,9],[60,9]],
+      "excluded_probe_points": [[2,2],[45,35],[20,50]]
+    },
+    "top_right": {
+      "source_rect": [810,201,60,60],
+      "polygon": [[0,2],[18,2],[26,4],[33,7],[40,12],[45,18],[50,25],[54,33],[57,42],[58,60],[50,60],[49,50],[46,42],[43,36],[39,32],[34,30],[27,29],[25,29],[24,23],[21,18],[16,14],[10,11],[5,9],[0,9]],
+      "excluded_probe_points": [[59,2],[8,41],[15,55],[36,40]]
+    },
+    "bottom_left": {
+      "source_rect": [79,640,60,60],
+      "polygon": [[2,0],[2,27],[4,33],[7,39],[12,45],[18,49],[25,53],[34,56],[44,58],[60,58],[60,52],[50,50],[43,46],[38,42],[35,38],[34,34],[34,31],[29,30],[22,27],[17,24],[13,20],[11,15],[10,8],[10,0]],
+      "excluded_probe_points": [[2,59],[20,10],[45,30],[52,40]]
+    },
+    "bottom_right": {
+      "source_rect": [810,640,60,60],
+      "polygon": [[58,0],[58,24],[56,33],[52,41],[47,47],[40,52],[31,56],[20,58],[0,58],[0,52],[9,50],[16,47],[21,43],[24,39],[25,34],[25,31],[31,30],[38,27],[44,23],[47,17],[49,9],[50,0]],
+      "excluded_probe_points": [[59,59],[15,20],[8,5],[40,10]]
+    },
+    "top": {"source_rect": [170,201,110,14], "polygon": [[0,2],[110,2],[110,9],[0,9]], "excluded_probe_points": [[20,0],[20,12]]},
+    "bottom": {"source_rect": [180,686,120,15], "polygon": [[0,6],[120,6],[120,12],[0,12]], "excluded_probe_points": [[20,0],[20,14]]},
+    "left": {"source_rect": [79,300,15,240], "polygon": [[2,0],[10,0],[10,240],[2,240]], "excluded_probe_points": [[0,20],[13,20]]},
+    "right": {"source_rect": [855,300,15,240], "polygon": [[5,0],[13,0],[13,240],[5,240]], "excluded_probe_points": [[0,20],[14,20]]}
+  },
+  "limitations": ["Conservative contours may omit mixed antialias edge detail.","Dark copper face retained; no color-key filtering is applied.","Polygon accuracy and seams still require visual review; no engine acceptance is implied.","Masks are asset coverage only; full-reference comparison remains unmasked."]
+}

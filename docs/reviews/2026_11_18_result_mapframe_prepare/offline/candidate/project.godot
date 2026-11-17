@@ -1,0 +1,8 @@
+; Isolated asset/material candidate only. No main scene, no engine run authorized yet.
+config_version=5
+
+[application]
+config/name="MapFrame Offline Candidate"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

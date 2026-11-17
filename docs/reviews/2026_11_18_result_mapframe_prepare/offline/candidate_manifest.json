@@ -1,0 +1,239 @@
+{
+  "status": "offline_geometric_candidate_not_imported_not_engine_verified",
+  "source": "docs/production/reference/result_victory_landscape_proposal.png",
+  "source_sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+  "source_mode": "RGB",
+  "original_alpha_available": false,
+  "source_rgb_recolored": false,
+  "parts": [
+    {
+      "name": "top_left",
+      "source_rect": [
+        79,
+        201,
+        60,
+        60
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 1183,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    },
+    {
+      "name": "top_right",
+      "source_rect": [
+        810,
+        201,
+        60,
+        60
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 1135,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    },
+    {
+      "name": "bottom_left",
+      "source_rect": [
+        79,
+        640,
+        60,
+        60
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 1237,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    },
+    {
+      "name": "bottom_right",
+      "source_rect": [
+        810,
+        640,
+        60,
+        60
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 1312,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    },
+    {
+      "name": "top",
+      "source_rect": [
+        170,
+        201,
+        110,
+        14
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 770,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    },
+    {
+      "name": "bottom",
+      "source_rect": [
+        180,
+        686,
+        120,
+        15
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 720,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    },
+    {
+      "name": "left",
+      "source_rect": [
+        79,
+        300,
+        15,
+        240
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 1920,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    },
+    {
+      "name": "right",
+      "source_rect": [
+        855,
+        300,
+        15,
+        240
+      ],
+      "rgb_exactly_equals_source_crop": true,
+      "coverage_pixels": 1920,
+      "excluded_probe_points_zero": true,
+      "blue_dominant_diagnostic_pixels": 0,
+      "alpha_origin": "authored geometry, not source alpha"
+    }
+  ],
+  "preview_assembly": "Four exact corner crops plus separately masked edge strips, bilinear long-axis scaling only; not a full-reference crop or game screenshot.",
+  "shadow": {
+    "origin": "reconstructed geometry, not extracted source alpha",
+    "native_blur_sigma": 2.0,
+    "offset": [
+      0,
+      2
+    ],
+    "opacity": 0.55,
+    "padding": 12,
+    "status": "diagnostic separate layer; not selected or attached"
+  },
+  "production_modified": false,
+  "engine_started": false,
+  "whole_screen_visual_gate": "FAIL",
+  "files": [
+    {
+      "path": "candidate/art/bottom_coverage.png",
+      "sha256": "87d3a9beec79b1303a790d29e5158e3561be3801e3f1762a4df01013e9f4a26c"
+    },
+    {
+      "path": "candidate/art/bottom_cutout.png",
+      "sha256": "4018f939ab550e0ae0cf8e36eb41833f9385fd980bbbe65fefe1c8724084a264"
+    },
+    {
+      "path": "candidate/art/bottom_left_coverage.png",
+      "sha256": "a3270a35658d90f8850fc6e2e75304623bece9473ac1cf251bfd9f7efa6363a1"
+    },
+    {
+      "path": "candidate/art/bottom_left_cutout.png",
+      "sha256": "f294f0102a99f9c481120ee8adb824234acaf5dd1716e9f6eba0b1b00547a9b2"
+    },
+    {
+      "path": "candidate/art/bottom_left_rgb.png",
+      "sha256": "6864e4dfd57f8c92a26ae7c6a93762f3b71e28025e5dd7f2b8b71c02db9e0a8e"
+    },
+    {
+      "path": "candidate/art/bottom_rgb.png",
+      "sha256": "68b1921b6ed6553bc6d582d74d35a06cd39b315c9b7b5042e9db3257c9abd4d4"
+    },
+    {
+      "path": "candidate/art/bottom_right_coverage.png",
+      "sha256": "8df297f1ef92c7b578ddcf69c313c973e583a25e2a1b436cb3a079a3a1d5ffd7"
+    },
+    {
+      "path": "candidate/art/bottom_right_cutout.png",
+      "sha256": "ed6b5fe49c86c4b3e4869a529ef14d81fd5c5452da67dcdcc2cfb162dcd31d00"
+    },
+    {
+      "path": "candidate/art/bottom_right_rgb.png",
+      "sha256": "8b241705e332e716b51d6221536ac6f9e7c084b7bbc73059876c541c4905142d"
+    },
+    {
+      "path": "candidate/art/left_coverage.png",
+      "sha256": "b81defb8b6877cf7a7a00b988d06885e84e7be12d477f042e7e1af676bcccae5"
+    },
+    {
+      "path": "candidate/art/left_cutout.png",
+      "sha256": "e62b0244f7c821cb58c2972acaf5bdd3cedc41568981ca566d9077c96da16cc5"
+    },
+    {
+      "path": "candidate/art/left_rgb.png",
+      "sha256": "0b5278f28b8be7c8af0417f348f622cd5b7cecdd1e07eb31d63fb2d60238c6bb"
+    },
+    {
+      "path": "candidate/art/reconstructed_shadow_diagnostic.png",
+      "sha256": "11b83f93edddaae9409040c2bf25dc3b6445ec49e61c7b3a0c2b33af9b70995e"
+    },
+    {
+      "path": "candidate/art/right_coverage.png",
+      "sha256": "326a60289dea55631780df763b4d0c74cee49f668f99d43d620a8137f198cc7a"
+    },
+    {
+      "path": "candidate/art/right_cutout.png",
+      "sha256": "fdbf301090fdb0349b6489ee5aa1e1fa8c4289414358d1144c6963312e52326b"
+    },
+    {
+      "path": "candidate/art/right_rgb.png",
+      "sha256": "f21e7a75967fc7174df2dbb17733d2a3ca5ac53c99a903213ce82b7eed715149"
+    },
+    {
+      "path": "candidate/art/top_coverage.png",
+      "sha256": "8918a00dbfd8d59eaac4cf0c93405f8ec188e942a0524730b4af9f4dc18ba81c"
+    },
+    {
+      "path": "candidate/art/top_cutout.png",
+      "sha256": "c9215de9dc36727a94e8ffa5d7249f938820427649fe4c7c5b587bdb9fb3e263"
+    },
+    {
+      "path": "candidate/art/top_left_coverage.png",
+      "sha256": "df39faef54458970041cec4a6dd05d3ec57d783efe11186d17746ee93b90d78e"
+    },
+    {
+      "path": "candidate/art/top_left_cutout.png",
+      "sha256": "13be96a66edb127b4f242c962a1ad37a3d6a7fbac78db44e8b4d5774e2799337"
+    },
+    {
+      "path": "candidate/art/top_left_rgb.png",
+      "sha256": "55ad8654d3823f75fe17a9b67e094727ed2e695f20499f1f0b50357a33f6a831"
+    },
+    {
+      "path": "candidate/art/top_rgb.png",
+      "sha256": "cb03026130af17c7812c36f8d7c27bd227d5eb611858b38b2dc25ce413a71a27"
+    },
+    {
+      "path": "candidate/art/top_right_coverage.png",
+      "sha256": "9c81005cb2c7284964a91d6ce8d3e3d288d091168ebe0e9f24d013dab48a1c64"
+    },
+    {
+      "path": "candidate/art/top_right_cutout.png",
+      "sha256": "010a2c71be1f41d877f5fc6062e1d1f21ce10485ba10fdaadf70aae7a7c5218b"
+    },
+    {
+      "path": "candidate/art/top_right_rgb.png",
+      "sha256": "3446c5ee69112fdea56a5b791be4dfa4812262d4425c83a1f2e859f8cab85bac"
+    }
+  ]
+}

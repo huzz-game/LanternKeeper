@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://geometry_coverage.gdshader" id="Shader"]
+[ext_resource type="Texture2D" path="res://art/top_left_rgb.png" id="Source"]
+[ext_resource type="Texture2D" path="res://art/top_left_coverage.png" id="Coverage"]
+
+[resource]
+shader = ExtResource("Shader")
+shader_parameter/source_rgb = ExtResource("Source")
+shader_parameter/geometry_coverage = ExtResource("Coverage")
