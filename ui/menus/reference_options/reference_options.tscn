@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="ShaderMaterial" path="res://ui/menus/reference_options/settings_frame_surface.tres" id="FrameSurface"]
+
 [ext_resource type="ShaderMaterial" path="res://ui/menus/reference_options/settings_card_surface.tres" id="CardSurface"]
 [ext_resource type="ShaderMaterial" path="res://ui/menus/reference_options/settings_switch_surface.tres" id="SwitchSurface"]
 
@@ -59,16 +61,10 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Frame"]
 atlas = ExtResource("RevisedAtlas")
-region = Rect2(211, 164, 1251, 584)
+region = Rect2(210, 163, 1253, 586)
 filter_clip = true
 
-[sub_resource type="StyleBoxTexture" id="FrameStyle"]
-texture = SubResource("Frame")
-texture_margin_left = 32.0
-texture_margin_top = 22.0
-texture_margin_right = 32.0
-texture_margin_bottom = 24.0
-draw_center = false
+[sub_resource type="StyleBoxEmpty" id="EmptyPanel"]
 
 [sub_resource type="AtlasTexture" id="BranchLeft"]
 atlas = ExtResource("Components")
@@ -192,11 +188,12 @@ mouse_filter = 2
 offset_top = -22.0
 
 [node name="Panel" type="Panel" parent="Center" unique_id=1040988122]
+theme_override_styles/panel = SubResource("EmptyPanel")
 custom_minimum_size = Vector2(956, 444)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Frame" type="Panel" parent="Center/Panel" unique_id=197665684]
+[node name="Frame" type="TextureRect" parent="Center/Panel" unique_id=197665684]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -204,7 +201,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("FrameStyle")
+texture = SubResource("Frame")
+expand_mode = 1
+material = ExtResource("FrameSurface")
+offset_left = -1.23444976
+offset_top = -2.28161530
+offset_right = 2.00000000
+offset_bottom = 2.09245484
 
 [node name="TitleRow" type="HBoxContainer" parent="Center/Panel" unique_id=499452663]
 layout_mode = 1

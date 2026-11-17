@@ -9,6 +9,7 @@ var _commands: Array[Dictionary] = []
 var _focus_chain: Array[String] = []
 var _mapping_checks: Array[Dictionary] = []
 var _caption_checks: Array[Dictionary] = []
+var _frame_checks: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -93,6 +94,7 @@ func _run() -> void:
 	await _capture("proposal_values_fixture")
 	await _check_mapping(proposal_values)
 	await _check_captions(proposal_values)
+	await _capture_frame_only()
 	var controls: Array[Dictionary] = []
 	_collect(_page, controls)
 	var report: Dictionary = {"scene": PAGE, "window": [root.size.x, root.size.y],
@@ -101,6 +103,7 @@ func _run() -> void:
 		"focus_chain": _focus_chain, "controls": controls,
 		"mapping_checks": _mapping_checks,
 		"caption_checks": _caption_checks,
+		"frame_checks": _frame_checks,
 		"input_checks": ["tab_cycle", "keyboard_slider", "keyboard_toggles",
 			"keyboard_buttons", "standalone_cancel_once", "joypad_navigation",
 			"mouse_slider", "model_unchanged"],
@@ -131,6 +134,33 @@ func _capture(label: String) -> void:
 	await RenderingServer.frame_post_draw
 	var picture: Image = root.get_texture().get_image()
 	assert(picture.save_png(_out.path_join(label + ".png")) == OK)
+
+
+func _capture_frame_only() -> void:
+	var items: Array[CanvasItem] = []
+	for path: String in ["Center/Panel/TitleRow", "Center/Panel/Close",
+			"Center/Panel/HeaderRule", "Center/Panel/Body"]:
+		var item: CanvasItem = _page.get_node(path) as CanvasItem
+		items.append(item)
+		item.hide()
+	await _capture("frame_only_diagnostic")
+	var frame: CanvasItem = _page.get_node("Center/Panel/Frame") as CanvasItem
+	var original: Color = frame.modulate
+	frame.modulate = Color(original.r, original.g, original.b, 0.0)
+	await _capture("frame_zero_alpha_diagnostic")
+	var picture: Image = root.get_texture().get_image()
+	var sample: Color = picture.get_pixel(int(picture.get_width() * 0.5),
+		int(picture.get_height() * 0.5))
+	var backdrop: Color = (_page.get_node("Backdrop") as ColorRect).color
+	var passed: bool = sample.r8 == backdrop.r8 and sample.g8 == backdrop.g8
+	passed = passed and sample.b8 == backdrop.b8
+	_frame_checks.append({"kind": "zero_alpha_clears_interior", "passed": passed,
+		"sample_rgb": [sample.r8, sample.g8, sample.b8]})
+	assert(passed)
+	frame.modulate = original
+	for item: CanvasItem in items:
+		item.show()
+	await process_frame
 
 
 func _collect(node: Node, result: Array[Dictionary]) -> void:

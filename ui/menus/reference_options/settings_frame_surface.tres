@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/menus/reference_options/settings_frame_surface.gdshader" id="Shader"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/art/settings_parts.png" id="Grain"]
+
+[resource]
+shader = ExtResource("Shader")
+shader_parameter/grain_texture = ExtResource("Grain")
