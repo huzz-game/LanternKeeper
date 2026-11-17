@@ -1,0 +1,26 @@
+test_changed_seed_gap_baseline_and_stopped_states_rejected (test_crystal_chain.CrystalTests.test_changed_seed_gap_baseline_and_stopped_states_rejected) ... ok
+test_crash_leaves_durable_running_marker (test_crystal_chain.CrystalTests.test_crash_leaves_durable_running_marker) ... ok
+test_cross_map_progress_and_bloom_rejected (test_crystal_chain.CrystalTests.test_cross_map_progress_and_bloom_rejected) ... ok
+test_defeat_permanently_stops_without_second_attempt (test_crystal_chain.CrystalTests.test_defeat_permanently_stops_without_second_attempt) ... ok
+test_discoveries_match_final_actual_art_inventory (test_crystal_chain.CrystalTests.test_discoveries_match_final_actual_art_inventory) ... ok
+test_every_persistent_field_checked (test_crystal_chain.CrystalTests.test_every_persistent_field_checked) ... ok
+test_existing_child_location_cannot_be_recreated (test_crystal_chain.CrystalTests.test_existing_child_location_cannot_be_recreated) ... ok
+test_failed_import_is_terminal_and_not_reinitialized (test_crystal_chain.CrystalTests.test_failed_import_is_terminal_and_not_reinitialized) ... ok
+test_full_parent_payload_and_purchase_retained (test_crystal_chain.CrystalTests.test_full_parent_payload_and_purchase_retained) ... ok
+test_insufficient_budget_does_not_shorten_attempt (test_crystal_chain.CrystalTests.test_insufficient_budget_does_not_shorten_attempt) ... ok
+test_new_driver_has_no_fixture_purchase_or_input_override (test_crystal_chain.CrystalTests.test_new_driver_has_no_fixture_purchase_or_input_override) ... ok
+test_offline_preparation_and_execute_flags_are_mutually_exclusive (test_crystal_chain.CrystalTests.test_offline_preparation_and_execute_flags_are_mutually_exclusive) ... ok
+test_offline_resume_cannot_start_godot (test_crystal_chain.CrystalTests.test_offline_resume_cannot_start_godot) ... ok
+test_parent_hash_mismatch_rejected_before_snapshot (test_crystal_chain.CrystalTests.test_parent_hash_mismatch_rejected_before_snapshot) ... ok
+test_parent_requires_completed_ten_real_victories (test_crystal_chain.CrystalTests.test_parent_requires_completed_ten_real_victories) ... ok
+test_prepared_state_cannot_skip_import_or_contain_attempts (test_crystal_chain.CrystalTests.test_prepared_state_cannot_skip_import_or_contain_attempts) ... ok
+test_profile_injection_wrong_map_seed_fixture_purchase_rejected (test_crystal_chain.CrystalTests.test_profile_injection_wrong_map_seed_fixture_purchase_rejected) ... ok
+test_readback_requires_real_crystal_depth_and_entire_payload (test_crystal_chain.CrystalTests.test_readback_requires_real_crystal_depth_and_entire_payload) ... ok
+test_tenth_success_caps_at_ten_and_never_requests_eleven (test_crystal_chain.CrystalTests.test_tenth_success_caps_at_ten_and_never_requests_eleven) ... ok
+test_timeout_or_source_failure_permanently_stops (test_crystal_chain.CrystalTests.test_timeout_or_source_failure_permanently_stops) ... ok
+test_two_attempts_use_fixed_seeds_and_parent_counter_baseline (test_crystal_chain.CrystalTests.test_two_attempts_use_fixed_seeds_and_parent_counter_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.121s
+
+OK
