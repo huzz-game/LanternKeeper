@@ -1,0 +1,14 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "candidate_tests": 8,
+  "executed_tests": 0,
+  "engine_started_for_candidate": false,
+  "status": "offline_candidate_not_run",
+  "static_lint": "passed",
+  "pending": [
+    "engine import and parsing",
+    "inspect_scene inherited hierarchy and obstacle",
+    "all candidate tests",
+    "graphics if visual warning acceptance is later required"
+  ]
+}

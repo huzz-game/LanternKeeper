@@ -1,0 +1,34 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "obstacle_world.tscn": {
+    "bytes": 640,
+    "sha256": "d3896dc2fb96701d8a377a3879cf9d8349bf02c891a1cf24adb94bafa1bd02c2"
+  },
+  "offline_lint.json": {
+    "bytes": 795,
+    "sha256": "93faf013ac719f97f10d7460e65ed8ea6c8596bd753e786964779f32e86b900b"
+  },
+  "placement_probe_world.gd": {
+    "bytes": 685,
+    "sha256": "d103299a97cfa8b277ad6e3858454322ccd3e3f8de12de4249c2d8186cc464c1"
+  },
+  "placement_probe_world.tscn": {
+    "bytes": 316,
+    "sha256": "f76bfadd6f645c30c7ce335afa0231916e1b6f117ba0081366be7ed3f6375a48"
+  },
+  "readme.md": {
+    "bytes": 3318,
+    "sha256": "ac04fd0687b4efd8bc5bcd20d9ef086f453614cd45416565004c925ed964f79f"
+  },
+  "status.json": {
+    "bytes": 432,
+    "sha256": "8f1350408b2f8bcf445612652ebe174a884722af629beaf8ec6ebbc1dc5fe5f4"
+  },
+  "test_boss_lifecycle_candidate.gd": {
+    "bytes": 9461,
+    "sha256": "a81647db18ecd7dc783b2ceb559013e9486cacbf5918c2054ec478decb8fe2a8"
+  }
+}
