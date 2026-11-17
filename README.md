@@ -14,10 +14,13 @@
 - `build/windows/` 与旧 `build/LanternKeeper-v0.5.0-windows.zip` 是历史产物，不能代表当前改动。
 - 新发行检查产物位于 `build/release_reports/<时间>/`；仅使用对应 `release.json` 中
   `ok=true` 的源码包和 Windows 包。`visual_approval=pending` 表示仍未通过视觉终验。
-- 操作：WASD / 方向键移动，Space 灯术，Q 大招，Esc 暂停；支持首个手柄的左摇杆、
-  十字键、X / Y / Start。菜单用鼠标或方向键 / Enter。
+- 操作：WASD / 方向键移动，Space / E 主动技能，Q 大招，Esc 暂停；支持首个手柄的左摇杆、
+  十字键、X / Y / Start。菜单用鼠标或方向键 / Enter，手柄 A 确认、B 逐层返回。
 - 设置 → 键盘设置可重绑移动、灯术、大招与暂停，支持冲突提示和恢复默认；首夜引导可关闭。
 - 提着灯移动开花；沿仍然亮着的光迹绕回去触发圈光；灯术自动攻击。
+- 永久进度保存在 `%APPDATA%/Godot/app_userdata/Lantern Keeper/lantern_profile.json`，
+  设置在同目录 `settings.cfg`。v3 存档记录两张地图各自的花海纪录，兼容 v2 旧档；
+  每局战斗不续存，退出后重新出征。不要删除存档目录来更新游戏。
 - [版本范围、验证记录和后续发行工作](docs/v0_5_delivery.md)。
 
 Windows 源码运行和构建（PowerShell）：

@@ -1,5 +1,10 @@
 # 灯守 v0.5.0 · Windows 可玩版本
 
+> 历史开发快照（2026-11-17早期），下文23项测试、旧包路径、v2存档及动画/重绑待办
+> 不是当前状态。最新整合和验收见 [控制台](production/control_board.md)、
+> [发行检查](release_checklist.md)。使用 `build/release_reports/<时间>/release.json`
+> 中 `ok=true` 且内容范围符合需求的包；不要按本文旧路径领取最新版。
+
 日期：2026-11-17。依据 `docs/gdd/` 的新版灯灵、光域、花地和圈光设计实现。
 本轮以 Steam PC 买断方向开发，不接广告、不发营销消息、不付费投放。
 
