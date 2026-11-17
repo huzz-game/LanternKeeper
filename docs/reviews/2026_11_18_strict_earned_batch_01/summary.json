@@ -1,0 +1,80 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "active_ledger": "E:\\code\\huzz-game\\LanternKeeper\\build\\strict_earned_chain\\20261118_041809_6464\\ledger.json",
+  "archived_ledger_is_read_only_evidence": true,
+  "status_at_batch_end": "ready",
+  "resumable_after_next_authorized_window": true,
+  "chain_complete": false,
+  "natural_victory_depths": [
+    1,
+    2
+  ],
+  "next_depth": 3,
+  "next_seed": 1119,
+  "runs": [
+    {
+      "depth": 1,
+      "seed": 1117,
+      "hero": "ah_ying",
+      "victory": true,
+      "technical_ok": true,
+      "earned_stardust": 195,
+      "earned_shards": 5,
+      "purchase": {
+        "already_owned": false,
+        "attempted": false,
+        "cost": 8,
+        "requested": "hua_ling"
+      },
+      "post_runs": 1,
+      "post_wins": 1,
+      "post_stardust": 195,
+      "post_shards": 5,
+      "post_depths": {
+        "crystal": 1,
+        "meadow": 2
+      },
+      "profile_sha256": "70d98cfbbc598f77088f0d6f5164ff52c3c0c127e673b94b8b85a46d26fbf10a",
+      "game_seconds": 407.98,
+      "run_and_readback_wall_seconds": 136.852
+    },
+    {
+      "depth": 2,
+      "seed": 1118,
+      "hero": "ah_ying",
+      "victory": true,
+      "technical_ok": true,
+      "earned_stardust": 240,
+      "earned_shards": 6,
+      "purchase": {
+        "already_owned": false,
+        "attempted": true,
+        "cost": 8,
+        "requested": "hua_ling",
+        "succeeded": true
+      },
+      "post_runs": 2,
+      "post_wins": 2,
+      "post_stardust": 435,
+      "post_shards": 3,
+      "post_depths": {
+        "crystal": 1,
+        "meadow": 3
+      },
+      "profile_sha256": "04346489f9b3f9d2b2d899125e287df8b6fe16c20d89e08caf72f7201291ded9",
+      "game_seconds": 443.45,
+      "run_and_readback_wall_seconds": 143.175
+    }
+  ],
+  "final_save_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_strict_earned_7i5xq07l\\users\\earned\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+  "final_save_sha256": "04346489f9b3f9d2b2d899125e287df8b6fe16c20d89e08caf72f7201291ded9",
+  "source_and_final_save_checked_after_batch": true,
+  "scope": "Headless fixed-60 rule progression only; no rendered/human difficulty or full ten-depth/two-map claim",
+  "limits": {
+    "run_external_seconds": 150,
+    "driver_seconds": 140,
+    "restart_seconds": 45,
+    "batch_seconds": 540,
+    "maximum_attempts_per_batch": 2
+  }
+}
