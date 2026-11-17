@@ -1,0 +1,44 @@
+{
+  "generator": "OpenAI built-in imagegen",
+  "generated_at_date": "2026-11-18",
+  "source_path": "C:/Users/wps/.codex/generated_images/01a1e97d-2903-73d1-b903-40404d1a4db5/exec-908b15cd-d752-426a-85c6-524e31d74614.png",
+  "source_sha256": "7743bd53dc794d519624e40f0f8f8fe70d661041bc3a4a30b332a8bd771d2c49",
+  "reference_path": "docs/gdd/images/ui_04_levelup_cards.jpg",
+  "transparent_background": true,
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_range": [
+    0,
+    255
+  ],
+  "alpha_gt_8_bbox_xyxy": [
+    361,
+    359,
+    886,
+    894
+  ],
+  "pixel_policy": "Original PNG bytes unchanged; use AtlasTexture to address the sprite. No pixel edits or baked count.",
+  "status": "verified_local_asset_strict_reference_fail",
+  "prompt": "Create ONE production UI sprite, isolated on a truly transparent background. Reference image is style/shape guidance only: reproduce the SMALL round brown-and-gold remaining-count medallion at the UPPER RIGHT of the dice button near the bottom of the reference screenshot. Remove the numeral: the center must be completely blank, because Godot renders the real remaining count. The sprite is a round coin-like dark warm brown inset disk with a thin cream-gold beveled rim, a dark brown outer outline, small upper-left highlight and restrained down-right shadow. Front-facing, exact circular silhouette, no perspective. Hand-painted polished fantasy game UI, match the reference badge's simple proportions and muted warm brown/gold colors; not ornate, not an octagon, no runes, no gems, no wood plank, no extra symbols. Only this ONE blank small counter medallion centered on transparent canvas with small safe margin. Do not reproduce the screenshot or dice button or any text. Intended display size is 34×34 pixels, so avoid fine clutter. Preserve alpha transparency outside the sprite including corners. This is a reusable UI asset, not a concept illustration.",
+  "candidate_workspace_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\upgrade_counter_candidate\\counter_medallion.png",
+  "target_path": "ui/level_up/reference_upgrade/art/counter_medallion.png",
+  "reference_sha256": "ef4ef20bb534c36751efc26e6157273666e94e070ff1fbcc86b3704c75dc1afd",
+  "atlas_rect_xywh": [
+    359,
+    357,
+    529,
+    539
+  ],
+  "display_size_logical": [
+    28,
+    28
+  ],
+  "alpha_note": "Alpha=1 outliers excluded by atlas addressing only; full PNG bytes preserved.",
+  "raw_file_byte_identical": true,
+  "central_license_registration_owner": "orchestrator",
+  "validation": "Isolated lint/validate clean, input22 per resolution, count0/1/9/10/99 glyph bounds, actual host dual resolution verified.",
+  "evidence_root": "build/upgrade_focus_counter_candidate/reports",
+  "local_validation_document": "ui/level_up/reference_upgrade/checks/focus_counter_validation.md"
+}

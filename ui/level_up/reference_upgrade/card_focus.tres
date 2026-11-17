@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/level_up/reference_upgrade/card_focus.gdshader" id="1_ek3rq"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_ek3rq")
+shader_parameter/focus_amount = 0.0
+shader_parameter/focus_color = Color(1, 0.96, 0.73, 1)
+shader_parameter/frame_size = Vector2(300, 440)

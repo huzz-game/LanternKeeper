@@ -7,6 +7,7 @@ const GOLD: Texture2D = preload("res://ui/level_up/reference_upgrade/art/gold.tr
 const PURPLE: Texture2D = preload("res://ui/level_up/reference_upgrade/art/purple.tres")
 
 @onready var _frame: TextureRect = $Frame
+@onready var _focus_material: ShaderMaterial = $Frame.material as ShaderMaterial
 @onready var _icon: TextureRect = $Icon
 @onready var _name: Label = $Name
 @onready var _level: ReferenceUpgradeRank = $Details/Level
@@ -55,5 +56,4 @@ func present(data: Dictionary) -> void:
 
 func _update_highlight() -> void:
 	var highlighted: bool = not disabled and (has_focus() or is_hovered())
-	_frame.modulate = Color(1.12, 1.12, 1.12) if highlighted else Color.WHITE
-	$Focus.visible = highlighted
+	_focus_material.set_shader_parameter("focus_amount", 1.0 if highlighted else 0.0)
