@@ -1,0 +1,12 @@
+{
+  "package_and_probe_unchanged": true,
+  "engine_launched_again": false,
+  "pilot_accepted": false,
+  "failure": "Two ProjectSettings property-enumeration warnings; stopped before stress",
+  "png_crc_and_scanlines_valid": true,
+  "image_size": [
+    1280,
+    720
+  ],
+  "png_visual_review": "Actual normal gameplay HUD visible; not visual acceptance comparison"
+}
