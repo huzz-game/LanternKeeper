@@ -147,3 +147,13 @@ PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.p
   `exec-e23208e2-83fe-4abc-a87f-b042260444d8.png`。
   原稿/输出SHA、完整提示和图集区域见同目录 `section_ornaments_manifest.json`。
   灯术/灯芯叶片分隔装饰复用此前已登记的 `result_parts.png`。
+
+### 2026-11-18 升级重抽次数圆牌
+
+- `ui/level_up/reference_upgrade/art/counter_medallion.png`：OpenAI built-in imagegen，
+  以已批准升级稿中的小圆形次数牌为参考生成无字透明棕金圆牌。
+  原始输出 `exec-908b15cd-d752-426a-85c6-524e31d74614.png` 字节保持不变，
+  SHA256 `7743bd53dc794d519624e40f0f8f8fe70d661041bc3a4a30b332a8bd771d2c49`。
+  同目录 `counter_medallion_manifest.json` 保存完整提示、参考 SHA 和图集区域。
+  AtlasTexture 只引用原图区域，真实剩余次数由 Godot 字体渲染；这属于预生成 AI
+  界面素材。来源登记和局部验证不代表原稿与完整实机画面的严格一致性已经通过。

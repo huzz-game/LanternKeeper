@@ -12,7 +12,8 @@
     "ui/run_end/reference_result/art/footer_icons_manifest.json",
     "ui/run_end/reference_result/art/title_plates_v2_manifest.json",
     "ui/level_up/reference_upgrade/art/rank_pips_manifest.json",
-    "ui/run_end/reference_result/art/section_ornaments_manifest.json"
+    "ui/run_end/reference_result/art/section_ornaments_manifest.json",
+    "ui/level_up/reference_upgrade/art/counter_medallion_manifest.json"
   ],
   "assets": [
     {
@@ -78,6 +79,10 @@
     {
       "path": "ui/run_end/reference_result/art/map_title_plaque.png",
       "sha256": "0a9f7bf08c8f4dcf927996a8f378f5b2710431f35efb8f6404da3c5bb2b6e0c4"
+    },
+    {
+      "path": "ui/level_up/reference_upgrade/art/counter_medallion.png",
+      "sha256": "7743bd53dc794d519624e40f0f8f8fe70d661041bc3a4a30b332a8bd771d2c49"
     }
   ]
 }
