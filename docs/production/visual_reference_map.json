@@ -1,0 +1,1309 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-17",
+  "timezone": "Asia/Shanghai",
+  "audit_mode": "read_only_existing_images_and_scene_sources_no_engine_launch",
+  "overall_status": "not_accepted",
+  "reference_policy": {
+    "priority": [
+      "user_combat_target",
+      "approved_original_ui_composed_with_ah_ying_c",
+      "approved_pixellab_facing_and_style",
+      "supporting_visual_direction_boards"
+    ],
+    "combat_primary": "user_combat_target",
+    "approved_combination": "原 UI 构图/框体/金木材质 + 阿萤 C 定稿形象 + 已接受的 PixelLab HD2D 风格与左右镜像；战斗采用用户最新明确基准",
+    "forbidden": [
+      "以现有截图替换批准基准",
+      "把整张概念图铺成战场冒充实现",
+      "自动裁切或配准掩盖位移",
+      "把生成完成视为接入验收通过",
+      "把分镜拼板与单帧全屏做无意义的整体像素评分"
+    ],
+    "composition_note": "原菜单/选角稿仍含早期绿色或棕色斗篷人物。它们负责 UI 构图，人物外形以阿萤 C 覆盖。必须显式分区检查；尚无一张用户批准的合成最终菜单图，不能声称整图逐像素一致。",
+    "storyboard_note": "六张视觉方向图为效果分镜，不是六个可运行全屏场景；按其面板语义映射到真实效果与时间序列，保留原图不裁写。",
+    "unreferenced_screen_policy": "记录缺失参考，不擅自把当前截图升格为批准稿；可继承色板和材质，但准确布局一致性仍待明确基准。"
+  },
+  "capture_protocol": {
+    "required_base_viewport": [
+      1280,
+      720
+    ],
+    "secondary_layout_viewports": [
+      [
+        1920,
+        1080
+      ]
+    ],
+    "renderer": "gl_compatibility rendered framebuffer, not headless dummy renderer",
+    "main_scene": "res://game/night/lantern_keeper.tscn",
+    "physics_step_seconds": 0.016666666666666666,
+    "proposed_fixture_seed": 1117,
+    "fixture_status": "specification_only_not_executed_in_this_audit",
+    "global_fixed_fields": [
+      "隔离 user:// 存档与设置",
+      "显式 seed_override=1117",
+      "UI page 与可见覆盖层断言",
+      "相机位置/缩放/平滑结束",
+      "角色/敌人世界坐标",
+      "Shader 与程序动画时钟",
+      "粒子种子与发射时刻",
+      "鼠标/键盘焦点状态",
+      "字体与资源哈希",
+      "已选升级 ID 与等级",
+      "光敏/震屏/窗口缩放设置"
+    ],
+    "existing_capture_limitations": [
+      "capture_polish.gd 调用 start_run() 未显式传种子，默认使用 Time.get_ticks_usec()",
+      "process_frame 等待并不固定 Shader TIME 或真实帧间隔",
+      "旧截图未附对应源码 commit 与完整资产哈希",
+      "当前场景文件由其它对话继续修改，本次读取不是全工程原子快照",
+      "截图只说明其捕获时刻，不能证明当前运行效果",
+      "awakening_polished.png 实际为升级覆盖层，不能作为觉醒战斗验收"
+    ],
+    "comparison_command_template": "build/visual_venv/Scripts/python.exe tools/visual_compare.py <approved_reference> <actual_frame> --out <evidence_dir>",
+    "dimension_policy": "同尺寸优先；仅显式等比缩放，比例差异时明确 letterbox 并记录补边，禁止自动裁切/配准。",
+    "dynamic_mask_policy": "优先固定动态状态；必须排除时命名说明且输出覆盖率，遮罩区仍属未验证。"
+  },
+  "references": [
+    {
+      "id": "ui_main_menu",
+      "path": "docs/gdd/images/ui_01_main_menu.jpg",
+      "kind": "approved_layout_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\gdd\\images\\ui_01_main_menu.jpg",
+      "sha256": "7de58503d374ebf148f2b46892358fbc00aef5fb4a74f20b8c0e3438ed87cb72",
+      "bytes": 798986,
+      "file_mtime": "2026-11-17T18:06:46+08:00",
+      "resolution": [
+        1376,
+        768
+      ],
+      "decoded_rgba_sha256": "636ec7bf51fe27cbe6bdcffbdce3428e157f011d7098442d147acccb8b224142"
+    },
+    {
+      "id": "ui_hero_select",
+      "path": "docs/gdd/images/ui_02_hero_select.jpg",
+      "kind": "approved_layout_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\gdd\\images\\ui_02_hero_select.jpg",
+      "sha256": "0f8fb237098e0e16d61b5920c8dbfd090463a23c984592bd8ed450d6817cb564",
+      "bytes": 798016,
+      "file_mtime": "2026-11-17T18:06:46+08:00",
+      "resolution": [
+        1376,
+        768
+      ],
+      "decoded_rgba_sha256": "13e1c851216b5245193870f532828164d235b71e52ec3f42089cb222ffa943cb"
+    },
+    {
+      "id": "ui_old_combat",
+      "path": "docs/gdd/images/ui_03_ingame_hud.jpg",
+      "kind": "superseded_combat_layout_secondary_only",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\gdd\\images\\ui_03_ingame_hud.jpg",
+      "sha256": "a55cb885738a41c077603b53999c0c0335b5ef447c357b074422dcf71363b42f",
+      "bytes": 757963,
+      "file_mtime": "2026-11-17T18:06:46+08:00",
+      "resolution": [
+        1376,
+        768
+      ],
+      "decoded_rgba_sha256": "7549ab6365769fefae9f9e0f0be975d5ea732c49ac0183a8d70489fbcbc07325"
+    },
+    {
+      "id": "ui_levelup",
+      "path": "docs/gdd/images/ui_04_levelup_cards.jpg",
+      "kind": "approved_layout_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\gdd\\images\\ui_04_levelup_cards.jpg",
+      "sha256": "ef4ef20bb534c36751efc26e6157273666e94e070ff1fbcc86b3704c75dc1afd",
+      "bytes": 719737,
+      "file_mtime": "2026-11-17T18:06:46+08:00",
+      "resolution": [
+        1376,
+        768
+      ],
+      "decoded_rgba_sha256": "63a4603be1e83c44f00a0e59b63402f3790c1c2bfcf28d51fc79a78df492e33a"
+    },
+    {
+      "id": "hero_c",
+      "path": "docs/gdd/images/hero_candidate_c.jpg",
+      "kind": "approved_character_identity_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\gdd\\images\\hero_candidate_c.jpg",
+      "sha256": "7f70c9a51e63c3d85dd5ccfac2c04d4b3bbe736c8c15599a541382f506814752",
+      "bytes": 612612,
+      "file_mtime": "2026-11-17T18:06:46+08:00",
+      "resolution": [
+        1376,
+        768
+      ],
+      "decoded_rgba_sha256": "d1634b6b66ea8b6a98d27184a1517d10a12ea9d3b8730d197f11039695260f39"
+    },
+    {
+      "id": "direction_combat",
+      "path": "docs/reviews/2026_11_17_visual_direction/01_combat_target.png",
+      "kind": "supporting_visual_direction",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_visual_direction\\01_combat_target.png",
+      "sha256": "6846e89dc8eda5dffaca533baa68ecfb2a271ba248c034e24ac5eaaf2497b780",
+      "bytes": 2068433,
+      "file_mtime": "2026-11-17T19:38:12+08:00",
+      "resolution": [
+        1672,
+        941
+      ],
+      "decoded_rgba_sha256": "a44d1cc658288d4695a514f0986d9805ee68972efbf60bc19ad8acd3ba358e95"
+    },
+    {
+      "id": "direction_bloom",
+      "path": "docs/reviews/2026_11_17_visual_direction/02_light_bloom_loop.png",
+      "kind": "storyboard_temporal_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_visual_direction\\02_light_bloom_loop.png",
+      "sha256": "869b0d26ce832150a932b6affdb2b6322ea75a1849ba7c0f8b09c698e601b816",
+      "bytes": 2582431,
+      "file_mtime": "2026-11-17T19:37:28+08:00",
+      "resolution": [
+        1672,
+        941
+      ],
+      "decoded_rgba_sha256": "b9285a1a8dd5033a5906032aa52a3e23c7daaa011841cfc762f6f7412995745f"
+    },
+    {
+      "id": "direction_heroes",
+      "path": "docs/reviews/2026_11_17_visual_direction/03_heroes_motion.png",
+      "kind": "storyboard_character_motion_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_visual_direction\\03_heroes_motion.png",
+      "sha256": "9734377328d80539858aa4586b9d052cb2a74fc6e35e285482b62fd2b56360cf",
+      "bytes": 2342127,
+      "file_mtime": "2026-11-17T19:41:48+08:00",
+      "resolution": [
+        1672,
+        941
+      ],
+      "decoded_rgba_sha256": "a0d16b2b5d2a8e1c96b5bfc95545b1ff7b5c7e4815e40db45c6de4ffa7e67dc4"
+    },
+    {
+      "id": "direction_awakenings",
+      "path": "docs/reviews/2026_11_17_visual_direction/04_awakenings.png",
+      "kind": "storyboard_eight_effect_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_visual_direction\\04_awakenings.png",
+      "sha256": "e6909d53d7c94f1b5dfadcc83011e05b62b1b6fccf58dcacbaa22539459be005",
+      "bytes": 2387902,
+      "file_mtime": "2026-11-17T19:42:09+08:00",
+      "resolution": [
+        1672,
+        941
+      ],
+      "decoded_rgba_sha256": "f49ef0bf5c906f6da1004e9864c264ecdc4a62de8046f92ab072fc3f92b0f631"
+    },
+    {
+      "id": "direction_enemies",
+      "path": "docs/reviews/2026_11_17_visual_direction/05_enemies_world.png",
+      "kind": "storyboard_world_feedback_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_visual_direction\\05_enemies_world.png",
+      "sha256": "207033bedafc044f8423b703352377ff348e55686deb9dfdf42005fb4950d5c3",
+      "bytes": 2356635,
+      "file_mtime": "2026-11-17T19:41:18+08:00",
+      "resolution": [
+        1679,
+        937
+      ],
+      "decoded_rgba_sha256": "95c00a6f85d222919a78d1977c90bc6e92cc5e1561adf0c0a70b3141994c6cf0"
+    },
+    {
+      "id": "direction_ui",
+      "path": "docs/reviews/2026_11_17_visual_direction/06_ui_feedback.png",
+      "kind": "storyboard_ui_feedback_reference",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_visual_direction\\06_ui_feedback.png",
+      "sha256": "32aed245fe4b593923330670825079e40cbe596771ca3c7a90171747502a41e1",
+      "bytes": 2390026,
+      "file_mtime": "2026-11-17T19:46:23+08:00",
+      "resolution": [
+        1678,
+        937
+      ],
+      "decoded_rgba_sha256": "e73c919f6dce8ae9b181fd3f7be4d7eee34a4978d820806805a45739ec018a4a"
+    },
+    {
+      "id": "user_combat_target",
+      "path": "docs/production/reference/combat_target.png",
+      "kind": "latest_explicit_user_combat_baseline",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\production\\reference\\combat_target.png",
+      "sha256": "0329df04abbed2bfa4bc00838730abe445ba163652ed80b8aad57087159602b9",
+      "bytes": 2535511,
+      "file_mtime": "2026-11-17T20:35:38+08:00",
+      "resolution": [
+        1672,
+        941
+      ],
+      "decoded_rgba_sha256": "a44d1cc658288d4695a514f0986d9805ee68972efbf60bc19ad8acd3ba358e95"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "menu_old",
+      "path": "build/reports/menu.png",
+      "kind": "old_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\menu.png",
+      "sha256": "25a130ec7f58fe14cceec5add59fef70eaf396b7cc6accae87bbfb1749a61a7b",
+      "bytes": 1698636,
+      "file_mtime": "2026-11-17T20:19:47+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "9f69d71ba8417f4e209587dfde4ad1c0bd3f7b83e4903e2aae16caa081c1c2c0",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "prepare_old",
+      "path": "build/reports/prepare.png",
+      "kind": "old_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\prepare.png",
+      "sha256": "9ae7b2a9b87440e4504d9cc9d95940b28eac0050e3e8ec735e4ed497b07ccc76",
+      "bytes": 693990,
+      "file_mtime": "2026-11-17T20:19:47+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "8fe74503b620e12f774a4ebca726baf74c0dcdf06f521cac408bd2db2cd51614",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "combat_old",
+      "path": "build/reports/combat_polished.png",
+      "kind": "old_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\combat_polished.png",
+      "sha256": "be3f4b1adf39829f3a26c3c46ac8504a1db33bb90b7df73495c5ce1b86c7c6a4",
+      "bytes": 897469,
+      "file_mtime": "2026-11-17T20:48:39+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "e411d4f9561b4c13675b44445a3d191b2af42f252f209d76c4bd634a1ebec02d",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "combat_before",
+      "path": "docs/production/reference/combat_before.png",
+      "kind": "preserved_before_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\production\\reference\\combat_before.png",
+      "sha256": "4b5986709d6f878cd491f9d4e6d74dbe2d1c0a842509eda009ff35953b24ad41",
+      "bytes": 865602,
+      "file_mtime": "2026-11-17T20:35:19+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "0c34caaf3c3f5283353bf4dcdb22d382ba164d0bf55f364287b6a3ac7744a6e6",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "loop_old",
+      "path": "build/reports/loop_polished.png",
+      "kind": "old_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\loop_polished.png",
+      "sha256": "3a59b8c5dab7fa9ab1fdbb43b3a1b2f64f19b16e345cc51bf19d4c117077757c",
+      "bytes": 1002679,
+      "file_mtime": "2026-11-17T20:48:46+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "34da944dd053a7d92a32bf44031db04317906c63729df836d656cbc754138caf",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "upgrade_old",
+      "path": "build/reports/upgrade_polished.png",
+      "kind": "old_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\upgrade_polished.png",
+      "sha256": "f2b68a849745a389df27c25a0fdeea1d5b732f7b1738af2e7e5c7728acc45424",
+      "bytes": 585480,
+      "file_mtime": "2026-11-17T20:48:49+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "6f591618151103320809eb170b72c715dc57912d0619a8291eb8dfab7f009b26",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "awakening_mislabeled",
+      "path": "build/reports/awakening_polished.png",
+      "kind": "old_runtime_capture_wrong_state_for_filename",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\awakening_polished.png",
+      "sha256": "ad36817b179f579265f00e7b864e0fc178ee98440742b0126aea31f5618b544a",
+      "bytes": 587809,
+      "file_mtime": "2026-11-17T20:48:48+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "02bc29158b7539c4ac7c85df0f0adf79e7beee3707d631a7b72c75ae85493bd0",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "result_old",
+      "path": "build/reports/result_polished.png",
+      "kind": "old_forced_victory_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\result_polished.png",
+      "sha256": "375629ab1843f69e7a0ff531c62965ff7aa01250cd05971c405c79eeafcb5cd2",
+      "bytes": 582243,
+      "file_mtime": "2026-11-17T20:48:50+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "582068cc52ec0faa77ed24a31cce69c228fe15b418fa0c484daa19f3f3c8be17",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "pause_old",
+      "path": "build/reports/pause.png",
+      "kind": "old_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\pause.png",
+      "sha256": "2965eea20099531b7bb65e1f7cf6d8ab08fc92b11cb0efd20d8b1c5fdaa1e8ae",
+      "bytes": 408691,
+      "file_mtime": "2026-11-17T20:19:54+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "f54222db050b0c947683799e577f2397fd17e3a9c1ffe91e98f1c40aebf2fd85",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "input_settings_old",
+      "path": "build/reports/input_settings_1280.png",
+      "kind": "old_runtime_capture",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\input_settings_1280.png",
+      "sha256": "66fd76fbd7e6a8d467b0a2402c104ab45ca5526da0dadca42f94c928d20313ee",
+      "bytes": 78552,
+      "file_mtime": "2026-11-17T20:38:36+08:00",
+      "resolution": [
+        1280,
+        720
+      ],
+      "decoded_rgba_sha256": "5fa2e0144531fdce586278612a8da26248ff332af41a899a3ce935a9e5dd67df",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "pixellab_heroes",
+      "path": "docs/reviews/2026_11_17_asset_pack/heroes_overview.jpg",
+      "kind": "generated_asset_contact_sheet_not_runtime",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_asset_pack\\heroes_overview.jpg",
+      "sha256": "7720d81db06167b01ef521812b7e028a2c49ee7f08569dddbee5073f83c3a264",
+      "bytes": 71234,
+      "file_mtime": "2026-11-17T20:53:46+08:00",
+      "resolution": [
+        768,
+        648
+      ],
+      "decoded_rgba_sha256": "ce1697cf0dead365e368ff582d5e690ec1e90a5271e8fd6e680486fa25cfe02e",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "pixellab_enemies",
+      "path": "docs/reviews/2026_11_17_asset_pack/enemies_overview.jpg",
+      "kind": "generated_asset_contact_sheet_not_runtime",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_asset_pack\\enemies_overview.jpg",
+      "sha256": "1ebd590940df9e68c17ee08776bd1dda9a67988236fcce920be9b164724a26b7",
+      "bytes": 59371,
+      "file_mtime": "2026-11-17T20:53:48+08:00",
+      "resolution": [
+        768,
+        648
+      ],
+      "decoded_rgba_sha256": "c09083455b641a05b784511dbd16ef0ed91ab0571b413935352308f50aaec539",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    },
+    {
+      "id": "pixellab_pose_audit",
+      "path": "docs/reviews/2026_11_17_asset_pack/hero_pose_audit.jpg",
+      "kind": "generated_asset_selected_frames_not_runtime",
+      "inspected_with_view_image": true,
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_asset_pack\\hero_pose_audit.jpg",
+      "sha256": "0e0253c1e82b8285f66906d7e78a030cb82bc2782c118aa5825f6e4e38911ed0",
+      "bytes": 158206,
+      "file_mtime": "2026-11-17T20:43:04+08:00",
+      "resolution": [
+        768,
+        1728
+      ],
+      "decoded_rgba_sha256": "4e68818fb0acb4939d25ec330c87f3cde2af990fd3d531e7ffe0a3fa461b92f7",
+      "current_runtime_verified": false,
+      "staleness_risk": "Existing capture/contact sheet; source and generation tasks continue changing. File mtime is not trusted capture provenance."
+    }
+  ],
+  "screens": [
+    {
+      "id": "main_menu",
+      "primary_reference_ids": [
+        "ui_main_menu"
+      ],
+      "secondary_reference_ids": [
+        "hero_c"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Menu",
+      "page": "menu",
+      "evidence_ids": [
+        "menu_old"
+      ],
+      "status": "observed_mismatch_old_capture_current_recheck_required",
+      "fixed_state": {
+        "currency": 1280,
+        "shards": 0,
+        "menu_focus": "PlayButton",
+        "hover": "none",
+        "animation_time_seconds": 0.0,
+        "hero_identity": "ah_ying_c",
+        "world_running": false
+      },
+      "comparison_regions": [
+        "title_logo",
+        "left_hero_and_tree",
+        "floating_village",
+        "bottom_play_button",
+        "bottom_three_icon_buttons",
+        "top_right_currency_frame"
+      ],
+      "observed_gaps": [
+        "实机主标题为左侧白色文字，参考为上中部蜂蜜金立体描边大字与灯笼标识",
+        "实机左侧为纵向五个文字按钮，参考底部右侧为大型金色播放按钮及三枚木框图标",
+        "参考左侧人物与树的前景主构图缺失；已批准组合要求用阿萤 C 而非旧绿斗篷形象",
+        "实机背景为高细节紫色大村庄，参考是疏朗星空与少量浮岛桥梁，层次、色块、边线粗细不一致",
+        "右上货币为无框文字，缺少木金胶囊底板、火焰图标与阴影"
+      ],
+      "acceptance_missing": [
+        "阿萤 C 与原 UI 构图组合的明确分区验收",
+        "当前源码的新菜单截图",
+        "焦点/悬停/按下状态各一帧"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "hero_selection",
+      "primary_reference_ids": [
+        "ui_hero_select"
+      ],
+      "secondary_reference_ids": [
+        "hero_c",
+        "direction_heroes"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Prepare",
+      "page": "prepare",
+      "evidence_ids": [
+        "prepare_old"
+      ],
+      "status": "observed_mismatch_old_capture_current_recheck_required",
+      "fixed_state": {
+        "selected_hero": "ah_ying",
+        "selected_map": "meadow",
+        "selected_depth": 1,
+        "long_night": false,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "currency": 1280,
+        "shards": 0,
+        "animation_time_seconds": 0.0,
+        "focus": "DepartButton"
+      },
+      "comparison_regions": [
+        "left_portrait_grid",
+        "central_hero_pedestal",
+        "stat_icon_bars",
+        "right_map_cards",
+        "bottom_right_depart"
+      ],
+      "observed_gaps": [
+        "实机四张等宽角色卡横排，参考为左侧肖像阵列、中央大角色石台、右侧上下地图卡",
+        "实机没有角色石台和石台下三条图标属性条",
+        "地图为单行文字切换，缺少地图缩略图、木框与难度火焰标记",
+        "出发按钮横跨底部，参考为右下金色短宽按钮",
+        "所有卡边为细线圆角面板，缺少参考的厚木边、金属倒角和投影"
+      ],
+      "acceptance_missing": [
+        "锁定/解锁角色与地图卡的明确最终布局",
+        "四角色切换及锁定态实机序列",
+        "当前源码截图"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "combat_hud_world",
+      "primary_reference_ids": [
+        "user_combat_target"
+      ],
+      "secondary_reference_ids": [
+        "ui_old_combat",
+        "hero_c",
+        "direction_combat",
+        "direction_bloom"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/HUD",
+      "world_scene": "res://game/night/night_world.tscn",
+      "page": "hud",
+      "evidence_ids": [
+        "combat_before",
+        "combat_old"
+      ],
+      "status": "quantified_mismatch_before_current_changes_not_verified",
+      "fixed_state": {
+        "seed_override": 1117,
+        "selected_hero": "ah_ying",
+        "selected_map": "meadow",
+        "selected_depth": 1,
+        "long_night": false,
+        "target_level": 8,
+        "target_bloom_label": "32%",
+        "pause_on_focus_loss": false,
+        "camera_zoom": [
+          1.15,
+          1.15
+        ],
+        "comparison_time_seconds": 3.0,
+        "hero_screen_anchor": [
+          640,
+          290
+        ],
+        "note": "目标图角色、敌人、光迹和花地坐标尚未完整标注；这些是下一次固定捕获的明确待制作数据，不代表现有代码能重现该图。"
+      },
+      "comparison_regions": [
+        "top_left_heart_flask_health",
+        "top_center_xp_level_medallion_dawn",
+        "top_right_flower_counter_pause",
+        "bottom_left_wood_slots",
+        "bottom_right_radial_skill_buttons",
+        "central_hero_lighting",
+        "flower_region_edges",
+        "world_props_and_paths"
+      ],
+      "observed_gaps": [
+        "旧实机生命/灯火是两条扁平条与文字，目标为大心形徽章、倾斜瓶体和短血条",
+        "旧实机经验条贯穿顶部且等级为文字，缺少中间金属等级圆章和独立月亮到太阳渐变条",
+        "旧实机技能是矩形按钮，目标为右下灯笼径向冷却环与太阳小圆钮",
+        "旧实机武器槽高而窄并独立描边，目标为连续木底板上的矮方槽",
+        "目标花丛叶片与粉花明显更大，旧实机花地偏细密碎点且有重复条带",
+        "目标敌人体积较大且轮廓/受光状态醒目；旧实机小型敌人辨识弱",
+        "当前 ReferenceLayout 正在新增，旧截图不反映这部分最新改动，必须重拍而非据此判当前失败或通过"
+      ],
+      "measurement": {
+        "report": "build/visual_acceptance/before/report.json",
+        "mae": 34.19633355034722,
+        "rmse": 55.21744142963617,
+        "ssim": 0.4716440944050854,
+        "unmasked_coverage": 1.0,
+        "comparison_kind": "design_gap_not_same_state_regression",
+        "passed": false
+      },
+      "acceptance_missing": [
+        "将目标图可交互 HUD 各构件独立真实实现",
+        "目标场景实体与时间固定数据",
+        "当前重构后的同分辨率实机",
+        "满灯/低灯和技能 0%/50%/100% 状态"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "upgrade_cards",
+      "primary_reference_ids": [
+        "ui_levelup"
+      ],
+      "secondary_reference_ids": [
+        "direction_ui"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Upgrade",
+      "component_scene": "res://ui/night/upgrade_card.tscn",
+      "page": "upgrade",
+      "evidence_ids": [
+        "upgrade_old",
+        "awakening_mislabeled"
+      ],
+      "status": "observed_mismatch",
+      "fixed_state": {
+        "seed_override": 1117,
+        "pending_levels": 1,
+        "card_slots": [
+          "left_normal",
+          "middle_awaken",
+          "right_normal"
+        ],
+        "focus_index": 1,
+        "card_animation_seconds": 1.0,
+        "world_paused": true,
+        "rerolls": 1,
+        "note": "固定具体 choice IDs 与等级；参考文字含旧术语，结构与材质沿用，实际名称必须从 NightContent 明确映射，不能任随机三张卡替代。"
+      },
+      "comparison_regions": [
+        "top_wood_scroll_banner",
+        "left_card",
+        "middle_awakening_card",
+        "right_card",
+        "bottom_dice_skip",
+        "blurred_paused_world"
+      ],
+      "observed_gaps": [
+        "旧实机为统一紫褐面板加细金线，参考卡片有厚金角件、多层内框与蓝/金/紫辉光",
+        "缺少上方木卷轴升级横幅",
+        "实机图标、标题、等级菱形和效果说明不具有参考的分区底板",
+        "实机底部为长文字按钮，参考为独立骰子与快进方形图标按钮",
+        "旧截图未显示参考中间觉醒旗标/突出辉光，也未证明卡片飞入 HUD 的最终轨迹"
+      ],
+      "acceptance_missing": [
+        "固定普通/稀有/觉醒三卡状态",
+        "翻入前/中/后与选择飞行终点截图",
+        "暂停背景暗化或模糊程度基准"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "run_result",
+      "primary_reference_ids": [
+        "direction_ui"
+      ],
+      "reference_panel": "06 黎明结算，右下分镜",
+      "secondary_reference_ids": [
+        "user_combat_target"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Result",
+      "component_scene": "res://ui/night/flower_map.tscn",
+      "page": "result",
+      "evidence_ids": [
+        "result_old"
+      ],
+      "status": "observed_mismatch_and_fullscreen_reference_missing",
+      "fixed_state": {
+        "victory": true,
+        "allow_revive": false,
+        "elapsed_seconds": 444,
+        "bloom_ratio": 0.42,
+        "kills": 386,
+        "reward_stardust": 128,
+        "flower_map": "serialized deterministic real run grid required",
+        "profile": "isolated fixture with successful persistence",
+        "focus": "RetryButton"
+      },
+      "comparison_regions": [
+        "large_real_flower_map",
+        "right_stats_capsules",
+        "bottom_hero_group",
+        "bottom_three_icon_buttons"
+      ],
+      "observed_gaps": [
+        "参考把真实花海地图作为大面积主体，旧实机为左上小方图且主体仅小团花地",
+        "参考右侧四个木金统计胶囊缺失，实机为中部几行文字",
+        "参考下方角色庆祝群像与金色图标按钮缺失",
+        "旧实机为深色大弹窗覆盖 HUD，并有小太阳通知残留；与黎明景观/收尾氛围不同",
+        "已有 result_polished 是强制胜利截图，不能证明自然通关与完整地图展示"
+      ],
+      "acceptance_missing": [
+        "完整 1280×720 结算布局基准；当前只有拼板内小分镜",
+        "真实本局花地图构图，不得用固定概念画伪装",
+        "胜利/失败/可复活/存档失败四种状态",
+        "完整通关后的当前截图"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "hero_animation",
+      "primary_reference_ids": [
+        "hero_c"
+      ],
+      "secondary_reference_ids": [
+        "direction_heroes"
+      ],
+      "runtime_scene": "res://entities/player/ah_ying/lantern_hero.tscn",
+      "integration_scene": "res://game/night/night_world.tscn",
+      "node_path": "NightWorld/LanternHero/Visuals/Sprite2D",
+      "evidence_ids": [
+        "combat_old",
+        "pixellab_heroes",
+        "pixellab_pose_audit"
+      ],
+      "status": "source_assets_reviewed_runtime_animation_not_verified",
+      "fixed_state": {
+        "characters": [
+          "ah_ying",
+          "hua_ling",
+          "xing_chuan",
+          "tong_hu"
+        ],
+        "facings": [
+          "right",
+          "horizontal_mirror_left"
+        ],
+        "view": "low topdown three-quarter, no back-view switching",
+        "actions": [
+          "idle",
+          "walk",
+          "cast",
+          "hurt",
+          "recover"
+        ],
+        "sample_frames": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "background": "same neutral checker or fixed night ground for both references and renders",
+        "camera_zoom": [
+          1.15,
+          1.15
+        ],
+        "shadow_anchor": "feet fixed; visual motion must not move collision origin"
+      },
+      "observed_gaps": [
+        "读取时运行时仍使用 Sprite2D 静帧加位置/旋转/缩放变化，未见 PixelLab 帧动画接入",
+        "阿萤施法 contact sheet 的 frame 8 转成背面，违反当前左右镜像且不切背面的表现约定",
+        "生成帧存在面部/灯体/手部重绘，必须逐帧确认 C 方案的绒边、触角、双绒球与水滴灯身份不漂移",
+        "单张战斗截图不能证明步态、受击恢复、循环接头或左右翻转下提灯方向"
+      ],
+      "acceptance_missing": [
+        "逐角色运行时动画接入与实际帧资源哈希",
+        "阿萤施法背面帧返修或获明确方向变更批准",
+        "四角色全部动作左右预览与运行时固定帧",
+        "脚底/阴影锚点与尺度一致性"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "enemy_animation_world",
+      "primary_reference_ids": [
+        "direction_enemies"
+      ],
+      "secondary_reference_ids": [
+        "user_combat_target"
+      ],
+      "runtime_scene": "res://entities/enemies/shadows/shadow_enemy.tscn",
+      "integration_scene": "res://game/night/night_world.tscn",
+      "node_path": "NightWorld/EnemyPool/*/Sprite2D",
+      "evidence_ids": [
+        "combat_old",
+        "pixellab_enemies"
+      ],
+      "status": "source_assets_reviewed_runtime_animation_not_verified",
+      "fixed_state": {
+        "enemy_ids": [
+          "round",
+          "bat",
+          "moth",
+          "worm",
+          "mist",
+          "shield",
+          "eye",
+          "witch",
+          "elite",
+          "scissors"
+        ],
+        "states": [
+          "dark",
+          "lit",
+          "hit",
+          "death",
+          "pool_reacquired"
+        ],
+        "sample_times_seconds": [
+          0,
+          0.09,
+          0.22,
+          0.6
+        ],
+        "boss_states": [
+          "eye_open",
+          "eye_closed",
+          "witch_cast",
+          "witch_crystal_stun"
+        ],
+        "world_states": [
+          "dark_tide_warning",
+          "dark_tide_wilt",
+          "lamp_off",
+          "lamp_lit",
+          "three_lamp_constellation",
+          "dawn"
+        ]
+      },
+      "comparison_regions": [
+        "enemy_silhouette_face",
+        "hit_glow_outline",
+        "death_particles",
+        "eye_boss_open_closed",
+        "witch_fog_crystal",
+        "lamps_and_constellation",
+        "dawn_ground_palette"
+      ],
+      "observed_gaps": [
+        "旧战斗图敌人尺度较小，不能确认目标的大团体积与暖光描边",
+        "读取时仍为 shadows_clean.png 静态 4×2 图集加调色/压缩伸缩，无法用此证明完整生成帧动画已接入",
+        "PixelLab eye_move 联系表中展示帧没有可见大眼睛，需逐帧确认不是转身/丢脸；eye_blink 闭眼本身不能作为该问题的解释",
+        "暗潮/织雾婆/晶石眩晕/三灯星座/黎明没有对应可比实机截图"
+      ],
+      "acceptance_missing": [
+        "十敌人独立暗/亮/受击/死亡捕获",
+        "两首领完整循环状态及预警截图",
+        "动画朝向、池重置和素材来源哈希",
+        "同一固定场景的世界反馈时间序列"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "bloom_loop",
+      "primary_reference_ids": [
+        "direction_bloom"
+      ],
+      "secondary_reference_ids": [
+        "user_combat_target"
+      ],
+      "runtime_scene": "res://game/night/night_world.tscn",
+      "component_scenes": [
+        "res://game/bloom/bloom_field.tscn",
+        "res://game/bloom/trail_recorder.tscn",
+        "res://assets/vfx/bloom_burst.tscn"
+      ],
+      "evidence_ids": [
+        "loop_old"
+      ],
+      "status": "partial_old_still_frame_only",
+      "fixed_state": {
+        "seed_override": 1117,
+        "light_fuel_ratios": [
+          1.0,
+          0.45
+        ],
+        "loop_radius_world_units": 105,
+        "loop_steps": 210,
+        "sample_times_after_close_seconds": [
+          0,
+          0.06,
+          0.22,
+          0.46,
+          0.6
+        ],
+        "enemies_inside": 4,
+        "flower_grid_before": "fixed empty loop region",
+        "light_radius": "separate from permanent flower territory"
+      },
+      "observed_gaps": [
+        "一张圈光后静帧不能证明 0.06s 顿帧、外圈向内花浪与 0.6s 余韵",
+        "旧花地密度与尺度较参考更细碎，目标为有留白的大花簇",
+        "轨迹头尾/金星闭合点与受击压缩状态尚无逐时刻并列证据"
+      ],
+      "acceptance_missing": [
+        "六个阶段固定时刻录制或截图",
+        "满灯/低灯照明与永久花地相互独立检查",
+        "闭合范围与真实伤害/开花判定一致性"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "awakenings",
+      "primary_reference_ids": [
+        "direction_awakenings"
+      ],
+      "secondary_reference_ids": [
+        "direction_ui",
+        "user_combat_target"
+      ],
+      "runtime_scene": "res://game/night/night_world.tscn",
+      "component_scene": "res://entities/projectiles/glimmer_shot/glimmer_shot.tscn",
+      "evidence_ids": [
+        "awakening_mislabeled"
+      ],
+      "status": "required_runtime_evidence_missing",
+      "fixed_state": {
+        "seed_override": 1117,
+        "arts": [
+          "firefly",
+          "orbit",
+          "pulse",
+          "star",
+          "prism",
+          "thorn",
+          "lantern",
+          "dandelion"
+        ],
+        "one_art_per_comparison": true,
+        "levels": [
+          1,
+          5
+        ],
+        "awakened_states": [
+          false,
+          true
+        ],
+        "view_page": "hud",
+        "pending_levels": 0,
+        "target_positions": "fixed ring plus outside-light target",
+        "sample_times_seconds": [
+          0,
+          0.25,
+          0.5,
+          1,
+          2
+        ]
+      },
+      "observed_gaps": [
+        "awakening_polished.png 实际是升级卡覆盖层，不能验证任何觉醒轨迹",
+        "分镜中八门普通/觉醒对照需要分别验证，四门混合压测无法替代形态验收"
+      ],
+      "acceptance_missing": [
+        "八门各自普通/觉醒相同敌人布局下的录制",
+        "萤河流向、六焰日轮、晨钟波纹、四向天轮、虹链、荆棘园、灯会连接、风之絮外光域目标的可读轮廓",
+        "录制前断言 page=hud 且升级层隐藏"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "pause",
+      "primary_reference_ids": [],
+      "secondary_reference_ids": [
+        "ui_levelup",
+        "direction_ui"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Pause",
+      "page": "pause",
+      "evidence_ids": [
+        "pause_old"
+      ],
+      "status": "exact_layout_reference_missing",
+      "fixed_state": {
+        "seed_override": 1117,
+        "elapsed_seconds": 60,
+        "focus": "ResumeButton",
+        "world_paused": true
+      },
+      "observed_gaps": [
+        "现有截图为平面文字弹窗；尚无用户批准的暂停专属构图，不能推断其像素一致性"
+      ],
+      "acceptance_missing": [
+        "暂停准确布局基准",
+        "文字溢出、焦点、背景暗化与所有按钮状态截图"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "settings",
+      "primary_reference_ids": [],
+      "secondary_reference_ids": [
+        "direction_ui"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Options",
+      "page": "settings",
+      "evidence_ids": [],
+      "status": "exact_layout_reference_and_capture_missing",
+      "fixed_state": {
+        "origin": "menu then pause",
+        "master_volume": 0.85,
+        "music_volume": 0.7,
+        "sfx_volume": 0.85,
+        "screen_shake_scale": 1,
+        "reduce_flashing": false,
+        "fullscreen": false
+      },
+      "observed_gaps": [
+        "本次没有设置整页截图可供外观核对"
+      ],
+      "acceptance_missing": [
+        "设置专属准确布局基准",
+        "菜单/暂停两个入口截图",
+        "滑块极值、勾选状态、键位入口以及焦点边框"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "input_settings",
+      "primary_reference_ids": [],
+      "secondary_reference_ids": [
+        "direction_ui"
+      ],
+      "runtime_scene": "res://ui/input_settings/input_settings.tscn",
+      "integration_scene": "res://game/night/lantern_keeper.tscn",
+      "node_path": "UI/InputSettings",
+      "evidence_ids": [
+        "input_settings_old"
+      ],
+      "status": "functional_screenshot_available_exact_layout_reference_missing",
+      "fixed_state": {
+        "binding_profile": "defaults",
+        "waiting_for_key": false,
+        "focus_action": "move_up",
+        "viewport": [
+          1280,
+          720
+        ]
+      },
+      "observed_gaps": [
+        "平面圆角控件与概念图的厚木金边框不一致，且暂无批准的键位设置专属布局"
+      ],
+      "acceptance_missing": [
+        "默认/录制/冲突/恢复默认四状态截图",
+        "1280与1920布局验收",
+        "专属视觉基准"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "village_shop",
+      "primary_reference_ids": [
+        "direction_ui"
+      ],
+      "reference_panel": "05 萤乡升级，底部中央分镜",
+      "secondary_reference_ids": [
+        "ui_main_menu"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Shop",
+      "page": "shop",
+      "evidence_ids": [],
+      "status": "full_layout_reference_and_runtime_capture_missing",
+      "fixed_state": {
+        "currency": 1280,
+        "building_levels": [
+          0,
+          1,
+          2
+        ],
+        "selected_building": "first available building"
+      },
+      "observed_gaps": [
+        "读取场景为 ShopCards 网格；参考重点是实际房屋由暗到亮、等级徽章和建筑形态改变，目前无截图证明"
+      ],
+      "acceptance_missing": [
+        "全屏商店/萤乡布局基准",
+        "升级前/中/后建筑实机",
+        "余额与买不起/满级状态"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "codex",
+      "primary_reference_ids": [],
+      "secondary_reference_ids": [
+        "ui_main_menu",
+        "ui_levelup"
+      ],
+      "runtime_scene": "res://game/night/lantern_keeper.tscn",
+      "view_scene": "res://ui/night/night_shell.tscn",
+      "node_path": "UI/NightShell/Book",
+      "page": "codex",
+      "evidence_ids": [],
+      "status": "exact_layout_reference_and_capture_missing",
+      "fixed_state": {
+        "discoveries": "empty then all arts",
+        "focus": "BookBack"
+      },
+      "observed_gaps": [
+        "读取场景为 RichTextLabel 书屋，暂无批准布局与实际截图可比较"
+      ],
+      "acceptance_missing": [
+        "图鉴专属参考",
+        "未发现/已发现/觉醒配方长列表截图",
+        "滚动和边界间距检查"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "reward_chest",
+      "primary_reference_ids": [
+        "direction_ui"
+      ],
+      "reference_panel": "04 宝箱，左下分镜",
+      "secondary_reference_ids": [],
+      "runtime_scene": null,
+      "related_asset_scene": "res://entities/pickups/chest/relic_chest.tscn",
+      "evidence_ids": [],
+      "status": "new_night_runtime_flow_not_mapped",
+      "fixed_state": {
+        "reward_count": 3,
+        "phase_times_seconds": [
+          0,
+          0.25,
+          0.5,
+          1
+        ]
+      },
+      "observed_gaps": [
+        "只有设计分镜与旧版 chest 场景，未发现新版夜晚对应宝箱奖励页面的已验收运行证据"
+      ],
+      "acceptance_missing": [
+        "确认新版宝箱对应玩法与运行场景，不可把旧版场景存在当作新流程实现",
+        "开箱与奖励卡呈现固定帧",
+        "若范围变更须明确批准，不得静默忽略分镜"
+      ],
+      "target_viewport": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "source_files_observed": [
+    {
+      "path": "game/night/lantern_keeper.tscn",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\game\\night\\lantern_keeper.tscn",
+      "sha256": "7dc68c942b5ca203928dead11b981b50a5b5e79abebb6ea78bb59a5e77f98851",
+      "bytes": 2225,
+      "file_mtime": "2026-11-17T20:41:25+08:00"
+    },
+    {
+      "path": "game/night/lantern_keeper.gd",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\game\\night\\lantern_keeper.gd",
+      "sha256": "e52a2689e89629ceec25084d8e6418b6483d2dd7fef656725e0ccd9d860155a2",
+      "bytes": 16820,
+      "file_mtime": "2026-11-17T20:46:37+08:00"
+    },
+    {
+      "path": "game/night/night_world.tscn",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\game\\night\\night_world.tscn",
+      "sha256": "3cea29bdbc83fa89c5a17585b0d11603a50d930aa49bdbb8b7af363eb3623548",
+      "bytes": 5300,
+      "file_mtime": "2026-11-17T20:53:32+08:00"
+    },
+    {
+      "path": "ui/night/night_shell.tscn",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\ui\\night\\night_shell.tscn",
+      "sha256": "a2b7c78edfd17a95310c80de6a45a28a055023d7c7687b58ab01b54700d40403",
+      "bytes": 27995,
+      "file_mtime": "2026-11-17T20:48:13+08:00"
+    },
+    {
+      "path": "entities/player/ah_ying/lantern_hero.tscn",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\entities\\player\\ah_ying\\lantern_hero.tscn",
+      "sha256": "88126f19023013ab6109d458f37b2b5ae61ff4d5df239960498fe7699623bddd",
+      "bytes": 2091,
+      "file_mtime": "2026-11-17T20:51:00+08:00"
+    },
+    {
+      "path": "entities/player/ah_ying/lantern_hero.gd",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\entities\\player\\ah_ying\\lantern_hero.gd",
+      "sha256": "336405919d03949924a7b2eaa87a62437fd9fc1b6e82b73e558089fe34a77a51",
+      "bytes": 2840,
+      "file_mtime": "2026-11-17T20:50:55+08:00"
+    },
+    {
+      "path": "entities/enemies/shadows/shadow_enemy.tscn",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\entities\\enemies\\shadows\\shadow_enemy.tscn",
+      "sha256": "f9e9bf6bf75365834f462301bc7dcb6c3eabc1f43a1d4b0d73ade260aefb80cd",
+      "bytes": 833,
+      "file_mtime": "2026-11-17T20:16:07+08:00"
+    },
+    {
+      "path": "entities/enemies/shadows/shadow_enemy.gd",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\entities\\enemies\\shadows\\shadow_enemy.gd",
+      "sha256": "6d829158b734b203365f50eda8540907798e98cbb0e4415246cf8a9096bace81",
+      "bytes": 3182,
+      "file_mtime": "2026-11-17T20:52:29+08:00"
+    },
+    {
+      "path": "tools/capture_polish.gd",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\tools\\capture_polish.gd",
+      "sha256": "cbc01c3ef028dd8847734310842138d0de57722bd1478e9dba1f8353a63c2e49",
+      "bytes": 2252,
+      "file_mtime": "2026-11-17T20:48:11+08:00"
+    },
+    {
+      "path": "assets/_source/pixellab/2026_11_17_v1/plan.json",
+      "absolute_path": "E:\\code\\huzz-game\\LanternKeeper\\assets\\_source\\pixellab\\2026_11_17_v1\\plan.json",
+      "sha256": "d4e043cf0e755b1d5e3f138b0f8f971fef60824d1761d098cecabe2d1a0b9390",
+      "bytes": 41211,
+      "file_mtime": "2026-11-17T20:48:53+08:00"
+    }
+  ],
+  "metadata_recorded_at": "2026-11-17T20:54:05+08:00",
+  "workspace_root": "E:\\code\\huzz-game\\LanternKeeper",
+  "head_at_metadata_time": "fdf7c36b5fc343883562b54a4b54bc05de645b93"
+}
