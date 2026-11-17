@@ -1,0 +1,13 @@
+{
+	"bloom_ratio": 0.0,
+	"captures": [],
+	"controlled_full": "3400 actual BloomField illuminated cells; example statistics and equipment",
+	"elapsed": 0.983333333333335,
+	"evidence_kind": "short real stationary run; result flags injected, not a victory proof",
+	"kills": 0,
+	"output_directory": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\short_userdata_graceful_run\\full_font24",
+	"reward": 2,
+	"seed": 42,
+	"source": "Godot root framebuffer",
+	"user_data_dir": "E:/code/huzz-game/LanternKeeper/build/p24d6/roaming/Godot/app_userdata/Lantern Keeper"
+}
