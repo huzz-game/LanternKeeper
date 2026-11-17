@@ -1,0 +1,181 @@
+{
+  "status": "REJECTED_TRUE_GEOMETRY_AND_VISUAL_FAILURE",
+  "engine_rerun": false,
+  "checker_modified": false,
+  "production_modified": false,
+  "results": [
+    {
+      "stage": "fixed_rim",
+      "file": "controlled_full_victory_1280.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 0,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [],
+      "shadow_offsets": [
+        -9.18660259246826,
+        -9.18660259246826,
+        9.18660259246826,
+        9.18660259246826
+      ]
+    },
+    {
+      "stage": "fixed_rim",
+      "file": "controlled_full_save_failed_1280.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 0,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [],
+      "shadow_offsets": [
+        -9.18660259246826,
+        -9.18660259246826,
+        9.18660259246826,
+        9.18660259246826
+      ]
+    },
+    {
+      "stage": "fixed_rim",
+      "file": "controlled_full_victory_1672.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 0,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [],
+      "shadow_offsets": [
+        -9.18660259246826,
+        -9.18660259246826,
+        9.18660259246826,
+        9.18660259246826
+      ]
+    },
+    {
+      "stage": "fixed_rim",
+      "file": "controlled_full_save_failed_1672.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 0,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [],
+      "shadow_offsets": [
+        -9.18660259246826,
+        -9.18660259246826,
+        9.18660259246826,
+        9.18660259246826
+      ]
+    },
+    {
+      "stage": "fixed_shadow",
+      "file": "controlled_full_victory_1280.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 20300,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [
+        "Top",
+        "Bottom",
+        "Left",
+        "Right"
+      ],
+      "shadow_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "stage": "fixed_shadow",
+      "file": "controlled_full_save_failed_1280.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 20300,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [
+        "Top",
+        "Bottom",
+        "Left",
+        "Right"
+      ],
+      "shadow_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "stage": "fixed_shadow",
+      "file": "controlled_full_victory_1672.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 35290,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [
+        "Top",
+        "Bottom",
+        "Left",
+        "Right"
+      ],
+      "shadow_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "stage": "fixed_shadow",
+      "file": "controlled_full_save_failed_1672.png",
+      "outer_geometry_equal": true,
+      "slots_equal": true,
+      "progress_sha256_equal": true,
+      "progress_cells": 4096,
+      "world_fully_inside": true,
+      "export_bytes_equal": true,
+      "changed_pixels_vs_old_rim": 35290,
+      "all_ten_nodes_recorded": true,
+      "zero_size_nodes": [
+        "Top",
+        "Bottom",
+        "Left",
+        "Right"
+      ],
+      "shadow_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "finding": "Explicit layout_mode keeps corners placed, but serialized anchors_preset overrides reset Shadow and four edge offsets to zero when the parent is reloaded. This explains the observed geometry, but the responsible serialization path needs an isolated reproduction before changing the dispatcher."
+}

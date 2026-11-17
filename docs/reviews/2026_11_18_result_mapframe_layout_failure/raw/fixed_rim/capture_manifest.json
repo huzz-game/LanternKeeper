@@ -1,0 +1,2812 @@
+{
+	"bloom_ratio": 0.0,
+	"captures": [
+		{
+			"actual_progress_cells": 4096,
+			"actual_progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"bounds": {
+				"ArtOne": {
+					"rect": "[P: (705.0, 270.0), S: (122.0, 128.0)]",
+					"visible": true
+				},
+				"Discard": {
+					"rect": "[P: (50.0, 586.0), S: (280.0, 52.0)]",
+					"visible": false
+				},
+				"MapEmpty": {
+					"rect": "[P: (61.0, 155.0), S: (176.0, 33.0)]",
+					"visible": false
+				},
+				"Photo": {
+					"rect": "[P: (258.0, 539.0), S: (236.0, 47.0)]",
+					"visible": true
+				},
+				"Retry": {
+					"rect": "[P: (654.0, 610.0), S: (278.0, 52.0)]",
+					"visible": true
+				},
+				"Return": {
+					"rect": "[P: (956.0, 610.0), S: (256.0, 52.0)]",
+					"visible": true
+				},
+				"Revive": {
+					"rect": "[P: (50.0, 586.0), S: (316.0, 52.0)]",
+					"visible": false
+				},
+				"Status": {
+					"rect": "[P: (136.0, 614.0), S: (494.0, 44.0)]",
+					"visible": true
+				},
+				"TimeValue": {
+					"rect": "[P: (701.0, 167.0), S: (113.0, 33.0)]",
+					"visible": true
+				},
+				"Title": {
+					"rect": "[P: (360.0, 32.0), S: (560.0, 72.0)]",
+					"visible": true
+				},
+				"WickFour": {
+					"rect": "[P: (1091.0, 435.0), S: (124.0, 126.0)]",
+					"visible": true
+				}
+			},
+			"file": "controlled_full_victory_1280.png",
+			"geometry": {
+				"Detail": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						686.0,
+						565.0,
+						544.0,
+						21.0
+					],
+					"visible": true
+				},
+				"FlowerMap": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						66.0,
+						160.0,
+						594.0,
+						368.0
+					],
+					"visible": true
+				},
+				"MapFrame": {
+					"focus_mode": 0,
+					"mouse_filter": 0,
+					"rect": [
+						61.0,
+						155.0,
+						604.0,
+						378.0
+					],
+					"visible": true
+				},
+				"NoticeLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						586.0,
+						1180.0,
+						100.0
+					],
+					"visible": false
+				},
+				"Photo": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						258.0,
+						539.0,
+						236.0,
+						47.0
+					],
+					"visible": true
+				},
+				"PhotoStatus": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						500.0,
+						542.0,
+						165.0,
+						40.0
+					],
+					"visible": true
+				},
+				"SavedDivider": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						595.0,
+						1180.0,
+						4.0
+					],
+					"visible": true
+				},
+				"SavedLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						582.0,
+						1180.0,
+						100.0
+					],
+					"visible": true
+				},
+				"Statistics": {
+					"focus_mode": 0,
+					"mouse_filter": 1,
+					"rect": [
+						686.0,
+						120.0,
+						544.0,
+						120.0
+					],
+					"visible": true
+				},
+				"TimeValue": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						701.0,
+						167.0,
+						113.0,
+						33.0
+					],
+					"visible": true
+				}
+			},
+			"map_viewport": [
+				776,
+				480
+			],
+			"overlay_nodes": {
+				"nodes": [
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							604.0,
+							378.0
+						],
+						"layout_mode": 1,
+						"node": ".",
+						"offsets": [
+							-5.0,
+							-5.0,
+							5.0,
+							5.0
+						],
+						"position": [
+							-5.0,
+							-5.0
+						],
+						"size": [
+							604.0,
+							378.0
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							51.8133964538574,
+							145.813400268555,
+							622.373168945313,
+							396.373229980469
+						],
+						"layout_mode": 1,
+						"node": "Shadow",
+						"offsets": [
+							-9.18660259246826,
+							-9.18660259246826,
+							9.18660259246826,
+							9.18660259246826
+						],
+						"position": [
+							-9.18660259246826,
+							-9.18660259246826
+						],
+						"size": [
+							622.373168945313,
+							396.373229980469
+						],
+						"visible": false,
+						"visible_in_tree": false
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							0.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 0,
+						"node": "TopLeft",
+						"offsets": [
+							0.0,
+							0.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"position": [
+							0.0,
+							0.0
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							619.067016601563,
+							155.0,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "TopRight",
+						"offsets": [
+							-45.9330139160156,
+							0.0,
+							0.0,
+							45.9330139160156
+						],
+						"position": [
+							558.067016601563,
+							0.0
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							487.066986083984,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomLeft",
+						"offsets": [
+							0.0,
+							-45.9330139160156,
+							45.9330139160156,
+							0.0
+						],
+						"position": [
+							0.0,
+							332.066986083984
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							619.067016601563,
+							487.066986083984,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomRight",
+						"offsets": [
+							-45.9330139160156,
+							-45.9330139160156,
+							0.0,
+							0.0
+						],
+						"position": [
+							558.067016601563,
+							332.066986083984
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							106.933013916016,
+							155.0,
+							512.134033203125,
+							10.7177028656006
+						],
+						"layout_mode": 1,
+						"node": "Top",
+						"offsets": [
+							45.9330139160156,
+							0.0,
+							-45.9330139160156,
+							10.7177028656006
+						],
+						"position": [
+							45.9330139160156,
+							0.0
+						],
+						"size": [
+							512.134033203125,
+							10.7177028656006
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							106.933013916016,
+							522.282287597656,
+							512.134033203125,
+							11.4832763671875
+						],
+						"layout_mode": 1,
+						"node": "Bottom",
+						"offsets": [
+							45.9330139160156,
+							-10.7177028656006,
+							-45.9330139160156,
+							0.765550017356873
+						],
+						"position": [
+							45.9330139160156,
+							367.282287597656
+						],
+						"size": [
+							512.134033203125,
+							11.4832763671875
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							200.933013916016,
+							11.4832525253296,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Left",
+						"offsets": [
+							0.0,
+							45.9330139160156,
+							11.4832525253296,
+							-45.9330139160156
+						],
+						"position": [
+							0.0,
+							45.9330139160156
+						],
+						"size": [
+							11.4832525253296,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							653.516723632813,
+							200.933013916016,
+							11.4832763671875,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Right",
+						"offsets": [
+							-11.4832525253296,
+							45.9330139160156,
+							0.0,
+							-45.9330139160156
+						],
+						"position": [
+							592.516723632813,
+							45.9330139160156
+						],
+						"size": [
+							11.4832763671875,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					}
+				],
+				"present": true
+			},
+			"photo_export": {
+				"error": 0,
+				"method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+				"path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\fixed_rim/export_victory_1280.png",
+				"size": [
+					776,
+					480
+				]
+			},
+			"photo_feedback": {
+				"focused": true,
+				"scroll_active": true,
+				"text": "花海图已保存（悬停查看位置）",
+				"tooltip": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\fixed_rim/export_victory_1280.png"
+			},
+			"progress_cells": 4096,
+			"progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"slots": [
+				{
+					"badge": "3",
+					"badge_visible": false,
+					"border_rect": [
+						705.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/firefly.tres",
+					"id": "firefly",
+					"node": "ArtOne",
+					"points": "●●●○○",
+					"points_visible": true,
+					"rank": 3,
+					"rect": [
+						705.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "2",
+					"badge_visible": false,
+					"border_rect": [
+						833.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/dandelion.tres",
+					"id": "dandelion",
+					"node": "ArtTwo",
+					"points": "●●○○○",
+					"points_visible": true,
+					"rank": 2,
+					"rect": [
+						833.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						961.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/star.tres",
+					"id": "star",
+					"node": "ArtThree",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						961.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						1089.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/prism.tres",
+					"id": "prism",
+					"node": "ArtFour",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						1089.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/bottle.tres",
+					"id": "bottle",
+					"node": "WickOne",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/wind.tres",
+					"id": "wind",
+					"node": "WickTwo",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/chart.tres",
+					"id": "chart",
+					"node": "WickThree",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/glass.tres",
+					"id": "glass",
+					"node": "WickFour",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				}
+			],
+			"state": "victory",
+			"viewport": [
+				1280,
+				720
+			],
+			"world_fully_inside": true,
+			"world_rect_in_viewport": [
+				148.0,
+				0.0,
+				628.0,
+				480.0
+			]
+		},
+		{
+			"actual_progress_cells": 4096,
+			"actual_progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"bounds": {
+				"ArtOne": {
+					"rect": "[P: (705.0, 270.0), S: (122.0, 128.0)]",
+					"visible": true
+				},
+				"Discard": {
+					"rect": "[P: (823.0, 634.0), S: (280.0, 52.0)]",
+					"visible": true
+				},
+				"MapEmpty": {
+					"rect": "[P: (61.0, 155.0), S: (176.0, 33.0)]",
+					"visible": false
+				},
+				"Photo": {
+					"rect": "[P: (258.0, 539.0), S: (236.0, 47.0)]",
+					"visible": true
+				},
+				"Retry": {
+					"rect": "[P: (177.0, 634.0), S: (270.0, 52.0)]",
+					"visible": true
+				},
+				"Return": {
+					"rect": "[P: (507.0, 634.0), S: (256.0, 52.0)]",
+					"visible": true
+				},
+				"Revive": {
+					"rect": "[P: (50.0, 634.0), S: (316.0, 52.0)]",
+					"visible": false
+				},
+				"Status": {
+					"rect": "[P: (125.0, 586.0), S: (1030.0, 44.0)]",
+					"visible": true
+				},
+				"TimeValue": {
+					"rect": "[P: (701.0, 167.0), S: (113.0, 33.0)]",
+					"visible": true
+				},
+				"Title": {
+					"rect": "[P: (360.0, 32.0), S: (560.0, 72.0)]",
+					"visible": true
+				},
+				"WickFour": {
+					"rect": "[P: (1091.0, 435.0), S: (124.0, 126.0)]",
+					"visible": true
+				}
+			},
+			"file": "controlled_full_save_failed_1280.png",
+			"geometry": {
+				"Detail": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						686.0,
+						565.0,
+						544.0,
+						21.0
+					],
+					"visible": true
+				},
+				"FlowerMap": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						66.0,
+						160.0,
+						594.0,
+						368.0
+					],
+					"visible": true
+				},
+				"MapFrame": {
+					"focus_mode": 0,
+					"mouse_filter": 0,
+					"rect": [
+						61.0,
+						155.0,
+						604.0,
+						378.0
+					],
+					"visible": true
+				},
+				"NoticeLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						586.0,
+						1180.0,
+						100.0
+					],
+					"visible": true
+				},
+				"Photo": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						258.0,
+						539.0,
+						236.0,
+						47.0
+					],
+					"visible": true
+				},
+				"PhotoStatus": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						500.0,
+						542.0,
+						165.0,
+						40.0
+					],
+					"visible": true
+				},
+				"SavedDivider": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						595.0,
+						1180.0,
+						4.0
+					],
+					"visible": false
+				},
+				"SavedLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						582.0,
+						1180.0,
+						100.0
+					],
+					"visible": false
+				},
+				"Statistics": {
+					"focus_mode": 0,
+					"mouse_filter": 1,
+					"rect": [
+						686.0,
+						120.0,
+						544.0,
+						120.0
+					],
+					"visible": true
+				},
+				"TimeValue": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						701.0,
+						167.0,
+						113.0,
+						33.0
+					],
+					"visible": true
+				}
+			},
+			"map_viewport": [
+				776,
+				480
+			],
+			"overlay_nodes": {
+				"nodes": [
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							604.0,
+							378.0
+						],
+						"layout_mode": 1,
+						"node": ".",
+						"offsets": [
+							-5.0,
+							-5.0,
+							5.0,
+							5.0
+						],
+						"position": [
+							-5.0,
+							-5.0
+						],
+						"size": [
+							604.0,
+							378.0
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							51.8133964538574,
+							145.813400268555,
+							622.373168945313,
+							396.373229980469
+						],
+						"layout_mode": 1,
+						"node": "Shadow",
+						"offsets": [
+							-9.18660259246826,
+							-9.18660259246826,
+							9.18660259246826,
+							9.18660259246826
+						],
+						"position": [
+							-9.18660259246826,
+							-9.18660259246826
+						],
+						"size": [
+							622.373168945313,
+							396.373229980469
+						],
+						"visible": false,
+						"visible_in_tree": false
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							0.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 0,
+						"node": "TopLeft",
+						"offsets": [
+							0.0,
+							0.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"position": [
+							0.0,
+							0.0
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							619.067016601563,
+							155.0,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "TopRight",
+						"offsets": [
+							-45.9330139160156,
+							0.0,
+							0.0,
+							45.9330139160156
+						],
+						"position": [
+							558.067016601563,
+							0.0
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							487.066986083984,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomLeft",
+						"offsets": [
+							0.0,
+							-45.9330139160156,
+							45.9330139160156,
+							0.0
+						],
+						"position": [
+							0.0,
+							332.066986083984
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							619.067016601563,
+							487.066986083984,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomRight",
+						"offsets": [
+							-45.9330139160156,
+							-45.9330139160156,
+							0.0,
+							0.0
+						],
+						"position": [
+							558.067016601563,
+							332.066986083984
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							106.933013916016,
+							155.0,
+							512.134033203125,
+							10.7177028656006
+						],
+						"layout_mode": 1,
+						"node": "Top",
+						"offsets": [
+							45.9330139160156,
+							0.0,
+							-45.9330139160156,
+							10.7177028656006
+						],
+						"position": [
+							45.9330139160156,
+							0.0
+						],
+						"size": [
+							512.134033203125,
+							10.7177028656006
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							106.933013916016,
+							522.282287597656,
+							512.134033203125,
+							11.4832763671875
+						],
+						"layout_mode": 1,
+						"node": "Bottom",
+						"offsets": [
+							45.9330139160156,
+							-10.7177028656006,
+							-45.9330139160156,
+							0.765550017356873
+						],
+						"position": [
+							45.9330139160156,
+							367.282287597656
+						],
+						"size": [
+							512.134033203125,
+							11.4832763671875
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							200.933013916016,
+							11.4832525253296,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Left",
+						"offsets": [
+							0.0,
+							45.9330139160156,
+							11.4832525253296,
+							-45.9330139160156
+						],
+						"position": [
+							0.0,
+							45.9330139160156
+						],
+						"size": [
+							11.4832525253296,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							653.516723632813,
+							200.933013916016,
+							11.4832763671875,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Right",
+						"offsets": [
+							-11.4832525253296,
+							45.9330139160156,
+							0.0,
+							-45.9330139160156
+						],
+						"position": [
+							592.516723632813,
+							45.9330139160156
+						],
+						"size": [
+							11.4832763671875,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					}
+				],
+				"present": true
+			},
+			"photo_export": {
+				"error": 0,
+				"method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+				"path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\fixed_rim/export_save_failed_1280.png",
+				"size": [
+					776,
+					480
+				]
+			},
+			"photo_feedback": {
+				"focused": true,
+				"scroll_active": true,
+				"text": "花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。",
+				"tooltip": "花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。"
+			},
+			"photo_feedback_fixture": "Injected long photo error after successful real PNG export",
+			"progress_cells": 4096,
+			"progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"slots": [
+				{
+					"badge": "3",
+					"badge_visible": false,
+					"border_rect": [
+						705.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/firefly.tres",
+					"id": "firefly",
+					"node": "ArtOne",
+					"points": "●●●○○",
+					"points_visible": true,
+					"rank": 3,
+					"rect": [
+						705.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "2",
+					"badge_visible": false,
+					"border_rect": [
+						833.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/dandelion.tres",
+					"id": "dandelion",
+					"node": "ArtTwo",
+					"points": "●●○○○",
+					"points_visible": true,
+					"rank": 2,
+					"rect": [
+						833.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						961.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/star.tres",
+					"id": "star",
+					"node": "ArtThree",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						961.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						1089.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/prism.tres",
+					"id": "prism",
+					"node": "ArtFour",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						1089.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/bottle.tres",
+					"id": "bottle",
+					"node": "WickOne",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/wind.tres",
+					"id": "wind",
+					"node": "WickTwo",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/chart.tres",
+					"id": "chart",
+					"node": "WickThree",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/glass.tres",
+					"id": "glass",
+					"node": "WickFour",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				}
+			],
+			"state": "save_failed",
+			"viewport": [
+				1280,
+				720
+			],
+			"world_fully_inside": true,
+			"world_rect_in_viewport": [
+				148.0,
+				0.0,
+				628.0,
+				480.0
+			]
+		},
+		{
+			"actual_progress_cells": 4096,
+			"actual_progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"bounds": {
+				"ArtOne": {
+					"rect": "[P: (705.0, 270.0), S: (122.0, 128.0)]",
+					"visible": true
+				},
+				"Discard": {
+					"rect": "[P: (823.0, 634.0), S: (280.0, 52.0)]",
+					"visible": false
+				},
+				"MapEmpty": {
+					"rect": "[P: (61.0, 155.0), S: (176.0, 33.0)]",
+					"visible": false
+				},
+				"Photo": {
+					"rect": "[P: (258.0, 539.0), S: (236.0, 47.0)]",
+					"visible": true
+				},
+				"Retry": {
+					"rect": "[P: (654.0, 610.0), S: (278.0, 52.0)]",
+					"visible": true
+				},
+				"Return": {
+					"rect": "[P: (956.0, 610.0), S: (256.0, 52.0)]",
+					"visible": true
+				},
+				"Revive": {
+					"rect": "[P: (50.0, 634.0), S: (316.0, 52.0)]",
+					"visible": false
+				},
+				"Status": {
+					"rect": "[P: (136.0, 614.0), S: (494.0, 44.0)]",
+					"visible": true
+				},
+				"TimeValue": {
+					"rect": "[P: (701.0, 167.0), S: (113.0, 33.0)]",
+					"visible": true
+				},
+				"Title": {
+					"rect": "[P: (360.0, 32.0), S: (560.0, 72.0)]",
+					"visible": true
+				},
+				"WickFour": {
+					"rect": "[P: (1091.0, 435.0), S: (124.0, 126.0)]",
+					"visible": true
+				}
+			},
+			"file": "controlled_full_victory_1672.png",
+			"geometry": {
+				"Detail": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						686.0,
+						565.0,
+						544.0,
+						21.0
+					],
+					"visible": true
+				},
+				"FlowerMap": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						66.0,
+						160.0,
+						594.0,
+						368.0
+					],
+					"visible": true
+				},
+				"MapFrame": {
+					"focus_mode": 0,
+					"mouse_filter": 0,
+					"rect": [
+						61.0,
+						155.0,
+						604.0,
+						378.0
+					],
+					"visible": true
+				},
+				"NoticeLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						586.0,
+						1180.0,
+						100.0
+					],
+					"visible": false
+				},
+				"Photo": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						258.0,
+						539.0,
+						236.0,
+						47.0
+					],
+					"visible": true
+				},
+				"PhotoStatus": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						500.0,
+						542.0,
+						165.0,
+						40.0
+					],
+					"visible": true
+				},
+				"SavedDivider": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						595.0,
+						1180.0,
+						4.0
+					],
+					"visible": true
+				},
+				"SavedLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						582.0,
+						1180.0,
+						100.0
+					],
+					"visible": true
+				},
+				"Statistics": {
+					"focus_mode": 0,
+					"mouse_filter": 1,
+					"rect": [
+						686.0,
+						120.0,
+						544.0,
+						120.0
+					],
+					"visible": true
+				},
+				"TimeValue": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						701.0,
+						167.0,
+						113.0,
+						33.0
+					],
+					"visible": true
+				}
+			},
+			"map_viewport": [
+				776,
+				480
+			],
+			"overlay_nodes": {
+				"nodes": [
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							604.0,
+							378.0
+						],
+						"layout_mode": 1,
+						"node": ".",
+						"offsets": [
+							-5.0,
+							-5.0,
+							5.0,
+							5.0
+						],
+						"position": [
+							-5.0,
+							-5.0
+						],
+						"size": [
+							604.0,
+							378.0
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							51.8133964538574,
+							145.813400268555,
+							622.373168945313,
+							396.373229980469
+						],
+						"layout_mode": 1,
+						"node": "Shadow",
+						"offsets": [
+							-9.18660259246826,
+							-9.18660259246826,
+							9.18660259246826,
+							9.18660259246826
+						],
+						"position": [
+							-9.18660259246826,
+							-9.18660259246826
+						],
+						"size": [
+							622.373168945313,
+							396.373229980469
+						],
+						"visible": false,
+						"visible_in_tree": false
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							0.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 0,
+						"node": "TopLeft",
+						"offsets": [
+							0.0,
+							0.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"position": [
+							0.0,
+							0.0
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							619.067016601563,
+							155.0,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "TopRight",
+						"offsets": [
+							-45.9330139160156,
+							0.0,
+							0.0,
+							45.9330139160156
+						],
+						"position": [
+							558.067016601563,
+							0.0
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							487.066986083984,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomLeft",
+						"offsets": [
+							0.0,
+							-45.9330139160156,
+							45.9330139160156,
+							0.0
+						],
+						"position": [
+							0.0,
+							332.066986083984
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							619.067016601563,
+							487.066986083984,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomRight",
+						"offsets": [
+							-45.9330139160156,
+							-45.9330139160156,
+							0.0,
+							0.0
+						],
+						"position": [
+							558.067016601563,
+							332.066986083984
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							106.933013916016,
+							155.0,
+							512.134033203125,
+							10.7177028656006
+						],
+						"layout_mode": 1,
+						"node": "Top",
+						"offsets": [
+							45.9330139160156,
+							0.0,
+							-45.9330139160156,
+							10.7177028656006
+						],
+						"position": [
+							45.9330139160156,
+							0.0
+						],
+						"size": [
+							512.134033203125,
+							10.7177028656006
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							106.933013916016,
+							522.282287597656,
+							512.134033203125,
+							11.4832763671875
+						],
+						"layout_mode": 1,
+						"node": "Bottom",
+						"offsets": [
+							45.9330139160156,
+							-10.7177028656006,
+							-45.9330139160156,
+							0.765550017356873
+						],
+						"position": [
+							45.9330139160156,
+							367.282287597656
+						],
+						"size": [
+							512.134033203125,
+							11.4832763671875
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							200.933013916016,
+							11.4832525253296,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Left",
+						"offsets": [
+							0.0,
+							45.9330139160156,
+							11.4832525253296,
+							-45.9330139160156
+						],
+						"position": [
+							0.0,
+							45.9330139160156
+						],
+						"size": [
+							11.4832525253296,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							653.516723632813,
+							200.933013916016,
+							11.4832763671875,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Right",
+						"offsets": [
+							-11.4832525253296,
+							45.9330139160156,
+							0.0,
+							-45.9330139160156
+						],
+						"position": [
+							592.516723632813,
+							45.9330139160156
+						],
+						"size": [
+							11.4832763671875,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					}
+				],
+				"present": true
+			},
+			"photo_export": {
+				"error": 0,
+				"method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+				"path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\fixed_rim/export_victory_1672.png",
+				"size": [
+					776,
+					480
+				]
+			},
+			"photo_feedback": {
+				"focused": true,
+				"scroll_active": true,
+				"text": "花海图已保存（悬停查看位置）",
+				"tooltip": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\fixed_rim/export_victory_1672.png"
+			},
+			"progress_cells": 4096,
+			"progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"slots": [
+				{
+					"badge": "3",
+					"badge_visible": false,
+					"border_rect": [
+						705.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/firefly.tres",
+					"id": "firefly",
+					"node": "ArtOne",
+					"points": "●●●○○",
+					"points_visible": true,
+					"rank": 3,
+					"rect": [
+						705.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "2",
+					"badge_visible": false,
+					"border_rect": [
+						833.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/dandelion.tres",
+					"id": "dandelion",
+					"node": "ArtTwo",
+					"points": "●●○○○",
+					"points_visible": true,
+					"rank": 2,
+					"rect": [
+						833.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						961.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/star.tres",
+					"id": "star",
+					"node": "ArtThree",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						961.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						1089.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/prism.tres",
+					"id": "prism",
+					"node": "ArtFour",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						1089.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/bottle.tres",
+					"id": "bottle",
+					"node": "WickOne",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/wind.tres",
+					"id": "wind",
+					"node": "WickTwo",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/chart.tres",
+					"id": "chart",
+					"node": "WickThree",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/glass.tres",
+					"id": "glass",
+					"node": "WickFour",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				}
+			],
+			"state": "victory",
+			"viewport": [
+				1672,
+				941
+			],
+			"world_fully_inside": true,
+			"world_rect_in_viewport": [
+				148.0,
+				0.0,
+				628.0,
+				480.0
+			]
+		},
+		{
+			"actual_progress_cells": 4096,
+			"actual_progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"bounds": {
+				"ArtOne": {
+					"rect": "[P: (705.0, 270.0), S: (122.0, 128.0)]",
+					"visible": true
+				},
+				"Discard": {
+					"rect": "[P: (823.0, 634.0), S: (280.0, 52.0)]",
+					"visible": true
+				},
+				"MapEmpty": {
+					"rect": "[P: (61.0, 155.0), S: (176.0, 33.0)]",
+					"visible": false
+				},
+				"Photo": {
+					"rect": "[P: (258.0, 539.0), S: (236.0, 47.0)]",
+					"visible": true
+				},
+				"Retry": {
+					"rect": "[P: (177.0, 634.0), S: (270.0, 52.0)]",
+					"visible": true
+				},
+				"Return": {
+					"rect": "[P: (507.0, 634.0), S: (256.0, 52.0)]",
+					"visible": true
+				},
+				"Revive": {
+					"rect": "[P: (50.0, 634.0), S: (316.0, 52.0)]",
+					"visible": false
+				},
+				"Status": {
+					"rect": "[P: (125.0, 586.0), S: (1030.0, 44.0)]",
+					"visible": true
+				},
+				"TimeValue": {
+					"rect": "[P: (701.0, 167.0), S: (113.0, 33.0)]",
+					"visible": true
+				},
+				"Title": {
+					"rect": "[P: (360.0, 32.0), S: (560.0, 72.0)]",
+					"visible": true
+				},
+				"WickFour": {
+					"rect": "[P: (1091.0, 435.0), S: (124.0, 126.0)]",
+					"visible": true
+				}
+			},
+			"file": "controlled_full_save_failed_1672.png",
+			"geometry": {
+				"Detail": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						686.0,
+						565.0,
+						544.0,
+						21.0
+					],
+					"visible": true
+				},
+				"FlowerMap": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						66.0,
+						160.0,
+						594.0,
+						368.0
+					],
+					"visible": true
+				},
+				"MapFrame": {
+					"focus_mode": 0,
+					"mouse_filter": 0,
+					"rect": [
+						61.0,
+						155.0,
+						604.0,
+						378.0
+					],
+					"visible": true
+				},
+				"NoticeLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						586.0,
+						1180.0,
+						100.0
+					],
+					"visible": true
+				},
+				"Photo": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						258.0,
+						539.0,
+						236.0,
+						47.0
+					],
+					"visible": true
+				},
+				"PhotoStatus": {
+					"focus_mode": 2,
+					"mouse_filter": 0,
+					"rect": [
+						500.0,
+						542.0,
+						165.0,
+						40.0
+					],
+					"visible": true
+				},
+				"SavedDivider": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						595.0,
+						1180.0,
+						4.0
+					],
+					"visible": false
+				},
+				"SavedLayout": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						50.0,
+						582.0,
+						1180.0,
+						100.0
+					],
+					"visible": false
+				},
+				"Statistics": {
+					"focus_mode": 0,
+					"mouse_filter": 1,
+					"rect": [
+						686.0,
+						120.0,
+						544.0,
+						120.0
+					],
+					"visible": true
+				},
+				"TimeValue": {
+					"focus_mode": 0,
+					"mouse_filter": 2,
+					"rect": [
+						701.0,
+						167.0,
+						113.0,
+						33.0
+					],
+					"visible": true
+				}
+			},
+			"map_viewport": [
+				776,
+				480
+			],
+			"overlay_nodes": {
+				"nodes": [
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							604.0,
+							378.0
+						],
+						"layout_mode": 1,
+						"node": ".",
+						"offsets": [
+							-5.0,
+							-5.0,
+							5.0,
+							5.0
+						],
+						"position": [
+							-5.0,
+							-5.0
+						],
+						"size": [
+							604.0,
+							378.0
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							51.8133964538574,
+							145.813400268555,
+							622.373168945313,
+							396.373229980469
+						],
+						"layout_mode": 1,
+						"node": "Shadow",
+						"offsets": [
+							-9.18660259246826,
+							-9.18660259246826,
+							9.18660259246826,
+							9.18660259246826
+						],
+						"position": [
+							-9.18660259246826,
+							-9.18660259246826
+						],
+						"size": [
+							622.373168945313,
+							396.373229980469
+						],
+						"visible": false,
+						"visible_in_tree": false
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							0.0
+						],
+						"global_rect": [
+							61.0,
+							155.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 0,
+						"node": "TopLeft",
+						"offsets": [
+							0.0,
+							0.0,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"position": [
+							0.0,
+							0.0
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							619.067016601563,
+							155.0,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "TopRight",
+						"offsets": [
+							-45.9330139160156,
+							0.0,
+							0.0,
+							45.9330139160156
+						],
+						"position": [
+							558.067016601563,
+							0.0
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							487.066986083984,
+							45.9330139160156,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomLeft",
+						"offsets": [
+							0.0,
+							-45.9330139160156,
+							45.9330139160156,
+							0.0
+						],
+						"position": [
+							0.0,
+							332.066986083984
+						],
+						"size": [
+							45.9330139160156,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							619.067016601563,
+							487.066986083984,
+							45.9329833984375,
+							45.9330139160156
+						],
+						"layout_mode": 1,
+						"node": "BottomRight",
+						"offsets": [
+							-45.9330139160156,
+							-45.9330139160156,
+							0.0,
+							0.0
+						],
+						"position": [
+							558.067016601563,
+							332.066986083984
+						],
+						"size": [
+							45.9329833984375,
+							45.9330139160156
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							1.0,
+							0.0
+						],
+						"global_rect": [
+							106.933013916016,
+							155.0,
+							512.134033203125,
+							10.7177028656006
+						],
+						"layout_mode": 1,
+						"node": "Top",
+						"offsets": [
+							45.9330139160156,
+							0.0,
+							-45.9330139160156,
+							10.7177028656006
+						],
+						"position": [
+							45.9330139160156,
+							0.0
+						],
+						"size": [
+							512.134033203125,
+							10.7177028656006
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							1.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							106.933013916016,
+							522.282287597656,
+							512.134033203125,
+							11.4832763671875
+						],
+						"layout_mode": 1,
+						"node": "Bottom",
+						"offsets": [
+							45.9330139160156,
+							-10.7177028656006,
+							-45.9330139160156,
+							0.765550017356873
+						],
+						"position": [
+							45.9330139160156,
+							367.282287597656
+						],
+						"size": [
+							512.134033203125,
+							11.4832763671875
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							0.0,
+							0.0,
+							0.0,
+							1.0
+						],
+						"global_rect": [
+							61.0,
+							200.933013916016,
+							11.4832525253296,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Left",
+						"offsets": [
+							0.0,
+							45.9330139160156,
+							11.4832525253296,
+							-45.9330139160156
+						],
+						"position": [
+							0.0,
+							45.9330139160156
+						],
+						"size": [
+							11.4832525253296,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					},
+					{
+						"anchors": [
+							1.0,
+							0.0,
+							1.0,
+							1.0
+						],
+						"global_rect": [
+							653.516723632813,
+							200.933013916016,
+							11.4832763671875,
+							286.133972167969
+						],
+						"layout_mode": 1,
+						"node": "Right",
+						"offsets": [
+							-11.4832525253296,
+							45.9330139160156,
+							0.0,
+							-45.9330139160156
+						],
+						"position": [
+							592.516723632813,
+							45.9330139160156
+						],
+						"size": [
+							11.4832763671875,
+							286.133972167969
+						],
+						"visible": true,
+						"visible_in_tree": true
+					}
+				],
+				"present": true
+			},
+			"photo_export": {
+				"error": 0,
+				"method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+				"path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\fixed_rim/export_save_failed_1672.png",
+				"size": [
+					776,
+					480
+				]
+			},
+			"photo_feedback": {
+				"focused": true,
+				"scroll_active": true,
+				"text": "花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。",
+				"tooltip": "花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。花海图保存失败，请检查磁盘权限。"
+			},
+			"photo_feedback_fixture": "Injected long photo error after successful real PNG export",
+			"progress_cells": 4096,
+			"progress_sha256": "dfe4166acd04da4787afec4f44f37e1d36e260a79ec599302c79aee67014b5ca",
+			"slots": [
+				{
+					"badge": "3",
+					"badge_visible": false,
+					"border_rect": [
+						705.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/firefly.tres",
+					"id": "firefly",
+					"node": "ArtOne",
+					"points": "●●●○○",
+					"points_visible": true,
+					"rank": 3,
+					"rect": [
+						705.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "2",
+					"badge_visible": false,
+					"border_rect": [
+						833.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/dandelion.tres",
+					"id": "dandelion",
+					"node": "ArtTwo",
+					"points": "●●○○○",
+					"points_visible": true,
+					"rank": 2,
+					"rect": [
+						833.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						961.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/star.tres",
+					"id": "star",
+					"node": "ArtThree",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						961.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": false,
+					"border_rect": [
+						1089.0,
+						270.0,
+						122.0,
+						108.0
+					],
+					"icon": "res://assets/vfx/icons/prism.tres",
+					"id": "prism",
+					"node": "ArtFour",
+					"points": "●○○○○",
+					"points_visible": true,
+					"rank": 1,
+					"rect": [
+						1089.0,
+						270.0,
+						122.0,
+						128.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/bottle.tres",
+					"id": "bottle",
+					"node": "WickOne",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						701.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/wind.tres",
+					"id": "wind",
+					"node": "WickTwo",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						831.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/chart.tres",
+					"id": "chart",
+					"node": "WickThree",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						961.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				},
+				{
+					"badge": "1",
+					"badge_visible": true,
+					"border_rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					],
+					"icon": "res://assets/vfx/icons/glass.tres",
+					"id": "glass",
+					"node": "WickFour",
+					"points": "●○○○○",
+					"points_visible": false,
+					"rank": 1,
+					"rect": [
+						1091.0,
+						435.0,
+						124.0,
+						126.0
+					]
+				}
+			],
+			"state": "save_failed",
+			"viewport": [
+				1672,
+				941
+			],
+			"world_fully_inside": true,
+			"world_rect_in_viewport": [
+				148.0,
+				0.0,
+				628.0,
+				480.0
+			]
+		}
+	],
+	"controlled_full": "3400 actual BloomField illuminated cells; example statistics and equipment",
+	"elapsed": 0.983333333333335,
+	"evidence_kind": "short real stationary run; result flags injected, not a victory proof",
+	"kills": 0,
+	"output_directory": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\fixed_rim",
+	"reward": 2,
+	"seed": 42,
+	"source": "Godot root framebuffer",
+	"user_data_dir": "E:/code/huzz-game/LanternKeeper/build/result_landscape/map_frame_preparation/layout_trial_ebde35e3/isolated/roaming/Godot/app_userdata/Lantern Keeper"
+}

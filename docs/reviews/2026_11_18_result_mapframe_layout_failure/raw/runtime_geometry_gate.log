@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "E:\code\huzz-game\LanternKeeper\build\result_landscape\map_frame_preparation\layout_mode_fix\check_overlay_geometry.py", line 20, in <module>
+    assert node[key]==other[key],(a['file'],name,key,node[key],other[key])
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('controlled_full_victory_1280.png', 'Shadow', 'global_rect', [51.8133964538574, 145.813400268555, 622.373168945313, 396.373229980469], [61.0, 155.0, 604.0, 378.0])

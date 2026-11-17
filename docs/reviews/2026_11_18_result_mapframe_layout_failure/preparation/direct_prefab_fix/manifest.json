@@ -1,0 +1,14 @@
+{
+  "status": "prepared_offline_no_engine",
+  "only_changes": [
+    "Host MapFrame StyleBox shadow_size 3 -> 0",
+    "Prefab Shadow.visible false -> true"
+  ],
+  "nested_child_overrides_in_host": false,
+  "files": {
+    "rim_only/host.tscn": "405563badde81bb176feda873e8bdbdd44cd2cfe8b3d5d5054fcb84d8ee260d7",
+    "rim_only/frame_overlay.tscn": "6ba32065fcbea918671f90a55f0f0f1970043f660b540b97652e86f4498c50c9",
+    "rim_shadow/host.tscn": "4c81d8ce06aa77afabc90ac9c576824ac9b151ee4015ade642526fec506c098e",
+    "rim_shadow/frame_overlay.tscn": "5d4b22cc47eeb6bad7c5e52d435db178ba9ce40c61a86d7a9e018688221c4cd5"
+  }
+}

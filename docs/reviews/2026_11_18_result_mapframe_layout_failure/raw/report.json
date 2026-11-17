@@ -1,0 +1,92 @@
+{
+  "status": "failed_stop",
+  "source": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\layout_trial_ebde35e3\\source",
+  "prior_trial": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\retry_b026172f",
+  "freeze": "8cb77392990709ceeda585b773dd2b895ce1f8a1",
+  "scope": "2 preserved-scene trace frames, then8 fixed frames; original baseline reused",
+  "steps": [
+    {
+      "name": "lint",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "import",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "old_rim_parent",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "old_rim_overlay",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "old_rim_trace",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "old_shadow_parent",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "old_shadow_overlay",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "old_shadow_trace",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "fixed_rim_parent",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "fixed_rim_overlay",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "fixed_rim",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "apply_fixed_shadow",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "fixed_shadow_parent",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "fixed_shadow_overlay",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "fixed_shadow",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "runtime_geometry_gate",
+      "exit": 1,
+      "diagnostic_errors": []
+    }
+  ],
+  "engine_started": true,
+  "failure": "RuntimeError('runtime_geometry_gate failed')",
+  "production_owned_unchanged": true
+}

@@ -1,0 +1,20 @@
+{
+  "status": "offline_fix_proposal_not_run",
+  "changes": "Only nine explicit layout_mode=1 declarations; TopLeft remains fixed offsets mode0. No anchor/offset/art/material change.",
+  "anchored_controls": [
+    "FrameDecoration",
+    "Shadow",
+    "TopRight",
+    "BottomLeft",
+    "BottomRight",
+    "Top",
+    "Bottom",
+    "Left",
+    "Right"
+  ],
+  "original_sha256": "ab8f089812797f4ab610b8d6964c57c736ec347c08df0162eea6c326a5fb5a4f",
+  "candidate_sha256": "6ba32065fcbea918671f90a55f0f0f1970043f660b540b97652e86f4498c50c9",
+  "dispatcher_modified": false,
+  "production_modified": false,
+  "runtime_internal_rect_evidence_available": false
+}
