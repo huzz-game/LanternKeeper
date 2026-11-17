@@ -1,0 +1,6 @@
+Use case: precise-object-edit
+Edit target: photo_icon_v1.png, the generated golden picture icon.
+Supporting reference: reference_icon_crop.png, the approved in-game icon.
+Change only the undesirable translucent background haze and the excessive outline thickness: remove ALL broad cloudy pale-gray/white/black shading from outside the icon and from its open interior. Background must be pure alpha zero everywhere except the icon silhouette and its TIGHT local contact shadow (no more than roughly 1% of icon width). The corners and all image borders must be completely transparent.
+Preserve the same one centered golden picture icon, two golden round dots, two angular mountain peaks, warm yellow-gold/copper material and front-facing composition. Make the frame border and dark rim thinner to match the supporting reference; preserve the compact dark inset contour, but open areas between the sun, dot and mountains must have true zero alpha, not a gray translucent fill. Keep the icon's size and placement unchanged.
+Output only this single clean isolated icon on actual transparent alpha. No glow, fog, cloud, backdrop, checkerboard paint, gray or white matte, floor, button plate, text or added objects. Do not replace transparency with black.

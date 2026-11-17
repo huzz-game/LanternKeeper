@@ -1,0 +1,83 @@
+{
+  "provider": "OpenAI built-in image_gen",
+  "transparent_background_requested": true,
+  "postprocessing": "none; generator PNG bytes copied unchanged",
+  "candidates": [
+    {
+      "file": "photo_icon_v1.png",
+      "sha256": "a74d3762558f658785ad083df016cb6784476a900bd85c9bffcda7bdcadc1a04",
+      "mode": "RGBA",
+      "size": [
+        1374,
+        1145
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 276863,
+      "translucent_pixels": 1296244,
+      "opaque_pixels": 123,
+      "alpha_bbox": [
+        0,
+        0,
+        1374,
+        1145
+      ],
+      "border_nonzero_count": 3160,
+      "border_alpha_max": 30,
+      "interior_sample_alpha": {
+        "700,430": 27,
+        "700,500": 21,
+        "700,20": 2,
+        "200,500": 12
+      }
+    },
+    {
+      "file": "photo_icon_v2.png",
+      "sha256": "0cd5c19aeaa69ab2be5647d1b79b2d391b9d960815c8bc41c1826c5d436d1bf9",
+      "mode": "RGBA",
+      "size": [
+        1374,
+        1145
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1275491,
+      "translucent_pixels": 295376,
+      "opaque_pixels": 2363,
+      "alpha_bbox": [
+        0,
+        41,
+        1257,
+        1112
+      ],
+      "border_nonzero_count": 1,
+      "border_alpha_max": 1,
+      "interior_sample_alpha": {
+        "700,430": 0,
+        "700,500": 0,
+        "700,20": 0,
+        "200,500": 0
+      }
+    }
+  ],
+  "approved_reference": {
+    "file": "docs\\production\\reference\\result_victory_landscape_proposal.png",
+    "sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+    "crop_box": [
+      370,
+      708,
+      431,
+      763
+    ],
+    "crop_sha256": "dad2b6ff634691d8b5015283b1a19cc106e768d88471d4591939a65a06a42a85"
+  },
+  "evaluation": {
+    "v1": "rejected: broad translucent haze and thick frame",
+    "v2": "transparent candidate only; not approved or attached to production",
+    "remaining_visual_differences": [
+      "frame and sun proportions differ from approved crop",
+      "reference copper contour/shadow is not pixel-identical",
+      "no engine button-scale review yet"
+    ]
+  }
+}

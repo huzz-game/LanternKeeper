@@ -1,0 +1,20 @@
+{
+  "provider": "OpenAI built-in image_gen",
+  "generated_at_local_date": "2026-11-18",
+  "transparent_background": true,
+  "v1": {
+    "original": "C:/Users/wps/.codex/generated_images/01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44/exec-46080de1-aa49-4f3d-9377-b530d02e400b.png",
+    "prompt": "prompt.txt",
+    "references": ["reference_icon_crop.png"],
+    "status": "rejected_haze"
+  },
+  "v2": {
+    "original": "C:/Users/wps/.codex/generated_images/01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44/exec-5763afb2-b034-4575-b13f-de1063b110b9.png",
+    "prompt": "prompt_v2.txt",
+    "references": ["photo_icon_v1.png", "reference_icon_crop.png"],
+    "status": "candidate_not_approved"
+  },
+  "postprocessing": "none; byte-for-byte copies from generated_images",
+  "production_attachment": false,
+  "license_registration": "Reported to root owner for docs/asset_licenses.md if later adopted; AI-generated disclosure required by project policy. No claim of independent third-party license review."
+}
