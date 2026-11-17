@@ -15,6 +15,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import zipfile
 
@@ -271,12 +272,68 @@ def stop_process_tree(process: subprocess.Popen, job: WindowsJob | None) -> None
     process.wait(timeout=10)
 
 
+def packaged_window_ready(log: str) -> bool:
+    return ("Compatibility - Using Device:" in log
+            and "Completed load for: 'res://game/night/lantern_keeper.tscn'" in log)
+
+
+def close_packaged_window(process: subprocess.Popen,
+                          stopped: threading.Event, result: dict) -> None:
+    """Send one ordinary close request to this child, exercising production shutdown."""
+    try:
+        if os.name != "nt":
+            raise RuntimeError("Packaged-window close verification requires Windows")
+        import ctypes
+        from ctypes import wintypes
+        user = ctypes.WinDLL("user32", use_last_error=True)
+        callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        user.EnumWindows.argtypes = [callback_type, wintypes.LPARAM]
+        user.EnumWindows.restype = wintypes.BOOL
+        user.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+        user.GetWindowThreadProcessId.restype = wintypes.DWORD
+        user.IsWindowVisible.argtypes = [wintypes.HWND]
+        user.IsWindowVisible.restype = wintypes.BOOL
+        user.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+        user.PostMessageW.restype = wintypes.BOOL
+        ready_since = None
+        while not stopped.wait(0.05) and process.poll() is None:
+            windows = []
+            @callback_type
+            def collect(window, _parameter):
+                pid = wintypes.DWORD()
+                user.GetWindowThreadProcessId(window, ctypes.byref(pid))
+                if pid.value == process.pid and user.IsWindowVisible(window):
+                    windows.append(window)
+                return True
+            if not user.EnumWindows(collect, 0):
+                raise ctypes.WinError(ctypes.get_last_error())
+            if not windows:
+                ready_since = None
+                continue
+            if ready_since is None:
+                ready_since = time.monotonic()
+            if time.monotonic() - ready_since < 1.0:
+                continue
+            if not user.PostMessageW(windows[0], 0x0010, 0, 0):  # WM_CLOSE, never WM_QUIT.
+                raise ctypes.WinError(ctypes.get_last_error())
+            result.update({"sent": True, "method": "WM_CLOSE", "pid": process.pid,
+                           "visible_window": True})
+            return
+        result["error"] = "Executable ended before an ordinary window close could be verified"
+    except Exception as error:
+        result["error"] = f"{type(error).__name__}: {error}"
+
+
 def run_check(name: str, args: list[str], env: dict, cwd: Path, reports: Path,
-              timeout: int = 150, structured: bool = True) -> dict:
+              timeout: int = 150, structured: bool = True,
+              close_window_log: Path | None = None) -> dict:
     start = time.monotonic()
     reports.mkdir(parents=True, exist_ok=True)
     job = WindowsJob() if os.name == "nt" else None
     process = None
+    close_result = {}
+    close_stopped = threading.Event()
+    close_thread = None
     try:
         process = subprocess.Popen(
             args, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -284,10 +341,23 @@ def run_check(name: str, args: list[str], env: dict, cwd: Path, reports: Path,
             creationflags=0x00000004 if job is not None else 0)  # CREATE_SUSPENDED
         if job is not None:
             job.attach_and_resume(process)
+        if close_window_log is not None:
+            close_thread = threading.Thread(target=close_packaged_window,
+                args=(process, close_stopped, close_result), daemon=True)
+            close_thread.start()
         stdout, stderr = process.communicate(timeout=timeout)
         output = stdout + "\n" + stderr
         (reports / f"{name}.log").write_text(output, encoding="utf-8")
         report = verify_output(output, process.returncode, structured)
+        if close_window_log is not None and not close_result.get("sent"):
+            raise RuntimeError(close_result.get("error", "Normal window close was not verified"))
+        if close_window_log is not None:
+            # Release builds buffer their file log. Verify after graceful exit,
+            # rather than deadlocking while waiting for an unflushed ready line.
+            if not packaged_window_ready(output):
+                raise RuntimeError("Window closed before graphics and main-scene startup were verified")
+            close_result.update({"main_scene_loaded": True, "graphics_device_reported": True})
+            report["normal_window_close"] = close_result
     except subprocess.TimeoutExpired as exc:
         stop_process_tree(process, job)
         stdout, stderr = process.communicate(timeout=10)
@@ -296,6 +366,11 @@ def run_check(name: str, args: list[str], env: dict, cwd: Path, reports: Path,
             encoding="utf-8")
         raise RuntimeError(f"{name} timed out") from exc
     finally:
+        close_stopped.set()
+        if close_thread is not None:
+            close_thread.join(timeout=1.0)
+            (reports / f"{name}_close.json").write_text(
+                json.dumps(close_result, indent=2), encoding="utf-8")
         if process is not None:
             stop_process_tree(process, job)
         elif job is not None:
@@ -475,15 +550,17 @@ def main() -> None:
                 # Exercise the packaged project's own driver setting, without a CLI override.
                 # Dummy audio makes this a graphics startup check, not audio certification.
                 check("standalone_rendered", [str(launched_exe), "--audio-driver", "Dummy",
-                                             "--quit-after", "90", "--verbose", "--log-file",
+                                             "--verbose", "--log-file",
                                              str(reports / "standalone_rendered_engine.log")],
-                      structured=False, timeout=60, cwd=workspace / "standalone_cwd")
+                      structured=False, timeout=60, cwd=workspace / "standalone_cwd",
+                      close_window_log=reports / "standalone_rendered_engine.log")
                 rendered_log = (reports / "standalone_rendered_engine.log").read_text(
                     encoding="utf-8", errors="replace")
                 if "Compatibility - Using Device:" not in rendered_log:
                     raise RuntimeError("Packaged executable did not report an active graphics device")
                 summary["standalone_rendered"] = {
                     "driver_argument": None, "audio_driver": "Dummy",
+                    "close_method": "WM_CLOSE through production shutdown",
                     "evidence": "standalone_rendered_engine.log",
                     "scope": "Packaged executable graphics startup; not a frame-rate or audio pass",
                 }

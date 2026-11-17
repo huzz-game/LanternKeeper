@@ -1,0 +1,20 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 0
+EDITOR API HASH: 0
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://.godot/exported/133200997/export-891f870b7f40bb6b5cce826090f95c2a-probe.scn remapped: res://.godot/exported/133200997/export-891f870b7f40bb6b5cce826090f95c2a-probe.scn
+Loading resource: res://probe.gdc remapped: res://probe.gdc
+Completed load for: 'res://probe.gd' remapped 'res://probe.gdc' at thread -1
+Completed load for: 'res://probe.tscn' remapped 'res://.godot/exported/133200997/export-891f870b7f40bb6b5cce826090f95c2a-probe.scn' at thread -1
+RNG_SEQUENCE [487038,43787,567576,394188,585858,442363,196171,506864,326123,694979,984842,896850,641650,867622,951052,975746,315759,419314,296440,284605,377699,498495,927089,531586,1520,869173,344678,687168,271387,872824,337154,921099,133045,275175,412448,792499,943147,846461,362159,911639,246305,631914,540196,108006,928154,911949,846846,709425,903671,585546]
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+

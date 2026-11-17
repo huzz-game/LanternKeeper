@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "import": "pass",
+    "export": "pass",
+    "binary": "Engine error despite successful exit"
+  },
+  "preload": {
+    "import": "pass",
+    "export": "pass",
+    "binary": "Engine error despite successful exit"
+  },
+  "factory": {
+    "import": "pass",
+    "export": "pass",
+    "binary": "Engine error despite successful exit"
+  }
+}

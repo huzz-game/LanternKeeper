@@ -193,6 +193,14 @@ class ReleaseGateTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "discover a source project"):
             gate.standalone_workdir(bad)
 
+    def test_packaged_close_waits_for_graphics_and_completed_main_scene_load(self):
+        graphics = "Compatibility - Using Device: ANGLE Intel UHD 630\n"
+        started = "Loading resource: res://game/night/lantern_keeper.tscn\n"
+        complete = "Completed load for: 'res://game/night/lantern_keeper.tscn' remapped 'packed.scn'"
+        for incomplete in ("", graphics, complete, graphics + started):
+            self.assertFalse(gate.packaged_window_ready(incomplete))
+        self.assertTrue(gate.packaged_window_ready(graphics + complete))
+
     def test_templates_are_copied_to_isolated_userdata_not_shared_by_link(self):
         actual_appdata = self.root / "fake_real_appdata"
         template_dir = actual_appdata / "Godot/export_templates/4.7.2.stable"
