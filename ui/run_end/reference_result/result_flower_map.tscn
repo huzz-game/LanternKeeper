@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/run_end/reference_result/result_flower_map.gd" id="Script"]
+[ext_resource type="PackedScene" path="res://game/bloom/bloom_field.tscn" id="Field"]
+[ext_resource type="Script" path="res://ui/run_end/reference_result/result_bloom_field.gd" id="Overview"]
+
+[sub_resource type="ViewportTexture" id="MapTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("SubViewport")
+
+[node name="ResultFlowerMap" type="TextureRect"]
+custom_minimum_size = Vector2(220, 220)
+mouse_filter = 2
+texture = SubResource("MapTexture")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("Script")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+size = Vector2i(896, 480)
+render_target_update_mode = 1
+
+[node name="TerrainContext" parent="SubViewport" instance=ExtResource("Field")]
+position = Vector2(448, 240)
+scale = Vector2(0.234375, 0.234375)
+draw_half_extent = Vector2i(34, 34)
+flower_stride = 7
+
+[node name="Ground" parent="SubViewport/TerrainContext" index="0"]
+polygon = PackedVector2Array(-1920, -1024, 1920, -1024, 1920, 1024, -1920, 1024)
+
+[node name="BloomField" parent="SubViewport" instance=ExtResource("Field")]
+position = Vector2(448, 240)
+scale = Vector2(0.234375, 0.234375)
+draw_half_extent = Vector2i(34, 34)
+flower_stride = 7
+flower_base_size = 80.0
+flower_size_variation = 20.0
+script = ExtResource("Overview")
+
+[editable path="SubViewport/TerrainContext"]

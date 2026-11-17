@@ -1,0 +1,173 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="Font"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/result_parts.png" id="Atlas"]
+[ext_resource type="StyleBoxTexture" path="res://ui/run_end/reference_result/title_victory.tres" id="Victory"]
+[ext_resource type="StyleBoxTexture" path="res://ui/run_end/reference_result/title_defeat.tres" id="Defeat"]
+
+[sub_resource type="AtlasTexture" id="FrameTexture"]
+atlas = ExtResource("Atlas")
+region = Rect2(29, 58, 506, 474)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="GoldTexture"]
+atlas = ExtResource("Atlas")
+region = Rect2(38, 573, 542, 126)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="WoodTexture"]
+atlas = ExtResource("Atlas")
+region = Rect2(35, 721, 545, 124)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="RedTexture"]
+atlas = ExtResource("Atlas")
+region = Rect2(35, 865, 545, 126)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="Frame"]
+texture = SubResource("FrameTexture")
+texture_margin_left = 48.0
+texture_margin_top = 48.0
+texture_margin_right = 48.0
+texture_margin_bottom = 48.0
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="Normal"]
+texture = SubResource("WoodTexture")
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="Hover"]
+texture = SubResource("WoodTexture")
+modulate_color = Color(1.15, 1.12, 1.02, 1)
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="Pressed"]
+texture = SubResource("WoodTexture")
+modulate_color = Color(0.77, 0.72, 0.7, 1)
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="Disabled"]
+texture = SubResource("WoodTexture")
+modulate_color = Color(0.5, 0.5, 0.5, 0.7)
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="Gold"]
+texture = SubResource("GoldTexture")
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="GoldHover"]
+texture = SubResource("GoldTexture")
+modulate_color = Color(1.12, 1.1, 1.0, 1)
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="GoldPressed"]
+texture = SubResource("GoldTexture")
+modulate_color = Color(0.8, 0.75, 0.7, 1)
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="Red"]
+texture = SubResource("RedTexture")
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="RedHover"]
+texture = SubResource("RedTexture")
+modulate_color = Color(1.15, 1.1, 1.1, 1)
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="RedPressed"]
+texture = SubResource("RedTexture")
+modulate_color = Color(0.78, 0.72, 0.72, 1)
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.5, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_left = 22
+corner_radius_bottom_right = 22
+shadow_color = Color(1, 0.7, 0.2, 0.4)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.07, 0.04, 0.12, 1)
+
+[sub_resource type="StyleBoxFlat" id="Grabber"]
+bg_color = Color(0.75, 0.44, 0.17, 1)
+
+[resource]
+default_font = ExtResource("Font")
+default_font_size = 22
+VictoryTitle/base_type = &"Label"
+VictoryTitle/styles/normal = ExtResource("Victory")
+DefeatTitle/base_type = &"Label"
+DefeatTitle/styles/normal = ExtResource("Defeat")
+Button/colors/font_color = Color(1, 0.9, 0.62, 1)
+Button/colors/font_hover_color = Color(1, 0.96, 0.78, 1)
+Button/colors/font_focus_color = Color(1, 0.96, 0.78, 1)
+Button/colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
+Button/colors/font_disabled_color = Color(0.63, 0.59, 0.5, 1)
+Button/styles/normal = SubResource("Normal")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Pressed")
+Button/styles/disabled = SubResource("Disabled")
+Button/styles/focus = SubResource("Focus")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.2, 0.07, 0.01, 1)
+PrimaryButton/colors/font_focus_color = Color(0.2, 0.07, 0.01, 1)
+PrimaryButton/colors/font_hover_color = Color(0.2, 0.07, 0.01, 1)
+PrimaryButton/styles/normal = SubResource("Gold")
+PrimaryButton/styles/hover = SubResource("GoldHover")
+PrimaryButton/styles/pressed = SubResource("GoldPressed")
+DangerButton/base_type = &"Button"
+DangerButton/colors/font_color = Color(1, 0.7, 0.6, 1)
+DangerButton/styles/normal = SubResource("Red")
+DangerButton/styles/hover = SubResource("RedHover")
+DangerButton/styles/pressed = SubResource("RedPressed")
+PanelContainer/styles/panel = SubResource("Frame")
+Label/colors/font_color = Color(1, 0.87, 0.52, 1)
+Label/colors/font_shadow_color = Color(0.1, 0.025, 0.04, 1)
+Label/constants/shadow_offset_y = 2
+RichTextLabel/colors/default_color = Color(1, 0.87, 0.52, 1)
+VScrollBar/styles/scroll = SubResource("Track")
+VScrollBar/styles/grabber = SubResource("Grabber")
+VScrollBar/styles/grabber_highlight = SubResource("Grabber")
+VScrollBar/styles/grabber_pressed = SubResource("Grabber")

@@ -1,0 +1,526 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/run_end/reference_result/result_theme.tres" id="1_c03ss"]
+[ext_resource type="Script" path="res://ui/night/flower_map.gd" id="6_a3767"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/result_parts.png" id="7_xj4w7"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="9_pl4ne"]
+[ext_resource type="Script" path="res://ui/common/equipment_slot/equipment_slot.gd" id="10_tiali"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_prepare/art/background.png" id="Background"]
+[ext_resource type="PackedScene" path="res://ui/run_end/reference_result/result_flower_map.tscn" id="Map"]
+[ext_resource type="Script" path="res://ui/run_end/reference_result/reference_result.gd" id="Script"]
+[ext_resource type="PackedScene" path="res://ui/common/equipment_slot/equipment_slot.tscn" id="Slot"]
+
+[ext_resource type="StyleBoxTexture" path="res://ui/run_end/reference_result/slot_frame.tres" id="ResultSlotFrame"]
+
+[sub_resource type="StyleBoxLine" id="Line"]
+color = Color(0.73, 0.44, 0.18, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="Inset"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.055, 0.035, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.68, 0.39, 0.15, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_size = 3
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5w3ct"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhjiq"]
+atlas = ExtResource("7_xj4w7")
+region = Rect2(663, 610, 137, 137)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tf7f8"]
+texture = SubResource("AtlasTexture_hhjiq")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhwie"]
+atlas = ExtResource("7_xj4w7")
+region = Rect2(880, 610, 140, 137)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xdl7f"]
+texture = SubResource("AtlasTexture_nhwie")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvktq"]
+atlas = ExtResource("7_xj4w7")
+region = Rect2(1100, 610, 138, 137)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s8x0s"]
+texture = SubResource("AtlasTexture_lvktq")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bhhn"]
+atlas = ExtResource("7_xj4w7")
+region = Rect2(1318, 610, 139, 137)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1cy2x"]
+texture = SubResource("AtlasTexture_6bhhn")
+
+[sub_resource type="Theme" id="SlotTheme"]
+default_font = ExtResource("9_pl4ne")
+default_font_size = 17
+Label/colors/font_color = Color(1, 0.83, 0.39, 1)
+Label/colors/font_shadow_color = Color(0.05, 0.025, 0.025, 1)
+Label/constants/shadow_offset_y = 1
+
+[sub_resource type="StyleBoxEmpty" id="EmptyStyle"]
+
+[node name="ReferenceResult" type="Control"]
+texture_filter = 2
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_c03ss")
+script = ExtResource("Script")
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.35, 0.32, 0.52, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("Background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="Frame" type="PanelContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Margin/Frame/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"DefeatTitle"
+theme_override_font_sizes/font_size = 32
+text = "灯火暂歇"
+horizontal_alignment = 1
+
+[node name="TopLine" type="HSeparator" parent="Margin/Frame/Column"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Line")
+
+[node name="Body" type="HBoxContainer" parent="Margin/Frame/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="Left" type="VBoxContainer" parent="Margin/Frame/Column/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.12
+theme_override_constants/separation = 6
+
+[node name="MapTitle" type="Label" parent="Margin/Frame/Column/Body/Left"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "本夜花海"
+horizontal_alignment = 1
+
+[node name="MapFrame" type="PanelContainer" parent="Margin/Frame/Column/Body/Left"]
+custom_minimum_size = Vector2(0, 270)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("Inset")
+
+[node name="FlowerMap" type="TextureRect" parent="Margin/Frame/Column/Body/Left/MapFrame" instance=ExtResource("Map")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+
+[node name="MapEmpty" type="Label" parent="Margin/Frame/Column/Body/Left/MapFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "尚无本局花海记录"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Photo" type="Button" parent="Margin/Frame/Column/Body/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(236, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "▧  保存花海图"
+
+[node name="PhotoStatus" type="RichTextLabel" parent="Margin/Frame/Column/Body/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 14
+text = "图片导出反馈"
+focus_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="Margin/Frame/Column/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Statistics" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Time" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Inset")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Time"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Time/Column"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_tf7f8")
+horizontal_alignment = 1
+
+[node name="TimeValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Time/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Time/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "守夜"
+horizontal_alignment = 1
+
+[node name="Bloom" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Inset")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom/Column"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.55, 0.72, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_xdl7f")
+horizontal_alignment = 1
+
+[node name="BloomValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "花开"
+horizontal_alignment = 1
+
+[node name="Kills" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Inset")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Kills"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Kills/Column"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7, 0.45, 1, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_s8x0s")
+horizontal_alignment = 1
+
+[node name="KillsValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Kills/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Kills/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "净化"
+horizontal_alignment = 1
+
+[node name="Reward" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Inset")
+
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Reward"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Reward/Column"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_1cy2x")
+horizontal_alignment = 1
+
+[node name="RewardValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Reward/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Reward/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "星砂"
+horizontal_alignment = 1
+
+[node name="ArtsTitle" type="Label" parent="Margin/Frame/Column/Body/Right"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "─────  灯术  ─────"
+horizontal_alignment = 1
+
+[node name="Arts" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ArtOne" type="Button" parent="Margin/Frame/Column/Body/Right/Arts" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickOne")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtOne" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtOne/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="ArtTwo" type="Button" parent="Margin/Frame/Column/Body/Right/Arts" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickTwo")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtTwo" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtTwo/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="ArtThree" type="Button" parent="Margin/Frame/Column/Body/Right/Arts" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickThree")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtThree" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtThree/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="ArtFour" type="Button" parent="Margin/Frame/Column/Body/Right/Arts" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../Wicks/WickFour")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Arts/ArtFour" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Arts/ArtFour/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="WicksTitle" type="Label" parent="Margin/Frame/Column/Body/Right"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "─────  灯芯  ─────"
+horizontal_alignment = 1
+
+[node name="Wicks" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="WickOne" type="Button" parent="Margin/Frame/Column/Body/Right/Wicks" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtOne")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+offset_bottom = 0.0
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickOne/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="WickTwo" type="Button" parent="Margin/Frame/Column/Body/Right/Wicks" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtTwo")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+offset_bottom = 0.0
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickTwo/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="WickThree" type="Button" parent="Margin/Frame/Column/Body/Right/Wicks" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtThree")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+offset_bottom = 0.0
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickThree/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="WickFour" type="Button" parent="Margin/Frame/Column/Body/Right/Wicks" instance=ExtResource("Slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Arts/ArtFour")
+
+[node name="Visual" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour" index="0"]
+theme_override_styles/panel = ExtResource("ResultSlotFrame")
+offset_bottom = 0.0
+
+[node name="Icon" parent="Margin/Frame/Column/Body/Right/Wicks/WickFour/Visual" index="0"]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.25, 1.25)
+
+[node name="Detail" type="RichTextLabel" parent="Margin/Frame/Column/Body/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 14
+text = "选择灯术或灯芯查看详情"
+
+[node name="BottomLine" type="HSeparator" parent="Margin/Frame/Column"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Line")
+
+[node name="Footer" type="VBoxContainer" parent="Margin/Frame/Column"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Status" type="RichTextLabel" parent="Margin/Frame/Column/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 17
+text = "尚未保存"
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Frame/Column/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Revive" type="Button" parent="Margin/Frame/Column/Footer/Actions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "再点一盏灯   1/1"
+
+[node name="Retry" type="Button" parent="Margin/Frame/Column/Footer/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "↻  再来一夜"
+
+[node name="Return" type="Button" parent="Margin/Frame/Column/Footer/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "⌂  回萤乡"
+
+[node name="Discard" type="Button" parent="Margin/Frame/Column/Footer/Actions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+theme_type_variation = &"DangerButton"
+theme_override_colors/font_color = Color(1, 0.68, 0.58, 1)
+text = "放弃奖励并返回"
+
+[connection signal="pressed" from="Margin/Frame/Column/Body/Left/Photo" to="." method="_on_action" binds= ["photo"]]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtOne" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtTwo" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtThree" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtFour" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickOne" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickTwo" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickThree" to="." method="_on_detail"]
+[connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Wicks/WickFour" to="." method="_on_detail"]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Actions/Revive" to="." method="_on_action" binds= ["revive"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Actions/Retry" to="." method="_on_action" binds= ["retry"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Actions/Return" to="." method="_on_action" binds= ["return"]]
+[connection signal="pressed" from="Margin/Frame/Column/Footer/Actions/Discard" to="." method="_on_action" binds= ["discard_unsaved"]]

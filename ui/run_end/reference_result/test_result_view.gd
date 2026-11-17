@@ -1,0 +1,143 @@
+extends "res://tests/test_case.gd"
+
+const SCENE: String = "res://ui/run_end/reference_result/reference_result.tscn"
+
+
+func test_states_intents_and_independent_export_feedback() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	watch_signals(view)
+	view.call("fill", {"saved": true, "victory": true, "elapsed": 65.0})
+	assert_eq((view.get_node("%Title") as Label).text, "黎明降临")
+	assert_eq((view.get_node("%TimeValue") as Label).text, "01:05")
+	assert_false((view.get_node("%Revive") as Button).visible)
+	assert_false((view.get_node("%Discard") as Button).visible)
+	(view.get_node("%Retry") as Button).pressed.emit()
+	assert_signal_emitted_with(view, "action_requested", ["retry"])
+	view.call("fill", {"can_revive": true, "can_discard_unsaved": true})
+	assert_true((view.get_node("%Revive") as Button).visible)
+	assert_false((view.get_node("%Discard") as Button).visible)
+	assert_string_contains((view.get_node("%Status") as RichTextLabel).text, "结束本局后领取")
+	(view.get_node("%Revive") as Button).pressed.emit()
+	assert_signal_emitted_with(view, "action_requested", ["revive"])
+	var error_text: String = "存储空间不足，请清理磁盘后重试。".repeat(30)
+	view.call("fill", {"save_error": error_text, "can_discard_unsaved": true})
+	assert_true((view.get_node("%Discard") as Button).visible)
+	assert_false((view.get_node("%Revive") as Button).visible)
+	var status: RichTextLabel = view.get_node("%Status") as RichTextLabel
+	assert_string_contains(status.text, error_text)
+	assert_true(status.scroll_active)
+	var before: String = status.text
+	view.call("set_photo_status", "花海图片导出失败：目录不可写")
+	assert_eq(status.text, before)
+	(view.get_node("%Discard") as Button).pressed.emit()
+	assert_signal_emitted_with(view, "action_requested", ["discard_unsaved"])
+	(view.get_node("%Return") as Button).pressed.emit()
+	assert_signal_emitted_with(view, "action_requested", ["return"])
+	assert_eq(view.call("get_action_control", "return"), view.get_node("%Return"))
+	assert_null(view.call("get_action_control", "unknown"))
+
+
+func test_complete_snapshot_slots_and_source_immutability() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	var cells: PackedFloat32Array = PackedFloat32Array()
+	cells.resize(4096)
+	cells.fill(1.0)
+	var data: Dictionary = {"progress": cells, "arts": [
+		{"id": "firefly", "rank": 5, "awakened": true}], "wicks": [
+		{"id": "bottle", "rank": 3}]}
+	view.call("fill", data)
+	assert_false((view.get_node("%Photo") as Button).disabled)
+	assert_eq((view.get_node("%FlowerMap") as NightFlowerMap).field.progress, cells)
+	assert_eq(view.get_node("%ArtOne").call("get_item_data")["rank"], 5)
+	assert_eq(view.get_node("%WickOne").call("get_item_data")["id"], "bottle")
+	assert_eq(view.get_node("%ArtTwo").call("get_item_data")["id"], "")
+	var copy: Dictionary = view.call("get_result_data")
+	copy.progress[0] = 0.0
+	assert_eq(data.progress[0], 1.0)
+	view.call("fill", {"progress": PackedFloat32Array([0.0])})
+	assert_true((view.get_node("%Photo") as Button).disabled)
+	assert_true((view.get_node("%MapEmpty") as Label).visible)
+	assert_null(view.call("snapshot"))
+	var all_items: Dictionary = {"arts": [], "wicks": []}
+	for id: String in ["firefly", "dandelion", "star", "prism"]:
+		all_items.arts.append({"id": id, "rank": 5, "awakened": true})
+	for id: String in ["bottle", "wind", "chart", "glass"]:
+		all_items.wicks.append({"id": id, "rank": 3})
+	view.call("fill", all_items)
+	var names: Array[String] = ["ArtOne", "ArtTwo", "ArtThree", "ArtFour",
+		"WickOne", "WickTwo", "WickThree", "WickFour"]
+	for index: int in range(names.size()):
+		var slot: Button = view.get_node("%" + names[index]) as Button
+		var item: Dictionary = slot.call("get_item_data")
+		assert_eq((slot.get_node("Visual/Icon") as TextureRect).texture,
+			NightIcons.texture_for(str(item.id)))
+		if index < 4:
+			assert_eq((slot.get_node("Points") as Label).text, "●●●●●")
+			assert_true((slot.get_node("Visual/Awakened") as Label).visible)
+		else:
+			assert_false((slot.get_node("Points") as Label).visible)
+			assert_eq((slot.get_node("Visual/WickRank") as Label).text, "3")
+
+
+func test_keyboard_gamepad_mouse_and_fixed_footer() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	view.call("fill", {"saved": true, "arts": [
+		{"id": "firefly", "name": "萤弹", "rank": 5},
+		{"id": "dandelion", "name": "蒲公英", "rank": 2}]})
+	await wait_frames(3)
+	var map_rect: Rect2 = (view.get_node("%MapEmpty") as Label).get_global_rect()
+	var first: Button = view.get_node("%ArtOne") as Button
+	var second: Button = view.get_node("%ArtTwo") as Button
+	first.grab_focus()
+	send_key(KEY_RIGHT)
+	await wait_frames(2)
+	send_key(KEY_RIGHT, false)
+	assert_eq(view.get_viewport().gui_get_focus_owner(), second)
+	assert_string_contains((view.get_node("%Detail") as RichTextLabel).text, "蒲公英")
+	var joy: InputEventJoypadButton = InputEventJoypadButton.new()
+	joy.button_index = JOY_BUTTON_DPAD_DOWN
+	joy.pressed = true
+	Input.parse_input_event(joy)
+	Input.flush_buffered_events()
+	await wait_frames(2)
+	joy = InputEventJoypadButton.new()
+	joy.button_index = JOY_BUTTON_DPAD_DOWN
+	joy.pressed = false
+	Input.parse_input_event(joy)
+	Input.flush_buffered_events()
+	assert_eq(view.get_viewport().gui_get_focus_owner(), view.get_node("%WickTwo"))
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.position = first.get_global_rect().get_center()
+	motion.global_position = motion.position
+	view.get_viewport().notify_mouse_entered()
+	view.get_viewport().push_input(motion, true)
+	await wait_frames(2)
+	assert_string_contains((view.get_node("%Detail") as RichTextLabel).text, "萤弹")
+	view.call("fill", {"can_discard_unsaved": true, "save_error": "保存失败".repeat(50)})
+	view.call("set_photo_status", "图片导出失败：目录不可写。".repeat(50))
+	await wait_frames(3)
+	assert_eq((view.get_node("%MapEmpty") as Label).get_global_rect(), map_rect)
+
+
+func test_cancel_never_chooses_a_result_flow() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	view.call("fill", {"can_revive": true, "saved": false})
+	watch_signals(view)
+	await wait_frames(2)
+	send_key(KEY_ESCAPE)
+	await wait_frames(2)
+	send_key(KEY_ESCAPE, false)
+	var joy: InputEventJoypadButton = InputEventJoypadButton.new()
+	joy.button_index = JOY_BUTTON_B
+	joy.pressed = true
+	Input.parse_input_event(joy)
+	Input.flush_buffered_events()
+	await wait_frames(2)
+	joy = InputEventJoypadButton.new()
+	joy.button_index = JOY_BUTTON_B
+	joy.pressed = false
+	Input.parse_input_event(joy)
+	Input.flush_buffered_events()
+	assert_signal_emit_count(view, "action_requested", 0)
+	assert_true(view.visible)
+	assert_false(view.call("get_result_data")["saved"])

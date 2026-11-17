@@ -1,0 +1,32 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-17",
+  "references": [
+    {
+      "path": "docs/production/reference/result_victory_landscape_proposal.png",
+      "sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe"
+    },
+    {
+      "path": "docs/production/reference/result_save_failed_landscape_proposal.png",
+      "sha256": "f89556bedef5896e9c73d4b1aed0944e3b881e19d0782747e340699faf7e1f8b"
+    },
+    {
+      "path": "docs/production/reference/result_revive_landscape_proposal.png",
+      "sha256": "933a3a5407dc01cc1622e259e7b2ef778514989d3b75dfea26b70f79f375ed7a"
+    }
+  ],
+  "asset": {
+    "path": "ui/run_end/reference_result/art/result_parts.png",
+    "sha256": "aa67614388547ac6a0d7872002f0539bbfdfcbeb8c8c02d42883b7e80af5d7d9",
+    "size": [
+      1536,
+      1024
+    ],
+    "source": "C:/Users/wps/.codex/generated_images/01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44/exec-45457a49-e069-4c29-9fdd-f389b7b8c9cc.png"
+  },
+  "transparency": "RGBA alpha inspected: outside sample alpha0; component centers alpha253. Original RGB under alpha retains brown; do not remove alpha.",
+  "generation_prompt": "Transparent production parts atlas from approved victory and save-failed references: thin amber-gold violet blank nine-slice panel; empty sunrise and lantern header plates; empty gold, wood, subdued red buttons; clock, blossom, cleansed shadow, stardust-cluster functional icons; leaf separators. No text, numerals, map or equipment.",
+  "edit_prompt": "Remove all exterior orange/brown background to true alpha; preserve exact 1536x1024 positions and component interior.",
+  "license_note": "AI-generated production components, not third-party download; disclose per project AI-art policy. Canonical equipment textures remain NightIcons; no generated equipment substitutions.",
+  "edit_prompt_exact": "Remove ALL orange/brown background between and outside the separated UI components. It must be true alpha transparency, NOT a colored backdrop, NOT a checkerboard. Keep the exact position, dimensions and pixels of the ornate panel, both header plates with their sun/lantern, all three buttons, four icon tiles, and both thin leaf separators. Preserve each component's dark purple interior and the button fills. Remove only the outside warm brown/orange backdrop, including all spaces between components and soft outer brown haze. This is a production asset background-extraction, exact atlas positions must remain fixed. Output transparent PNG 1536x1024."
+}
