@@ -1,0 +1,11 @@
+{
+  "archive_commit": "865740e",
+  "archive_git_blob_files_verified": 20,
+  "production_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "ledger_sha256": "2988b47d2ecc7b15e5730c0b12717c46d8c0f76252f521f26d9fbcd1cecb388a",
+  "last_verified_save_sha256": "56ad0fe5a8fbf0cc1c4b36d520129c05b62cfdac1f47c5c70298b9478ebd6121",
+  "status": "stopped_technical",
+  "analysis": "offline_only",
+  "engine_runs": 0,
+  "failed_attempt_retries": 0
+}

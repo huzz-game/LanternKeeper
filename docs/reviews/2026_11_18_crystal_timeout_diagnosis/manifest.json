@@ -1,0 +1,30 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "depth8_event_timeline.json": {
+    "bytes": 35394,
+    "sha256": "094e807c6f4a5ffd99d21a945b7d91abdc15de1d9758a98c4516bf25dd9b87d2"
+  },
+  "frozen_source_excerpts.json": {
+    "bytes": 18848,
+    "sha256": "36b8742cec75754f26c1f880d13344e0eee76893c0dbdd1a677761537e9a635e"
+  },
+  "provenance.json": {
+    "bytes": 442,
+    "sha256": "41d7b1aaf55dcaa148a860a5baaca872bb8bed89d5f62d0e53354f202f353e2e"
+  },
+  "readme.md": {
+    "bytes": 11136,
+    "sha256": "ea455b7fb93d4afd2dc4fa9ada7b4ef6bed8876108d10d8b01573221b218dae4"
+  },
+  "timing_comparison.json": {
+    "bytes": 9625,
+    "sha256": "e2cc27ea93433bfb7be0293d00968f16057fcddb83ab4186caf25f0e10ce02c7"
+  },
+  "timing_residuals.json": {
+    "bytes": 1034,
+    "sha256": "b9082bdb874fba34f1829794372c23dbebb799f809fd89d50f30f7a7aa275ff9"
+  }
+}

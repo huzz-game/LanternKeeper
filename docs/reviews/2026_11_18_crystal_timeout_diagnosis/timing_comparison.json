@@ -1,0 +1,370 @@
+[
+  {
+    "depth": 1,
+    "seed": 1127,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_000_depth_1\\run.log",
+    "log_sha256": "6183046c6b3fa2f12bba20ea00f746166e6773eecd1706b141c4d6cd64f404c2",
+    "log_bytes": 184553,
+    "event_counts": {
+      "started": 1,
+      "progress": 30,
+      "upgrade": 25,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 435.32,
+    "last_driver_wall_seconds": 107.898625,
+    "sampled_game_per_wall": 4.036438173222244,
+    "last_three_window_rates": [
+      2.6151795002876117,
+      2.36016222198921,
+      2.5853384053000874
+    ],
+    "minimum_window_rate": 2.36016222198921,
+    "boss_events": [
+      {
+        "line": 767,
+        "record": {
+          "event": "boss_spawned",
+          "health": 160.0,
+          "level": 26,
+          "loops": 10,
+          "time": 396.599999999968
+        }
+      },
+      {
+        "line": 770,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 421.833333333278
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": true,
+    "combined_entry_wall_seconds": 157.598
+  },
+  {
+    "depth": 2,
+    "seed": 1128,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_001_depth_2\\run.log",
+    "log_sha256": "01cbacc4506f5f28c92a83ea235b37d8299dabe1a1b2b1a417f9d690abbebe34",
+    "log_bytes": 185517,
+    "event_counts": {
+      "started": 1,
+      "progress": 30,
+      "upgrade": 29,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 435.32,
+    "last_driver_wall_seconds": 110.124547,
+    "sampled_game_per_wall": 3.9559132856755976,
+    "last_three_window_rates": [
+      2.311716703913734,
+      2.0359503181103,
+      2.3595325244907692
+    ],
+    "minimum_window_rate": 2.0359503181103,
+    "boss_events": [
+      {
+        "line": 768,
+        "record": {
+          "event": "boss_spawned",
+          "health": 140.0,
+          "level": 27,
+          "loops": 10,
+          "time": 401.349999999964
+        }
+      },
+      {
+        "line": 773,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 426.84999999994
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": true,
+    "combined_entry_wall_seconds": 159.98
+  },
+  {
+    "depth": 3,
+    "seed": 1129,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_002_depth_3\\run.log",
+    "log_sha256": "361d614ef927eaf16950fde02a6a080eae56c76460fd5252353bb5f30c35b205",
+    "log_bytes": 181469,
+    "event_counts": {
+      "started": 1,
+      "progress": 28,
+      "upgrade": 33,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 405.28,
+    "last_driver_wall_seconds": 96.419067,
+    "sampled_game_per_wall": 4.205655866210748,
+    "last_three_window_rates": [
+      2.2492383794239474,
+      2.476434703615787,
+      2.2601689793618225
+    ],
+    "minimum_window_rate": 2.2492383794239474,
+    "boss_events": [
+      {
+        "line": 768,
+        "record": {
+          "event": "boss_spawned",
+          "health": 140.0,
+          "level": 29,
+          "loops": 60,
+          "time": 361.5
+        }
+      },
+      {
+        "line": 774,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 392.049999999972
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": true,
+    "combined_entry_wall_seconds": 148.761
+  },
+  {
+    "depth": 4,
+    "seed": 1130,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_003_depth_4\\run.log",
+    "log_sha256": "fb1b0fa51db7ce8a52bba955269aa253fec9a17a1a9b3cf30b834cdcad90c73c",
+    "log_bytes": 184189,
+    "event_counts": {
+      "started": 1,
+      "progress": 29,
+      "upgrade": 34,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 420.3,
+    "last_driver_wall_seconds": 101.156693,
+    "sampled_game_per_wall": 4.1593397434600785,
+    "last_three_window_rates": [
+      2.360977842076682,
+      2.407019713676269,
+      2.159839536146005
+    ],
+    "minimum_window_rate": 2.159839536146005,
+    "boss_events": [
+      {
+        "line": 773,
+        "record": {
+          "event": "boss_spawned",
+          "health": 200.0,
+          "level": 33,
+          "loops": 25,
+          "time": 385.766666666644
+        }
+      },
+      {
+        "line": 776,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 401.71666666663
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": true,
+    "combined_entry_wall_seconds": 153.372
+  },
+  {
+    "depth": 5,
+    "seed": 1131,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_004_depth_5\\run.log",
+    "log_sha256": "5db34fb8c2f21ec3f982bdfd2290db0003a2d59ed0d1d7a15bdd2fd6cd5a5971",
+    "log_bytes": 180306,
+    "event_counts": {
+      "started": 1,
+      "progress": 27,
+      "upgrade": 34,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 390.27,
+    "last_driver_wall_seconds": 91.76487,
+    "sampled_game_per_wall": 4.255407446131074,
+    "last_three_window_rates": [
+      2.5798774143019125,
+      2.986933277477283,
+      2.4685070825308766
+    ],
+    "minimum_window_rate": 2.4367373228515765,
+    "boss_events": [
+      {
+        "line": 769,
+        "record": {
+          "event": "boss_spawned",
+          "health": 160.0,
+          "level": 31,
+          "loops": 89,
+          "time": 346.100000000014
+        }
+      },
+      {
+        "line": 775,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 376.966666666652
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": true,
+    "combined_entry_wall_seconds": 151.219
+  },
+  {
+    "depth": 6,
+    "seed": 1132,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_005_depth_6\\run.log",
+    "log_sha256": "b5eaf0afbe8a9754990cef3fcfc96a34e1d9637631e618bf79c39e167e06f847",
+    "log_bytes": 181188,
+    "event_counts": {
+      "started": 1,
+      "progress": 27,
+      "upgrade": 39,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 390.27,
+    "last_driver_wall_seconds": 96.78773,
+    "sampled_game_per_wall": 4.034338029293013,
+    "last_three_window_rates": [
+      2.7463085163337384,
+      3.0859320066058125,
+      2.551376395354207
+    ],
+    "minimum_window_rate": 2.551376395354207,
+    "boss_events": [
+      {
+        "line": 776,
+        "record": {
+          "event": "boss_spawned",
+          "health": 200.0,
+          "level": 37,
+          "loops": 93,
+          "time": 362.833333333332
+        }
+      },
+      {
+        "line": 779,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 376.833333333319
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": true,
+    "combined_entry_wall_seconds": 145.988
+  },
+  {
+    "depth": 7,
+    "seed": 1133,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_006_depth_7\\run.log",
+    "log_sha256": "46565db4e5ef0bb49c3c4044b673ac681b248f43af2b6d1578e8dd2e5b33aa5f",
+    "log_bytes": 181938,
+    "event_counts": {
+      "started": 1,
+      "progress": 30,
+      "upgrade": 24,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 435.32,
+    "last_driver_wall_seconds": 120.679798,
+    "sampled_game_per_wall": 3.6101506668997025,
+    "last_three_window_rates": [
+      2.598920510528311,
+      2.55681434440153,
+      2.6545193973456693
+    ],
+    "minimum_window_rate": 2.505806880659738,
+    "boss_events": [
+      {
+        "line": 766,
+        "record": {
+          "event": "boss_spawned",
+          "health": 120.0,
+          "level": 25,
+          "loops": 10,
+          "time": 396.249999999968
+        }
+      },
+      {
+        "line": 768,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 419.78333333328
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": true,
+    "combined_entry_wall_seconds": 168.607
+  },
+  {
+    "depth": 8,
+    "seed": 1134,
+    "log_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_007_depth_8\\run.log",
+    "log_sha256": "b35b682e5671c0838700ff6d40b86622c75624109536de5ac2c1401ae7716087",
+    "log_bytes": 143837,
+    "event_counts": {
+      "started": 1,
+      "progress": 30,
+      "upgrade": 36,
+      "boss_spawned": 1,
+      "boss_defeated": 1
+    },
+    "last_game_seconds": 435.32,
+    "last_driver_wall_seconds": 122.436909,
+    "sampled_game_per_wall": 3.556955691732119,
+    "last_three_window_rates": [
+      2.345395119941268,
+      2.4055402288001955,
+      2.510056942909939
+    ],
+    "minimum_window_rate": 1.9951922289082495,
+    "boss_events": [
+      {
+        "line": 774,
+        "record": {
+          "event": "boss_spawned",
+          "health": 100.0,
+          "level": 34,
+          "loops": 30,
+          "time": 384.183333333313
+        }
+      },
+      {
+        "line": 780,
+        "record": {
+          "count": 1,
+          "event": "boss_defeated",
+          "time": 429.199999999938
+        }
+      }
+    ],
+    "diagnostics": [],
+    "technical_ok": false,
+    "combined_entry_wall_seconds": 150.055
+  }
+]

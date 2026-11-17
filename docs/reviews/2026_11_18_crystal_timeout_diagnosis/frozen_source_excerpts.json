@@ -1,0 +1,766 @@
+[
+  {
+    "path": "tools/playtest_nights.py",
+    "sha256": "9c08019cec46bac516e8ed582218bf57f874d1b89492b4e36ecaa71e2a68ebc7",
+    "start": 64,
+    "end": 99,
+    "lines": [
+      {
+        "line": 64,
+        "text": "def run_night(command: list[str], environment: dict, snapshot: Path,"
+      },
+      {
+        "line": 65,
+        "text": "              log_path: Path, timeout: float) -> None:"
+      },
+      {
+        "line": 66,
+        "text": "    \"\"\"Stop on the first engine failure instead of accumulating a frame-by-frame error flood.\"\"\""
+      },
+      {
+        "line": 67,
+        "text": "    job = WindowsJob() if os.name == \"nt\" else None"
+      },
+      {
+        "line": 68,
+        "text": "    process = None"
+      },
+      {
+        "line": 69,
+        "text": "    deadline = time.monotonic() + timeout"
+      },
+      {
+        "line": 70,
+        "text": "    scanned = 0"
+      },
+      {
+        "line": 71,
+        "text": "    carry = b\"\""
+      },
+      {
+        "line": 72,
+        "text": "    try:"
+      },
+      {
+        "line": 73,
+        "text": "        with log_path.open(\"wb\") as output:"
+      },
+      {
+        "line": 74,
+        "text": "            process = subprocess.Popen("
+      },
+      {
+        "line": 75,
+        "text": "                command, cwd=snapshot, env=environment, stdout=output, stderr=subprocess.STDOUT,"
+      },
+      {
+        "line": 76,
+        "text": "                start_new_session=os.name != \"nt\","
+      },
+      {
+        "line": 77,
+        "text": "                creationflags=0x00000004 if job is not None else 0)"
+      },
+      {
+        "line": 78,
+        "text": "            if job is not None:"
+      },
+      {
+        "line": 79,
+        "text": "                job.attach_and_resume(process)"
+      },
+      {
+        "line": 80,
+        "text": "            while process.poll() is None:"
+      },
+      {
+        "line": 81,
+        "text": "                if time.monotonic() >= deadline:"
+      },
+      {
+        "line": 82,
+        "text": "                    raise RuntimeError(\"QA wall timeout; process tree terminated\")"
+      },
+      {
+        "line": 83,
+        "text": "                with log_path.open(\"rb\") as stream:"
+      },
+      {
+        "line": 84,
+        "text": "                    stream.seek(scanned)"
+      },
+      {
+        "line": 85,
+        "text": "                    chunk = stream.read(65536)"
+      },
+      {
+        "line": 86,
+        "text": "                    scanned += len(chunk)"
+      },
+      {
+        "line": 87,
+        "text": "                text = carry + chunk"
+      },
+      {
+        "line": 88,
+        "text": "                if re.search(rb\"(?:^|\\n)\\s*(?:SCRIPT ERROR:|ERROR:|WARNING:|Parse Error:)\", text):"
+      },
+      {
+        "line": 89,
+        "text": "                    raise RuntimeError(\"QA stopped at first engine diagnostic; inspect log\")"
+      },
+      {
+        "line": 90,
+        "text": "                carry = text[-256:]"
+      },
+      {
+        "line": 91,
+        "text": "                time.sleep(0.1)"
+      },
+      {
+        "line": 92,
+        "text": "        # This reads a bounded run's log once, only after the process has exited."
+      },
+      {
+        "line": 93,
+        "text": "        verify_output(log_path.read_text(encoding=\"utf-8\", errors=\"replace\"),"
+      },
+      {
+        "line": 94,
+        "text": "                      process.returncode, structured=False)"
+      },
+      {
+        "line": 95,
+        "text": "    finally:"
+      },
+      {
+        "line": 96,
+        "text": "        if process is not None:"
+      },
+      {
+        "line": 97,
+        "text": "            stop_process_tree(process, job)"
+      },
+      {
+        "line": 98,
+        "text": "        elif job is not None:"
+      },
+      {
+        "line": 99,
+        "text": "            job.close()"
+      }
+    ]
+  },
+  {
+    "path": "tools/playtest_nights.gd",
+    "sha256": "1d036b84257eb7ff294b3a010250cff5c827bf42744e8ae07ab7e2b5e491ba7a",
+    "start": 178,
+    "end": 218,
+    "lines": [
+      {
+        "line": 178,
+        "text": "func _drive() -> void:"
+      },
+      {
+        "line": 179,
+        "text": "\tif _finished:"
+      },
+      {
+        "line": 180,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 181,
+        "text": "\tvar now: int = Time.get_ticks_usec()"
+      },
+      {
+        "line": 182,
+        "text": "\tvar observed_boss: Variant = _world.boss"
+      },
+      {
+        "line": 183,
+        "text": "\tvar observed_boss_id: int = observed_boss.get_instance_id() \\"
+      },
+      {
+        "line": 184,
+        "text": "\t\tif is_instance_valid(observed_boss) else 0"
+      },
+      {
+        "line": 185,
+        "text": "\tvar observed_boss_position: Vector2 = observed_boss.position \\"
+      },
+      {
+        "line": 186,
+        "text": "\t\tif observed_boss_id != 0 else Vector2.ZERO"
+      },
+      {
+        "line": 187,
+        "text": "\t_observation.record_frame(_world.hero.position, observed_boss_id,"
+      },
+      {
+        "line": 188,
+        "text": "\t\tobserved_boss_position, _world.hero.mover.blocked)"
+      },
+      {
+        "line": 189,
+        "text": "\tvar frame_ms: float = float(now - _previous_usec) / 1000.0"
+      },
+      {
+        "line": 190,
+        "text": "\t_previous_usec = now"
+      },
+      {
+        "line": 191,
+        "text": "\t_frame_count += 1"
+      },
+      {
+        "line": 192,
+        "text": "\t_frame_total_ms += frame_ms"
+      },
+      {
+        "line": 193,
+        "text": "\t_frame_max_ms = maxf(_frame_max_ms, frame_ms)"
+      },
+      {
+        "line": 194,
+        "text": "\t_max_enemies = maxi(_max_enemies, _world.enemies.size())"
+      },
+      {
+        "line": 195,
+        "text": "\tvar page: String = str(_app.get(\"page\"))"
+      },
+      {
+        "line": 196,
+        "text": "\tif page == \"result\":"
+      },
+      {
+        "line": 197,
+        "text": "\t\t_finish(\"victory\" if bool(_app.get(\"_last_victory\")) else \"defeat\", true)"
+      },
+      {
+        "line": 198,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 199,
+        "text": "\tif float(now - _started_usec) / 1000000.0 >= _wall_limit:"
+      },
+      {
+        "line": 200,
+        "text": "\t\t_finish(\"wall_time_limit\", false)"
+      },
+      {
+        "line": 201,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 202,
+        "text": "\tif _model.elapsed >= 1200.0 or _frame_count >= 100000:"
+      },
+      {
+        "line": 203,
+        "text": "\t\t_finish(\"simulation_limit\", false)"
+      },
+      {
+        "line": 204,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 205,
+        "text": "\tif page == \"upgrade\":"
+      },
+      {
+        "line": 206,
+        "text": "\t\t_release_movement()"
+      },
+      {
+        "line": 207,
+        "text": "\t\t_choose_upgrade()"
+      },
+      {
+        "line": 208,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 209,
+        "text": "\tif page == \"pause\":"
+      },
+      {
+        "line": 210,
+        "text": "\t\t# Window focus may pause a rendered run. Resume through the real UI command."
+      },
+      {
+        "line": 211,
+        "text": "\t\t_app.call(\"_on_command_requested\", \"resume\", \"\")"
+      },
+      {
+        "line": 212,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 213,
+        "text": "\tif page != \"hud\":"
+      },
+      {
+        "line": 214,
+        "text": "\t\t_release_movement()"
+      },
+      {
+        "line": 215,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 216,
+        "text": "\t_observe()"
+      },
+      {
+        "line": 217,
+        "text": "\t_move()"
+      },
+      {
+        "line": 218,
+        "text": "\t_use_skills()"
+      }
+    ]
+  },
+  {
+    "path": "tools/tests/crystal_progression/crystal_driver.gd",
+    "sha256": "ffd0f4bba86ced1639eaecc5bf7d982010fbc47fc27b0843ddc32049fcd084e1",
+    "start": 18,
+    "end": 85,
+    "lines": [
+      {
+        "line": 18,
+        "text": "\t\t_reject_configuration(\"invalid_arguments\")"
+      },
+      {
+        "line": 19,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 20,
+        "text": "\tvar options: Dictionary = parsed"
+      },
+      {
+        "line": 21,
+        "text": "\t_seed = int(options.get(\"seed\", 1117))"
+      },
+      {
+        "line": 22,
+        "text": "\t_radius = 105.0"
+      },
+      {
+        "line": 23,
+        "text": "\t_wall_limit = 140.0"
+      },
+      {
+        "line": 24,
+        "text": "\t_character_id = \"ah_ying\""
+      },
+      {
+        "line": 25,
+        "text": "\t_map_id = \"crystal\""
+      },
+      {
+        "line": 26,
+        "text": "\t_progression_mode = str(options.get(\"mode\", \"\"))"
+      },
+      {
+        "line": 27,
+        "text": "\t_requested_depth = int(options.get(\"depth\", 0))"
+      },
+      {
+        "line": 28,
+        "text": "\t_readback_only = bool(options.get(\"readback_only\", false))"
+      },
+      {
+        "line": 29,
+        "text": "\t_unlock_after = str(options.get(\"unlock_after\", \"\"))"
+      },
+      {
+        "line": 30,
+        "text": "\t_isolated_user_root = str(options.get(\"isolated_user_root\", \"\"))"
+      },
+      {
+        "line": 31,
+        "text": "\tvar expected: Variant = options.get(\"expected_profile\", {})"
+      },
+      {
+        "line": 32,
+        "text": "\tif not expected is Dictionary or _progression_mode != \"earned\" \\"
+      },
+      {
+        "line": 33,
+        "text": "\t\t\tor _requested_depth < 1 or _requested_depth > 10 \\"
+      },
+      {
+        "line": 34,
+        "text": "\t\t\tor not _unlock_after.is_empty() or _seed != 1126 + _requested_depth:"
+      },
+      {
+        "line": 35,
+        "text": "\t\t_reject_configuration(\"invalid_progression_configuration\")"
+      },
+      {
+        "line": 36,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 37,
+        "text": "\t_expected_profile = expected"
+      },
+      {
+        "line": 38,
+        "text": "\t_unlock_fixture = false"
+      },
+      {
+        "line": 39,
+        "text": "\tif not _prepare_profile():"
+      },
+      {
+        "line": 40,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 41,
+        "text": "\tvar app_scene: PackedScene = load(APP_SCENE_PATH) as PackedScene"
+      },
+      {
+        "line": 42,
+        "text": "\t_app = app_scene.instantiate()"
+      },
+      {
+        "line": 43,
+        "text": "\troot.add_child(_app)"
+      },
+      {
+        "line": 44,
+        "text": "\tif _readback_only:"
+      },
+      {
+        "line": 45,
+        "text": "\t\tprint(\"PROGRESSION_READBACK \" + JSON.stringify({\"ok\": true,"
+      },
+      {
+        "line": 46,
+        "text": "\t\t\t\"mode\": _progression_mode, \"profile\": _loaded_profile,"
+      },
+      {
+        "line": 47,
+        "text": "\t\t\t\"menu_checks\": _readback_menu_checks(),"
+      },
+      {
+        "line": 48,
+        "text": "\t\t\t\"user_data_dir\": OS.get_user_data_dir()}))"
+      },
+      {
+        "line": 49,
+        "text": "\t\tawait _app.call(\"_request_quit\")"
+      },
+      {
+        "line": 50,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 51,
+        "text": "\t_rng.seed = _seed + 73001"
+      },
+      {
+        "line": 52,
+        "text": "\t_clockwise = 1.0 if _rng.randf() >= 0.5 else -1.0"
+      },
+      {
+        "line": 53,
+        "text": "\t_roam_angle = _rng.randf_range(0.0, TAU)"
+      },
+      {
+        "line": 54,
+        "text": "\t_app.call(\"_on_command_requested\", \"prepare\", \"\")"
+      },
+      {
+        "line": 55,
+        "text": "\t_app.call(\"_on_command_requested\", \"map\", \"crystal\")"
+      },
+      {
+        "line": 56,
+        "text": "\tif str(_app.get(\"selected_map\")) != \"crystal\" \\"
+      },
+      {
+        "line": 57,
+        "text": "\t\t\tor int(_app.get(\"selected_depth\")) != 1:"
+      },
+      {
+        "line": 58,
+        "text": "\t\t_reject_configuration(\"crystal_menu_selection_failed\")"
+      },
+      {
+        "line": 59,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 60,
+        "text": "\tfor _index: int in range(_requested_depth - 1):"
+      },
+      {
+        "line": 61,
+        "text": "\t\t_app.call(\"_on_command_requested\", \"depth\", \"\")"
+      },
+      {
+        "line": 62,
+        "text": "\t_app.call(\"start_run\", _seed)"
+      },
+      {
+        "line": 63,
+        "text": "\t_world = _app.get_node(\"NightWorld\")"
+      },
+      {
+        "line": 64,
+        "text": "\t_model = _app.get(\"session\")"
+      },
+      {
+        "line": 65,
+        "text": "\t_center = _world.hero.position - Vector2(_radius, 0.0)"
+      },
+      {
+        "line": 66,
+        "text": "\t_started_usec = Time.get_ticks_usec()"
+      },
+      {
+        "line": 67,
+        "text": "\t_previous_usec = _started_usec"
+      },
+      {
+        "line": 68,
+        "text": "\t_observation.reset(_world.hero.position, _started_usec, _model.elapsed)"
+      },
+      {
+        "line": 69,
+        "text": "\tif str(_model.character.id) != _character_id or _model.map_id != _map_id \\"
+      },
+      {
+        "line": 70,
+        "text": "\t\t\tor _model.depth != _requested_depth or _model.long_night:"
+      },
+      {
+        "line": 71,
+        "text": "\t\t_finish(\"unexpected_run_configuration\", false)"
+      },
+      {
+        "line": 72,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 73,
+        "text": "\t_initial_state = {\"health\": _model.health, \"max_health\": _model.max_health(),"
+      },
+      {
+        "line": 74,
+        "text": "\t\t\"fuel\": _model.fuel, \"max_fuel\": _model.max_fuel(), \"level\": _model.level,"
+      },
+      {
+        "line": 75,
+        "text": "\t\t\"xp\": _model.xp, \"elapsed\": _model.elapsed, \"arts\": _model.arts.duplicate(),"
+      },
+      {
+        "line": 76,
+        "text": "\t\t\"wicks\": _model.wicks.duplicate(), \"buildings\": _model.buildings.duplicate()}"
+      },
+      {
+        "line": 77,
+        "text": "\t_event(\"started\", {\"seed\": _seed, \"mode\": _progression_mode,"
+      },
+      {
+        "line": 78,
+        "text": "\t\t\"depth\": _requested_depth, \"profile_changes\": _profile_changes,"
+      },
+      {
+        "line": 79,
+        "text": "\t\t\"loaded_profile\": _loaded_profile, \"profile_at_start\": _run_profile,"
+      },
+      {
+        "line": 80,
+        "text": "\t\t\"fixture_is_earned_progress\": false, \"initial_state\": _initial_state,"
+      },
+      {
+        "line": 81,
+        "text": "\t\t\"user_data_dir\": OS.get_user_data_dir()})"
+      },
+      {
+        "line": 82,
+        "text": "\tprocess_frame.connect(_drive)"
+      },
+      {
+        "line": 83,
+        "text": ""
+      },
+      {
+        "line": 84,
+        "text": ""
+      },
+      {
+        "line": 85,
+        "text": "func _prepare_profile() -> bool:"
+      }
+    ]
+  },
+  {
+    "path": "core/data/night_session.gd",
+    "sha256": "fc35d98a3405daa10610cab272ba0a745609610f113c4781db9a97bcea9f7583",
+    "start": 132,
+    "end": 141,
+    "lines": [
+      {
+        "line": 132,
+        "text": "func advance_dawn(delta: float, bloom_ratio: float) -> void:"
+      },
+      {
+        "line": 133,
+        "text": "\telapsed += delta"
+      },
+      {
+        "line": 134,
+        "text": "\tmax_bloom = maxf(max_bloom, bloom_ratio)"
+      },
+      {
+        "line": 135,
+        "text": "\tif boss_spawned and not boss_defeated:"
+      },
+      {
+        "line": 136,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 137,
+        "text": "\tvar duration: float = content.night_seconds * (2.0 if long_night else 1.0)"
+      },
+      {
+        "line": 138,
+        "text": "\tvar limit: float = 1.0 if boss_defeated else 0.8"
+      },
+      {
+        "line": 139,
+        "text": "\tif long_night and bosses_defeated == 0:"
+      },
+      {
+        "line": 140,
+        "text": "\t\tlimit = 0.4"
+      },
+      {
+        "line": 141,
+        "text": "\tdawn = minf(limit, dawn + delta * (1.0 + 1.5 * bloom_ratio) / duration)"
+      }
+    ]
+  },
+  {
+    "path": "game/night/night_world.gd",
+    "sha256": "eb11906436b387aeb41c1830155229f2ebe6d9058971f56e9b4690bda906c4de",
+    "start": 209,
+    "end": 217,
+    "lines": [
+      {
+        "line": 209,
+        "text": "\tif session.pending_levels > 0:"
+      },
+      {
+        "line": 210,
+        "text": "\t\tif get_parent() == get_tree().root:"
+      },
+      {
+        "line": 211,
+        "text": "\t\t\tsession.apply_choice(session.choices()[0])"
+      },
+      {
+        "line": 212,
+        "text": "\t\telse:"
+      },
+      {
+        "line": 213,
+        "text": "\t\t\trunning = false"
+      },
+      {
+        "line": 214,
+        "text": "\t\t\tchoices_requested.emit()"
+      },
+      {
+        "line": 215,
+        "text": "\telif session.dawn >= 1.0:"
+      },
+      {
+        "line": 216,
+        "text": "\t\trunning = false"
+      },
+      {
+        "line": 217,
+        "text": "\t\tdawn_reached.emit()"
+      }
+    ]
+  },
+  {
+    "path": "game/night/night_world.gd",
+    "sha256": "eb11906436b387aeb41c1830155229f2ebe6d9058971f56e9b4690bda906c4de",
+    "start": 672,
+    "end": 686,
+    "lines": [
+      {
+        "line": 672,
+        "text": "\t\tfor i: int in range(4):"
+      },
+      {
+        "line": 673,
+        "text": "\t\t\tvar child: ShadowEnemy = spawn_enemy(0)"
+      },
+      {
+        "line": 674,
+        "text": "\t\t\tif child != null:"
+      },
+      {
+        "line": 675,
+        "text": "\t\t\t\tchild.position = pos + Vector2.from_angle(i * TAU / 4.0) * 30.0"
+      },
+      {
+        "line": 676,
+        "text": "\tif was_boss:"
+      },
+      {
+        "line": 677,
+        "text": "\t\tsession.bosses_defeated += 1"
+      },
+      {
+        "line": 678,
+        "text": "\t\tsession.boss_defeated = session.bosses_defeated >= (2 if session.long_night else 1)"
+      },
+      {
+        "line": 679,
+        "text": "\t\tsession.boss_spawned = session.boss_defeated"
+      },
+      {
+        "line": 680,
+        "text": "\t\tboss = null"
+      },
+      {
+        "line": 681,
+        "text": "\t\tboss_hp = 0.0"
+      },
+      {
+        "line": 682,
+        "text": "\t\tif session.boss_defeated:"
+      },
+      {
+        "line": 683,
+        "text": "\t\t\tsession.dawn = maxf(session.dawn, 0.96)"
+      },
+      {
+        "line": 684,
+        "text": "\t\t_shake = 1.0"
+      },
+      {
+        "line": 685,
+        "text": "\t\tnotice_posted.emit(\"夜魇散去 · 黎明将至\" if session.boss_defeated else \"长夜过半 · 继续守灯\")"
+      },
+      {
+        "line": 686,
+        "text": "\t\tburst(pos, 300.0, Color(1, 0.85, 0.6))"
+      }
+    ]
+  }
+]

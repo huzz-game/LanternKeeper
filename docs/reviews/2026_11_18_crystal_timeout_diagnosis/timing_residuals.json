@@ -1,0 +1,44 @@
+[
+  {
+    "depth": 1,
+    "entry_wall": 157.598,
+    "driver_wall": 110.250101,
+    "residual_includes_two_processes_and_checks": 47.347899
+  },
+  {
+    "depth": 2,
+    "entry_wall": 159.98,
+    "driver_wall": 114.62,
+    "residual_includes_two_processes_and_checks": 45.36
+  },
+  {
+    "depth": 3,
+    "entry_wall": 148.761,
+    "driver_wall": 98.933275,
+    "residual_includes_two_processes_and_checks": 49.827725
+  },
+  {
+    "depth": 4,
+    "entry_wall": 153.372,
+    "driver_wall": 101.969543,
+    "residual_includes_two_processes_and_checks": 51.402457
+  },
+  {
+    "depth": 5,
+    "entry_wall": 151.219,
+    "driver_wall": 93.08151,
+    "residual_includes_two_processes_and_checks": 58.13749
+  },
+  {
+    "depth": 6,
+    "entry_wall": 145.988,
+    "driver_wall": 98.562479,
+    "residual_includes_two_processes_and_checks": 47.425521
+  },
+  {
+    "depth": 7,
+    "entry_wall": 168.607,
+    "driver_wall": 122.654777,
+    "residual_includes_two_processes_and_checks": 45.952223
+  }
+]
