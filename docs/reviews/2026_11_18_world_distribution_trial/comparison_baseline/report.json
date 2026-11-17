@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "classification": "mismatch",
+  "reference": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\production\\reference\\world_view_target.png",
+    "sha256": "ac9cafa8283eba9aa1cc4b85242bb261b03f3fcb24ead0e457755e1af2ca82b2",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\reports\\baseline_1672x941\\world_gameplay.png",
+    "sha256": "3cc71adb7d945497d71fbb13a8350f35e51b74e172ca09d030d37ed0f2484b41",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "transform": {
+    "kind": "none"
+  },
+  "thresholds": {
+    "max_mae": 0.25,
+    "max_rmse": 1.0,
+    "min_ssim": 0.999,
+    "pixel_tolerance": 2,
+    "max_changed_fraction": 0.001,
+    "max_tile_mae": 1.0,
+    "max_tile_changed_fraction": 0.01
+  },
+  "thresholds_changed_from_default": false,
+  "excluded_fraction": 0.0,
+  "unmasked_coverage": 1.0,
+  "exclusions": [],
+  "global": {
+    "mae": 23.046687157948973,
+    "rmse": 36.41634336252813,
+    "psnr_db": 16.90487690317142,
+    "psnr_infinite": false,
+    "alpha_mae": 0.0,
+    "max_channel_error": 253.0,
+    "exact_equal": false,
+    "changed_pixels": 1542118,
+    "changed_fraction": 0.9801481168867489,
+    "compared_pixels": 1573352,
+    "coverage": 1.0,
+    "ssim": {
+      "mean": 0.4868775297444775,
+      "minimum": -0.9368972334509661,
+      "p05": -0.07290704448917638,
+      "window_size": 7,
+      "valid_windows": 1557710,
+      "total_windows": 1557710,
+      "method": "uniform local luminance SSIM, population moments, valid windows only"
+    },
+    "max_tile_mae": 87.96842447916667,
+    "max_tile_changed_fraction": 1.0,
+    "tile_size": 32,
+    "worst_tiles": [
+      {
+        "rect": [
+          32,
+          640,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 84.82389322916667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          32,
+          928,
+          32,
+          13
+        ],
+        "compared_pixels": 416,
+        "mae": 79.21554487179488,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          352,
+          672,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 79.02604166666667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          128,
+          928,
+          32,
+          13
+        ],
+        "compared_pixels": 416,
+        "mae": 78.97516025641026,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          800,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 78.58658854166667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          32,
+          320,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 77.55240885416667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          128,
+          640,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 77.52115885416667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          832,
+          384,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 77.27571614583333,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          224,
+          608,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 75.044921875,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          160,
+          736,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 74.80143229166667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          384,
+          640,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 74.14973958333333,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          1600,
+          384,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 72.27669270833333,
+        "changed_fraction": 1.0
+      }
+    ],
+    "failures": [
+      "mae=23.046687 > max_mae=0.25",
+      "rmse=36.416343 > max_rmse=1.0",
+      "changed_fraction=0.98014812 > max_changed_fraction=0.001",
+      "max_tile_mae=87.968424 > max_tile_mae=1.0",
+      "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+      "ssim=0.48687753 < min_ssim=0.999"
+    ],
+    "passed": false
+  },
+  "regions": [],
+  "runtime": {
+    "python": "3.12.14",
+    "pillow": "12.3.0",
+    "numpy": "2.5.5"
+  },
+  "policy": {
+    "max_excluded_fraction": 0.2,
+    "automatic_alignment": false,
+    "automatic_cropping": false,
+    "pixel_units": "unmanaged sRGB-like 0..255 encoded RGB; alpha checked separately",
+    "semantic_equivalence_proven": false,
+    "same_game_state_verified_by_tool": false
+  },
+  "command": [
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\visual_venv\\Scripts\\python.exe",
+    "E:\\code\\huzz-game\\LanternKeeper\\tools\\visual_compare.py",
+    "docs/production/reference/world_view_target.png",
+    "build/world_distribution/reports/baseline_1672x941/world_gameplay.png",
+    "--out",
+    "build/world_distribution/comparison_baseline"
+  ],
+  "artifacts": {
+    "overlay": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\comparison_baseline\\overlay.png",
+      "sha256": "be25693f0e2e0f83e5d57a52af0fe308a8492075b0a0a99b7f0741cece57e7bf"
+    },
+    "difference": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\comparison_baseline\\difference.png",
+      "sha256": "75b9bfde31595dbd7767491eef919ada579ca44f02f022a6692be2cdf1b162f4"
+    },
+    "heatmap": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\comparison_baseline\\heatmap.png",
+      "sha256": "71bf38886d5f0f5c97a0965875d982cc06683595869419acd02851a0846b8ead"
+    },
+    "coverage_mask": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\comparison_baseline\\coverage_mask.png",
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    }
+  },
+  "heatmap_legend": {
+    "red": "max RGBA channel difference multiplied by 8, capped at 255",
+    "blue": "explicitly excluded; raw difference.png still includes these pixels"
+  }
+}

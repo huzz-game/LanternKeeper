@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "variant": "baseline",
+  "resolution": "1672x941",
+  "workspace": "E:\\code\\huzz-game\\lk_wdu_b1672",
+  "shader_sha256": "1c886c20080d6600931c6f645eac399c63191d9a915417c71086f5f8fde4c5f1",
+  "import": {
+    "name": "import",
+    "seconds": 22.364,
+    "command": [
+      "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--path",
+      "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\source",
+      "--import"
+    ],
+    "cwd": "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\source",
+    "report": {
+      "ok": true
+    }
+  },
+  "capture": {
+    "name": "capture",
+    "seconds": 10.298,
+    "command": [
+      "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+      "--path",
+      "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\source",
+      "--resolution",
+      "1672x941",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--audio-driver",
+      "Dummy",
+      "--fixed-fps",
+      "60",
+      "--verbose",
+      "--script",
+      "res://tools/capture_world_view.gd"
+    ],
+    "cwd": "E:\\code\\huzz-game\\LanternKeeper\\build\\world_distribution\\source",
+    "report": {
+      "ok": true
+    }
+  },
+  "manifest": {
+    "captures": [
+      {
+        "description": "Controlled: seed1117, 1311/4096 flower cells, four lit lamps, fixed 19 enemy feet; guide off",
+        "file": "world_gameplay.png",
+        "sha256": "3cc71adb7d945497d71fbb13a8350f35e51b74e172ca09d030d37ed0f2484b41"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_behind.png",
+        "sha256": "45c0eaf6bccfee11b62bc5001d75763bd18e4d67fb004534bf54fe2954783825"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_front.png",
+        "sha256": "7f0272e0a6d627e7576f62bc34b0892057ab5b31e70be1516af5f1b9ad45ec3c"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_behind.png",
+        "sha256": "b7af210615d9ed70fe4e31e407028170310dbb9cfe2d7023c9324f817272f20f"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_front.png",
+        "sha256": "a23875838ab6f77a4ca3b43418d1fce8093a63e8e52bd432b9a5724faab40500"
+      }
+    ],
+    "resolution": [
+      1672,
+      941
+    ],
+    "seed": 1117,
+    "user_data_dir": "E:/code/huzz-game/lk_wdu_b1672/userdata/Godot/app_userdata/Lantern Keeper"
+  }
+}

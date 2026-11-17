@@ -1,0 +1,98 @@
+{
+  "prepare.py": {
+    "bytes": 5344,
+    "sha256": "4f1417a70aaa7e5019c106e2554e2fb8534aaa183a29be2f1cc1f516a0eea571"
+  },
+  "run_review.py": {
+    "bytes": 3303,
+    "sha256": "d2e4f8bab961c63a7ff5601eb629df525091163f9dc07628ab0601b9fe688c07"
+  },
+  "baseline.gdshader": {
+    "bytes": 5393,
+    "sha256": "1c886c20080d6600931c6f645eac399c63191d9a915417c71086f5f8fde4c5f1"
+  },
+  "candidate.gdshader": {
+    "bytes": 6130,
+    "sha256": "9ae49d78e108cabdeb354a0ac5935da9932d616cf9c481a50f8910c745813106"
+  },
+  "preparation.json": {
+    "bytes": 168005,
+    "sha256": "169dbcb42010a502902232c76d6eea2397bf2e0d6236508c968f8e78a179c6a9"
+  },
+  "reports/baseline_1672x941/capture.log": {
+    "bytes": 112931,
+    "sha256": "62ba077248bbc402856580fbba92d1db9b6a8c1faa4dfe24475902d20b6bb5ff"
+  },
+  "reports/baseline_1672x941/capture_manifest.json": {
+    "bytes": 754,
+    "sha256": "d9751fc0ca710bd1e3b15b2f52f296e0e1e510dbbd2c9b700c032d332e02d4d3"
+  },
+  "reports/baseline_1672x941/import.log": {
+    "bytes": 39867,
+    "sha256": "e7b8945dac200b7e55418dee4c460f1ce44105672d0d2b18da4beb3d3f0b9bf8"
+  },
+  "reports/baseline_1672x941/review.json": {
+    "bytes": 2731,
+    "sha256": "52c504fa8a5860ee790597d2b4338bcbf7b102bc6c8a4b207a6ddb1ac8a317ec"
+  },
+  "reports/baseline_1672x941/rock_behind.png": {
+    "bytes": 2275090,
+    "sha256": "b7af210615d9ed70fe4e31e407028170310dbb9cfe2d7023c9324f817272f20f"
+  },
+  "reports/baseline_1672x941/rock_front.png": {
+    "bytes": 2266248,
+    "sha256": "a23875838ab6f77a4ca3b43418d1fce8093a63e8e52bd432b9a5724faab40500"
+  },
+  "reports/baseline_1672x941/tree_behind.png": {
+    "bytes": 2102374,
+    "sha256": "45c0eaf6bccfee11b62bc5001d75763bd18e4d67fb004534bf54fe2954783825"
+  },
+  "reports/baseline_1672x941/tree_front.png": {
+    "bytes": 2104882,
+    "sha256": "7f0272e0a6d627e7576f62bc34b0892057ab5b31e70be1516af5f1b9ad45ec3c"
+  },
+  "reports/baseline_1672x941/world_gameplay.png": {
+    "bytes": 2280950,
+    "sha256": "3cc71adb7d945497d71fbb13a8350f35e51b74e172ca09d030d37ed0f2484b41"
+  },
+  "reports/candidate_1672x941/capture.log": {
+    "bytes": 112931,
+    "sha256": "62ba077248bbc402856580fbba92d1db9b6a8c1faa4dfe24475902d20b6bb5ff"
+  },
+  "reports/candidate_1672x941/capture_manifest.json": {
+    "bytes": 754,
+    "sha256": "f40520cb778bdfba4d461d95d91b7164ff6f1010e86e8ac628c9030bec863817"
+  },
+  "reports/candidate_1672x941/review.json": {
+    "bytes": 2286,
+    "sha256": "3053f594df1e7f95b9611ebc69fa8338ac1ecc5517a3fce76eec7b188bc4e7ea"
+  },
+  "reports/candidate_1672x941/rock_behind.png": {
+    "bytes": 2272368,
+    "sha256": "d7d1d158274e2bd33e7054d1927405dcee36aa184768d03a1644b0fc7cef7983"
+  },
+  "reports/candidate_1672x941/rock_front.png": {
+    "bytes": 2262952,
+    "sha256": "82b8b16f4ac467b82bd43ae6d69e70ed7745b50fc3e9feeb95ddfb5bd47053c6"
+  },
+  "reports/candidate_1672x941/tree_behind.png": {
+    "bytes": 2106237,
+    "sha256": "f38b7d92e0d15952745690b746d5c66629287fd58087943c2ce8163cccecdbe0"
+  },
+  "reports/candidate_1672x941/tree_front.png": {
+    "bytes": 2108654,
+    "sha256": "beceaba1c905076909e4909cfa6ea8f1bd5605c0bed6c344844c242e2c84201c"
+  },
+  "reports/candidate_1672x941/world_gameplay.png": {
+    "bytes": 2278195,
+    "sha256": "72311fa8f7323fbf23b462a4ddd28dc0fc213cd2cff128614dab4c5d69c039f5"
+  },
+  "comparison_baseline/report.json": {
+    "bytes": 6904,
+    "sha256": "dc803598618fb568b46e4fe025a160502ef7dc940e735ee3a5adec1c104770f7"
+  },
+  "comparison_candidate/report.json": {
+    "bytes": 6908,
+    "sha256": "9a60e1579959e250f7b893b69133d479069aae231bf984d63be2c284b7d355ad"
+  }
+}
