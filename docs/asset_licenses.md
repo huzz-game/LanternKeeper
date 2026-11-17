@@ -4,6 +4,20 @@
 
 ## v0.5 新增登记（2026-11-17）
 
+### PixelLab 备用素材实验（2026-11-17）
+
+`docs/reviews/2026_11_17_pixellab_samples/` 保存用户授权生成的评审样本：
+MiniMax H3 阿萤待机动画（16 张生成帧与 1 张输入帧）、两套地形过渡图集、
+32 张独立地面变体，以及三张地图布局与预览。来源为用户 PixelLab 账号，
+动画输入来自本项目已有 `entities/player/ah_ying/ah_ying.png`。
+工具、任务 ID、提示词、原始输出、验证和评审限制见该目录的 `manifest.json`。
+本批仅作备用评审，未替换运行时素材。2026-11-17 已补充核验官方公开服务条款，
+当前核验及后续完整动画包登记见 [PixelLab 资产记录](licenses/pixellab_2026_11_17.md)。
+该核验不等于核验账号订阅状态；发行时如实披露 AI 内容。
+
+地图 ZIP 的 `map-composite.png` 当前为服务端 1×1 占位图，不能当作已导出的完整地图；
+当前实际渲染保存在 `*_preview_0.png`，可复现绘制指令保存在 `*_layout.json`。
+
 | 路径 | 来源 | 授权/记录 |
 |---|---|---|
 | `entities/player/ah_ying/ah_ying.png` | 本轮 OpenAI imagegen 输出，阿萤 C 方案 | AI 生成图像；来源标识和生成方向见 `docs/v0_5_asset_generation.md`；发行时如实披露 |
@@ -14,6 +28,12 @@
 | `assets/audio/music/flowers_at_dawn.wav` | 本项目编写曲谱，以仓库 MIT 工具合成 | 曲谱见 `tools/audio/flowers_at_dawn.json`，无外部录音采样 |
 | `assets/fonts/noto_sans_sc/noto_sans_sc.ttf` | [Google Fonts / Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) | SIL Open Font License 1.1；原文随字体保存在 `ofl.txt`，随分发包保留 |
 | Godot Windows runtime | [Godot 4.7.2 官方发布](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable) | MIT 与其第三方组件许可；原文在 `docs/licenses/` 并随分发包保留 |
+
+## MiniMax 动画试样（2026-11-17）
+
+| 路径 | 来源 | 授权/记录 |
+|---|---|---|
+| `docs/reviews/2026_11_17_pixminimax/` | 阿萤现有手绘原图，经 PixelLab `animate_image_pixminimax`（接口标注 MiniMax H3）生成待机动画 | 仅评审试样，未接入运行时；17 帧透明 PNG（含输入首帧），256×256；消耗 2 次生成额度。任务 ID、提示词、预处理、预览速度与验证记录见同目录 `manifest.json`、`request.json`。本次未重新核验服务商商用条款；不以生成成功作为授权结论 |
 
 以下为既有资产登记，保留原记录。它们的账号授权描述来自既有项目文档，本轮未重新核验。
 
@@ -59,3 +79,23 @@
 | `res://stages/abyssal_ruins/abyssal_tile.png` | 64×64 | 深渊回廊黑曜石裂隙地砖 |
 | `res://stages/abyssal_ruins/obelisk_prop.png` | 40×40 | 深渊回廊奥术方尖碑装饰 |
 | `res://components/light_radius/lantern_glow.png` | 128×128 | 提灯径向暖光晕贴图 |
+
+## 原稿 UI 还原生产资产（2026-11-17）
+
+| 工程路径 | 来源与用途 | 来源记录 |
+|---|---|---|
+| `ui/menus/reference_main_menu/art/*.png` | 本轮 OpenAI imagegen 编辑已批准主菜单参考，背景与透明控件图集 | `docs/production/main_menu_handoff.md` |
+| `ui/menus/reference_prepare/art/*.png` | 本轮 OpenAI imagegen 编辑已批准选角参考，背景与透明控件图集 | `docs/production/prepare_handoff.md` 与同目录 art/manifest.json |
+| `ui/level_up/reference_upgrade/art/*.png` | 本轮 OpenAI imagegen 编辑已批准升级参考，透明三色卡框与按钮图集 | `docs/production/upgrade_handoff.md` |
+
+所有生产 PNG 的 SHA256 见 `docs/production/generated_ui_manifest.json`。无外部素材下载；
+参考来自项目既有批准设计，生成提示及输出出处保存在上述交接记录。发行时如实披露
+预生成 AI 图像；此登记记录来源，不声称所有参考与实机已经逐像素一致。
+
+## 俯视世界生产资产（2026-11-17）
+
+新版地表实际使用 PixelLab 生成的土壤纹理，小岩石地标使用 PixelLab 生成素材并带碰撞。
+树木、灌木、岩石组和六种平石来自本轮 OpenAI imagegen 的分离生产图集。
+运行时路径、生成任务、原始输出、提取记录及碰撞约定见
+[世界素材来源](production/world_view_assets.md)。角色与敌人继续使用已登记的 PixelLab 动画库。
+该登记不把历史地图评审样本或未接入图集称为当前地图，也不代表实机视觉已通过。
