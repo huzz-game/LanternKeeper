@@ -166,3 +166,18 @@ PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.p
   同目录 `counter_medallion_manifest.json` 保存完整提示、参考 SHA 和图集区域。
   AtlasTexture 只引用原图区域，真实剩余次数由 Godot 字体渲染；这属于预生成 AI
   界面素材。来源登记和局部验证不代表原稿与完整实机画面的严格一致性已经通过。
+
+### 2026-11-18 结算花海金属边框
+
+- `ui/run_end/reference_result/map_frame/art/*_rgb.png`：从项目已批准的 AI 界面原稿
+  `docs/production/reference/result_victory_landscape_proposal.png` 原样裁取八段 RGB，
+  原稿 SHA256 为 `fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe`。
+  本次没有重新生图、调色或重绘原稿像素，也未下载新的第三方素材。
+- 同目录八张 `*_coverage.png` 是项目另行绘制的几何轮廓覆盖率，不是从原稿恢复的
+  alpha。原稿为 RGB；深铜色金属面保留，着色器按覆盖率过滤边缘。角部原生比例保留，
+  直边仅沿长度方向延展；继续使用原有 3px 阴影，未采用重建阴影或诊断 cutout。
+- 原稿坐标、轮廓、生成脚本及来源证据见
+  [离线来源记录](reviews/2026_11_18_result_mapframe_prepare/offline/contours.json)；
+  生产文件 SHA、引擎生成 UID、四帧精确回归与八帧集成验证见
+  [生产门禁归档](reviews/2026_11_18_result_mapframe_production_gates/README.md)。
+  按既有预生成 AI 内容规则披露。这次仅接受地图边框局部修正，完整页面严格视觉门禁仍未通过。

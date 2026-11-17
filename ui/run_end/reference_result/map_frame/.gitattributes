@@ -1,0 +1,3 @@
+# Preserve the exact scene/material bytes validated in the production gate.
+map_frame.tscn -text
+materials/*.tres -text

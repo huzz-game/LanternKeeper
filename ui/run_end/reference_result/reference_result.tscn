@@ -20,6 +20,7 @@
 [ext_resource type="Material" path="res://ui/run_end/reference_result/section_rule_right.tres" id="13_tfbwv"]
 [ext_resource type="Theme" path="res://ui/run_end/reference_result/footer_caption_theme.tres" id="14_slugd"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_discard.tres" id="14_tf7f8"]
+[ext_resource type="PackedScene" path="res://ui/run_end/reference_result/map_frame/map_frame.tscn" id="MapFrameDecoration"]
 [ext_resource type="PackedScene" path="res://ui/run_end/reference_result/result_flower_map.tscn" id="Map"]
 [ext_resource type="Script" path="res://ui/run_end/reference_result/reference_result.gd" id="Script"]
 [ext_resource type="PackedScene" path="res://ui/common/equipment_slot/equipment_slot.tscn" id="Slot"]
@@ -57,10 +58,10 @@ content_margin_top = 5.0
 content_margin_right = 5.0
 content_margin_bottom = 5.0
 bg_color = Color(0.055, 0.035, 0.1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
 border_color = Color(0.68, 0.39, 0.15, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
@@ -322,6 +323,15 @@ theme_override_styles/panel = SubResource("Inset")
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+
+[node name="FrameDecoration" parent="Margin/Frame/Column/Body/Left/MapFrame/FlowerMap" instance=ExtResource("MapFrameDecoration")]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 
 [node name="MapEmpty" type="Label" parent="Margin/Frame/Column/Body/Left/MapFrame" unique_id=551010730]
 unique_name_in_owner = true
