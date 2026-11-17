@@ -1,0 +1,239 @@
+--- a/components/world_mover/world_mover.gd
++++ b/components/world_mover/world_mover.gd
+@@ -2,6 +2,10 @@
+ extends CharacterBody2D
+ ## Sweeps a parent's foot collider against scenery using an explicit motion vector.
+ ## The body returns to its local anchor before the caller applies the resolved displacement.
++
++# DIAGNOSTIC_BEGIN
++const MOVE_DIAG: Script = preload("res://core/utils/movement_diagnostics.gd")
++# DIAGNOSTIC_END
+ 
+ @export var slide_iterations: int = 4
+ @export var collision_margin: float = 0.05
+@@ -12,26 +16,90 @@
+ @onready var footprint: CollisionShape2D = $Footprint
+ 
+ 
+-func resolve_motion(motion: Vector2) -> Vector2:
++func resolve_motion(motion: Vector2, _diagnostic_actor: int = 2) -> Vector2:
++	# DIAGNOSTIC_BEGIN
++	var _diag_sweeps: int = 0
++	MOVE_DIAG.count_event(0, _diagnostic_actor)
++	if motion == Vector2.ZERO:
++		MOVE_DIAG.count_event(1, _diagnostic_actor)
++	# DIAGNOSTIC_END
++	# DIAGNOSTIC_BEGIN
++	var _diag_start_0: int = MOVE_DIAG.begin_span()
++	# DIAGNOSTIC_END
+ 	blocked = false
+ 	wall_normal = Vector2.ZERO
+ 	var origin: Vector2 = global_position
+ 	var remainder: Vector2 = motion
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.end_span(0, _diagnostic_actor, _diag_start_0)
++	# DIAGNOSTIC_END
++	# DIAGNOSTIC_BEGIN
++	var _diag_start_1: int = MOVE_DIAG.begin_span()
++	# DIAGNOSTIC_END
+ 	force_update_transform()
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.end_span(1, _diagnostic_actor, _diag_start_1)
++	# DIAGNOSTIC_END
+ 	for index: int in range(slide_iterations):
++		# DIAGNOSTIC_BEGIN
++		var _diag_start_2: int = MOVE_DIAG.begin_span()
++		# DIAGNOSTIC_END
+ 		var collision: KinematicCollision2D = move_and_collide(
+ 			remainder, false, collision_margin, true)
++		# DIAGNOSTIC_BEGIN
++		MOVE_DIAG.end_span(2, _diagnostic_actor, _diag_start_2)
++		# DIAGNOSTIC_END
++		# DIAGNOSTIC_BEGIN
++		_diag_sweeps += 1
++		MOVE_DIAG.count_event(2, _diagnostic_actor)
++		if collision != null:
++			MOVE_DIAG.count_event(3, _diagnostic_actor)
++		# DIAGNOSTIC_END
++		# DIAGNOSTIC_BEGIN
++		var _diag_start_3: int = MOVE_DIAG.begin_span()
++		# DIAGNOSTIC_END
+ 		if collision == null:
++			# DIAGNOSTIC_BEGIN
++			MOVE_DIAG.end_span(3, _diagnostic_actor, _diag_start_3)
++			# DIAGNOSTIC_END
+ 			break
+ 		if not blocked:
+ 			wall_normal = collision.get_normal()
+ 		blocked = true
+ 		remainder = collision.get_remainder().slide(collision.get_normal())
+ 		if remainder.length_squared() < 0.000001:
++			# DIAGNOSTIC_BEGIN
++			MOVE_DIAG.end_span(3, _diagnostic_actor, _diag_start_3)
++			# DIAGNOSTIC_END
+ 			break
++		# DIAGNOSTIC_BEGIN
++		MOVE_DIAG.end_span(3, _diagnostic_actor, _diag_start_3)
++		# DIAGNOSTIC_END
++	# DIAGNOSTIC_BEGIN
++	var _diag_start_4: int = MOVE_DIAG.begin_span()
++	# DIAGNOSTIC_END
+ 	var resolved: Vector2 = global_position - origin
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.end_span(4, _diagnostic_actor, _diag_start_4)
++	# DIAGNOSTIC_END
++	# DIAGNOSTIC_BEGIN
++	var _diag_start_5: int = MOVE_DIAG.begin_span()
++	# DIAGNOSTIC_END
+ 	global_position = origin
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.end_span(5, _diagnostic_actor, _diag_start_5)
++	# DIAGNOSTIC_END
++	# DIAGNOSTIC_BEGIN
++	var _diag_start_6: int = MOVE_DIAG.begin_span()
++	# DIAGNOSTIC_END
+ 	force_update_transform()
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.end_span(6, _diagnostic_actor, _diag_start_6)
++	# DIAGNOSTIC_END
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.count_event(4 if blocked else 5, _diagnostic_actor)
++	MOVE_DIAG.count_event(6, _diagnostic_actor, _diag_sweeps)
++	# DIAGNOSTIC_END
+ 	return resolved
+ 
+ 
+--- a/entities/enemies/shadows/shadow_enemy.gd
++++ b/entities/enemies/shadows/shadow_enemy.gd
+@@ -1,6 +1,10 @@
+ class_name ShadowEnemy
+ extends Node2D
+ ## 对象池影团。行为与伤害由世界协调，节点只维护自身状态。
++
++# DIAGNOSTIC_BEGIN
++const MOVE_DIAG: Script = preload("res://core/utils/movement_diagnostics.gd")
++# DIAGNOSTIC_END
+ 
+ const ANIMATIONS: Dictionary[String, SpriteFrames] = {
+ 	"round": preload("res://entities/enemies/shadow/animations/frames.tres"),
+@@ -135,8 +139,14 @@
+ 		if _avoidance_direction != Vector2.ZERO:
+ 			direction = _avoidance_direction
+ 	position += mover.resolve_motion(direction * speed * delta
+-		+ knockback * delta)
++		+ knockback * delta, 0)
++	# DIAGNOSTIC_BEGIN
++	var _diag_start_7: int = MOVE_DIAG.begin_span()
++	# DIAGNOSTIC_END
+ 	mover.force_update_transform()
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.end_span(7, 0, _diag_start_7)
++	# DIAGNOSTIC_END
+ 	if mover.blocked and speed > 0.0:
+ 		var tangent: Vector2 = mover.wall_normal.orthogonal()
+ 		# Keep a consistent side when a local approach meets the same wall again.
+--- a/entities/player/ah_ying/lantern_hero.gd
++++ b/entities/player/ah_ying/lantern_hero.gd
+@@ -1,6 +1,10 @@
+ class_name LanternHero
+ extends Node2D
+ ## 只负责移动与表现。生命、资源和构筑由单局模型持有。
++
++# DIAGNOSTIC_BEGIN
++const MOVE_DIAG: Script = preload("res://core/utils/movement_diagnostics.gd")
++# DIAGNOSTIC_END
+ 
+ const ANIMATIONS: Dictionary[String, SpriteFrames] = {
+ 	"ah_ying": preload("res://entities/player/ah_ying/animations/frames.tres"),
+@@ -63,8 +67,14 @@
+ func move_in_world(motion: Vector2, bounds: float = 990.0) -> void:
+ 	var bounded: Vector2 = (position + motion).clamp(-Vector2.ONE * bounds,
+ 		Vector2.ONE * bounds) - position
+-	position += mover.resolve_motion(bounded)
++	position += mover.resolve_motion(bounded, 1)
++	# DIAGNOSTIC_BEGIN
++	var _diag_start_8: int = MOVE_DIAG.begin_span()
++	# DIAGNOSTIC_END
+ 	mover.force_update_transform()
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.end_span(8, 1, _diag_start_8)
++	# DIAGNOSTIC_END
+ 
+ 
+ func hurt_feedback() -> void:
+--- a/game/night/night_world.gd
++++ b/game/night/night_world.gd
+@@ -6,6 +6,10 @@
+ signal player_fell
+ signal dawn_reached
+ signal notice_posted(text: String)
++
++# DIAGNOSTIC_BEGIN
++const MOVE_DIAG: Script = preload("res://core/utils/movement_diagnostics.gd")
++# DIAGNOSTIC_END
+ 
+ const CONTENT: NightContent = preload("res://core/data/night_content.tres")
+ const ABILITY_ART: Texture2D = preload("res://assets/vfx/ability_icons.png")
+@@ -142,7 +146,10 @@
+ 		hero.camera.offset = Vector2.ZERO
+ 
+ 
+-func effective_radius() -> float:
++func effective_radius(_diagnostic_source: int = 7) -> float:
++	# DIAGNOSTIC_BEGIN
++	MOVE_DIAG.radius_called(_diagnostic_source)
++	# DIAGNOSTIC_END
+ 	if session == null:
+ 		return CONTENT.light_radius
+ 	var mult: float = 1.6 if ultimate_left > 0.0 and str(session.character.id) == "ah_ying" else 1.0
+@@ -169,7 +176,7 @@
+ 	ultimate_left = maxf(0.0, ultimate_left - delta)
+ 	eclipse_left = maxf(0.0, eclipse_left - delta)
+ 	_invulnerable_left = maxf(0.0, _invulnerable_left - delta)
+-	var radius: float = effective_radius()
++	var radius: float = effective_radius(0)
+ 	hero.step(delta, session.speed(), CONTENT.arena_size * 0.5 - 24.0, radius)
+ 	field.view_center = hero.position
+ 	field.light_position = hero.position
+@@ -634,10 +641,10 @@
+ 	if not enemy.alive:
+ 		return
+ 	var distance: float = enemy.position.distance_to(hero.position)
+-	if str(enemy.data.id) == "shield" and distance > effective_radius() * 0.5:
+-		return
+-	var multiplier: float = 0.5 if distance > effective_radius() else 1.0
+-	if distance <= effective_radius() * 0.5:
++	if str(enemy.data.id) == "shield" and distance > effective_radius(1) * 0.5:
++		return
++	var multiplier: float = 0.5 if distance > effective_radius(2) else 1.0
++	if distance <= effective_radius(3) * 0.5:
+ 		multiplier *= 1.45 if str(session.character.id) == "xing_chuan" else 1.25
+ 	if field.is_flower(enemy.position):
+ 		multiplier *= 1.15
+@@ -735,7 +742,7 @@
+ 	session.fuel -= cost
+ 	active_left = CONTENT.active_cooldowns[id]
+ 	hero.cast_feedback()
+-	var radius: float = effective_radius()
++	var radius: float = effective_radius(4)
+ 	match str(session.character.id):
+ 		"hua_ling":
+ 			for i: int in range(1, 4):
+@@ -815,7 +822,7 @@
+ 			else 2 + session.arts["orbit"]
+ 		for index: int in range(count):
+ 			var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
+-			var pos: Vector2 = hero.position + Vector2.from_angle(angle) * _orbit_radius(effective_radius())
++			var pos: Vector2 = hero.position + Vector2.from_angle(angle) * _orbit_radius(effective_radius(5))
+ 			draw_circle(pos, 10.0, Color(1, 0.65, 0.25, 0.3))
+ 			_draw_ability(pos, 0, 32.0)
+ 	for index: int in range(summons.size()):
+@@ -827,7 +834,7 @@
+ 			draw_line(summons[index - 1].position, summon.position, Color(1, 0.82, 0.4, 0.6), 3.0, true)
+ 	if field.cave:
+ 		for crystal: Node2D in crystals:
+-			if crystal.position.distance_to(hero.position) < effective_radius():
++			if crystal.position.distance_to(hero.position) < effective_radius(6):
+ 				draw_line(crystal.position, crystal.position + Vector2.RIGHT * 288.0,
+ 					Color(0.55, 0.85, 1.0, 0.4), 8.0, true)
+ 

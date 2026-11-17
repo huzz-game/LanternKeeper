@@ -1,0 +1,122 @@
+{
+  "base_commit": "a8857ac897db20b95ee9377b074e51b1d50cb4ab",
+  "actors": [
+    "enemy",
+    "hero",
+    "other"
+  ],
+  "segments": [
+    "resolve_setup",
+    "sync_before",
+    "native_sweep",
+    "collision_response",
+    "resolved_delta",
+    "restore_position",
+    "sync_restore",
+    "parent_sync_enemy",
+    "parent_sync_hero"
+  ],
+  "counters": [
+    "resolve_entries",
+    "zero_motion_entries",
+    "native_calls",
+    "collision_hits",
+    "blocked_resolves",
+    "unblocked_resolves",
+    "slide_iterations_total"
+  ],
+  "array_index": "segment_or_counter * 3 + actor; radius is direct site ID",
+  "radius_sites": [
+    {
+      "id": 0,
+      "path": "game/night/night_world.gd",
+      "line": 172,
+      "function": "_physics_process",
+      "expression": "var radius: float = effective_radius()"
+    },
+    {
+      "id": 1,
+      "path": "game/night/night_world.gd",
+      "line": 637,
+      "function": "deal_damage",
+      "expression": "if str(enemy.data.id) == \"shield\" and distance > effective_radius() * 0.5:"
+    },
+    {
+      "id": 2,
+      "path": "game/night/night_world.gd",
+      "line": 639,
+      "function": "deal_damage",
+      "expression": "var multiplier: float = 0.5 if distance > effective_radius() else 1.0"
+    },
+    {
+      "id": 3,
+      "path": "game/night/night_world.gd",
+      "line": 640,
+      "function": "deal_damage",
+      "expression": "if distance <= effective_radius() * 0.5:"
+    },
+    {
+      "id": 4,
+      "path": "game/night/night_world.gd",
+      "line": 738,
+      "function": "use_active",
+      "expression": "var radius: float = effective_radius()"
+    },
+    {
+      "id": 5,
+      "path": "game/night/night_world.gd",
+      "line": 818,
+      "function": "_draw",
+      "expression": "var pos: Vector2 = hero.position + Vector2.from_angle(angle) * _orbit_radius(effective_radius())"
+    },
+    {
+      "id": 6,
+      "path": "game/night/night_world.gd",
+      "line": 830,
+      "function": "_draw",
+      "expression": "if crystal.position.distance_to(hero.position) < effective_radius():"
+    },
+    {
+      "id": 7,
+      "path": "game/night/night_world.gd",
+      "function": "external_or_untagged",
+      "note": "Direct test/tool callers retain the original zero-argument API; aggregated here."
+    }
+  ],
+  "spans": "mutually exclusive within each synchronous resolve invocation",
+  "not_measured": "probe bookkeeping, call/return gaps and loop scaffolding outside spans; no full CPU partition",
+  "clock": "monotonic microsecond elapsed wall time, includes scheduling; not CPU busy time",
+  "sample_order_proposed_not_authorized": [
+    "baseline",
+    "count_only",
+    "timed",
+    "count_only",
+    "timed",
+    "baseline",
+    "timed",
+    "baseline",
+    "count_only"
+  ],
+  "render_protocol": {
+    "warmup_seconds": 10,
+    "sample_seconds": 20,
+    "timeout_seconds": 60,
+    "active": 180,
+    "resident": 184,
+    "seed": 1117,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "engine_started": false,
+  "production_changed": false,
+  "source_reconstruction": "All original statements reverse exactly before preload insertion",
+  "pending": [
+    "offline audit/lint",
+    "engine import/parse",
+    "behavior/state equivalence",
+    "scene inspection",
+    "separate approved diagnostic window"
+  ]
+}

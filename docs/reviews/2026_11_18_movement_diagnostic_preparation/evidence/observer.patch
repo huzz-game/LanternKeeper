@@ -1,0 +1,112 @@
+--- a/release_profile.gd
++++ b/diagnostic_profile.gd
+@@ -1,6 +1,8 @@
+ extends Node
+ ## Real rendered wall-frame measurements. No fixed FPS, time scaling, or headless samples.
+-## External release harness; not delivered. Runtime validation is still pending.
++## Independent diagnostic harness; editor executable, not production performance.
++
++const MOVE_DIAG: Script = preload("res://core/utils/movement_diagnostics.gd")
+ 
+ const MOVE_ACTIONS: Array[StringName] = [
+ 	&"move_left", &"move_right", &"move_up", &"move_down"]
+@@ -36,7 +38,8 @@
+ 		get_tree().quit(2)
+ 		return
+ 	_options = decoded as Dictionary
+-	print("RELEASE_PROFILE_STARTED ", JSON.stringify({"nonce": _options.get("nonce"),
++	MOVE_DIAG.configure()
++	print("MOVEMENT_DIAGNOSTIC_STARTED ", JSON.stringify({"nonce": _options.get("nonce"),
+ 		"case": _options.get("case")}))
+ 	_capture_integrity()
+ 	if not _failures.is_empty():
+@@ -69,6 +72,8 @@
+ 		_drive()
+ 		if not _failures.is_empty():
+ 			break
++	MOVE_DIAG.reset()
++	var diagnostic_physics_start: int = Engine.get_physics_frames()
+ 	var sample_started: int = Time.get_ticks_usec()
+ 	var previous: int = sample_started
+ 	while _failures.is_empty() and (Time.get_ticks_usec() - sample_started) / 1000000.0 < duration:
+@@ -90,6 +95,9 @@
+ 		if _frames.size() >= 200000:
+ 			_failures.append("Sample cap exceeded; shorten the requested time window")
+ 	var ended: int = Time.get_ticks_usec()
++	MOVE_DIAG.stop()
++	var diagnostic_steps: int = Engine.get_physics_frames() - diagnostic_physics_start
++	var diagnostic_totals: Dictionary = MOVE_DIAG.snapshot()
+ 	_release_input()
+ 	await RenderingServer.frame_post_draw
+ 	var screenshot: String = str(_options.get("screenshot_path", "user://rendered_probe.png"))
+@@ -115,7 +123,7 @@
+ 		"sample_actual_seconds": (ended - sample_started) / 1000000.0,
+ 		"sample_frames": _frames.size(), "resolution": [_root.size.x, _root.size.y],
+ 		"engine": Engine.get_version_info(), "debug_build": OS.is_debug_build(),
+-		"build_context": "release_original_exe_external_override",
++		"build_context": "diagnostic_editor_executable_external_override",
+ 		"nonce": _options.get("nonce"), "integrity": _integrity,
+ 		"initial_pool": _initial_pool, "editor_feature": OS.has_feature("editor"),
+ 		"source_commit": _options.get("source_commit"),
+@@ -144,6 +152,8 @@
+ 		"fixture_changes": ["180 ordinary enemies with 1e9 health", "four rank-5 awakened arts",
+ 			"four rank-5 wicks", "player invulnerability", "ordinary spawn timer suppressed"]
+ 			if stress else [],
++		"movement_diagnostics": diagnostic_totals,
++		"diagnostic_physics_steps": diagnostic_steps,
+ 		"raw": {"frame_ms": _frames, "draw_calls": _draw_calls, "objects": _objects,
+ 			"render_cpu_ms": _render_cpu, "render_gpu_ms": _render_gpu, "probe_ms": _probe_cost}}
+ 	var file: FileAccess = FileAccess.open(str(_options.report_path), FileAccess.WRITE)
+@@ -152,14 +162,14 @@
+ 		get_tree().quit(2)
+ 		return
+ 	file.close()
+-	print("RELEASE_PROFILE_RESULT ", JSON.stringify({"ok": report.ok,
++	print("MOVEMENT_DIAGNOSTIC_RESULT ", JSON.stringify({"ok": report.ok,
+ 		"nonce": _options.get("nonce"),
+ 		"case": report.case, "frames": _frames.size(), "path": _options.report_path}))
+ 	_world = null
+ 	# Sampling has ended. Use the production shutdown so the audio thread drains
+ 	# before exit; a raw quit can leave active BGM playback referenced at shutdown.
+ 	await _app.call("_request_quit")
+-	print("RELEASE_PROFILE_SHUTDOWN ", JSON.stringify({"ok": true,
++	print("MOVEMENT_DIAGNOSTIC_SHUTDOWN ", JSON.stringify({"ok": true,
+ 		"nonce": _options.get("nonce"), "case": _options.get("case")}))
+ 	_app = null
+ 	if not report.ok:
+@@ -285,8 +295,10 @@
+ 
+ 
+ func _capture_integrity() -> void:
+-	if OS.is_debug_build() or OS.has_feature("editor"):
+-		_failures.append("Probe requires an exported release executable")
++	if not OS.is_debug_build() or not OS.has_feature("editor"):
++		_failures.append("Diagnostic requires the pinned editor executable")
++	if str(_options.get("diagnostic_variant", "")) != MOVE_DIAG.MODE:
++		_failures.append("Diagnostic variant does not match frozen helper")
+ 	if str(_options.get("nonce", "")).length() != 32:
+ 		_failures.append("Missing unique run nonce")
+ 	var settings: Dictionary = {}
+@@ -324,7 +336,7 @@
+ 		"current_scene": get_tree().current_scene.scene_file_path,
+ 		"user_data_dir": OS.get_user_data_dir()}
+ 	if _integrity.exe_sha256 != str(_options.get("exe_sha256", "")):
+-		_failures.append("Actual executable hash differs from frozen delivery package")
++		_failures.append("Actual executable hash differs from pinned diagnostic engine")
+ 	_capture_resource_hashes()
+ 
+ 
+@@ -347,11 +359,11 @@
+ func _write_preflight_failure() -> void:
+ 	var report: Dictionary = {"ok": false, "failures": _failures,
+ 		"nonce": _options.get("nonce"), "case": _options.get("case"),
+-		"build_context": "release_original_exe_external_override", "integrity": _integrity}
++		"build_context": "diagnostic_editor_executable_external_override", "integrity": _integrity}
+ 	var file: FileAccess = FileAccess.open(str(_options.get("report_path", "")), FileAccess.WRITE)
+ 	if file != null:
+ 		file.store_string(JSON.stringify(report))
+ 		file.close()
+-	print("RELEASE_PROFILE_RESULT ", JSON.stringify({"ok": false,
++	print("MOVEMENT_DIAGNOSTIC_RESULT ", JSON.stringify({"ok": false,
+ 		"nonce": _options.get("nonce"), "case": _options.get("case")}))
+ 	get_tree().quit(2)

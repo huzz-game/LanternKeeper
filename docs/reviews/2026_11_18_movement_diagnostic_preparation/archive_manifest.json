@@ -1,0 +1,297 @@
+{
+  "files": [
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/api_lookup_offline.txt",
+      "archive": "evidence/api_lookup_offline.txt",
+      "sha256": "a4c770ccf8541bfa6760b063970840582c8b8fa45877de9b53acc7b63bbb8b14",
+      "bytes": 139
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/audit_offline.py",
+      "archive": "evidence/audit_offline.py",
+      "sha256": "3285d2815a43784718111f867aa4cc1038ba2358a41b20ec442ba64e19b5b1b9",
+      "bytes": 5271
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/baseline.patch",
+      "archive": "evidence/baseline.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/baseline_lint.json",
+      "archive": "evidence/baseline_lint.json",
+      "sha256": "621094eed3d6a1f7928ce45695a6a018b5218cce6b906e6b6be023f1223604df",
+      "bytes": 820
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/baseline_manifest.json",
+      "archive": "evidence/baseline_manifest.json",
+      "sha256": "dfe68f4ecc55c715af1148948bab6341622f068a0b36496c34a3195c381a2f8e",
+      "bytes": 206166
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/count_only.patch",
+      "archive": "evidence/count_only.patch",
+      "sha256": "690048ddb40cce44958e310cc9c1ef90867e296a4aa0685c8575d72af93bfa2a",
+      "bytes": 8671
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/count_only_lint.json",
+      "archive": "evidence/count_only_lint.json",
+      "sha256": "bf2d1547ee3183a5151cbc20d0dff10fe27c69db29c87f41ff64a012325ff830",
+      "bytes": 822
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/count_only_manifest.json",
+      "archive": "evidence/count_only_manifest.json",
+      "sha256": "5dcdb3f4b2f2548e9085f754b7887bcc9564d72e49bf7f6f8a0b503766873065",
+      "bytes": 206166
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/excluded_paths.json",
+      "archive": "evidence/excluded_paths.json",
+      "sha256": "a0eb5ca3566a7cca15b5c8d4fe235bb964eecbf92aec30f2cb1f86d0f2d08284",
+      "bytes": 491967
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/measurement_contract.json",
+      "archive": "evidence/measurement_contract.json",
+      "sha256": "f0a2185995bc22a0ae6624b9832121217bafa4534b47ebdf20ac2828c69f17d3",
+      "bytes": 3296
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/observer.patch",
+      "archive": "evidence/observer.patch",
+      "sha256": "bca5780283d2bf162697c72e4e5cecb265adc64e1ebcdb5a049ae09091fede38",
+      "bytes": 5383
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/offline_audit.json",
+      "archive": "evidence/offline_audit.json",
+      "sha256": "f85ac9bae73c72cc22e0e5c72e05e2efdc298e276a7e3fac0109d5c66eff5900",
+      "bytes": 1763
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/prepare.py",
+      "archive": "evidence/prepare.py",
+      "sha256": "1ab2aa3af243fefc1fed611199a2988315fa680415c2a9b14cc91358dc2e378a",
+      "bytes": 16221
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/README.md",
+      "archive": "evidence/README.md",
+      "sha256": "3947be32c87588d41e0151635c30ad1056d78e567b26903453c7085bc0e59bc9",
+      "bytes": 6473
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/run_plan.json",
+      "archive": "evidence/run_plan.json",
+      "sha256": "741ca287ebb494e53c8d4d9f23f0adc26a1d609ed7cefa56e510b9f4be9d6e9d",
+      "bytes": 7193
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/source_inventory.json",
+      "archive": "evidence/source_inventory.json",
+      "sha256": "ce7be06fd5b342787ca8b385f6173b413f8dd2c1b9585c916785417eb98e47ec",
+      "bytes": 284859
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/timed.patch",
+      "archive": "evidence/timed.patch",
+      "sha256": "690048ddb40cce44958e310cc9c1ef90867e296a4aa0685c8575d72af93bfa2a",
+      "bytes": 8671
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/timed_lint.json",
+      "archive": "evidence/timed_lint.json",
+      "sha256": "d595ebc3ac0211d5c163bc048987ceef75d15c81194d7a89c2f14a0c0ae58a2d",
+      "bytes": 817
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/timed_manifest.json",
+      "archive": "evidence/timed_manifest.json",
+      "sha256": "dc41af898e1401f13cea4387f26957d5f408817ee767aebef8f7f24f70bac6bc",
+      "bytes": 206166
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/observer/diagnostic_profile.gd",
+      "archive": "evidence/observer/diagnostic_profile.gd",
+      "sha256": "76ee734234f4f9962d96aa57aaa75d556d703c66dfd49b346b411ef97150762d",
+      "bytes": 16772
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/observer/diagnostic_profile.tscn",
+      "archive": "evidence/observer/diagnostic_profile.tscn",
+      "sha256": "2adf3c0327a11d86359592907b5b6a22a106a13afb555049bef62873140eaea6",
+      "bytes": 166
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/core/utils/movement_diagnostics.gd",
+      "archive": "evidence/source_snapshots/baseline/core/utils/movement_diagnostics.gd",
+      "sha256": "b039f4880c865fe91a6cb946938a6cb436d43fd4e9f2f31859c9959708502cda",
+      "bytes": 1451
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/components/world_mover/world_mover.gd",
+      "archive": "evidence/source_snapshots/baseline/components/world_mover/world_mover.gd",
+      "sha256": "f2d3919deaeb2d5e862eaf605b9ce61f27c377edf4332826ece0e2e0c162d48b",
+      "bytes": 1927
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/components/world_mover/world_mover.gd.uid",
+      "archive": "evidence/source_snapshots/baseline/components/world_mover/world_mover.gd.uid",
+      "sha256": "044aa57f0300aeeda01e7976b0477d58b0e1edae638843360f6a17339f85cafa",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/entities/enemies/shadows/shadow_enemy.gd",
+      "archive": "evidence/source_snapshots/baseline/entities/enemies/shadows/shadow_enemy.gd",
+      "sha256": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+      "bytes": 7348
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/entities/enemies/shadows/shadow_enemy.gd.uid",
+      "archive": "evidence/source_snapshots/baseline/entities/enemies/shadows/shadow_enemy.gd.uid",
+      "sha256": "b1f65e0f30719174539d9ac054b79f3da4f4e1c922e208f7f7bd5d6d762779b0",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/entities/player/ah_ying/lantern_hero.gd",
+      "archive": "evidence/source_snapshots/baseline/entities/player/ah_ying/lantern_hero.gd",
+      "sha256": "35c94abd74ee8cdb72a353a9a18d7b073b14086ff7cb34f072b3a6366c108fa1",
+      "bytes": 3687
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/entities/player/ah_ying/lantern_hero.gd.uid",
+      "archive": "evidence/source_snapshots/baseline/entities/player/ah_ying/lantern_hero.gd.uid",
+      "sha256": "ac4f4df34658c1c331b52b0a8ae9184765740f47b6e16f495c3ece40601e21c8",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/game/night/night_world.gd",
+      "archive": "evidence/source_snapshots/baseline/game/night/night_world.gd",
+      "sha256": "eb11906436b387aeb41c1830155229f2ebe6d9058971f56e9b4690bda906c4de",
+      "bytes": 35755
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/baseline/game/night/night_world.gd.uid",
+      "archive": "evidence/source_snapshots/baseline/game/night/night_world.gd.uid",
+      "sha256": "0c239eee7ea2aaa8576bc10d2e16a97197c5387ca20968e4a10f73f5a9cc820c",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/core/utils/movement_diagnostics.gd",
+      "archive": "evidence/source_snapshots/count_only/core/utils/movement_diagnostics.gd",
+      "sha256": "3b3678aa1bd0007e2c4fe6dc0889ffeea526ce3b4cc053eeefa1302c949d5d9f",
+      "bytes": 1453
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/components/world_mover/world_mover.gd",
+      "archive": "evidence/source_snapshots/count_only/components/world_mover/world_mover.gd",
+      "sha256": "5d007129f3d8a10663e6b61839b008b0edf93be36b923491ba6a4357b380bea1",
+      "bytes": 4079
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/components/world_mover/world_mover.gd.uid",
+      "archive": "evidence/source_snapshots/count_only/components/world_mover/world_mover.gd.uid",
+      "sha256": "044aa57f0300aeeda01e7976b0477d58b0e1edae638843360f6a17339f85cafa",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/entities/enemies/shadows/shadow_enemy.gd",
+      "archive": "evidence/source_snapshots/count_only/entities/enemies/shadows/shadow_enemy.gd",
+      "sha256": "1789e5f76598544b3110873e1f679dd35c0449bdb343a32fd93a89e322900aa3",
+      "bytes": 7632
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/entities/enemies/shadows/shadow_enemy.gd.uid",
+      "archive": "evidence/source_snapshots/count_only/entities/enemies/shadows/shadow_enemy.gd.uid",
+      "sha256": "b1f65e0f30719174539d9ac054b79f3da4f4e1c922e208f7f7bd5d6d762779b0",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/entities/player/ah_ying/lantern_hero.gd",
+      "archive": "evidence/source_snapshots/count_only/entities/player/ah_ying/lantern_hero.gd",
+      "sha256": "3728dc5137ea2b2b4717daf09cdc5146f5eb2a19d72a87ae44c4a614c8f73874",
+      "bytes": 3971
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/entities/player/ah_ying/lantern_hero.gd.uid",
+      "archive": "evidence/source_snapshots/count_only/entities/player/ah_ying/lantern_hero.gd.uid",
+      "sha256": "ac4f4df34658c1c331b52b0a8ae9184765740f47b6e16f495c3ece40601e21c8",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/game/night/night_world.gd",
+      "archive": "evidence/source_snapshots/count_only/game/night/night_world.gd",
+      "sha256": "80ee0972d17021821f83efc9eb2ab1b8f100eaa651c9d9ca1b0e4f0ec464a36b",
+      "bytes": 35987
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/count_only/game/night/night_world.gd.uid",
+      "archive": "evidence/source_snapshots/count_only/game/night/night_world.gd.uid",
+      "sha256": "0c239eee7ea2aaa8576bc10d2e16a97197c5387ca20968e4a10f73f5a9cc820c",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/core/utils/movement_diagnostics.gd",
+      "archive": "evidence/source_snapshots/timed/core/utils/movement_diagnostics.gd",
+      "sha256": "d4638fd5e9959508199b22bd82a887c8e692d6a45d91bbd5410dd14a08a22d03",
+      "bytes": 1540
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/components/world_mover/world_mover.gd",
+      "archive": "evidence/source_snapshots/timed/components/world_mover/world_mover.gd",
+      "sha256": "5d007129f3d8a10663e6b61839b008b0edf93be36b923491ba6a4357b380bea1",
+      "bytes": 4079
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/components/world_mover/world_mover.gd.uid",
+      "archive": "evidence/source_snapshots/timed/components/world_mover/world_mover.gd.uid",
+      "sha256": "044aa57f0300aeeda01e7976b0477d58b0e1edae638843360f6a17339f85cafa",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/entities/enemies/shadows/shadow_enemy.gd",
+      "archive": "evidence/source_snapshots/timed/entities/enemies/shadows/shadow_enemy.gd",
+      "sha256": "1789e5f76598544b3110873e1f679dd35c0449bdb343a32fd93a89e322900aa3",
+      "bytes": 7632
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/entities/enemies/shadows/shadow_enemy.gd.uid",
+      "archive": "evidence/source_snapshots/timed/entities/enemies/shadows/shadow_enemy.gd.uid",
+      "sha256": "b1f65e0f30719174539d9ac054b79f3da4f4e1c922e208f7f7bd5d6d762779b0",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/entities/player/ah_ying/lantern_hero.gd",
+      "archive": "evidence/source_snapshots/timed/entities/player/ah_ying/lantern_hero.gd",
+      "sha256": "3728dc5137ea2b2b4717daf09cdc5146f5eb2a19d72a87ae44c4a614c8f73874",
+      "bytes": 3971
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/entities/player/ah_ying/lantern_hero.gd.uid",
+      "archive": "evidence/source_snapshots/timed/entities/player/ah_ying/lantern_hero.gd.uid",
+      "sha256": "ac4f4df34658c1c331b52b0a8ae9184765740f47b6e16f495c3ece40601e21c8",
+      "bytes": 20
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/game/night/night_world.gd",
+      "archive": "evidence/source_snapshots/timed/game/night/night_world.gd",
+      "sha256": "80ee0972d17021821f83efc9eb2ab1b8f100eaa651c9d9ca1b0e4f0ec464a36b",
+      "bytes": 35987
+    },
+    {
+      "source": "E:/code/huzz-game/LanternKeeper/build/movement_diagnostic_a8857ac/projects/timed/game/night/night_world.gd.uid",
+      "archive": "evidence/source_snapshots/timed/game/night/night_world.gd.uid",
+      "sha256": "0c239eee7ea2aaa8576bc10d2e16a97197c5387ca20968e4a10f73f5a9cc820c",
+      "bytes": 20
+    }
+  ],
+  "copied_files": 48,
+  "copied_bytes": 1634541,
+  "performance_runs": 0,
+  "engine_runs": 0,
+  "status": "offline_preparation_only_runtime_validation_pending"
+}

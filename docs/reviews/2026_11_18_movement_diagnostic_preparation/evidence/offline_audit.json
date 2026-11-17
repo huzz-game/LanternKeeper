@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "variants": {
+    "baseline": {
+      "files": 1315,
+      "changed_original_files": [],
+      "new_script": "core/utils/movement_diagnostics.gd",
+      "runtime_body_reconstruction": true,
+      "lint": {
+        "total": 0,
+        "errors": 0,
+        "warnings": 0,
+        "parse_errors": 0
+      },
+      "span_clock_calls": 0
+    },
+    "count_only": {
+      "files": 1315,
+      "changed_original_files": [
+        "game/night/night_world.gd",
+        "entities/player/ah_ying/lantern_hero.gd",
+        "entities/enemies/shadows/shadow_enemy.gd",
+        "components/world_mover/world_mover.gd"
+      ],
+      "new_script": "core/utils/movement_diagnostics.gd",
+      "runtime_body_reconstruction": true,
+      "lint": {
+        "total": 0,
+        "errors": 0,
+        "warnings": 0,
+        "parse_errors": 0
+      },
+      "span_clock_calls": 0
+    },
+    "timed": {
+      "files": 1315,
+      "changed_original_files": [
+        "game/night/night_world.gd",
+        "entities/player/ah_ying/lantern_hero.gd",
+        "entities/enemies/shadows/shadow_enemy.gd",
+        "components/world_mover/world_mover.gd"
+      ],
+      "new_script": "core/utils/movement_diagnostics.gd",
+      "runtime_body_reconstruction": true,
+      "lint": {
+        "total": 0,
+        "errors": 0,
+        "warnings": 0,
+        "parse_errors": 0
+      },
+      "span_clock_calls": 2
+    }
+  },
+  "counter_timed_only_clock_diff": true,
+  "frozen_formal_bundle_unchanged": true,
+  "production_targets_unchanged": true,
+  "engine_started": false,
+  "engine_parse_validated": false,
+  "pending": [
+    "observer engine parse and scene inspection",
+    "runtime behavioral equivalence",
+    "assigned diagnostic window; run schedule is only a proposal"
+  ]
+}

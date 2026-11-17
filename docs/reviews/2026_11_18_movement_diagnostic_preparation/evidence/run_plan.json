@@ -1,0 +1,247 @@
+{
+  "status": "PROPOSED_ONLY_NO_ENGINE_AUTHORIZATION",
+  "source_commit": "a8857ac897db20b95ee9377b074e51b1d50cb4ab",
+  "runtime": "pinned Godot 4.7.2 editor executable, separate diagnostic projects; not production release timing",
+  "preflight": [
+    {
+      "stage": "import_and_class_cache",
+      "variants": [
+        "baseline",
+        "count_only",
+        "timed"
+      ],
+      "timeout_seconds_each": 180,
+      "condition": "separate approved engine window; fail on any diagnostics"
+    },
+    {
+      "stage": "parse_and_inspect",
+      "scripts": [
+        "core/utils/movement_diagnostics.gd",
+        "components/world_mover/world_mover.gd",
+        "entities/enemies/shadows/shadow_enemy.gd",
+        "entities/player/ah_ying/lantern_hero.gd",
+        "game/night/night_world.gd",
+        "observer/diagnostic_profile.gd"
+      ],
+      "scene": "observer/diagnostic_profile.tscn",
+      "condition": "engine parser and inspect_scene pending; no pass claimed"
+    },
+    {
+      "stage": "deterministic_behavior_equivalence",
+      "steps": [
+        0,
+        120,
+        360,
+        600
+      ],
+      "compare": [
+        "actor positions and velocities/knockback",
+        "blocked and wall_normal",
+        "avoidance direction/sign/probe timer",
+        "health/death/root/animation/flash/reveal",
+        "pool sequence 183 through 4, 180 active, 184 resident",
+        "same seeded state and damage outcomes",
+        "full RGBA fixed states at 1280x720 and 1920x1080"
+      ],
+      "condition": "dedicated driver/checklist implementation and review needed before execution; no optimization or snapshot thresholds changed"
+    },
+    {
+      "stage": "related_regressions",
+      "selections": [
+        "test_world_obstacles",
+        "test_pool_reuse",
+        "test_night_polish",
+        "test_full_capacity_combat_stays_bounded_on_both_maps"
+      ],
+      "condition": "bounded test runner with proper audio shutdown; preserve original diagnostic project source manifest; runner choice requires preflight review"
+    }
+  ],
+  "measurement": [
+    {
+      "sequence": 1,
+      "variant": "baseline",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 2,
+      "variant": "count_only",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 3,
+      "variant": "timed",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 4,
+      "variant": "count_only",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 5,
+      "variant": "timed",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 6,
+      "variant": "baseline",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 7,
+      "variant": "timed",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 8,
+      "variant": "baseline",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    },
+    {
+      "sequence": 9,
+      "variant": "count_only",
+      "warmup_seconds": 10,
+      "sample_seconds": 20,
+      "process_timeout_seconds": 60,
+      "seed": 1117,
+      "resolution": [
+        1280,
+        720
+      ],
+      "active": 180,
+      "resident": 184,
+      "audio": "Dummy",
+      "renderer": "gl_compatibility/opengl3_angle",
+      "vsync": false,
+      "max_fps": 0,
+      "fresh_process_and_user_data": true
+    }
+  ],
+  "stop_policy": "Any timeout, diagnostic, behavior mismatch or integrity failure stops entire proposed batch; no retry/additional samples",
+  "counters_checks": [
+    "B span_calls/span_usec/counters/radius_calls all zero",
+    "C span_usec all zero, no movement clock calls",
+    "For each actor: span 0/1/4/5/6 calls equal resolve_entries",
+    "For each actor: span 2 and 3 calls equal native_calls equal slide_iterations_total",
+    "blocked_resolves + unblocked_resolves == resolve_entries",
+    "collision_hits <= native_calls; zero_motion_entries <= resolve_entries",
+    "radius external/untagged bucket expected zero in measured stress workload; nonzero requires retained attribution review",
+    "actor IDs and source IDs remain in range; all counts/totals nonnegative"
+  ],
+  "interpretation": "B/C reports full observed instrumentation perturbation; C/T estimates additional timestamp perturbation descriptively, no subtraction; unequal trajectories and scheduling limit attribution; GPU unavailable",
+  "formal_bundle": "Unchanged; none of these proposed samples join the completed six-run series",
+  "engine_runs_so_far": 0,
+  "automation_runner_prepared": false
+}

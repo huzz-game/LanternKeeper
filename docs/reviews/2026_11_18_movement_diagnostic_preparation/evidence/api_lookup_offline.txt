@@ -1,0 +1,5 @@
+Time.get_ticks_usec  (method)
+  get_ticks_usec() -> int [const]
+
+Engine.get_physics_frames  (method)
+  get_physics_frames() -> int [const]
