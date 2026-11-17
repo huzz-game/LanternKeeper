@@ -1,0 +1,27 @@
+{
+  "scope": "P0-A/B only: low ground leaves and bloom-edge undergrowth",
+  "review": "docs/production/world_view_readonly_audit.md",
+  "before_source_sha256": "940f747f83f727d87efb6559e78198a6e5eb26d42975ef16b2fdc737aa7682d0",
+  "frozen_flower_dimensions": [
+    48,
+    70
+  ],
+  "frozen_flower_sampling": "4/5",
+  "frozen_fixture_flower_cells": "1311/4096",
+  "unchanged": [
+    "mature-flower rules",
+    "collision",
+    "props",
+    "light radius",
+    "lamp colors",
+    "HUD",
+    "P1 geometry and star-trail fixture mismatch"
+  ],
+  "engine_status": "captures and validation finished; runtime shader restored to before source",
+  "candidate_sha256": "3f3c65f026b3af605bf16594c0ea412b0af6d1fb95a7e55a97d471b298292d63",
+  "status": "rejected_visual_not_integrated",
+  "rejection": "Coordinator: planar triangular/star-like symbols rather than layered hand-painted leaf groups; flower band still reads as islands.",
+  "next_direction": "Read-only visual peer review; consider transparent flower-free low-leaf texture variants matching the approved painting style. P0-C/P1 and star fixture remain deferred.",
+  "performance": "Not measured. Candidate adds four bloom-mask reads and procedural leaf arithmetic; scroll stability is not a performance result.",
+  "restored_runtime_sha256": "940f747f83f727d87efb6559e78198a6e5eb26d42975ef16b2fdc737aa7682d0"
+}

@@ -1,0 +1,40 @@
+{
+  "regions": [
+    {
+      "name": "east_open_ground",
+      "rect": [
+        1060,
+        280,
+        230,
+        370
+      ]
+    },
+    {
+      "name": "south_ground",
+      "rect": [
+        760,
+        805,
+        420,
+        136
+      ]
+    },
+    {
+      "name": "flower_edge",
+      "rect": [
+        360,
+        390,
+        380,
+        390
+      ]
+    },
+    {
+      "name": "southwest_bloom",
+      "rect": [
+        0,
+        500,
+        550,
+        280
+      ]
+    }
+  ]
+}

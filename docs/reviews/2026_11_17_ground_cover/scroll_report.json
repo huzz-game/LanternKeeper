@@ -1,0 +1,15 @@
+{
+	"checked_rect": [
+		160,
+		80,
+		960,
+		560
+	],
+	"expected_pixel_shift": 92,
+	"kind": "isolated_ground_scroll_stability",
+	"maximum_pan_channel_error_255": 0.0,
+	"maximum_return_channel_error_255": 0.0,
+	"note": "Known camera transform tested explicitly; no target reference is registered or masked.",
+	"ok": true,
+	"world_pan": 80.0
+}
