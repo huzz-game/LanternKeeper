@@ -1,0 +1,74 @@
+[
+	{
+		"cave": false,
+		"cell_size": 32.0,
+		"clock": 1.25,
+		"file": "state_0.png",
+		"flower_base_size": 48.0,
+		"flower_size_variation": 22.0,
+		"flower_stride": 1,
+		"grid_width": 64,
+		"size": "(1280, 720)",
+		"view_center": "(0.0, 0.0)"
+	},
+	{
+		"cave": true,
+		"cell_size": 32.0,
+		"clock": 1.62,
+		"file": "state_1.png",
+		"flower_base_size": 48.0,
+		"flower_size_variation": 22.0,
+		"flower_stride": 1,
+		"grid_width": 64,
+		"size": "(1280, 720)",
+		"view_center": "(0.0, 0.0)"
+	},
+	{
+		"cave": false,
+		"cell_size": 47.0,
+		"clock": 1.99,
+		"file": "state_2.png",
+		"flower_base_size": 48.0,
+		"flower_size_variation": 22.0,
+		"flower_stride": 1,
+		"grid_width": 23,
+		"size": "(1280, 720)",
+		"view_center": "(375.0, -235.0)"
+	},
+	{
+		"cave": true,
+		"cell_size": 47.0,
+		"clock": 2.36,
+		"file": "state_3.png",
+		"flower_base_size": 48.0,
+		"flower_size_variation": 22.0,
+		"flower_stride": 1,
+		"grid_width": 23,
+		"size": "(1280, 720)",
+		"view_center": "(375.0, -235.0)"
+	},
+	{
+		"cave": false,
+		"cell_size": 47.0,
+		"clock": 2.73,
+		"file": "state_4.png",
+		"flower_base_size": 57.0,
+		"flower_size_variation": 9.0,
+		"flower_stride": 2,
+		"grid_width": 23,
+		"size": "(1280, 720)",
+		"view_center": "(375.0, -235.0)"
+	},
+	{
+		"cave": true,
+		"cell_size": 47.0,
+		"clock": 3.1,
+		"file": "state_5.png",
+		"flower_base_size": 57.0,
+		"flower_size_variation": 9.0,
+		"flower_stride": 2,
+		"grid_width": 23,
+		"size": "(1280, 720)",
+		"view_center": "(375.0, -235.0)"
+	}
+]

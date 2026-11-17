@@ -1,0 +1,82 @@
+--- a/game/bloom/bloom_field.gd
++++ b/game/bloom/bloom_field.gd
+@@ -29,6 +29,12 @@
+ var _mask: Image
+ var _mask_texture: ImageTexture
+ var _visual_clock: float = 0.0
++var _meadow_hashes: PackedInt64Array = PackedInt64Array()
++var _cave_hashes: PackedInt64Array = PackedInt64Array()
++var _meadow_jitters: PackedVector2Array = PackedVector2Array()
++var _cave_jitters: PackedVector2Array = PackedVector2Array()
++var _flower_size_factors: PackedFloat64Array = PackedFloat64Array()
++var _flower_frames: PackedInt32Array = PackedInt32Array()
+ 
+ @onready var _ground: Polygon2D = $Ground
+ 
+@@ -47,6 +53,7 @@
+ 
+ 
+ func reset() -> void:
++	_cache_flower_metadata()
+ 	progress.resize(grid_width * grid_width)
+ 	progress.fill(0.0)
+ 	freshness.resize(progress.size())
+@@ -238,6 +245,32 @@
+ 	queue_redraw()
+ 
+ 
++func _cache_flower_metadata() -> void:
++	var count: int = grid_width * grid_width
++	_meadow_hashes.resize(count)
++	_cave_hashes.resize(count)
++	_meadow_jitters.resize(count)
++	_cave_jitters.resize(count)
++	_flower_size_factors.resize(count)
++	_flower_frames.resize(count)
++	for y: int in range(grid_width):
++		for x: int in range(grid_width):
++			var index: int = y * grid_width + x
++			var cave_hash: int = absi((x * 73856093) ^ (y * 19349663))
++			var meadow_hash: int = ((cave_hash ^ (cave_hash >> 13)) * 1274126177) & 0x7fffffff
++			_cave_hashes[index] = cave_hash
++			_meadow_hashes[index] = meadow_hash
++			_cave_jitters[index] = Vector2(cave_hash % 23 - 11,
++				floori(cave_hash / 23.0) % 23 - 11)
++			_meadow_jitters[index] = Vector2(meadow_hash % 23 - 11,
++				floori(meadow_hash / 23.0) % 23 - 11)
++			var variation: int = absi((x * 83492791) ^ (y * 2971215073))
++			var size_roll: int = floori(variation / 17.0)
++			_flower_size_factors[index] = float(size_roll % 22) / 21.0
++			var frame_roll: int = floori(variation / 97.0) % FLOWER_FRAMES.size()
++			_flower_frames[index] = FLOWER_FRAMES[frame_roll]
++
++
+ func _draw() -> void:
+ 	if flower_texture == null:
+ 		return
+@@ -255,21 +288,15 @@
+ 				continue
+ 			if drawn >= 600:
+ 				break
+-			var hash_value: int = absi((x * 73856093) ^ (y * 19349663))
+-			if not cave:
+-				hash_value = ((hash_value ^ (hash_value >> 13)) * 1274126177) & 0x7fffffff
++			var hash_value: int = _cave_hashes[index] if cave else _meadow_hashes[index]
+ 			if (cave and hash_value % 3 != 0) or (not cave and hash_value % 5 >= 4):
+ 				continue
+-			var jitter: Vector2 = Vector2(hash_value % 23 - 11,
+-				floori(hash_value / 23.0) % 23 - 11)
++			var jitter: Vector2 = _cave_jitters[index] if cave else _meadow_jitters[index]
+ 			var pos: Vector2 = center(Vector2i(x, y)) + jitter
+ 			var amount: float = smoothstep(0.18, 1.0, visual_growth[index])
+-			var variation: int = absi((x * 83492791) ^ (y * 2971215073))
+-			var size_roll: int = floori(variation / 17.0)
+-			var frame_roll: int = floori(variation / 97.0) % FLOWER_FRAMES.size()
+-			var size: float = (flower_base_size + float(size_roll % 22) / 21.0
++			var size: float = (flower_base_size + _flower_size_factors[index]
+ 				* flower_size_variation) * amount * (1.2 if cave else 1.0)
+-			var frame: int = 7 if cave else FLOWER_FRAMES[frame_roll]
++			var frame: int = 7 if cave else _flower_frames[index]
+ 			var lit: float = 1.0 - smoothstep(light_radius * 0.7, light_radius * 1.1,
+ 				pos.distance_to(light_position))
+ 			var shade: Color = Color(0.65, 0.80, 0.90) if cave else Color(0.75, 0.88, 0.96)
