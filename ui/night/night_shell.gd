@@ -65,7 +65,7 @@ func show_page(page: String, keep_world: bool = false) -> void:
 	if page in ["upgrade", "pause", "result", "settings"]:
 		notice.hide()
 	for key: String in _pages:
-		_pages[key].visible = key == page or (keep_world and key == "hud")
+		_pages[key].visible = key == page or (keep_world and key == "hud" and page != "upgrade")
 	backdrop.visible = not keep_world and page not in ["hud", "menu", "prepare"]
 	currency.visible = backdrop.visible
 	status.visible = backdrop.visible

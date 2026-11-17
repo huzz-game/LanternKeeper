@@ -323,3 +323,23 @@ func test_menu_children_restore_focus_and_upgrade_cancel_cannot_skip_choice() ->
 	assert_eq(app.session.rerolls, rerolls_before)
 	assert_eq(app._choices, choices_before)
 	assert_true(get_tree().paused)
+
+
+func test_upgrade_hides_battle_hud_and_restores_it_after_choice() -> void:
+	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
+	app.start_run(4178)
+	app.session.pending_levels = 1
+	app._on_choices_requested()
+	assert_eq(app.page, "upgrade")
+	assert_true(get_tree().paused)
+	assert_false(app.ui.get_node("HUD").is_visible_in_tree())
+	assert_false(app.ui.skill_button.is_visible_in_tree())
+	var elapsed: float = app.session.elapsed
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_eq(app.session.elapsed, elapsed)
+	(app.ui.get_node("Upgrade/Cards/First") as Button).pressed.emit()
+	assert_eq(app.page, "hud")
+	assert_false(get_tree().paused)
+	assert_true(app.ui.get_node("HUD").is_visible_in_tree())
+	assert_true(app.ui.skill_button.is_visible_in_tree())

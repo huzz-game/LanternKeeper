@@ -8,6 +8,7 @@
 [ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="6"]
 [ext_resource type="PackedScene" path="res://ui/menus/reference_prepare/hero_portrait.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="8_mtpoh"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_prepare/depart_focus.tscn" id="8_os34q"]
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -122,6 +123,8 @@ modulate_color = Color(1.15, 1.09, 1, 1)
 [sub_resource type="StyleBoxTexture" id="DepartDisabled"]
 texture = SubResource("Depart")
 modulate_color = Color(0.55, 0.5, 0.42, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kmd2s"]
 
 [node name="ReferencePrepare" type="Control" unique_id=543119837]
 process_mode = 3
@@ -487,7 +490,18 @@ theme_override_styles/normal = SubResource("DepartNormal")
 theme_override_styles/pressed = SubResource("DepartPressed")
 theme_override_styles/hover = SubResource("DepartHover")
 theme_override_styles/disabled = SubResource("DepartDisabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kmd2s")
 text = "出 发"
+
+[node name="FocusShape" parent="Canvas/Depart" unique_id=2009375266 instance=ExtResource("8_os34q")]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
 
 [node name="Back" parent="Canvas" unique_id=328425449 instance=ExtResource("8_mtpoh")]
 unique_name_in_owner = true
@@ -509,6 +523,8 @@ accessibility_name = "关闭出征准备"
 [connection signal="pressed" from="Canvas/Maps/Crystal" to="." method="_on_map_pressed" binds= ["crystal"]]
 [connection signal="pressed" from="Canvas/RunOptions/Depth" to="." method="_on_action_pressed" binds= ["depth"]]
 [connection signal="pressed" from="Canvas/RunOptions/Mode" to="." method="_on_action_pressed" binds= ["mode"]]
+[connection signal="focus_entered" from="Canvas/Depart" to="." method="_on_depart_focus_changed" binds= [true]]
+[connection signal="focus_exited" from="Canvas/Depart" to="." method="_on_depart_focus_changed" binds= [false]]
 [connection signal="pressed" from="Canvas/Depart" to="." method="_on_action_pressed" binds= ["start"]]
 [connection signal="pressed" from="Canvas/Back" to="." method="_on_action_pressed" binds= ["menu"]]
 

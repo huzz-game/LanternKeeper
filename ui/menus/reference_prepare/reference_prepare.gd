@@ -28,6 +28,7 @@ var _selected_map: String = "meadow"
 @onready var _depth: Button = $Canvas/RunOptions/Depth
 @onready var _mode: Button = $Canvas/RunOptions/Mode
 @onready var _depart: Button = $Canvas/Depart
+@onready var _depart_focus: TextureRect = $Canvas/Depart/FocusShape
 
 
 func _ready() -> void:
@@ -111,3 +112,7 @@ func _on_map_pressed(id: String) -> void:
 
 func _on_action_pressed(action: String) -> void:
 	command_requested.emit(action, "")
+
+
+func _on_depart_focus_changed(focused: bool) -> void:
+	_depart_focus.visible = focused

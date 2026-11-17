@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://ui/menus/reference_prepare/art/prepare_elements.png" id="Atlas"]
+
+[sub_resource type="AtlasTexture" id="Shape"]
+atlas = ExtResource("Atlas")
+region = Rect2(1170, 726, 485, 210)
+filter_clip = true
+
+[node name="DepartFocus" type="TextureRect"]
+show_behind_parent = true
+self_modulate = Color(1.5, 1.3, 0.7, 0.8)
+texture_filter = 4
+offset_right = 349.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = SubResource("Shape")
+expand_mode = 1

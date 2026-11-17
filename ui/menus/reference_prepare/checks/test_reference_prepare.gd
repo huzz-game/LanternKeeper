@@ -46,3 +46,27 @@ func test_static_connections_emit_controller_intents() -> void:
 		(view.get_node("Canvas/" + str(paths[action])) as Button).pressed.emit()
 		assert_signal_emitted_with(view, "command_requested", [action, ""])
 	assert_signal_emit_count(view, "command_requested", 6)
+
+
+func test_departure_focus_uses_button_shape_and_preserves_controller_intent() -> void:
+	var view: Control = add_scene(SCENE) as Control
+	var depart: Button = view.get_node("Canvas/Depart") as Button
+	var focus_shape: TextureRect = depart.get_node("FocusShape") as TextureRect
+	assert_true(depart.has_focus())
+	assert_true(focus_shape.visible)
+	assert_true(focus_shape.show_behind_parent)
+	assert_eq(focus_shape.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	depart.release_focus()
+	assert_false(focus_shape.visible)
+	depart.grab_focus()
+	assert_true(focus_shape.visible)
+	watch_signals(view)
+	for pressed: bool in [true, false]:
+		var event: InputEventJoypadButton = InputEventJoypadButton.new()
+		event.button_index = JOY_BUTTON_A
+		event.pressed = pressed
+		get_viewport().push_input(event, true)
+		Input.flush_buffered_events()
+	await get_tree().process_frame
+	assert_signal_emit_count(view, "command_requested", 1)
+	assert_signal_emitted_with(view, "command_requested", ["start", ""])
