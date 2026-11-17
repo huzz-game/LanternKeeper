@@ -1,0 +1,23 @@
+{
+  "engine_started": false,
+  "package": "E:\\code\\huzz-game\\LanternKeeper\\build\\release_reports\\20261118_021737_13432\\LanternKeeper-v0.5.0-windows.zip",
+  "member": "LanternKeeper/LanternKeeper.exe",
+  "exe_sha256": "7a87cd68af7bb127c21598f656167ea07fdb38c9484061e9060951fa229a5dc6",
+  "exe_bytes": 162476016,
+  "markers": {
+    "path_override_disabled_error": true,
+    "script_help_enabled": false,
+    "main_loop_help_enabled": false,
+    "override_scons_guidance": true
+  },
+  "scope": "Read-only static binary inspection of prior exported release; new package still needs pilot",
+  "zip_sha256": "8d0b4d714811f1d22e440680636d8000e70f9b2292af77b8c44dd2208631ee74",
+  "exact_source_revision": "ed1daf0bf",
+  "source_files": {
+    "file_access.cpp": "4059251adffe2fa633572ee917578f78abfb8e813f4cf3f19578366d8a8d5ca5",
+    "main.cpp": "1831257f5c8eb0707d278f04b21b1e4b3ba863f8dca5cab36022d4b19e36b8c1",
+    "project_settings.cpp": "7de9335773ee4498d7559300d06f14717e715909db92b62b52dd44887e19cc94",
+    "resource_loader.cpp": "35de9b6e4771228fcb61d90248b5f79cc036768c6a046635647970ebd4db9173",
+    "SConstruct": "b67bd31bf2d3bc1d91d4a1c5b2e4117c3d2dbd9c066ba3bb040cdd61226845f7"
+  }
+}
