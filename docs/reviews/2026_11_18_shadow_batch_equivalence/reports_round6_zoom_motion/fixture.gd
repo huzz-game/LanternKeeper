@@ -1,0 +1,127 @@
+extends Node2D
+## Same-frame visual reference and candidate; not a performance measurement.
+
+const CONTENT: NightContent = preload("res://core/data/night_content.tres")
+const TYPES: Array[int] = [0, 1, 3, 4]
+
+var output: String
+var enemies: Array[ShadowEnemy] = []
+var results: Array[Dictionary] = []
+
+@onready var pool: ObjectPool = $EnemyPool
+@onready var hero: LanternHero = $Hero
+@onready var trail: TrailRecorder = $Trail
+@onready var batch: Node = $EnemyPool/ShadowBatches
+
+
+func _ready() -> void:
+	output = OS.get_environment("LANTERN_SHADOW_PROBE_OUT")
+	assert(not output.is_empty())
+	DirAccess.make_dir_recursive_absolute(output)
+	get_viewport().transparent_bg = true
+	hero.camera.enabled = false
+	hero.aura.visible = false
+	trail.set_process(false)
+	batch.bind($EnemyPool, hero, trail)
+	call_deferred("_run")
+
+
+func _setup(count: int, overlap: bool = false) -> void:
+	pool.release_all()
+	enemies.clear()
+	hero.visible = true
+	hero.position = Vector2(0, 0)
+	trail.visible = false
+	for index: int in range(count):
+		var enemy: ShadowEnemy = pool.acquire() as ShadowEnemy
+		var pos: Vector2 = Vector2((index % 4 - 1.5) * 130.0, floori(float(index) / 4.0) * 50.0 - 60.0)
+		if overlap:
+			pos = Vector2((index % 5 - 2) * 6.0, (floori(float(index) / 5.0) - 2) * 3.0)
+		enemy.setup(CONTENT.enemies[TYPES[index % 4]], pos, 1.0)
+		enemy.sprite.scale = Vector2.ONE * enemy._rest_scale
+		enemy.shadow.visible = true
+		enemy.shadow.color = Color(0.025, 0.02, 0.07, 0.5)
+		enemy.modulate = Color.WHITE
+		enemies.append(enemy)
+
+
+func _run() -> void:
+	_setup(4)
+	await _pair("four_types", false)
+	await _pair("four_types_shadow_only", true)
+	_setup(20, true)
+	await _pair("twenty_overlap", false)
+	await _pair("twenty_overlap_shadow_only", true)
+	for index: int in range(enemies.size()):
+		enemies[index].position += Vector2(index % 3 * 0.375, index % 4 * 0.125)
+	await _pair("subpixel_overlap", true)
+	# Equal Y ties, then cross the differently colored hero shadow and additive trail.
+	for index: int in range(enemies.size()):
+		enemies[index].position = Vector2((index % 5 - 2) * 5.0, 0.0)
+	trail.visible = true
+	trail.get_node("Line2D").points = PackedVector2Array([Vector2(-60, -2), Vector2(60, 2)])
+	trail._process(0.0)
+	await _pair("same_y_hero_trail", true)
+	for index: int in range(enemies.size()):
+		enemies[index].position.y = float(index - 10) * 0.5
+	hero.position.y = 1.5
+	await _pair("cross_hero_after_trail", true)
+	hero.position.y = -1.5
+	await _pair("cross_hero_before_trail", true)
+	# Nonuniform colors make incorrect instance order observable.
+	for index: int in range(enemies.size()):
+		enemies[index].shadow.color = Color(0.02 + index * 0.015, 0.02, 0.07, 0.25 + index * 0.02)
+	await _pair("colored_order_probe", true)
+	enemies[0].visible = false
+	enemies[1].shadow.visible = false
+	pool.release(enemies[2])
+	await _pair("hidden_and_released", true)
+	var reused: ShadowEnemy = pool.acquire() as ShadowEnemy
+	assert(reused == enemies[2])
+	reused.setup(CONTENT.enemies[4], Vector2(15, 2.25), 1.0)
+	reused.sprite.scale = Vector2.ONE * reused._rest_scale
+	await _pair("same_frame_pool_reuse", true)
+	pool.release_all()
+	await _pair("all_released", true)
+	_setup(4)
+	await _pair("restart_four_types", false)
+	_setup(20, true)
+	trail.visible = true
+	scale = Vector2.ONE * 1.15
+	await _pair("game_zoom_1_15", true)
+	scale = Vector2.ONE * 1.5028
+	await _pair("reference_zoom_1_5028", true)
+	position += Vector2(0.375, 0.125)
+	await _pair("zoom_with_subpixel_pan", true)
+	for step: int in range(5):
+		for index: int in range(enemies.size()):
+			enemies[index].position += Vector2(0.37 * (index % 3 - 1), 1.31)
+		hero.position.y = float(step) - 2.0
+		await _pair("moving_step_%d" % step, true)
+	var report: Dictionary = {"cases": results, "engine": Engine.get_version_info(),
+		"renderer": RenderingServer.get_current_rendering_method(),
+		"driver": RenderingServer.get_current_rendering_driver_name(),
+		"measurement": "Fixed-state RGBA equivalence only, not performance"}
+	var file: FileAccess = FileAccess.open(output + "/fixture_report.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "\t"))
+	file.close()
+	pool.release_all()
+	enemies.clear()
+	await get_tree().root.get_node("AudioManager").shutdown()
+	get_tree().quit()
+
+
+func _pair(label: String, shadows_only: bool) -> void:
+	for actor: ShadowEnemy in enemies:
+		actor.sprite.visible = not shadows_only
+	hero.visual.visible = not shadows_only
+	for mode: String in ["reference", "candidate"]:
+		batch.enabled = mode == "candidate"
+		batch.sync()
+		for frame: int in range(3):
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var screenshot: Image = get_viewport().get_texture().get_image()
+		assert(screenshot.save_png(output + "/" + label + "_" + mode + ".png") == OK)
+		results.append({"case": label, "mode": mode, "batch_counts": batch.counts,
+			"active_enemies": pool.in_use_count()})

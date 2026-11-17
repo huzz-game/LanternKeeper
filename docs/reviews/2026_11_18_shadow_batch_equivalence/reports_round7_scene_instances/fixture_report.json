@@ -1,0 +1,478 @@
+{
+	"cases": [
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "four_types",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "four_types",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "four_types_shadow_only",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "four_types_shadow_only",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "twenty_overlap",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "twenty_overlap",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "twenty_overlap_shadow_only",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "twenty_overlap_shadow_only",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "subpixel_overlap",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "subpixel_overlap",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "same_y_hero_trail",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "same_y_hero_trail",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "cross_hero_after_trail",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "cross_hero_after_trail",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "cross_hero_before_trail",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "cross_hero_before_trail",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "colored_order_probe",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "colored_order_probe",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 19,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "hidden_and_released",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 19,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "hidden_and_released",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "same_frame_pool_reuse",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "same_frame_pool_reuse",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 0,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "all_released",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 0,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "all_released",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "restart_four_types",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 4,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "restart_four_types",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "game_zoom_1_15",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "game_zoom_1_15",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "reference_zoom_1_5028",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "reference_zoom_1_5028",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "zoom_with_subpixel_pan",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "zoom_with_subpixel_pan",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_0",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_0",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_1",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_1",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_2",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_2",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_3",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_3",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_4",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "moving_step_4",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "second_world_resource_isolation",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "second_world_resource_isolation",
+			"mode": "candidate"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "other_world_freed",
+			"mode": "reference"
+		},
+		{
+			"active_enemies": 20,
+			"batch_counts": [
+				0,
+				5,
+				15
+			],
+			"case": "other_world_freed",
+			"mode": "candidate"
+		}
+	],
+	"driver": "opengl3_angle",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"measurement": "Fixed-state RGBA equivalence only, not performance",
+	"renderer": "gl_compatibility"
+}

@@ -1,0 +1,32 @@
+{
+  "scene_path": "res://tools/shadow_batch_probe/batches.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "Batch0",
+      "properties": {
+        "material": {
+          "__resource": "res://tools/shadow_batch_probe/shadow_color.tres"
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Batch1",
+      "properties": {
+        "material": {
+          "__resource": "res://tools/shadow_batch_probe/shadow_color.tres"
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Batch2",
+      "properties": {
+        "material": {
+          "__resource": "res://tools/shadow_batch_probe/shadow_color.tres"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/shadow_batch_probe/batches.gd" id="1"]
+
+[sub_resource type="ArrayMesh" id="Mesh"]
+
+[sub_resource type="MultiMesh" id="M0"]
+use_colors = true
+mesh = SubResource("Mesh")
+
+[sub_resource type="MultiMesh" id="M1"]
+use_colors = true
+mesh = SubResource("Mesh")
+
+[sub_resource type="MultiMesh" id="M2"]
+use_colors = true
+mesh = SubResource("Mesh")
+
+[node name="ShadowBatches" type="Node2D"]
+y_sort_enabled = true
+process_priority = 100
+script = ExtResource("1")
+points = PackedVector2Array(-17, 0, -12, -4, 0, -6, 12, -4, 17, 0, 12, 4, 0, 6, -12, 4)
+
+[node name="Batch0" type="MultiMeshInstance2D" parent="."]
+z_index = -1
+z_as_relative = false
+multimesh = SubResource("M0")
+
+[node name="Batch1" type="MultiMeshInstance2D" parent="."]
+z_index = -1
+z_as_relative = false
+multimesh = SubResource("M1")
+
+[node name="Batch2" type="MultiMeshInstance2D" parent="."]
+z_index = -1
+z_as_relative = false
+multimesh = SubResource("M2")

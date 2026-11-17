@@ -1,0 +1,241 @@
+{
+  "ok": false,
+  "scope": "fixed-state pixel equivalence; no performance samples",
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shadow_batch_equivalence_20261118\\source",
+    "--resolution",
+    "1280x720",
+    "--rendering-method",
+    "gl_compatibility",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--debug",
+    "--ignore-error-breaks",
+    "--verbose",
+    "res://tools/shadow_batch_probe/fixture.tscn"
+  ],
+  "cases": [
+    {
+      "case": "all_released",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 2144,
+      "bbox": null
+    },
+    {
+      "case": "colored_order_probe",
+      "different_pixels": 1221,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "nonzero_alpha_reference": 2507,
+      "bbox": [
+        604,
+        348,
+        675,
+        373
+      ]
+    },
+    {
+      "case": "cross_hero_after_trail",
+      "different_pixels": 1080,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 2507,
+      "bbox": [
+        606,
+        348,
+        675,
+        373
+      ]
+    },
+    {
+      "case": "cross_hero_before_trail",
+      "different_pixels": 1051,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 2507,
+      "bbox": [
+        606,
+        348,
+        675,
+        373
+      ]
+    },
+    {
+      "case": "four_types",
+      "different_pixels": 1279,
+      "max_rgba": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 17155,
+      "bbox": [
+        429,
+        292,
+        860,
+        309
+      ]
+    },
+    {
+      "case": "four_types_shadow_only",
+      "different_pixels": 1620,
+      "max_rgba": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 2004,
+      "bbox": [
+        429,
+        291,
+        860,
+        309
+      ]
+    },
+    {
+      "case": "hidden_and_released",
+      "different_pixels": 1188,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 2486,
+      "bbox": [
+        604,
+        348,
+        675,
+        373
+      ]
+    },
+    {
+      "case": "restart_four_types",
+      "different_pixels": 1279,
+      "max_rgba": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 17155,
+      "bbox": [
+        429,
+        292,
+        860,
+        309
+      ]
+    },
+    {
+      "case": "same_frame_pool_reuse",
+      "different_pixels": 1246,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 2486,
+      "bbox": [
+        604,
+        348,
+        680,
+        373
+      ]
+    },
+    {
+      "case": "same_y_hero_trail",
+      "different_pixels": 876,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 2222,
+      "bbox": [
+        606,
+        351,
+        674,
+        369
+      ]
+    },
+    {
+      "case": "subpixel_overlap",
+      "different_pixels": 1462,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 1462,
+      "bbox": [
+        603,
+        345,
+        678,
+        372
+      ]
+    },
+    {
+      "case": "twenty_overlap",
+      "different_pixels": 633,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 10310,
+      "bbox": [
+        603,
+        357,
+        677,
+        372
+      ]
+    },
+    {
+      "case": "twenty_overlap_shadow_only",
+      "different_pixels": 1455,
+      "max_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonzero_alpha_reference": 1455,
+      "bbox": [
+        603,
+        345,
+        677,
+        372
+      ]
+    }
+  ]
+}

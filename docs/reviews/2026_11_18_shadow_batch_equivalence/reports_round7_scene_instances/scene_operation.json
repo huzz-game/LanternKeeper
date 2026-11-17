@@ -1,0 +1,29 @@
+{
+  "scene_path": "res://tools/shadow_batch_probe/batches.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "Batch0",
+      "indexed_properties": {
+        "multimesh:resource_local_to_scene": true,
+        "multimesh:mesh:resource_local_to_scene": true
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Batch1",
+      "indexed_properties": {
+        "multimesh:resource_local_to_scene": true,
+        "multimesh:mesh:resource_local_to_scene": true
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Batch2",
+      "indexed_properties": {
+        "multimesh:resource_local_to_scene": true,
+        "multimesh:mesh:resource_local_to_scene": true
+      }
+    }
+  ]
+}
