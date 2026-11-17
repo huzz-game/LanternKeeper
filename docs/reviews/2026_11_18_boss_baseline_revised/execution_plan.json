@@ -1,0 +1,85 @@
+{
+  "status": "prepared",
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "candidate_commit": "0fb6798",
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\source",
+  "workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx",
+  "reports": "E:\\code\\huzz-game\\LanternKeeper\\build\\boss_coverage_baseline\\20261118_revised",
+  "isolated_user_workspace": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\u2",
+  "engine_started": false,
+  "executed_tests": 0,
+  "expected_tests": 8,
+  "production_files": 1267,
+  "candidate_files": 9,
+  "commands": [
+    {
+      "name": "inspect_placement_probe_world",
+      "timeout_seconds": 40,
+      "argv": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--debug",
+        "--ignore-error-breaks",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\source",
+        "--script",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\source\\.agents\\skills\\godot\\scripts\\core\\dispatcher.gd",
+        "inspect_scene",
+        "{\"scene_path\": \"res://tools/tests/boss_coverage_candidate/placement_probe_world.tscn\", \"include_properties\": true, \"config_warnings\": true}"
+      ]
+    },
+    {
+      "name": "inspect_obstacle_world",
+      "timeout_seconds": 40,
+      "argv": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--debug",
+        "--ignore-error-breaks",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\source",
+        "--script",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\source\\.agents\\skills\\godot\\scripts\\core\\dispatcher.gd",
+        "inspect_scene",
+        "{\"scene_path\": \"res://tools/tests/boss_coverage_candidate/obstacle_world.tscn\", \"include_properties\": true, \"config_warnings\": true}"
+      ]
+    },
+    {
+      "name": "baseline_eight_tests",
+      "timeout_seconds": 150,
+      "argv": [
+        "D:\\software\\Python314\\python.exe",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\source\\.agents\\skills\\godot\\scripts\\test\\run_tests.py",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_baseline_xwh1qmpx\\source",
+        "--framework",
+        "mini",
+        "--tests-dir",
+        "tools/tests/boss_coverage_candidate",
+        "--godot-bin",
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--timeout",
+        "120",
+        "--test-timeout",
+        "20",
+        "--strict",
+        "--log-file",
+        "E:\\code\\huzz-game\\LanternKeeper\\build\\boss_coverage_baseline\\20261118_revised\\baseline_eight_tests_raw.log",
+        "--pretty"
+      ]
+    }
+  ],
+  "execution_requirements": [
+    "Explicit separate engine window; never use earned-chain source or user directories",
+    "Verify input_manifest before engine; use isolated_environment for user workspace",
+    "Durable running marker before first engine; do not overwrite existing raw outputs",
+    "Bound every process with timeout and Windows process-tree cleanup",
+    "Inspect inherited root/base_scene_path and RingBlocker/Shape/Footprint nesting; no config warnings",
+    "Fail on diagnostic, timeout or any failed/error/risky/empty test; preserve full raw output",
+    "Record import metadata separately; reject production code or candidate changes",
+    "Exactly eight baseline tests; do not silently replace failing cases",
+    "Run repair only in a different independent snapshot after baseline evidence is preserved"
+  ],
+  "protocol_version": 2,
+  "supersedes_entry_failure": "ea10556",
+  "import_reused_from": "ea10556:import.log"
+}

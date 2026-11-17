@@ -1,0 +1,50 @@
+{
+  "status": "stopped_technical",
+  "phase": "inspect_obstacle_world",
+  "checks": [
+    {
+      "name": "inspect_placement_probe_world",
+      "report": {
+        "base_scene_path": "res://game/night/night_world.tscn",
+        "config_hint_count": 0,
+        "config_warning_count": 0,
+        "config_warnings": [],
+        "connection_count": 0,
+        "connections": [],
+        "dependencies": [
+          "res://game/night/night_world.tscn",
+          "res://tools/tests/boss_coverage_candidate/placement_probe_world.gd"
+        ],
+        "node_count": 1,
+        "nodes": [
+          {
+            "groups": [],
+            "index": 0,
+            "instance": {
+              "__resource": "res://game/night/night_world.tscn",
+              "resource_type": "PackedScene"
+            },
+            "instance_placeholder": "",
+            "name": "PlacementProbeWorld",
+            "owner_path": "",
+            "path": ".",
+            "properties": {
+              "script": {
+                "__resource": "res://tools/tests/boss_coverage_candidate/placement_probe_world.gd",
+                "resource_type": "GDScript"
+              }
+            },
+            "sibling_index": -1,
+            "type": ""
+          }
+        ],
+        "scene_path": "res://tools/tests/boss_coverage_candidate/placement_probe_world.tscn",
+        "uid": ""
+      },
+      "scope": "serialized inherited overlay, base reference verified"
+    }
+  ],
+  "input_files_verified": 1276,
+  "wrapper_correction": "Dispatcher inspect_scene returns a scene object, not a check report; retain original parser failure and parse completed output without rerunning engine.",
+  "error": "AssertionError: "
+}

@@ -1,0 +1,7 @@
+{
+  "status": "stopped_technical",
+  "phase": "inspect_placement_probe_world",
+  "checks": [],
+  "input_files_verified": 1276,
+  "error": "ValueError: Expected exactly one structured check report"
+}

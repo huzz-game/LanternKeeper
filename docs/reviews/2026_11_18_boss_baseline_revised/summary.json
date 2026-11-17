@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "counts": {
+    "scripts": 1,
+    "tests": 8,
+    "passed": 7,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "assertions": 503,
+  "orphans": 0,
+  "failures": [
+    {
+      "script": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd",
+      "test": "test_spawned_worm_selects_flower_moves_and_erodes_it",
+      "line": 257,
+      "message": "assert_false: expected false but got true",
+      "status": "failed",
+      "source": "res://tools/tests/boss_coverage_candidate/test_boss_lifecycle_candidate.gd"
+    }
+  ],
+  "input_files_unchanged": 1276,
+  "engine_processes_after": 0,
+  "engine_window": "released",
+  "original_entry_failure": "ea10556",
+  "test_candidate": "0fb6798",
+  "scope": "controlled fixtures; not earned progress or rendered visual acceptance"
+}
