@@ -1,0 +1,51 @@
+{
+  "status": "prepared_only_waiting_for_root_engine_window",
+  "engine_started": false,
+  "source": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\source",
+  "font24_scene_sha256": "890a1105adc83760a20811de525d459d8e40868b46c231033a810be953983faf",
+  "command_both_passes": [
+    "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\source",
+    "--audio-driver",
+    "Dummy",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--resolution",
+    "1280x720",
+    "--verbose",
+    "--quit-after",
+    "120",
+    "res://ui/run_end/reference_result/photo_button/photo_button.tscn"
+  ],
+  "entry_scope": "Standalone exact frozen PhotoButton prefab, not full result capture fixture. Minimal startup commands identical for cold and warm. Full UI capture is a separate follow-on after startup passes.",
+  "env": {
+    "APPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\p24d5\\roaming",
+    "TEMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\temp",
+    "TMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\temp",
+    "PYTHONUTF8": "1"
+  },
+  "changed_environment": "Only APPDATA/userdata/cache path changes from failed run; old TEMP/TMP retained. Cold and warm use identical new APPDATA. Existing failing cache untouched.",
+  "cache_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\p24d5\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache",
+  "cache_root_chars": 98,
+  "longest_expected_shader_hash_dir_chars": 190,
+  "longest_expected_cache_file_chars": 237,
+  "bounds": {
+    "quit_after_frames": 120,
+    "wall_timeout_seconds_each": 30,
+    "batch_timeout_seconds": 70,
+    "stop_on_first_error": true
+  },
+  "captures": [
+    "stdout/stderr verbose logs and exit code/duration for cold/warm separately",
+    "frozen scene/source SHA before and after",
+    "userdata/cache inventories before cold, after cold, before warm, after warm with byte hashes and UTC timestamps",
+    "graphics backend/device banner, shader cache SHA logs, full errors/warnings",
+    "owned PID and normal exit versus error/timeout termination"
+  ],
+  "not_evidence": [
+    "Not full result page screenshots or Photo input/export validation.",
+    "Success does not prove historical failure cause or complete visual acceptance."
+  ],
+  "next_on_success": "Await/obey granted window scope then full font24 four states at two sizes with original strict geometry/input/export gates; stop on any failure."
+}

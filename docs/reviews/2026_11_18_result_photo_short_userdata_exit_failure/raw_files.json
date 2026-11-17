@@ -1,0 +1,166 @@
+{
+  "raw/after_cold_startup.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_run/after_cold_startup.json",
+    "sha256": "c272ed6bcde3f82b2a400da6f0150f6089e4152ace1265c83044205b77360871"
+  },
+  "raw/before_cold.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_run/before_cold.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "raw/cold_startup.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_run/cold_startup.log",
+    "sha256": "2870bcb7310a9d7a7e4c88f3ecb95c221b41db43caf0f12780155ba415203bb3"
+  },
+  "raw/cold_startup_termination.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_run/cold_startup_termination.log",
+    "sha256": "1d2c82abe5499ad9ccae3c4b6ee63c61e1f395b60831ddafd12515e4c8b73f71"
+  },
+  "raw/plan.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_run/plan.json",
+    "sha256": "bac0bd91c880f050a6c96a9d98556527d3e515da0604f04ecd501732ccadf3a6"
+  },
+  "raw/post_stop_review.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_run/post_stop_review.json",
+    "sha256": "daac9a58b1dd46ee197a8bba9ed1a15d7f1b1d174b583a98f162e846eced57d4"
+  },
+  "raw/report.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_run/report.json",
+    "sha256": "f310c45b5fdef6fc4d452a3a8c242c30d90bf8f4e75470de911ae70678660cd6"
+  },
+  "tools/run_short_userdata.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/run_short_userdata.py",
+    "sha256": "05d9df0416a8a4bf0178ae369101158f24d5fe19ba0a4fbd27bb1d5ef3c20e98"
+  },
+  "tools/short_userdata_diagnostic_plan.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/short_userdata_diagnostic_plan.json",
+    "sha256": "bac0bd91c880f050a6c96a9d98556527d3e515da0604f04ecd501732ccadf3a6"
+  },
+  "tools/archive_short_userdata_failure.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/archive_short_userdata_failure.py",
+    "sha256": "1bc439f3aced8a90f8d9734f17192313478dcf6514db8cda7db445b81fae2252"
+  },
+  "profile_entries/0004.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/logs/godot.log",
+    "sha256": "e06ff5ff35ff3f7d38b27f81072406fa809712ac001089e7ac941ea85cce3814"
+  },
+  "profile_entries/0012.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "5b9444eaf5f02b60aad2e2a05c063fc241b9df93dfe57eb339a67776076b2285"
+  },
+  "profile_entries/0015.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CopyShaderGLES3/f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "db5264ea164a2441ef862d94a563cf56a407bd61c7ef9c53cd3e076f583080e8"
+  },
+  "profile_entries/0019.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/7QiTOurlXb965jQZFcuTfrdKAHw=.cache",
+    "sha256": "319531e46b0c7c3fc9cfc5b85eb41d85bad796490118f517405f95920ead1dc4"
+  },
+  "profile_entries/0020.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/84qzfLjiwcbNpuQHQT19MH0e9LY=.cache",
+    "sha256": "461cc95f045dbb94aa7e4bff7241183208c2c3143052e54e53c0d365ec9f66d7"
+  },
+  "profile_entries/0021.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/9rv6dNmw61syfLCRpoV1D+SpQFo=.cache",
+    "sha256": "5a5c4ddc467068cddff2164199c4c92cd472b39f6e67cb1ddd24e79713a2b88d"
+  },
+  "profile_entries/0022.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/CjpzYw0nhS1o55seT6Gsme8Zx+A=.cache",
+    "sha256": "5a21685cbbba591571b8e7af220bc56ea7f5c0c75218af04a5952a7f7ef67734"
+  },
+  "profile_entries/0023.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/eH0vVVd9k0_HDEd85rMvht6LfXQ=.cache",
+    "sha256": "8819a531d23f479f2f9253754296d2b5150cc481d139aee4f950dae7b95ad13a"
+  },
+  "profile_entries/0024.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/fsmwbPELkkr6mYTUG1NfXlrboeI=.cache",
+    "sha256": "0d53ab5652f8b1b22c09d582ad0df75606b81d7abf7ff3a6db7c3b6610f21145"
+  },
+  "profile_entries/0025.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/gSIKGzCCIZu0Cm_dHFP5gXVwFhQ=.cache",
+    "sha256": "b31184e7749689e7b5dec9dd31586ce12ede6cb5dbfbc7c61e128a3e4ae149e5"
+  },
+  "profile_entries/0026.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/GXatcltvt0izSzlUnvB3LdTd150=.cache",
+    "sha256": "933b893e1a250191327817e0f81dd4d7863ef534a8c1fbd0f4f38a9c0657ebdb"
+  },
+  "profile_entries/0027.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/Hw6XRJhKGN+wLKB9GHOe_5IwMd4=.cache",
+    "sha256": "db298d6448cb604a86f6b4ac9ae6134b6c5147ef506be2e8413debb4d942d2b4"
+  },
+  "profile_entries/0028.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/joKk_v33oxquTgRw5LyDKxqC5F8=.cache",
+    "sha256": "d653645f92b884f9b3474881cb6ab1d9a15269c90e72fbd8ef9e0d7af557588f"
+  },
+  "profile_entries/0029.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/KbF0LJgWD+DhSk9pX18XbIRMxMw=.cache",
+    "sha256": "013bc553017d2d54610f655abd1b7ea65a4f79dc6754bd694d8a104d8502c520"
+  },
+  "profile_entries/0030.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/n6yN1aLtwzR0_pc40MbZH3eksUg=.cache",
+    "sha256": "0d1d2351fb865cd5f6c63e442e92730225dde2e877644bb47ab55e1a692da066"
+  },
+  "profile_entries/0031.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/pAAQg0zrjzNWMWXbZihnwIW5TN4=.cache",
+    "sha256": "5bab66643b44ab7cc456e58e0153404451a8acda4cd874380638eaea82a3a353"
+  },
+  "profile_entries/0032.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/r4NmmEYrvuxk5FN3v2Vipvt7Kow=.cache",
+    "sha256": "5d5a1c0cd00d67165159ab80c0b8f1a4c3286d4b5924d0e927e648c11c5deb3b"
+  },
+  "profile_entries/0033.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/reZYGRD8pU_Rd6DBM3HTkaflp4s=.cache",
+    "sha256": "5e114a9eb558eea48831b866fdf6aa56e790e1b8f0e6dc234f7a7d1117d1aa07"
+  },
+  "profile_entries/0034.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/rIvQYKpERxsN6iObm9bFNSLZImA=.cache",
+    "sha256": "f4ce68c06ea06a8001b20499c3e74be7a6aa66c72e2d631df5e0c263113887c7"
+  },
+  "profile_entries/0035.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/rVHCVHJ4eA1x63zxx7QcukpK12Q=.cache",
+    "sha256": "50f6a324be142d745cc8c67af88754c07c8ca36f18d3ce68836282152c69c109"
+  },
+  "profile_entries/0036.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/tuLKQHB6zIjsY5w_DOmnyyvGQ8A=.cache",
+    "sha256": "fc4c41bfdc4f9518a5ef4c1c57b596be6ccf6b19fb4ce896e366397f05b12020"
+  },
+  "profile_entries/0037.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/VlFwGElNwf3FIBQLBgA0DMMuHps=.cache",
+    "sha256": "6d61a3eb37cd1a8cf8a855113c668676096b9cd0cab5985cb5df0668acc1ae61"
+  },
+  "profile_entries/0038.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/wT8r3_AaM_FkjsrT0hS4_n9fS_Y=.cache",
+    "sha256": "224a1bbb7980e56119c5039a0e32776a2f22121b20dd8cb16dd9600242d17117"
+  },
+  "profile_entries/0039.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/xpVmo0xCQ_Vl0JBgB1LnuJIGe5Q=.cache",
+    "sha256": "39d5f03d2b72e9dfe86763d1d3cf95086048bcf1705ff66441a96e9af0121325"
+  },
+  "profile_entries/0042.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/FeedShaderGLES3/28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "ec19edc12abac1cdce642d2ae4411821aaef0edc368e10f0148a0f7e0f6ffabf"
+  },
+  "profile_entries/0051.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/PostShaderGLES3/6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "73c171207ace69cf9adbffa6956f15cf2fb76d766b1405a311bd9c3ce32e59ee"
+  },
+  "profile_entries/0054.bin": {
+    "source": "build/p24d5/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SceneShaderGLES3/83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "eda55934f10206824e1f1ac90b12e8a33ad69286172bbe5359818554c7f26a6b"
+  },
+  "frozen_source/autoloads/audio_manager.gd": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/autoloads/audio_manager.gd",
+    "sha256": "648f16e66db15800fa068add5fa209d70210985259ac3e640974a5691e3496bc"
+  },
+  "frozen_source/autoloads/audio_manager.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/autoloads/audio_manager.tscn",
+    "sha256": "33ca6d66a24e5a0a7969b473a60a8dba0bc53be543e521d60c55420de59988a9"
+  },
+  "frozen_source/ui/run_end/reference_result/photo_button/photo_button.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/ui/run_end/reference_result/photo_button/photo_button.tscn",
+    "sha256": "890a1105adc83760a20811de525d459d8e40868b46c231033a810be953983faf"
+  },
+  "frozen_source/ui/run_end/reference_result/photo_button/capture_photo_states.gd": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/ui/run_end/reference_result/photo_button/capture_photo_states.gd",
+    "sha256": "dc9428e88f117939f4c9733ac2e86bf2a2969587c5487b72e35d9ce81ea7c665"
+  }
+}

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://autoloads/audio_manager.gd" id="1_tr7pb"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/shoot.wav" id="2_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/sanctuary_theme.wav" id="3_bgm"]
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1_tr7pb")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_bgm")
+bus = &"Music"
+
+[node name="SfxPlayer1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer4" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer5" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer6" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[connection signal="finished" from="MusicPlayer" to="." method="_on_music_player_finished"]

@@ -1,0 +1,19 @@
+{
+  "status": "cold_startup_exit_cleanup_error_stopped_before_warm",
+  "engine_exit_code": 0,
+  "duration_seconds": 8.375,
+  "graphics_initialization": "ANGLE device banner and14 shader SHA lines present; no previous shader_gles3.cpp:802 errors",
+  "loaded_font24_scene": true,
+  "exit_error": "1 resources still in use at exit; sanctuary_theme.wav AudioStreamWAV and AudioStreamPlaybackWAV leaked",
+  "termination_note": "Guard detected an ERROR during process teardown and attempted taskkill. Engine had already exited0; taskkill returned process not found. Do not describe this as a killed process or a successful clean exit. Raw report normal_exit=false is the gate result.",
+  "warm_startup": "not run",
+  "full_result_capture": "not run",
+  "font24_actual_bounds": "not captured",
+  "font24_full_result_geometry": "not captured",
+  "old_failure_causality": "Still unproven; this different standalone entry cannot establish historical cause.",
+  "frozen_source_unchanged": true,
+  "production_unchanged": true,
+  "engine_window": "released",
+  "offline_observation": "Frozen audio_manager.gd documents _exit_tree as best effort; normal application exit awaits shutdown(). The original full result capture probe already awaits that API. CLI --quit-after bypassed that graceful application sequence.",
+  "possible_next_plan": "Use a new diagnostic entry that instantiates the unchanged PhotoButton, waits bounded frames, records geometry, frees the scene and awaits existing AudioManager.shutdown before quit. Preserve this failure; do not run without an assigned window."
+}
