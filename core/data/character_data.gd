@@ -16,3 +16,4 @@ extends Resource
 @export var starting_weapon_id: StringName = &"lantern_bolt"
 @export var secondary_weapon_id: StringName = &""
 @export var body_color: Color = Color(0.28, 0.44, 0.72, 1.0)
+@export var sprite_texture: Texture2D

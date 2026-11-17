@@ -17,6 +17,7 @@ var _overflow_fuel_accum: float = 0.0
 var _flare_cooldown_left: float = 0.0
 
 @onready var _body_polygon: Polygon2D = $Visuals/BodyPolygon
+@onready var _body_sprite: Sprite2D = $Visuals/BodySprite
 @onready var _health: Health = $Health
 @onready var _hurtbox: Hurtbox = $Hurtbox
 @onready var _light_radius: LightRadius = %LightRadius
@@ -50,6 +51,11 @@ func _initialize_from_character() -> void:
 	if character_data != null:
 		if _body_polygon != null:
 			_body_polygon.color = character_data.body_color
+		if _body_sprite != null and character_data.sprite_texture != null:
+			_body_sprite.texture = character_data.sprite_texture
+			_body_sprite.visible = true
+			if _body_polygon != null:
+				_body_polygon.visible = false
 		var bonus_hp: int = roundi(GameState.get_stat(&"bonus_max_health", 0.0))
 		_health.reset(character_data.max_health + bonus_hp)
 		_light_radius.configure(
@@ -190,6 +196,8 @@ func _physics_process(_delta: float) -> void:
 	)
 	if input_vec.length_squared() < 0.01 and _virtual_move.length_squared() > 0.01:
 		input_vec = _virtual_move
+	if _body_sprite != null and absf(input_vec.x) > 0.05:
+		_body_sprite.flip_h = input_vec.x < 0.0
 	var base_speed: float = character_data.move_speed if character_data != null else 185.0
 	var speed_mult: float = GameState.get_stat(&"move_speed_multiplier", 1.0)
 	velocity = input_vec * base_speed * speed_mult

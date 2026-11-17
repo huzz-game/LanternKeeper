@@ -1,6 +1,6 @@
 class_name EnemyBase
 extends CharacterBody2D
-## 敌人基类：支持暗处潜行加速、蚀光吸油、Boss 蓄力冲锋、受击弹性形变与对象池复用。
+## 敌人基类：支持像素精灵动画、暗处潜行加速、蚀光吸油、Boss 蓄力冲锋/永夜黑雾与对象池复用。
 
 signal enemy_damaged(world_pos: Vector2, damage: int, is_lit: bool, is_overdrive: bool)
 signal enemy_died(enemy: EnemyBase, world_pos: Vector2, xp_value: int, fuel_value: float, is_boss: bool)
@@ -16,9 +16,11 @@ var _charge_timer: float = 0.0
 var _charge_active_left: float = 0.0
 var _flash_left: float = 0.0
 var _squash_left: float = 0.0
+var _bob_phase: float = 0.0
 
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var _visuals: Node2D = $Visuals
+@onready var _body_sprite: Sprite2D = $Visuals/BodySprite
 @onready var _body_polygon: Polygon2D = $Visuals/BodyPolygon
 @onready var _health: Health = $Health
 @onready var _hurtbox: Hurtbox = $Hurtbox
@@ -41,6 +43,7 @@ func setup_enemy(
 	_dead = false
 	_flash_left = 0.0
 	_squash_left = 0.0
+	_bob_phase = 0.0
 	_charge_active_left = 0.0
 	_charge_timer = enemy_data.charge_interval if enemy_data != null else 0.0
 	_apply_data_visuals()
@@ -76,6 +79,7 @@ func set_lit(lit: bool, lit_mult: float = 1.25) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_bob_phase += delta * 8.5
 	_update_hit_juice(delta)
 	if _dead or _target == null or not is_instance_valid(_target):
 		velocity = Vector2.ZERO
@@ -92,8 +96,13 @@ func _physics_process(delta: float) -> void:
 			if _charge_timer <= 0.0:
 				_charge_timer = enemy_data.charge_interval
 				_charge_active_left = 0.65
+				_trigger_boss_eclipse()
 	var dir: Vector2 = global_position.direction_to(_target.global_position)
 	velocity = dir * move_spd
+	if _body_sprite != null:
+		if absf(velocity.x) > 3.0:
+			_body_sprite.flip_h = velocity.x < 0.0
+		_body_sprite.position.y = sin(_bob_phase) * 1.6
 	move_and_slide()
 
 
@@ -117,6 +126,15 @@ func on_pool_released() -> void:
 		_hitbox.set_enabled(false)
 
 
+func _trigger_boss_eclipse() -> void:
+	if enemy_data == null or enemy_data.eclipse_fuel_drain <= 0.0:
+		return
+	if _target != null and is_instance_valid(_target):
+		if global_position.distance_to(_target.global_position) <= 360.0:
+			if _target.has_method(&"drain_fuel"):
+				_target.call(&"drain_fuel", enemy_data.eclipse_fuel_drain)
+
+
 func _update_hit_juice(delta: float) -> void:
 	if _flash_left > 0.0:
 		_flash_left = maxf(0.0, _flash_left - delta)
@@ -137,14 +155,22 @@ func _apply_data_visuals() -> void:
 	var base_scale: float = enemy_data.visual_scale if enemy_data != null else 1.0
 	if _visuals != null:
 		_visuals.scale = Vector2.ONE * base_scale
+	if _body_sprite != null and enemy_data != null and enemy_data.sprite_texture != null:
+		_body_sprite.texture = enemy_data.sprite_texture
+		_body_sprite.visible = true
+		if _body_polygon != null:
+			_body_polygon.visible = false
 	_refresh_visual_tint()
 
 
 func _refresh_visual_tint() -> void:
-	if _body_polygon == null:
-		return
-	var base_col: Color = enemy_data.tint_color if enemy_data != null else Color(0.55, 0.85, 0.55, 1.0)
-	_body_polygon.color = base_col.lightened(0.28) if _is_lit else base_col.darkened(0.45)
+	if _body_sprite != null:
+		_body_sprite.modulate = (
+			Color(1.12, 1.08, 1.0, 1.0) if _is_lit else Color(0.55, 0.58, 0.72, 1.0)
+		)
+	if _body_polygon != null:
+		var base_col: Color = enemy_data.tint_color if enemy_data != null else Color(0.55, 0.85, 0.55, 1.0)
+		_body_polygon.color = base_col.lightened(0.28) if _is_lit else base_col.darkened(0.45)
 
 
 func _on_hitbox_hit_landed(hurtbox: Hurtbox, _dealt_damage: int) -> void:
@@ -162,14 +188,16 @@ func _on_hurtbox_hurt(final_damage: int) -> void:
 		EventBus.boss_health_changed.emit(_health.current_health, _health.max_health)
 	var is_overdrive: bool = _lit_multiplier >= 1.5
 	enemy_damaged.emit(global_position, final_damage, _is_lit, is_overdrive)
-	if _dead or not is_inside_tree() or _body_polygon == null:
+	if _dead or not is_inside_tree():
 		return
 	_flash_left = 0.06
 	_squash_left = 0.12
-	if Settings.reduce_flashing:
-		var base_col: Color = enemy_data.tint_color if enemy_data != null else Color(0.55, 0.85, 0.55, 1.0)
-		_body_polygon.color = base_col.lightened(0.48)
-	else:
+	var flash_col: Color = (
+		Color(1.35, 1.32, 1.25, 1.0) if Settings.reduce_flashing else Color(2.4, 2.3, 2.1, 1.0)
+	)
+	if _body_sprite != null:
+		_body_sprite.modulate = flash_col
+	if _body_polygon != null:
 		_body_polygon.color = Color.WHITE
 
 

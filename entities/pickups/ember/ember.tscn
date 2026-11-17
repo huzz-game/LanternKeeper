@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://entities/pickups/ember/ember.gd" id="1_ember"]
+[ext_resource type="Texture2D" path="res://entities/pickups/ember/ember_sprite.png" id="2_sprite"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ember"]
 radius = 8.0
@@ -17,5 +18,10 @@ shape = SubResource("CircleShape2D_ember")
 [node name="Visuals" type="Node2D" parent="."]
 
 [node name="GemPolygon" type="Polygon2D" parent="Visuals"]
+visible = false
 color = Color(1, 0.72, 0.2, 1)
 polygon = PackedVector2Array(0, -8, 6, -3, 6, 3, 0, 8, -6, 3, -6, -3)
+
+[node name="EmberSprite" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+texture = ExtResource("2_sprite")

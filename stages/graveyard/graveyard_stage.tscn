@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://stages/graveyard/graveyard_tile.png" id="1_ground"]
+[ext_resource type="Texture2D" path="res://stages/graveyard/tombstone_prop.png" id="2_tomb"]
+[ext_resource type="PackedScene" path="res://entities/pickups/brazier/sanctuary_brazier.tscn" id="3_brazier"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
 size = Vector2(2280, 40)
 
@@ -9,7 +13,10 @@ size = Vector2(40, 2280)
 [node name="GraveyardStage" type="Node2D"]
 
 [node name="GroundPolygon" type="Polygon2D" parent="."]
-color = Color(0.18, 0.2, 0.25, 1)
+texture_filter = 1
+texture_repeat = 2
+color = Color(0.55, 0.58, 0.65, 1)
+texture = ExtResource("1_ground")
 polygon = PackedVector2Array(-1100, -1100, 1100, -1100, 1100, 1100, -1100, 1100)
 
 [node name="GridLines" type="Node2D" parent="."]
@@ -21,43 +28,89 @@ default_color = Color(0.45, 0.35, 0.22, 0.85)
 
 [node name="Stone1" type="Polygon2D" parent="GridLines"]
 position = Vector2(-240, -180)
-color = Color(0.24, 0.27, 0.34, 1)
+color = Color(0.24, 0.27, 0.34, 0)
 polygon = PackedVector2Array(-28, -14, 28, -14, 28, 14, -28, 14)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone1"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
 
 [node name="Stone2" type="Polygon2D" parent="GridLines"]
 position = Vector2(260, -160)
-color = Color(0.24, 0.27, 0.34, 1)
+color = Color(0.24, 0.27, 0.34, 0)
 polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone2"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
 
 [node name="Stone3" type="Polygon2D" parent="GridLines"]
 position = Vector2(-280, 210)
-color = Color(0.24, 0.27, 0.34, 1)
+color = Color(0.24, 0.27, 0.34, 0)
 polygon = PackedVector2Array(-32, -12, 32, -12, 32, 12, -32, 12)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone3"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
 
 [node name="Stone4" type="Polygon2D" parent="GridLines"]
 position = Vector2(220, 240)
-color = Color(0.24, 0.27, 0.34, 1)
+color = Color(0.24, 0.27, 0.34, 0)
 polygon = PackedVector2Array(-26, -16, 26, -16, 26, 16, -26, 16)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone4"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
 
 [node name="Stone5" type="Polygon2D" parent="GridLines"]
 position = Vector2(-580, -480)
-color = Color(0.23, 0.26, 0.33, 1)
+color = Color(0.23, 0.26, 0.33, 0)
 polygon = PackedVector2Array(-36, -18, 36, -18, 36, 18, -36, 18)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone5"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
 
 [node name="Stone6" type="Polygon2D" parent="GridLines"]
 position = Vector2(560, -520)
-color = Color(0.23, 0.26, 0.33, 1)
+color = Color(0.23, 0.26, 0.33, 0)
 polygon = PackedVector2Array(-30, -16, 30, -16, 30, 16, -30, 16)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone6"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
 
 [node name="Stone7" type="Polygon2D" parent="GridLines"]
 position = Vector2(-540, 520)
-color = Color(0.23, 0.26, 0.33, 1)
+color = Color(0.23, 0.26, 0.33, 0)
 polygon = PackedVector2Array(-30, -16, 30, -16, 30, 16, -30, 16)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone7"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
 
 [node name="Stone8" type="Polygon2D" parent="GridLines"]
 position = Vector2(580, 500)
-color = Color(0.23, 0.26, 0.33, 1)
+color = Color(0.23, 0.26, 0.33, 0)
 polygon = PackedVector2Array(-34, -18, 34, -18, 34, 18, -34, 18)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Stone8"]
+texture_filter = 1
+texture = ExtResource("2_tomb")
+
+[node name="Braziers" type="Node2D" parent="."]
+
+[node name="BrazierNW" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(-420, -320)
+
+[node name="BrazierNE" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(420, -320)
+
+[node name="BrazierSW" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(-420, 320)
+
+[node name="BrazierSE" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(420, 320)
 
 [node name="ArenaBoundary" type="StaticBody2D" parent="."]
 collision_layer = 1

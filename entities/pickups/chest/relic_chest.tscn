@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://entities/pickups/chest/relic_chest.gd" id="1_chest"]
+[ext_resource type="Texture2D" path="res://entities/pickups/chest/relic_chest_sprite.png" id="2_sprite"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_chest"]
 radius = 14.0
@@ -17,9 +18,15 @@ shape = SubResource("CircleShape2D_chest")
 [node name="Visuals" type="Node2D" parent="."]
 
 [node name="ChestPolygon" type="Polygon2D" parent="Visuals"]
+visible = false
 color = Color(0.95, 0.72, 0.18, 1)
 polygon = PackedVector2Array(-12, -9, 12, -9, 14, 0, 12, 10, -12, 10, -14, 0)
 
 [node name="CorePolygon" type="Polygon2D" parent="Visuals"]
+visible = false
 color = Color(1, 0.96, 0.75, 1)
 polygon = PackedVector2Array(0, -6, 6, 0, 0, 6, -6, 0)
+
+[node name="ChestSprite" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+texture = ExtResource("2_sprite")

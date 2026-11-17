@@ -21,3 +21,30 @@
 | `res://assets/audio/sfx/level_up.wav` | 升级与超武合成四阶琶音 | `preset=powerup, seed=41` | `0.65s`, `-1.0 dBFS` |
 | `res://assets/audio/sfx/flare.wav` | 爆燃驱暗（Overdrive Flare）低频轰鸣 | `preset=explosion, seed=53` | `0.72s`, `-1.0 dBFS` |
 | `res://assets/audio/sfx/boss_alert.wav` | 暮光巨像 Boss 降临警报 | `preset=alarm, seed=67` | `0.85s`, `-1.0 dBFS` |
+
+## 3. 像素美术素材（PixelLab AI 生成）
+
+- **生成平台与接口**：[PixelLab](https://www.pixellab.ai/)（通过官方 MCP 接口 `https://api.pixellab.ai/mcp` 生成）
+- **生成工具脚本**：`tools/pixellab_mcp.py`（读取本地未入库的 `.pixellab` 密钥调用 `create_image_pixen` / `get_image`）
+- **订阅与授权类型**：PixelLab 付费订阅（Tier 2: Pixel Artisan）— 官方条款授予生成资产的完整商业使用权（含 Steam 买断制发行与海外 Android/iOS 商业化发行）。
+- **Steam AI 披露说明（Steamworks Content Survey）**：
+  - 类型：**Pre-Generated（预生成静态像素资产）**，游戏运行时不包含任何实时生成式 AI 调用。
+  - 范围：角色精灵、敌人与首领精灵、弹体与环刃武器贴图、火种与圣物宝箱拾取物贴图、关卡地面砖块与墓碑/黑曜石方尖碑装饰物贴图。
+
+| 路径 (`res://`) | 尺寸 | 用途说明 | 生成模型 |
+|---|---|---|---|
+| `entities/player/keeper_sprite.png` | 32×32 | 提灯守夜人 · 亚伦（`keeper`）角色精灵 | PixelLab Pixen |
+| `entities/player/pyromancer_sprite.png` | 32×32 | 余烬修士 · 赫斯（`pyromancer`）角色精灵 | PixelLab Pixen |
+| `entities/player/templar_sprite.png` | 32×32 | 圣所卫士 · 薇拉（`templar`）角色精灵 | PixelLab Pixen |
+| `entities/enemies/slime/slime_sprite.png` | 32×32 | 幽暗史莱姆（`slime`）敌人精灵 | PixelLab Pixen |
+| `entities/enemies/shadow_bat/shadow_bat_sprite.png` | 32×32 | 影翼蝙蝠（`shadow_bat`）敌人精灵 | PixelLab Pixen |
+| `entities/enemies/gloom_wisp/gloom_wisp_sprite.png` | 32×32 | 蚀光幽火（`gloom_wisp`）敌人精灵 | PixelLab Pixen |
+| `entities/enemies/dusk_colossus/dusk_colossus_sprite.png` | 48×48 | 永夜巨像（`dusk_colossus` Boss）首领精灵 | PixelLab Pixen |
+| `entities/projectiles/lantern_bolt/lantern_bolt_sprite.png` | 20×20 | 提灯光弹（`lantern_bolt`）飞行弹体贴图 | PixelLab Pixen |
+| `weapons/cinder_orbit/cinder_blade_sprite.png` | 24×24 | 余烬环刃（`cinder_orbit`）环绕飞刃贴图 | PixelLab Pixen |
+| `entities/pickups/ember/ember_sprite.png` | 20×20 | 火种/经验结晶（`ember`）拾取物贴图 | PixelLab Pixen |
+| `entities/pickups/chest/relic_chest_sprite.png` | 32×32 | 圣物宝箱（`relic_chest`）Boss 掉落贴图 | PixelLab Pixen |
+| `stages/graveyard/graveyard_ground_tile.png` | 64×64 | 静默墓园（`graveyard`）无缝石板地面贴图 | PixelLab Pixen |
+| `stages/graveyard/tombstone_prop.png` | 48×48 | 静默墓园（`graveyard`）古旧墓碑场景装饰贴图 | PixelLab Pixen |
+| `stages/abyssal_ruins/abyssal_ground_tile.png` | 64×64 | 深渊回廊（`abyssal_ruins`）黑曜石遗迹地面贴图 | PixelLab Pixen |
+| `stages/abyssal_ruins/obsidian_pillar_prop.png` | 48×48 | 深渊回廊（`abyssal_ruins`）符文方尖碑装饰贴图 | PixelLab Pixen |

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://weapons/cinder_orbit/cinder_orbit_weapon.gd" id="1_orbit"]
 [ext_resource type="Resource" path="res://weapons/cinder_orbit/cinder_orbit_data.tres" id="2_data"]
 [ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="3_hitbox"]
+[ext_resource type="Texture2D" path="res://weapons/cinder_orbit/cinder_blade_sprite.png" id="4_sprite"]
 
 [node name="CinderOrbitWeapon" type="Node2D"]
 script = ExtResource("1_orbit")
@@ -19,8 +20,13 @@ one_shot = false
 repeat_interval = 0.28
 
 [node name="BladeVisual" type="Polygon2D" parent="OrbitPivot/Blade1"]
+visible = false
 color = Color(1, 0.52, 0.18, 0.92)
 polygon = PackedVector2Array(0, -11, 9, 0, 0, 11, -5, 0)
+
+[node name="BladeSprite" type="Sprite2D" parent="OrbitPivot/Blade1"]
+texture_filter = 1
+texture = ExtResource("4_sprite")
 
 [node name="Blade2" parent="OrbitPivot" instance=ExtResource("3_hitbox")]
 position = Vector2(-120, 0)
@@ -31,8 +37,13 @@ one_shot = false
 repeat_interval = 0.28
 
 [node name="BladeVisual" type="Polygon2D" parent="OrbitPivot/Blade2"]
+visible = false
 color = Color(1, 0.52, 0.18, 0.92)
 polygon = PackedVector2Array(0, -11, 9, 0, 0, 11, -5, 0)
+
+[node name="BladeSprite" type="Sprite2D" parent="OrbitPivot/Blade2"]
+texture_filter = 1
+texture = ExtResource("4_sprite")
 
 [node name="Blade3" parent="OrbitPivot" instance=ExtResource("3_hitbox")]
 position = Vector2(0, 120)
@@ -43,8 +54,13 @@ one_shot = false
 repeat_interval = 0.28
 
 [node name="BladeVisual" type="Polygon2D" parent="OrbitPivot/Blade3"]
+visible = false
 color = Color(1, 0.52, 0.18, 0.92)
 polygon = PackedVector2Array(0, -11, 9, 0, 0, 11, -5, 0)
+
+[node name="BladeSprite" type="Sprite2D" parent="OrbitPivot/Blade3"]
+texture_filter = 1
+texture = ExtResource("4_sprite")
 
 [node name="Blade4" parent="OrbitPivot" instance=ExtResource("3_hitbox")]
 position = Vector2(0, -120)
@@ -55,5 +71,10 @@ one_shot = false
 repeat_interval = 0.28
 
 [node name="BladeVisual" type="Polygon2D" parent="OrbitPivot/Blade4"]
+visible = false
 color = Color(1, 0.52, 0.18, 0.92)
 polygon = PackedVector2Array(0, -11, 9, 0, 0, 11, -5, 0)
+
+[node name="BladeSprite" type="Sprite2D" parent="OrbitPivot/Blade4"]
+texture_filter = 1
+texture = ExtResource("4_sprite")

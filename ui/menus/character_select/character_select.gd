@@ -29,6 +29,7 @@ func _refresh_ui() -> void:
 			btn.visible = false
 			continue
 		var ch: CharacterData = GameState.CHARACTERS[i]
+		btn.icon = ch.sprite_texture
 		var unlocked: bool = GameState.is_character_unlocked(ch.id)
 		var is_sel: bool = (GameState.selected_character_id == ch.id)
 		if is_sel:

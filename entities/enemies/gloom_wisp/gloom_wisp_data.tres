@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://entities/enemies/gloom_wisp/gloom_wisp_sprite.png" id="2_tex"]
 
 [resource]
-script = ExtResource("1_enemy")
+script = ExtResource("1_script")
 id = &"gloom_wisp"
-display_name = "蚀光幽火"
+display_name = "噬光幽魂"
 max_health = 32
 move_speed = 76.0
-contact_damage = 9
+contact_damage = 11
 xp_value = 10
-fuel_value = 12.0
-tint_color = Color(0.25, 0.86, 0.92, 1)
-visual_scale = 1.05
+fuel_value = 9.0
+tint_color = Color(0.35, 0.85, 0.95, 1)
+sprite_texture = ExtResource("2_tex")
 dark_speed_multiplier = 1.15
 fuel_drain_on_hit = 6.0
-is_boss = false
-charge_interval = 0.0
-charge_speed_multiplier = 1.0
+visual_scale = 1.0

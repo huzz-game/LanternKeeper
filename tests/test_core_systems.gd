@@ -265,6 +265,30 @@ func test_m3_settings_damage_numbers_and_platform_channels() -> void:
 	_restore_save_file(had_save)
 
 
+func test_pixellab_sprites_and_stage_textures_bound() -> void:
+	for ch in GameState.CHARACTERS:
+		assert_not_null(ch.sprite_texture)
+	var player: Player = add_scene("res://entities/player/player.tscn") as Player
+	assert_not_null(player)
+	var player_sprite: Sprite2D = player.get_node_or_null("Visuals/BodySprite") as Sprite2D
+	assert_not_null(player_sprite)
+	assert_not_null(player_sprite.texture)
+
+	var enemy_scenes: Array[String] = [
+		"res://entities/enemies/slime/slime.tscn",
+		"res://entities/enemies/shadow_bat/shadow_bat.tscn",
+		"res://entities/enemies/gloom_wisp/gloom_wisp.tscn",
+		"res://entities/enemies/dusk_colossus/dusk_colossus.tscn",
+	]
+	for scene_path in enemy_scenes:
+		var enemy: EnemyBase = add_scene(scene_path) as EnemyBase
+		assert_not_null(enemy)
+		assert_not_null(enemy.enemy_data.sprite_texture)
+		var esprite: Sprite2D = enemy.get_node_or_null("Visuals/BodySprite") as Sprite2D
+		assert_not_null(esprite)
+		assert_not_null(esprite.texture)
+
+
 func _restore_save_file(had_save: bool) -> void:
 	if had_save:
 		SaveService.save_game()

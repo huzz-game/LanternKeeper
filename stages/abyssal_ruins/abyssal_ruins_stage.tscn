@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://stages/abyssal_ruins/abyssal_tile.png" id="1_ground"]
+[ext_resource type="Texture2D" path="res://stages/abyssal_ruins/obelisk_prop.png" id="2_pillar"]
+[ext_resource type="PackedScene" path="res://entities/pickups/brazier/sanctuary_brazier.tscn" id="3_brazier"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
 size = Vector2(2280, 40)
 
@@ -9,7 +13,10 @@ size = Vector2(40, 2280)
 [node name="AbyssalRuinsStage" type="Node2D"]
 
 [node name="GroundPolygon" type="Polygon2D" parent="."]
-color = Color(0.12, 0.11, 0.19, 1)
+texture_filter = 1
+texture_repeat = 2
+color = Color(0.58, 0.52, 0.68, 1)
+texture = ExtResource("1_ground")
 polygon = PackedVector2Array(-1100, -1100, 1100, -1100, 1100, 1100, -1100, 1100)
 
 [node name="GridLines" type="Node2D" parent="."]
@@ -21,33 +28,71 @@ default_color = Color(0.56, 0.32, 0.68, 0.85)
 
 [node name="Pillar1" type="Polygon2D" parent="GridLines"]
 position = Vector2(-300, -220)
-color = Color(0.22, 0.18, 0.34, 1)
+color = Color(0.22, 0.18, 0.34, 0)
 polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Pillar1"]
+texture_filter = 1
+texture = ExtResource("2_pillar")
 
 [node name="Pillar2" type="Polygon2D" parent="GridLines"]
 position = Vector2(300, -220)
-color = Color(0.22, 0.18, 0.34, 1)
+color = Color(0.22, 0.18, 0.34, 0)
 polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Pillar2"]
+texture_filter = 1
+texture = ExtResource("2_pillar")
 
 [node name="Pillar3" type="Polygon2D" parent="GridLines"]
 position = Vector2(-300, 220)
-color = Color(0.22, 0.18, 0.34, 1)
+color = Color(0.22, 0.18, 0.34, 0)
 polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Pillar3"]
+texture_filter = 1
+texture = ExtResource("2_pillar")
 
 [node name="Pillar4" type="Polygon2D" parent="GridLines"]
 position = Vector2(300, 220)
-color = Color(0.22, 0.18, 0.34, 1)
+color = Color(0.22, 0.18, 0.34, 0)
 polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Pillar4"]
+texture_filter = 1
+texture = ExtResource("2_pillar")
 
 [node name="Pillar5" type="Polygon2D" parent="GridLines"]
 position = Vector2(0, -520)
-color = Color(0.26, 0.2, 0.4, 1)
+color = Color(0.26, 0.2, 0.4, 0)
 polygon = PackedVector2Array(0, -32, 32, 0, 0, 32, -32, 0)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Pillar5"]
+texture_filter = 1
+texture = ExtResource("2_pillar")
 
 [node name="Pillar6" type="Polygon2D" parent="GridLines"]
 position = Vector2(0, 520)
-color = Color(0.26, 0.2, 0.4, 1)
+color = Color(0.26, 0.2, 0.4, 0)
 polygon = PackedVector2Array(0, -32, 32, 0, 0, 32, -32, 0)
+
+[node name="PropSprite" type="Sprite2D" parent="GridLines/Pillar6"]
+texture_filter = 1
+texture = ExtResource("2_pillar")
+
+[node name="Braziers" type="Node2D" parent="."]
+
+[node name="BrazierNW" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(-420, -320)
+
+[node name="BrazierNE" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(420, -320)
+
+[node name="BrazierSW" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(-420, 320)
+
+[node name="BrazierSE" parent="Braziers" instance=ExtResource("3_brazier")]
+position = Vector2(420, 320)
 
 [node name="ArenaBoundary" type="StaticBody2D" parent="."]
 collision_layer = 1
