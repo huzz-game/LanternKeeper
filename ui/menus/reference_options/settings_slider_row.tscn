@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="Theme"]
+[ext_resource type="Script" path="res://ui/menus/reference_options/settings_slider_row.gd" id="Script"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/volume.svg" id="Icon"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/grabber.svg" id="Grabber"]
+
+[node name="SettingsSliderRow" type="VBoxContainer"]
+custom_minimum_size = Vector2(440, 80)
+offset_right = 440.0
+offset_bottom = 80.0
+theme = ExtResource("Theme")
+theme_override_constants/separation = 2
+script = ExtResource("Script")
+
+[node name="Heading" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Heading"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("Icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "总音量"
+
+[node name="Percentage" type="Label" parent="Heading"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="."]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_mode = 2
+tooltip_text = "总音量。左右方向键或手柄方向键调整。"
+theme_override_icons/grabber = ExtResource("Grabber")
+theme_override_icons/grabber_highlight = ExtResource("Grabber")
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[connection signal="value_changed" from="Slider" to="." method="_on_value_changed"]
