@@ -1,0 +1,11 @@
+{
+  "index": 7,
+  "depth": 8,
+  "seed": 1134,
+  "map": "crystal",
+  "technical_ok": false,
+  "victory": false,
+  "report_dir": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_007_depth_8",
+  "error": "RuntimeError: QA wall timeout; process tree terminated",
+  "wall_seconds": 150.055
+}

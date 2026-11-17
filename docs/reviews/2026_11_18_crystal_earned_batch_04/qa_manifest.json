@@ -1,0 +1,18 @@
+{
+  "tools/tests/crystal_progression/crystal_chain.py": {
+    "bytes": 15530,
+    "sha256": "5979a40d4e6d378c8b1e4df7e1581bc742a16f1bde417e4be3d379a473fd7746"
+  },
+  "tools/tests/crystal_progression/verify_crystal.py": {
+    "bytes": 6982,
+    "sha256": "10f28836a2be2e73b76ec3a0616bc1dab57fcf2db46dbf0893bed6ca04ca8a33"
+  },
+  "tools/tests/crystal_progression/crystal_driver.gd": {
+    "bytes": 8223,
+    "sha256": "ffd0f4bba86ced1639eaecc5bf7d982010fbc47fc27b0843ddc32049fcd084e1"
+  },
+  "tools/tests/crystal_progression/test_crystal_chain.py": {
+    "bytes": 13006,
+    "sha256": "5f5564526277e7a6252bfa536cf7225f0e02cd9f173fc2fa51a9248bdd40447e"
+  }
+}

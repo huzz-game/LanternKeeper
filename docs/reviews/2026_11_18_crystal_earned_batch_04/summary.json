@@ -1,0 +1,195 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "tool_commit": "5d1528f",
+  "active_child_ledger": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\ledger.json",
+  "status": "stopped_technical",
+  "chain_complete": false,
+  "attempts": 8,
+  "verified_natural_victory_depths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "depth7": {
+    "seed": 1133,
+    "victory": true,
+    "technical_ok": true,
+    "earned_stardust": 239,
+    "earned_shards": 11,
+    "game_seconds": 440.43,
+    "driver_wall_seconds": 122.654777,
+    "combined_run_readback_seconds": 168.607,
+    "profile_sha256": "56ad0fe5a8fbf0cc1c4b36d520129c05b62cfdac1f47c5c70298b9478ebd6121",
+    "restart_menu_checks": {
+      "crystal_available": true,
+      "crystal_depth": 8,
+      "hua_ling_selectable": true
+    }
+  },
+  "depth8": {
+    "seed": 1134,
+    "outcome": "technical_timeout_no_terminal_result",
+    "natural_victory_verified": false,
+    "natural_defeat_verified": false,
+    "entry": {
+      "index": 7,
+      "depth": 8,
+      "seed": 1134,
+      "map": "crystal",
+      "technical_ok": false,
+      "victory": false,
+      "report_dir": "E:\\code\\huzz-game\\LanternKeeper\\build\\crystal_earned_chain\\20261118_041809_6464\\case_007_depth_8",
+      "error": "RuntimeError: QA wall timeout; process tree terminated",
+      "wall_seconds": 150.055
+    },
+    "has_result_json": false,
+    "has_restart_json": false,
+    "complete_event_count": 69,
+    "last_complete_event": {
+      "line": 782,
+      "record": {
+        "event": "upgrade",
+        "health": 100.0,
+        "id": "shears",
+        "index": 0,
+        "kind": "wick",
+        "level": 37,
+        "offered": [
+          "wick:shears",
+          "wick:wind",
+          "restore:heal"
+        ],
+        "time": 439.22
+      }
+    },
+    "last_progress": {
+      "bloom": 0.101,
+      "boss_hp": 0.0,
+      "dawn": 0.972,
+      "enemies": 180,
+      "event": "progress",
+      "fuel": 9.1,
+      "health": 100.0,
+      "kills": 1833,
+      "level": 36,
+      "loops": 30,
+      "telemetry": {
+        "alive_enemies_within_effective_radius": 0,
+        "alive_enemy_count": 180,
+        "arts": {
+          "firefly": 5,
+          "lantern": 5,
+          "prism": 5,
+          "thorn": 5
+        },
+        "boss_identity_changed_within_window": true,
+        "boss_instance_id": 0,
+        "boss_net_displacement": null,
+        "boss_position": null,
+        "boss_sampled_path_distance": null,
+        "boss_within_effective_radius": null,
+        "circle_center": [
+          -355.742614746094,
+          312.252746582031
+        ],
+        "driver_wall_seconds": 122.436909,
+        "effective_light_radius": 116.229269934681,
+        "enemies_closer_than_boss": null,
+        "hero_blocked_frames": 901,
+        "hero_boss_distance": null,
+        "hero_collision_blocked_now": true,
+        "hero_net_displacement": [
+          0.0,
+          0.0
+        ],
+        "hero_position": [
+          -308.279510498047,
+          407.485382080078
+        ],
+        "hero_sampled_path_distance": 0.0,
+        "hero_wall_normal": [
+          -0.805161535739899,
+          0.593055546283722
+        ],
+        "movement_input": [
+          0.805173277854919,
+          -0.593039691448212
+        ],
+        "nearest_alive_enemy_distance": 127.360229492188,
+        "sampled_frames": 901,
+        "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+        "wicks": {
+          "bottle": 5,
+          "ribbon": 5,
+          "shears": 1,
+          "wind": 2
+        },
+        "window_game_seconds": 15.016666666653,
+        "window_wall_seconds": 5.9826
+      },
+      "time": 435.32
+    },
+    "phase_or_skill_coverage_verified": false
+  },
+  "actual_profile_at_stop": {
+    "best_bloom": 0.342529296875,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.342529296875,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 8,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 17,
+    "shards": 143,
+    "stardust": 5587,
+    "total_loops": 962,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 17
+  },
+  "save_unchanged_since_depth7": true,
+  "final_save_sha256": "56ad0fe5a8fbf0cc1c4b36d520129c05b62cfdac1f47c5c70298b9478ebd6121",
+  "final_ledger_sha256": "2988b47d2ecc7b15e5730c0b12717c46d8c0f76252f521f26d9fbcd1cecb388a",
+  "parent_ledger_sha256": "d99e2f06844778bc904dd38987011f1bc9024d8009ad390fdb1c0f4d2309d3d1",
+  "parent_save_sha256": "8c87390cd906b01e67060741dfd65531cc96abbd28eda22d4ba17e3b8d33a9eb",
+  "parent_and_frozen_files_verified_unchanged": true,
+  "continuation_allowed": false,
+  "scope": "Seven verified natural crystal wins and one technical timeout; no successful ten-depth crystal claim; no retries or substituted chain"
+}
