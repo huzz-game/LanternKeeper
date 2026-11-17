@@ -1,0 +1,38 @@
+{
+	"best_bloom": 0.212158203125,
+	"best_bloom_ratio_per_map": {
+		"crystal": 0.0,
+		"meadow": 0.212158203125
+	},
+	"buildings": {
+		"clinic": 0,
+		"clock": 0,
+		"flower": 0,
+		"glass": 0,
+		"lamp": 0,
+		"observatory": 0,
+		"oil": 0,
+		"workshop": 0
+	},
+	"depths": {
+		"crystal": 1,
+		"meadow": 10
+	},
+	"discoveries": [
+		"firefly",
+		"dandelion",
+		"lantern",
+		"prism",
+		"dandelion_awaken",
+		"firefly_awaken"
+	],
+	"runs": 1,
+	"shards": 14,
+	"stardust": 564,
+	"total_loops": 85,
+	"unlocked": [
+		"ah_ying"
+	],
+	"version": 3,
+	"wins": 1
+}

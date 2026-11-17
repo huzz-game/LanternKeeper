@@ -1,0 +1,46 @@
+{
+  "mode": "earned",
+  "depth": 2,
+  "seed": 1118,
+  "isolated_user_root": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_progression_lthigh_p\\users\\earned\\userdata",
+  "expected_profile": {
+    "best_bloom": 0.26318359375,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.26318359375
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 2
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken"
+    ],
+    "runs": 1,
+    "shards": 5,
+    "stardust": 195,
+    "total_loops": 102,
+    "unlocked": [
+      "ah_ying"
+    ],
+    "version": 3,
+    "wins": 1
+  },
+  "unlock_after": "hua_ling"
+}

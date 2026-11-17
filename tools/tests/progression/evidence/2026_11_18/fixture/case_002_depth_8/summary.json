@@ -1,0 +1,57 @@
+{
+  "index": 2,
+  "depth": 8,
+  "seed": 1119,
+  "mode": "fixture",
+  "technical_ok": true,
+  "victory": true,
+  "report_dir": "E:\\code\\huzz-game\\LanternKeeper\\build\\progression_reports\\20261118_012422_21116\\case_002_depth_8",
+  "outcome": "victory",
+  "game_seconds": 419.7,
+  "profile_after": {
+    "best_bloom": 0.222900390625,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.0,
+      "meadow": 0.222900390625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 1,
+      "meadow": 9
+    },
+    "discoveries": [
+      "firefly",
+      "orbit",
+      "prism",
+      "dandelion",
+      "firefly_awaken",
+      "prism_awaken",
+      "dandelion_awaken"
+    ],
+    "runs": 1,
+    "shards": 12,
+    "stardust": 472,
+    "total_loops": 85,
+    "unlocked": [
+      "ah_ying"
+    ],
+    "version": 3,
+    "wins": 1
+  },
+  "profile_path": "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_progression_g_xs94hb\\users\\fixture_2\\userdata\\Godot\\app_userdata\\Lantern Keeper\\lantern_profile.json",
+  "profile_sha256": "385f83aad0add5c910f41e4d0e9ad54e068785cd9b91dad77254cd347388a62a",
+  "character_purchase": {
+    "attempted": false,
+    "requested": ""
+  },
+  "wall_seconds": 151.265
+}

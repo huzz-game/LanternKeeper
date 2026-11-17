@@ -1,0 +1,135 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://ui/theme/main_theme.tres remapped: res://ui/theme/main_theme.tres
+Completed load for: 'res://ui/theme/main_theme.tres' remapped 'res://ui/theme/main_theme.tres' at thread -1
+Loading resource: res://default_bus_layout.tres remapped: res://default_bus_layout.tres
+Completed load for: 'res://default_bus_layout.tres' remapped 'res://default_bus_layout.tres' at thread -1
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://tools/tests/progression/wire_profile_test.gd remapped: res://tools/tests/progression/wire_profile_test.gd
+Completed load for: 'res://tools/tests/progression/wire_profile_test.gd' remapped 'res://tools/tests/progression/wire_profile_test.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://autoloads/event_bus.gd remapped: res://autoloads/event_bus.gd
+Completed load for: 'res://autoloads/event_bus.gd' remapped 'res://autoloads/event_bus.gd' at thread -1
+Loading resource: res://autoloads/settings.gd remapped: res://autoloads/settings.gd
+Completed load for: 'res://autoloads/settings.gd' remapped 'res://autoloads/settings.gd' at thread -1
+Loading resource: res://autoloads/save_service.gd remapped: res://autoloads/save_service.gd
+Loading resource: res://upgrades/upgrade_lantern_wick.tres remapped: res://upgrades/upgrade_lantern_wick.tres
+Completed load for: 'res://upgrades/upgrade_lantern_wick.tres' remapped 'res://upgrades/upgrade_lantern_wick.tres' at thread -1
+Loading resource: res://upgrades/upgrade_oil_flask.tres remapped: res://upgrades/upgrade_oil_flask.tres
+Completed load for: 'res://upgrades/upgrade_oil_flask.tres' remapped 'res://upgrades/upgrade_oil_flask.tres' at thread -1
+Loading resource: res://upgrades/upgrade_searing_bolt.tres remapped: res://upgrades/upgrade_searing_bolt.tres
+Completed load for: 'res://upgrades/upgrade_searing_bolt.tres' remapped 'res://upgrades/upgrade_searing_bolt.tres' at thread -1
+Loading resource: res://upgrades/upgrade_rapid_chant.tres remapped: res://upgrades/upgrade_rapid_chant.tres
+Completed load for: 'res://upgrades/upgrade_rapid_chant.tres' remapped 'res://upgrades/upgrade_rapid_chant.tres' at thread -1
+Loading resource: res://upgrades/upgrade_fleet_boots.tres remapped: res://upgrades/upgrade_fleet_boots.tres
+Completed load for: 'res://upgrades/upgrade_fleet_boots.tres' remapped 'res://upgrades/upgrade_fleet_boots.tres' at thread -1
+Loading resource: res://upgrades/upgrade_cinder_orbit.tres remapped: res://upgrades/upgrade_cinder_orbit.tres
+Completed load for: 'res://upgrades/upgrade_cinder_orbit.tres' remapped 'res://upgrades/upgrade_cinder_orbit.tres' at thread -1
+Loading resource: res://upgrades/upgrade_sanctuary_nova.tres remapped: res://upgrades/upgrade_sanctuary_nova.tres
+Completed load for: 'res://upgrades/upgrade_sanctuary_nova.tres' remapped 'res://upgrades/upgrade_sanctuary_nova.tres' at thread -1
+Loading resource: res://upgrades/upgrade_solar_cross.tres remapped: res://upgrades/upgrade_solar_cross.tres
+Completed load for: 'res://upgrades/upgrade_solar_cross.tres' remapped 'res://upgrades/upgrade_solar_cross.tres' at thread -1
+Loading resource: res://upgrades/upgrade_bolt_mastery.tres remapped: res://upgrades/upgrade_bolt_mastery.tres
+Completed load for: 'res://upgrades/upgrade_bolt_mastery.tres' remapped 'res://upgrades/upgrade_bolt_mastery.tres' at thread -1
+Loading resource: res://upgrades/upgrade_iron_ward.tres remapped: res://upgrades/upgrade_iron_ward.tres
+Completed load for: 'res://upgrades/upgrade_iron_ward.tres' remapped 'res://upgrades/upgrade_iron_ward.tres' at thread -1
+Loading resource: res://upgrades/upgrade_soul_siphon.tres remapped: res://upgrades/upgrade_soul_siphon.tres
+Completed load for: 'res://upgrades/upgrade_soul_siphon.tres' remapped 'res://upgrades/upgrade_soul_siphon.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_radiance.tres remapped: res://upgrades/meta/meta_radiance.tres
+Loading resource: res://core/data/meta_talent_data.gd remapped: res://core/data/meta_talent_data.gd
+Completed load for: 'res://core/data/meta_talent_data.gd' remapped 'res://core/data/meta_talent_data.gd' at thread -1
+Completed load for: 'res://upgrades/meta/meta_radiance.tres' remapped 'res://upgrades/meta/meta_radiance.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_vitality.tres remapped: res://upgrades/meta/meta_vitality.tres
+Completed load for: 'res://upgrades/meta/meta_vitality.tres' remapped 'res://upgrades/meta/meta_vitality.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_might.tres remapped: res://upgrades/meta/meta_might.tres
+Completed load for: 'res://upgrades/meta/meta_might.tres' remapped 'res://upgrades/meta/meta_might.tres' at thread -1
+Loading resource: res://upgrades/meta/meta_greed.tres remapped: res://upgrades/meta/meta_greed.tres
+Completed load for: 'res://upgrades/meta/meta_greed.tres' remapped 'res://upgrades/meta/meta_greed.tres' at thread -1
+Loading resource: res://entities/player/player_data.tres remapped: res://entities/player/player_data.tres
+Loading resource: res://core/data/character_data.gd remapped: res://core/data/character_data.gd
+Completed load for: 'res://core/data/character_data.gd' remapped 'res://core/data/character_data.gd' at thread -1
+Loading resource: res://entities/player/keeper_sprite.png remapped: res://entities/player/keeper_sprite.png
+Loading resource: res://.godot/imported/keeper_sprite.png-aeb4c7fbd79325b125d3cc1c7965c907.ctex remapped: res://.godot/imported/keeper_sprite.png-aeb4c7fbd79325b125d3cc1c7965c907.ctex
+Completed load for: 'res://entities/player/keeper_sprite.png' remapped 'res://entities/player/keeper_sprite.png' at thread -1
+Loading resource: res://entities/player/keeper_frames.tres remapped: res://entities/player/keeper_frames.tres
+Loading resource: res://entities/player/keeper_sheet.png remapped: res://entities/player/keeper_sheet.png
+Loading resource: res://.godot/imported/keeper_sheet.png-6e1bb8121079f30c31ba75181c51fe1f.ctex remapped: res://.godot/imported/keeper_sheet.png-6e1bb8121079f30c31ba75181c51fe1f.ctex
+Completed load for: 'res://entities/player/keeper_sheet.png' remapped 'res://entities/player/keeper_sheet.png' at thread -1
+Completed load for: 'res://entities/player/keeper_frames.tres' remapped 'res://entities/player/keeper_frames.tres' at thread -1
+Completed load for: 'res://entities/player/player_data.tres' remapped 'res://entities/player/player_data.tres' at thread -1
+Loading resource: res://entities/player/char_pyromancer.tres remapped: res://entities/player/char_pyromancer.tres
+Loading resource: res://entities/player/pyromancer_sprite.png remapped: res://entities/player/pyromancer_sprite.png
+Loading resource: res://.godot/imported/pyromancer_sprite.png-b1f8fc5b58927ad5ff602045ddaeec17.ctex remapped: res://.godot/imported/pyromancer_sprite.png-b1f8fc5b58927ad5ff602045ddaeec17.ctex
+Completed load for: 'res://entities/player/pyromancer_sprite.png' remapped 'res://entities/player/pyromancer_sprite.png' at thread -1
+Loading resource: res://entities/player/pyromancer_frames.tres remapped: res://entities/player/pyromancer_frames.tres
+Loading resource: res://entities/player/pyromancer_sheet.png remapped: res://entities/player/pyromancer_sheet.png
+Loading resource: res://.godot/imported/pyromancer_sheet.png-b202d363de5938a75d99c539b358ec19.ctex remapped: res://.godot/imported/pyromancer_sheet.png-b202d363de5938a75d99c539b358ec19.ctex
+Completed load for: 'res://entities/player/pyromancer_sheet.png' remapped 'res://entities/player/pyromancer_sheet.png' at thread -1
+Completed load for: 'res://entities/player/pyromancer_frames.tres' remapped 'res://entities/player/pyromancer_frames.tres' at thread -1
+Completed load for: 'res://entities/player/char_pyromancer.tres' remapped 'res://entities/player/char_pyromancer.tres' at thread -1
+Loading resource: res://entities/player/char_templar.tres remapped: res://entities/player/char_templar.tres
+Loading resource: res://entities/player/templar_sprite.png remapped: res://entities/player/templar_sprite.png
+Loading resource: res://.godot/imported/templar_sprite.png-72ed81ed8a6689f8b666b0457c4367ad.ctex remapped: res://.godot/imported/templar_sprite.png-72ed81ed8a6689f8b666b0457c4367ad.ctex
+Completed load for: 'res://entities/player/templar_sprite.png' remapped 'res://entities/player/templar_sprite.png' at thread -1
+Loading resource: res://entities/player/templar_frames.tres remapped: res://entities/player/templar_frames.tres
+Loading resource: res://entities/player/templar_sheet.png remapped: res://entities/player/templar_sheet.png
+Loading resource: res://.godot/imported/templar_sheet.png-6899f363f155180c998b5db0a0efa5aa.ctex remapped: res://.godot/imported/templar_sheet.png-6899f363f155180c998b5db0a0efa5aa.ctex
+Completed load for: 'res://entities/player/templar_sheet.png' remapped 'res://entities/player/templar_sheet.png' at thread -1
+Completed load for: 'res://entities/player/templar_frames.tres' remapped 'res://entities/player/templar_frames.tres' at thread -1
+Completed load for: 'res://entities/player/char_templar.tres' remapped 'res://entities/player/char_templar.tres' at thread -1
+Loading resource: res://stages/graveyard/graveyard_data.tres remapped: res://stages/graveyard/graveyard_data.tres
+Loading resource: res://core/data/stage_data.gd remapped: res://core/data/stage_data.gd
+Completed load for: 'res://core/data/stage_data.gd' remapped 'res://core/data/stage_data.gd' at thread -1
+Completed load for: 'res://stages/graveyard/graveyard_data.tres' remapped 'res://stages/graveyard/graveyard_data.tres' at thread -1
+Loading resource: res://stages/abyssal_ruins/abyssal_ruins_data.tres remapped: res://stages/abyssal_ruins/abyssal_ruins_data.tres
+Completed load for: 'res://stages/abyssal_ruins/abyssal_ruins_data.tres' remapped 'res://stages/abyssal_ruins/abyssal_ruins_data.tres' at thread -1
+Completed load for: 'res://autoloads/save_service.gd' remapped 'res://autoloads/save_service.gd' at thread -1
+Loading resource: res://autoloads/audio_manager.tscn remapped: res://autoloads/audio_manager.tscn
+Loading resource: res://autoloads/audio_manager.gd remapped: res://autoloads/audio_manager.gd
+Loading resource: res://assets/audio/music/flowers_at_dawn.wav remapped: res://assets/audio/music/flowers_at_dawn.wav
+Loading resource: res://.godot/imported/flowers_at_dawn.wav-41b7d3965519611b93612de5512d4d0a.sample remapped: res://.godot/imported/flowers_at_dawn.wav-41b7d3965519611b93612de5512d4d0a.sample
+Completed load for: 'res://assets/audio/music/flowers_at_dawn.wav' remapped 'res://assets/audio/music/flowers_at_dawn.wav' at thread -1
+Loading resource: res://assets/audio/music/sanctuary_theme.wav remapped: res://assets/audio/music/sanctuary_theme.wav
+Loading resource: res://.godot/imported/sanctuary_theme.wav-5d4951d16e4d8a5fbb4fc10f33c75e3d.sample remapped: res://.godot/imported/sanctuary_theme.wav-5d4951d16e4d8a5fbb4fc10f33c75e3d.sample
+Completed load for: 'res://assets/audio/music/sanctuary_theme.wav' remapped 'res://assets/audio/music/sanctuary_theme.wav' at thread -1
+Loading resource: res://assets/audio/music/abyss_battle_theme.wav remapped: res://assets/audio/music/abyss_battle_theme.wav
+Loading resource: res://.godot/imported/abyss_battle_theme.wav-a7545f895eb463899a6f1ccbd3790e9e.sample remapped: res://.godot/imported/abyss_battle_theme.wav-a7545f895eb463899a6f1ccbd3790e9e.sample
+Completed load for: 'res://assets/audio/music/abyss_battle_theme.wav' remapped 'res://assets/audio/music/abyss_battle_theme.wav' at thread -1
+Loading resource: res://assets/audio/sfx/shoot.wav remapped: res://assets/audio/sfx/shoot.wav
+Loading resource: res://.godot/imported/shoot.wav-f3ce9b4ae60220ecd3cf78df7278a10f.sample remapped: res://.godot/imported/shoot.wav-f3ce9b4ae60220ecd3cf78df7278a10f.sample
+Completed load for: 'res://assets/audio/sfx/shoot.wav' remapped 'res://assets/audio/sfx/shoot.wav' at thread -1
+Loading resource: res://assets/audio/sfx/hit.wav remapped: res://assets/audio/sfx/hit.wav
+Loading resource: res://.godot/imported/hit.wav-27e178036f6cee6545e9f025a3865a36.sample remapped: res://.godot/imported/hit.wav-27e178036f6cee6545e9f025a3865a36.sample
+Completed load for: 'res://assets/audio/sfx/hit.wav' remapped 'res://assets/audio/sfx/hit.wav' at thread -1
+Loading resource: res://assets/audio/sfx/pickup.wav remapped: res://assets/audio/sfx/pickup.wav
+Loading resource: res://.godot/imported/pickup.wav-ab250a1f66a2a1fa9405a9d94b827447.sample remapped: res://.godot/imported/pickup.wav-ab250a1f66a2a1fa9405a9d94b827447.sample
+Completed load for: 'res://assets/audio/sfx/pickup.wav' remapped 'res://assets/audio/sfx/pickup.wav' at thread -1
+Loading resource: res://assets/audio/sfx/level_up.wav remapped: res://assets/audio/sfx/level_up.wav
+Loading resource: res://.godot/imported/level_up.wav-60e30bfe8ab247d27e7615e99e00b8f1.sample remapped: res://.godot/imported/level_up.wav-60e30bfe8ab247d27e7615e99e00b8f1.sample
+Completed load for: 'res://assets/audio/sfx/level_up.wav' remapped 'res://assets/audio/sfx/level_up.wav' at thread -1
+Loading resource: res://assets/audio/sfx/flare.wav remapped: res://assets/audio/sfx/flare.wav
+Loading resource: res://.godot/imported/flare.wav-2b46ecd8ab3df69a0fe84e827c400f9f.sample remapped: res://.godot/imported/flare.wav-2b46ecd8ab3df69a0fe84e827c400f9f.sample
+Completed load for: 'res://assets/audio/sfx/flare.wav' remapped 'res://assets/audio/sfx/flare.wav' at thread -1
+Loading resource: res://assets/audio/sfx/boss_alert.wav remapped: res://assets/audio/sfx/boss_alert.wav
+Loading resource: res://.godot/imported/boss_alert.wav-059e153fb66ef2ea0339db3668c77ddb.sample remapped: res://.godot/imported/boss_alert.wav-059e153fb66ef2ea0339db3668c77ddb.sample
+Completed load for: 'res://assets/audio/sfx/boss_alert.wav' remapped 'res://assets/audio/sfx/boss_alert.wav' at thread -1
+Completed load for: 'res://autoloads/audio_manager.gd' remapped 'res://autoloads/audio_manager.gd' at thread -1
+Completed load for: 'res://autoloads/audio_manager.tscn' remapped 'res://autoloads/audio_manager.tscn' at thread -1
+Loading resource: res://autoloads/night_profile.gd remapped: res://autoloads/night_profile.gd
+Loading resource: res://core/data/night_content.tres remapped: res://core/data/night_content.tres
+Loading resource: res://core/data/night_content.gd remapped: res://core/data/night_content.gd
+Completed load for: 'res://core/data/night_content.gd' remapped 'res://core/data/night_content.gd' at thread -1
+Completed load for: 'res://core/data/night_content.tres' remapped 'res://core/data/night_content.tres' at thread -1
+Completed load for: 'res://autoloads/night_profile.gd' remapped 'res://autoloads/night_profile.gd' at thread -1
+Loaded system CA certificates
+{"checks":7,"direct_model_wire_equality":false,"ok":true}
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+

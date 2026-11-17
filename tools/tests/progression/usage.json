@@ -1,0 +1,39 @@
+{
+  "purpose": "Verify real natural settlement, earned unlocks and independent-process persistence without changing gameplay.",
+  "default": "Without --execute, print an offline plan and never start Godot.",
+  "modes": {
+    "earned": "Fresh Ah Ying/meadow profile; each completed run restarts the application and verifies the entire profile and actual selection menu. Subsequent runs use the highest earned depth up to target-depth. Only sufficient genuinely earned shards may purchase Hua Ling through the existing hero command.",
+    "fixture": "Each case has a separate fresh profile. Explicitly pre-unlock only meadow depth. Do not set wins, runs, shards, stardust, characters, buildings or combat state. Natural victories on these profiles are not an earned progression chain."
+  },
+  "commands_after_engine_window_release": [
+    "python -X utf8 tools/tests/progression/verify_progression.py --mode earned --runs 2 --execute",
+    "python -X utf8 tools/tests/progression/verify_progression.py --mode earned --resume <earned-ledger.json> --runs 2 --execute",
+    "python -X utf8 tools/tests/progression/verify_progression.py --mode fixture --source-ledger <earned-ledger.json> --depths 2 6 --execute",
+    "python -X utf8 tools/tests/progression/verify_progression.py --mode fixture --resume <fixture-ledger.json> --depths 8 10 --execute"
+  ],
+  "requirements": [
+    "Set GODOT_BIN to the actual non-portable Godot executable.",
+    "Keep the dedicated temporary workspace while resuming. The ledger records its path and frozen manifest.",
+    "Never resume an earned ledger as fixture mode or seed an earned ledger from fixture profiles.",
+    "source-ledger copies only frozen source files, never user profiles. It keeps fixture gameplay source identical to the earned batch while starting independent fresh profiles.",
+    "A failed technical run marks the ledger non-continuable. Preserve and investigate it; do not delete failures or silently retry.",
+    "The schema version is taken from real payloads. No hardcoded version 2 or version 3 requirement."
+  ],
+  "limits": {
+    "batch_wall_seconds": 540,
+    "maximum_cases_per_batch": 2,
+    "per_run_external_seconds": 150,
+    "driver_seconds": 140,
+    "independent_restart_seconds": 45,
+    "natural_input_policy": "Inherited unchanged from tools/playtest_nights.gd: movement radius 105, original circle/enemy-avoidance, offered upgrades and skill commands.",
+    "automatic_revives": 0
+  },
+  "interpretation": {
+    "technical_ok": "Natural victory OR defeat completed, settled, returned to menu, persisted exactly once, and loaded/selectable in a new process without diagnostics.",
+    "victory": "Real application victory with a defeated boss. Defeat and timeouts are not upgraded to success.",
+    "milestone_coverage_complete": "Natural victories at 2, 6, 8 and 10 within this one mode; inspect mode before claiming an earned ten-depth chain.",
+    "not_covered": "No cross-map full progression, long night, real controller, mobile device, rendered performance, visual fidelity or commercial balance certification."
+  },
+  "offline_integrity_tests": "python -X utf8 -m unittest discover -s tools/tests/progression -p test_verify_progression.py -v",
+  "code_ownership": "Only tools/tests/progression. No runtime gameplay edits and no new shared root tests."
+}

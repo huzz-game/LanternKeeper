@@ -1,0 +1,17 @@
+test_defeat_persists_but_does_not_unlock_or_grant_shards (test_verify_progression.TransitionTests.test_defeat_persists_but_does_not_unlock_or_grant_shards) ... ok
+test_each_fixture_depth_is_marked_synthetic (test_verify_progression.TransitionTests.test_each_fixture_depth_is_marked_synthetic) ... ok
+test_earned_chain_rejects_locked_depth_and_modified_reload (test_verify_progression.TransitionTests.test_earned_chain_rejects_locked_depth_and_modified_reload) ... ok
+test_first_save_can_materialize_zero_building_defaults (test_verify_progression.TransitionTests.test_first_save_can_materialize_zero_building_defaults) ... ok
+test_fixture_cannot_inject_wins_currency_or_characters (test_verify_progression.TransitionTests.test_fixture_cannot_inject_wins_currency_or_characters) ... ok
+test_missing_duplicate_or_diagnostic_reports_fail_closed (test_verify_progression.TransitionTests.test_missing_duplicate_or_diagnostic_reports_fail_closed) ... ok
+test_profile_path_cannot_leave_isolated_root (test_verify_progression.TransitionTests.test_profile_path_cannot_leave_isolated_root) ... ok
+test_purchase_uses_only_earned_shards_and_actual_cost (test_verify_progression.TransitionTests.test_purchase_uses_only_earned_shards_and_actual_cost) ... ok
+test_saved_unlocks_must_be_selectable_after_a_real_restart (test_verify_progression.TransitionTests.test_saved_unlocks_must_be_selectable_after_a_real_restart) ... ok
+test_schema_version_is_not_hardcoded (test_verify_progression.TransitionTests.test_schema_version_is_not_hardcoded) ... ok
+test_timeout_fake_victory_reward_or_duplicate_settlement_is_rejected (test_verify_progression.TransitionTests.test_timeout_fake_victory_reward_or_duplicate_settlement_is_rejected) ... ok
+test_true_progression_and_restart_continuity (test_verify_progression.TransitionTests.test_true_progression_and_restart_continuity) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.016s
+
+OK

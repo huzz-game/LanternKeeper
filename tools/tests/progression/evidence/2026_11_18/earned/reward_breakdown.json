@@ -1,0 +1,42 @@
+[
+  {
+    "case": "case_000_depth_1",
+    "depth": 1,
+    "seed": 1117,
+    "game_seconds": 407.98,
+    "kills": 2252,
+    "max_bloom": 0.26318359375,
+    "terms": {
+      "base": 10.0,
+      "kill_term": 144.2699773675082,
+      "bloom_term": 10.52734375,
+      "victory_term": 30.0,
+      "depth_multiplier": 1.0,
+      "mode_multiplier": 1.0,
+      "outcome_multiplier": 1.0
+    },
+    "before_round": 194.7973211175082,
+    "earned": 195,
+    "expected_runtime_reward": 195
+  },
+  {
+    "case": "case_001_depth_2",
+    "depth": 2,
+    "seed": 1118,
+    "game_seconds": 443.45,
+    "kills": 2432,
+    "max_bloom": 0.16064453125,
+    "terms": {
+      "base": 10.0,
+      "kill_term": 153.42357957763474,
+      "bloom_term": 6.42578125,
+      "victory_term": 30.0,
+      "depth_multiplier": 1.2,
+      "mode_multiplier": 1.0,
+      "outcome_multiplier": 1.0
+    },
+    "before_round": 239.81923299316168,
+    "earned": 240,
+    "expected_runtime_reward": 240
+  }
+]

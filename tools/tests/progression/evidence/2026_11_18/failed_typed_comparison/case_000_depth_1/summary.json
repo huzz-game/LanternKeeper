@@ -1,0 +1,11 @@
+{
+  "index": 0,
+  "depth": 1,
+  "seed": 1117,
+  "mode": "earned",
+  "technical_ok": false,
+  "victory": false,
+  "report_dir": "E:\\code\\huzz-game\\LanternKeeper\\build\\progression_reports\\20261118_010330_24448\\case_000_depth_1",
+  "error": "RuntimeError: Process exited 2",
+  "wall_seconds": 125.023
+}

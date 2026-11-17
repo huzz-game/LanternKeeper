@@ -1,0 +1,691 @@
+{
+  "scope": "Natural progression verification, not commercial acceptance or an earned ten-depth completion.",
+  "earned_input_fingerprint": "5d380dae38dc2ded70b34e087970b08045e500386f225542637f9bae9ee65c9a",
+  "fixture_input_fingerprint": "5d380dae38dc2ded70b34e087970b08045e500386f225542637f9bae9ee65c9a",
+  "same_runtime_source": true,
+  "earned_technical_ok": true,
+  "fixture_technical_ok": true,
+  "earned_victory_depths": [
+    1,
+    2
+  ],
+  "fixture_victory_depths": [
+    2,
+    6,
+    8,
+    10
+  ],
+  "earned_milestone_coverage_complete": false,
+  "fixture_milestone_coverage_complete": true,
+  "cases": [
+    {
+      "evidence_group": "failed_typed_comparison",
+      "case": "case_000_depth_1",
+      "mode": "earned",
+      "seed": 1117,
+      "depth": 1,
+      "technical_ok": false,
+      "natural_outcome": "victory",
+      "game_seconds": 407.98,
+      "kills": 2252,
+      "max_bloom": 0.26318359375,
+      "earned": 195,
+      "reward_terms": {
+        "base": 10.0,
+        "kill_term": 144.2699773675082,
+        "bloom_term": 10.52734375,
+        "victory_term": 30.0,
+        "depth_multiplier": 1.0,
+        "mode_multiplier": 1.0,
+        "outcome_multiplier": 1.0
+      },
+      "before_round": 194.7973211175082,
+      "rounded_reward": 195,
+      "profile_before": {
+        "best_bloom": 0.0,
+        "best_bloom_ratio_per_map": {},
+        "buildings": {},
+        "depths": {
+          "crystal": 1,
+          "meadow": 1
+        },
+        "discoveries": [],
+        "runs": 0,
+        "shards": 0,
+        "stardust": 0,
+        "total_loops": 0,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 0
+      },
+      "profile_after": {
+        "best_bloom": 0.26318359375,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.26318359375
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 2
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken"
+        ],
+        "runs": 1,
+        "shards": 5,
+        "stardust": 195,
+        "total_loops": 102,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 1
+      },
+      "character_purchase": {
+        "already_owned": false,
+        "attempted": false,
+        "cost": 8,
+        "requested": "hua_ling"
+      },
+      "raw_case": "failed_typed_comparison/case_000_depth_1"
+    },
+    {
+      "evidence_group": "earned",
+      "case": "case_000_depth_1",
+      "mode": "earned",
+      "seed": 1117,
+      "depth": 1,
+      "technical_ok": true,
+      "natural_outcome": "victory",
+      "game_seconds": 407.98,
+      "kills": 2252,
+      "max_bloom": 0.26318359375,
+      "earned": 195,
+      "reward_terms": {
+        "base": 10.0,
+        "kill_term": 144.2699773675082,
+        "bloom_term": 10.52734375,
+        "victory_term": 30.0,
+        "depth_multiplier": 1.0,
+        "mode_multiplier": 1.0,
+        "outcome_multiplier": 1.0
+      },
+      "before_round": 194.7973211175082,
+      "rounded_reward": 195,
+      "profile_before": {
+        "best_bloom": 0.0,
+        "best_bloom_ratio_per_map": {},
+        "buildings": {},
+        "depths": {
+          "crystal": 1,
+          "meadow": 1
+        },
+        "discoveries": [],
+        "runs": 0,
+        "shards": 0,
+        "stardust": 0,
+        "total_loops": 0,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 0
+      },
+      "profile_after": {
+        "best_bloom": 0.26318359375,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.26318359375
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 2
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken"
+        ],
+        "runs": 1,
+        "shards": 5,
+        "stardust": 195,
+        "total_loops": 102,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 1
+      },
+      "character_purchase": {
+        "already_owned": false,
+        "attempted": false,
+        "cost": 8,
+        "requested": "hua_ling"
+      },
+      "raw_case": "earned/case_000_depth_1"
+    },
+    {
+      "evidence_group": "earned",
+      "case": "case_001_depth_2",
+      "mode": "earned",
+      "seed": 1118,
+      "depth": 2,
+      "technical_ok": true,
+      "natural_outcome": "victory",
+      "game_seconds": 443.45,
+      "kills": 2432,
+      "max_bloom": 0.16064453125,
+      "earned": 240,
+      "reward_terms": {
+        "base": 10.0,
+        "kill_term": 153.42357957763474,
+        "bloom_term": 6.42578125,
+        "victory_term": 30.0,
+        "depth_multiplier": 1.2,
+        "mode_multiplier": 1.0,
+        "outcome_multiplier": 1.0
+      },
+      "before_round": 239.81923299316168,
+      "rounded_reward": 240,
+      "profile_before": {
+        "best_bloom": 0.26318359375,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.26318359375
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 2
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken"
+        ],
+        "runs": 1,
+        "shards": 5,
+        "stardust": 195,
+        "total_loops": 102,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 1
+      },
+      "profile_after": {
+        "best_bloom": 0.26318359375,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.26318359375
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 3
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "thorn",
+          "pulse",
+          "thorn_awaken",
+          "prism_awaken",
+          "firefly_awaken",
+          "orbit",
+          "orbit_awaken"
+        ],
+        "runs": 2,
+        "shards": 3,
+        "stardust": 435,
+        "total_loops": 112,
+        "unlocked": [
+          "ah_ying",
+          "hua_ling"
+        ],
+        "version": 3,
+        "wins": 2
+      },
+      "character_purchase": {
+        "already_owned": false,
+        "attempted": true,
+        "cost": 8,
+        "requested": "hua_ling",
+        "succeeded": true
+      },
+      "raw_case": "earned/case_001_depth_2"
+    },
+    {
+      "evidence_group": "fixture",
+      "case": "case_000_depth_2",
+      "mode": "fixture",
+      "seed": 1117,
+      "depth": 2,
+      "technical_ok": true,
+      "natural_outcome": "victory",
+      "game_seconds": 412.0,
+      "kills": 2286,
+      "max_bloom": 0.253173828125,
+      "earned": 235,
+      "reward_terms": {
+        "base": 10.0,
+        "kill_term": 146.00987715372,
+        "bloom_term": 10.126953125,
+        "victory_term": 30.0,
+        "depth_multiplier": 1.2,
+        "mode_multiplier": 1.0,
+        "outcome_multiplier": 1.0
+      },
+      "before_round": 235.364196334464,
+      "rounded_reward": 235,
+      "profile_before": {
+        "best_bloom": 0.0,
+        "best_bloom_ratio_per_map": {},
+        "buildings": {},
+        "depths": {
+          "crystal": 1,
+          "meadow": 2
+        },
+        "discoveries": [],
+        "runs": 0,
+        "shards": 0,
+        "stardust": 0,
+        "total_loops": 0,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 0
+      },
+      "profile_after": {
+        "best_bloom": 0.253173828125,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.253173828125
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 3
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "pulse",
+          "lantern",
+          "prism_awaken",
+          "lantern_awaken",
+          "pulse_awaken"
+        ],
+        "runs": 1,
+        "shards": 6,
+        "stardust": 235,
+        "total_loops": 103,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 1
+      },
+      "character_purchase": {
+        "attempted": false,
+        "requested": ""
+      },
+      "raw_case": "fixture/case_000_depth_2"
+    },
+    {
+      "evidence_group": "fixture",
+      "case": "case_001_depth_6",
+      "mode": "fixture",
+      "seed": 1118,
+      "depth": 6,
+      "technical_ok": true,
+      "natural_outcome": "victory",
+      "game_seconds": 453.87,
+      "kills": 2603,
+      "max_bloom": 0.1611328125,
+      "earned": 417,
+      "reward_terms": {
+        "base": 10.0,
+        "kill_term": 161.99461916821204,
+        "bloom_term": 6.4453125,
+        "victory_term": 30.0,
+        "depth_multiplier": 2.0,
+        "mode_multiplier": 1.0,
+        "outcome_multiplier": 1.0
+      },
+      "before_round": 416.8798633364241,
+      "rounded_reward": 417,
+      "profile_before": {
+        "best_bloom": 0.0,
+        "best_bloom_ratio_per_map": {},
+        "buildings": {},
+        "depths": {
+          "crystal": 1,
+          "meadow": 6
+        },
+        "discoveries": [],
+        "runs": 0,
+        "shards": 0,
+        "stardust": 0,
+        "total_loops": 0,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 0
+      },
+      "profile_after": {
+        "best_bloom": 0.1611328125,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.1611328125
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 7
+        },
+        "discoveries": [
+          "firefly",
+          "prism",
+          "orbit",
+          "dandelion",
+          "firefly_awaken",
+          "prism_awaken",
+          "orbit_awaken"
+        ],
+        "runs": 1,
+        "shards": 10,
+        "stardust": 417,
+        "total_loops": 10,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 1
+      },
+      "character_purchase": {
+        "attempted": false,
+        "requested": ""
+      },
+      "raw_case": "fixture/case_001_depth_6"
+    },
+    {
+      "evidence_group": "fixture",
+      "case": "case_002_depth_8",
+      "mode": "fixture",
+      "seed": 1119,
+      "depth": 8,
+      "technical_ok": true,
+      "natural_outcome": "victory",
+      "game_seconds": 419.7,
+      "kills": 2323,
+      "max_bloom": 0.222900390625,
+      "earned": 472,
+      "reward_terms": {
+        "base": 10.0,
+        "kill_term": 147.89742836283864,
+        "bloom_term": 8.916015625,
+        "victory_term": 30.0,
+        "depth_multiplier": 2.4000000000000004,
+        "mode_multiplier": 1.0,
+        "outcome_multiplier": 1.0
+      },
+      "before_round": 472.3522655708128,
+      "rounded_reward": 472,
+      "profile_before": {
+        "best_bloom": 0.0,
+        "best_bloom_ratio_per_map": {},
+        "buildings": {},
+        "depths": {
+          "crystal": 1,
+          "meadow": 8
+        },
+        "discoveries": [],
+        "runs": 0,
+        "shards": 0,
+        "stardust": 0,
+        "total_loops": 0,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 0
+      },
+      "profile_after": {
+        "best_bloom": 0.222900390625,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.222900390625
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 9
+        },
+        "discoveries": [
+          "firefly",
+          "orbit",
+          "prism",
+          "dandelion",
+          "firefly_awaken",
+          "prism_awaken",
+          "dandelion_awaken"
+        ],
+        "runs": 1,
+        "shards": 12,
+        "stardust": 472,
+        "total_loops": 85,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 1
+      },
+      "character_purchase": {
+        "attempted": false,
+        "requested": ""
+      },
+      "raw_case": "fixture/case_002_depth_8"
+    },
+    {
+      "evidence_group": "fixture",
+      "case": "case_003_depth_10",
+      "mode": "fixture",
+      "seed": 1120,
+      "depth": 10,
+      "technical_ok": true,
+      "natural_outcome": "victory",
+      "game_seconds": 432.65,
+      "kills": 2422,
+      "max_bloom": 0.212158203125,
+      "earned": 564,
+      "reward_terms": {
+        "base": 10.0,
+        "kill_term": 152.91868889038093,
+        "bloom_term": 8.486328125,
+        "victory_term": 30.0,
+        "depth_multiplier": 2.8,
+        "mode_multiplier": 1.0,
+        "outcome_multiplier": 1.0
+      },
+      "before_round": 563.9340476430666,
+      "rounded_reward": 564,
+      "profile_before": {
+        "best_bloom": 0.0,
+        "best_bloom_ratio_per_map": {},
+        "buildings": {},
+        "depths": {
+          "crystal": 1,
+          "meadow": 10
+        },
+        "discoveries": [],
+        "runs": 0,
+        "shards": 0,
+        "stardust": 0,
+        "total_loops": 0,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 0
+      },
+      "profile_after": {
+        "best_bloom": 0.212158203125,
+        "best_bloom_ratio_per_map": {
+          "crystal": 0.0,
+          "meadow": 0.212158203125
+        },
+        "buildings": {
+          "clinic": 0,
+          "clock": 0,
+          "flower": 0,
+          "glass": 0,
+          "lamp": 0,
+          "observatory": 0,
+          "oil": 0,
+          "workshop": 0
+        },
+        "depths": {
+          "crystal": 1,
+          "meadow": 10
+        },
+        "discoveries": [
+          "firefly",
+          "dandelion",
+          "lantern",
+          "prism",
+          "dandelion_awaken",
+          "firefly_awaken"
+        ],
+        "runs": 1,
+        "shards": 14,
+        "stardust": 564,
+        "total_loops": 85,
+        "unlocked": [
+          "ah_ying"
+        ],
+        "version": 3,
+        "wins": 1
+      },
+      "character_purchase": {
+        "attempted": false,
+        "requested": ""
+      },
+      "raw_case": "fixture/case_003_depth_10"
+    }
+  ],
+  "prior_failure": {
+    "preserved": true,
+    "natural_outcome": "victory",
+    "game_seconds": 407.98,
+    "technical_outcome": "failed independent readback comparison",
+    "cause": "Godot typed model containers differ from untyped JSON CLI containers. The underlying v3 save was correct. Canonical JSON comparison retains all fields and values, with no extra numeric tolerance.",
+    "raw_summary_note": "Initial wrapper initialized victory=false and had not populated it when restart failed; actual result.json and run.log report natural victory. Do not interpret that summary default as a battle defeat.",
+    "recovery": "Diagnosed using a copied isolated profile in a separate readback-only probe. The failed ledger was not modified or resumed. Final earned evidence starts from another fresh profile."
+  },
+  "policy": {
+    "character": "ah_ying",
+    "map": "meadow",
+    "mode": "standard",
+    "movement_radius": 105,
+    "per_run_external_seconds": 150,
+    "driver_seconds": 140,
+    "restart_seconds": 45,
+    "maximum_batch_seconds": 540,
+    "automatic_revives": 0,
+    "movement_upgrade_skill_policy": "Inherited unchanged from original first-night driver",
+    "fixture_scope": "Only meadow selectable-depth field; no fake wins, currency, shards, characters, buildings or combat state. Each fixture gets its own profile."
+  },
+  "integrity": "Readback compares the complete real payload and then checks actual preparation-menu depth, crystal availability and owned Hua Ling selection. Profile files and source manifests are retained with byte hashes.",
+  "economy": "Reward breakdown is a read-only reconstruction of the frozen night_session.gd formula and checked against actual earned amounts. No economic parameters or depth HP values were changed.",
+  "limits": [
+    "Only depths 1 and 2 belong to the truly earned progression chain. Fixture wins must never be counted as naturally earned depth 6/8/10 unlocks.",
+    "Each high-depth fixture starts with no earned building progression or resources, so it does not represent a player who naturally reached that depth.",
+    "Selected high-depth runs do not certify all four characters, both maps, long night, all boss phase presentations, real devices or long-term balance.",
+    "Per-case wall_seconds includes independent restart overhead; the battle process retains its original 150-second external and 140-second driver limits.",
+    "No visual fidelity, rendered FPS, SDK/store or commercial delivery approval."
+  ]
+}
