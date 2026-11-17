@@ -4,11 +4,13 @@
 [ext_resource type="Texture2D" path="res://stages/meadow/flower_clumps_broad.png" id="2_7qxie"]
 [ext_resource type="Shader" path="res://assets/shaders/living_meadow.gdshader" id="3_lbqsv"]
 [ext_resource type="Texture2D" path="res://stages/meadow/ground_atlas.png" id="4_am8uq"]
+[ext_resource type="Texture2D" path="res://stages/meadow/props/art/pixellab_soil.png" id="5_lbqsv"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lbqsv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_am8uq"]
 resource_local_to_scene = true
 shader = ExtResource("3_lbqsv")
 shader_parameter/ground_atlas = ExtResource("4_am8uq")
+shader_parameter/soil_texture = ExtResource("5_lbqsv")
 shader_parameter/lamp_position = null
 shader_parameter/lamp_radius = null
 shader_parameter/world_size = null
@@ -21,5 +23,5 @@ flower_texture = ExtResource("2_7qxie")
 
 [node name="Ground" type="Polygon2D" parent="." unique_id=1160358515]
 z_index = -1
-material = SubResource("ShaderMaterial_lbqsv")
+material = SubResource("ShaderMaterial_am8uq")
 polygon = PackedVector2Array(-1024, -1024, 1024, -1024, 1024, 1024, -1024, 1024)

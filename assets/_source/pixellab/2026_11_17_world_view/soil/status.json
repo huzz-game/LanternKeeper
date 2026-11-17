@@ -1,0 +1,4 @@
+{
+  "job_id": "f7b8f922-f8de-41fd-a00a-114c7eff31a2",
+  "text": "status: completed\nid: f7b8f922-f8de-41fd-a00a-114c7eff31a2\njob_id: f7b8f922-f8de-41fd-a00a-114c7eff31a2\nframes: 1\ntransparent: no \u2014 every pixel is opaque. If this was create_image_pixflux with no_background, that is by design above 40,000px of area (a flat background colour; a retry at this size won't change it): its submit receipt gives the free pixelart_workbench step that keys the colour out.\nasset_id: 633cd1b0-31de-5d44-a03a-948b3ef294d9\nasset_type: image\nasset_status: saved\ngallery: saved to your PixelLab gallery (pixellab.ai/create)\ncharged: 10 generations\ndownload: https://api.pixellab.ai/mcp/images/f7b8f922-f8de-41fd-a00a-114c7eff31a2/download"
+}

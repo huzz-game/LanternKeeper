@@ -1,0 +1,27 @@
+{
+	"captures": [
+		{
+			"description": "Seed 1117; controlled flower patch and 20 enemies",
+			"file": "world_gameplay.png"
+		},
+		{
+			"description": "Actual Y sort at foot anchors; no depth overrides",
+			"file": "tree_behind.png"
+		},
+		{
+			"description": "Actual Y sort at foot anchors; no depth overrides",
+			"file": "tree_front.png"
+		},
+		{
+			"description": "Actual Y sort at foot anchors; no depth overrides",
+			"file": "rock_behind.png"
+		},
+		{
+			"description": "Actual Y sort at foot anchors; no depth overrides",
+			"file": "rock_front.png"
+		}
+	],
+	"resolution": "(1672, 941)",
+	"seed": 1117,
+	"user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_view_je4xd0vk/roaming/Godot/app_userdata/Lantern Keeper"
+}

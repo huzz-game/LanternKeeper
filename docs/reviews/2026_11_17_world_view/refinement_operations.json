@@ -1,0 +1,996 @@
+[
+  {
+    "scene_path": "res://components/world_mover/world_mover.tscn",
+    "actions": [
+      {
+        "type": "configure_node",
+        "node_path": "root",
+        "properties": {
+          "disable_mode": 2
+        }
+      }
+    ]
+  },
+  {
+    "scene_path": "res://entities/player/ah_ying/lantern_hero.tscn",
+    "actions": [
+      {
+        "type": "configure_node",
+        "node_path": "Visuals/Sprite2D",
+        "properties": {
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.497737556561086,
+            "y": 0.497737556561086
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scene_path": "res://entities/enemies/shadows/shadow_enemy.tscn",
+    "actions": [
+      {
+        "type": "add_node",
+        "node_type": "Polygon2D",
+        "node_name": "Shadow",
+        "parent_node_path": "root",
+        "properties": {
+          "z_index": -1,
+          "z_as_relative": false,
+          "color": {
+            "__type": "Color",
+            "r": 0.025,
+            "g": 0.02,
+            "b": 0.07,
+            "a": 0.5
+          },
+          "polygon": {
+            "__type": "PackedVector2Array",
+            "values": [
+              {
+                "__type": "Vector2",
+                "x": -17,
+                "y": 0
+              },
+              {
+                "__type": "Vector2",
+                "x": -12,
+                "y": -4
+              },
+              {
+                "__type": "Vector2",
+                "x": 0,
+                "y": -6
+              },
+              {
+                "__type": "Vector2",
+                "x": 12,
+                "y": -4
+              },
+              {
+                "__type": "Vector2",
+                "x": 17,
+                "y": 0
+              },
+              {
+                "__type": "Vector2",
+                "x": 12,
+                "y": 4
+              },
+              {
+                "__type": "Vector2",
+                "x": 0,
+                "y": 6
+              },
+              {
+                "__type": "Vector2",
+                "x": -12,
+                "y": 4
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scene_path": "res://stages/meadow/meadow_scenery.tscn",
+    "actions": [
+      {
+        "type": "remove_node",
+        "node_path": "Path00"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path01"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path02"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path03"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path04"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path05"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path06"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path07"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path08"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path09"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path10"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path11"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path12"
+      },
+      {
+        "type": "remove_node",
+        "node_path": "Path13"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path0",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -325.0,
+            "y": 430.0
+          },
+          "z_index": -2,
+          "rotation": 0.0,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.12,
+            "y": 1.02
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path1",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -301.45664303342016,
+            "y": 400.0
+          },
+          "z_index": -2,
+          "rotation": 0.09738476308781951,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2322172176643538,
+            "y": 0.9467498828624588
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path2",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -278.04514502786435,
+            "y": 370.0
+          },
+          "z_index": -2,
+          "rotation": -0.04425204432948525,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.0066951495862337,
+            "y": 0.8343111246631053
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path3",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -254.89196662299943,
+            "y": 340.0
+          },
+          "z_index": -2,
+          "rotation": -0.07727644875559872,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.1221858070629658,
+            "y": 0.8474067695799861
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path4",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -232.11299282368893,
+            "y": 310.0
+          },
+          "z_index": -2,
+          "rotation": 0.07936678638491532,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2310978580514766,
+            "y": 0.9668516671300378
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path5",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -209.80878865427752,
+            "y": 280.0
+          },
+          "z_index": -2,
+          "rotation": 0.041211848524175664,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.005639551203683,
+            "y": 1.0176587625728024
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path6",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -188.06048201467897,
+            "y": 250.0
+          },
+          "z_index": -2,
+          "rotation": -0.09809362300664916,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.124370996138748,
+            "y": 0.925395542056265
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path7",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -166.92644229462118,
+            "y": 220.0
+          },
+          "z_index": -2,
+          "rotation": 0.0033623047221136696,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2299470880485814,
+            "y": 0.8252278397868889
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path8",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -146.43989072397284,
+            "y": 190.0
+          },
+          "z_index": -2,
+          "rotation": 0.09656577765492774,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.0046162856344045,
+            "y": 0.8639015742572772
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path9",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -126.60754029168912,
+            "y": 160.0
+          },
+          "z_index": -2,
+          "rotation": -0.04724219863984662,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.126554949414886,
+            "y": 0.9847596338653878
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path10",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -107.40932091525524,
+            "y": 130.0
+          },
+          "z_index": -2,
+          "rotation": -0.07509872467716762,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2287652330096874,
+            "y": 1.0107446781450196
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path11",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -88.79920111222262,
+            "y": 100.0
+          },
+          "z_index": -2,
+          "rotation": 0.08136737375071054,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.0036256421834415,
+            "y": 0.9037885563500282
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path12",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -70.70707253450895,
+            "y": 70.0
+          },
+          "z_index": -2,
+          "rotation": 0.038125049165494015,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.1287370494283122,
+            "y": 0.8205822374816185
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path13",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -53.04162021240593,
+            "y": 40.0
+          },
+          "z_index": -2,
+          "rotation": -0.09869155581206494,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2275526270773993,
+            "y": 0.8830231736136831
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path14",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -35.69406100016822,
+            "y": 10.0
+          },
+          "z_index": -2,
+          "rotation": 0.006720807252547492,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.0026679009326758,
+            "y": 0.9996352470291924
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path15",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -18.542597170781697,
+            "y": -20.0
+          },
+          "z_index": -2,
+          "rotation": 0.09563759284045031,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.1309166792399272,
+            "y": 0.9995814969813944
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path16",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -1.4574028292183006,
+            "y": -50.0
+          },
+          "z_index": -2,
+          "rotation": -0.05017893010205741,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2263096130884374,
+            "y": 0.8829406674162359
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path17",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 15.694061000168176,
+            "y": -79.99999999999994
+          },
+          "z_index": -2,
+          "rotation": -0.07283607678315934,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.0017433326616414,
+            "y": 0.8205918469070739
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path18",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 33.04162021240593,
+            "y": -110.0
+          },
+          "z_index": -2,
+          "rotation": 0.08327594853077798,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.133093222609026,
+            "y": 0.9038762035675815
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path19",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 50.70707253450896,
+            "y": -140.0
+          },
+          "z_index": -2,
+          "rotation": 0.03499513689566622,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2250365424767082,
+            "y": 1.0107819597756196
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path20",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 68.79920111222262,
+            "y": -170.0
+          },
+          "z_index": -2,
+          "rotation": -0.09917788534431159,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.0008521987709678,
+            "y": 0.9846919322328641
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path21",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 87.40932091525521,
+            "y": -200.0
+          },
+          "z_index": -2,
+          "rotation": 0.010071709699250761,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.1352660641675225,
+            "y": 0.8638280724118851
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path22",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 106.60754029168915,
+            "y": -230.0
+          },
+          "z_index": -2,
+          "rotation": 0.09460125826269082,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.223733775173942,
+            "y": 0.8252562181043243
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path23",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 126.43989072397285,
+            "y": -260.0
+          },
+          "z_index": -2,
+          "rotation": -0.053058917775020364,
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.9999947512084734,
+            "y": 0.9254842262350018
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path24",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 146.92644229462118,
+            "y": -290.0
+          },
+          "z_index": -2,
+          "rotation": -0.07049106374142482,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.1374345895939364,
+            "y": 1.0176778300832263
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path25",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 168.0604820146789,
+            "y": -320.0
+          },
+          "z_index": -2,
+          "rotation": 0.08509035245341184,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2224016795079353,
+            "y": 0.9667731840247074
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path26",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 189.80878865427752,
+            "y": -350.0
+          },
+          "z_index": -2,
+          "rotation": 0.03182565111024815,
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.999171232397936,
+            "y": 0.8473457137920766
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path27",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 212.11299282368896,
+            "y": -380.0
+          },
+          "z_index": -2,
+          "rotation": -0.09955206164785155,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.139598185787072,
+            "y": 0.8343569430649428
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path28",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 234.89196662299943,
+            "y": -410.0
+          },
+          "z_index": -2,
+          "rotation": 0.013411222764565715,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.221040632098409,
+            "y": 0.9468354513880097
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path29",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 258.04514502786435,
+            "y": -440.0
+          },
+          "z_index": -2,
+          "rotation": 0.09345794583884148,
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.9983818751705498,
+            "y": 1.0199999605588668
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path30",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 281.4566430334202,
+            "y": -470.0
+          },
+          "z_index": -2,
+          "rotation": -0.05587890488516163,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.141756241039365,
+            "y": 0.9466642932359938
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "Path31",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 305.0,
+            "y": -500.0
+          },
+          "z_index": -2,
+          "rotation": -0.06806633736071227,
+          "scale": {
+            "__type": "Vector2",
+            "x": 1.2196510177505315,
+            "y": 0.8342653738545949
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/flat_stone.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub0",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -330,
+            "y": -100
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.9,
+            "y": 0.9
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub1",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -280,
+            "y": -40
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.7,
+            "y": 0.7
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub2",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -430,
+            "y": 25
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.8,
+            "y": 0.8
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub3",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 390,
+            "y": -60
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.6,
+            "y": 0.6
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub4",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 490,
+            "y": -90
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.65,
+            "y": 0.65
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub5",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -100,
+            "y": -330
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.9,
+            "y": 0.9
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub6",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 120,
+            "y": -330
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 1,
+            "y": 1
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub7",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -365,
+            "y": 190
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.8,
+            "y": 0.8
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub8",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": -290,
+            "y": 300
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.9,
+            "y": 0.9
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub9",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 355,
+            "y": 210
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.9,
+            "y": 0.9
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      },
+      {
+        "type": "instantiate_scene",
+        "parent_node_path": "root",
+        "node_name": "AccentShrub10",
+        "properties": {
+          "position": {
+            "__type": "Vector2",
+            "x": 430,
+            "y": 210
+          },
+          "scale": {
+            "__type": "Vector2",
+            "x": 0.75,
+            "y": 0.75
+          }
+        },
+        "instance_scene_path": "res://stages/meadow/props/blue_shrub.tscn"
+      }
+    ]
+  }
+]

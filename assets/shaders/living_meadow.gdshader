@@ -2,6 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform sampler2D ground_atlas : source_color, filter_linear_mipmap;
+uniform sampler2D soil_texture : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D bloom_mask : filter_linear, repeat_disable;
 uniform vec2 lamp_position = vec2(0.0);
 uniform float lamp_radius = 200.0;
@@ -27,6 +28,7 @@ void fragment() {
 	float meadow = smoothstep(0.2, 0.85, growth + grain * 0.055);
 	vec2 tile = fract(p / 512.0) * 0.496 + vec2(0.002, cave * 0.5 + 0.002);
 	vec3 source = texture(ground_atlas, tile).rgb;
+	vec3 soil = texture(soil_texture, p / 256.0).rgb;
 	float light = 1.0 - smoothstep(lamp_radius * 0.45, lamp_radius * 1.18,
 		length(p - lamp_position));
 	vec3 night_low = mix(vec3(0.105, 0.11, 0.27), vec3(0.035, 0.055, 0.16), cave);
@@ -37,6 +39,7 @@ void fragment() {
 		clamp(source.g * 1.7 + grain * 0.12, 0.0, 1.0));
 	grass = mix(grass, vec3(0.15, 0.26, 0.34), cave * 0.35);
 	vec3 surface = mix(night, grass, meadow * 0.85);
+	surface = mix(surface, soil, 0.62 * (1.0 - meadow * 0.65));
 	vec2 patch = floor(p / 48.0);
 	float seed = scatter_hash(patch);
 	vec2 local = fract(p / 48.0) * 48.0 - vec2(12.0 + seed * 24.0,
@@ -48,14 +51,14 @@ void fragment() {
 		length((local - vec2(4.0, 3.0)) / vec2(4.5, 2.0))));
 	leaf *= step(0.8, seed);
 	surface = mix(surface, mix(vec3(0.12, 0.24, 0.26), grass, meadow), leaf * 0.18);
-	vec3 soil_light = mix(vec3(0.53, 0.34, 0.06), vec3(0.23, 0.17, 0.07), cave);
+	vec3 soil_light = mix(vec3(0.26, 0.17, 0.045), vec3(0.16, 0.12, 0.05), cave);
 	vec3 leaf_light = mix(vec3(0.23, 0.20, 0.07), vec3(0.15, 0.17, 0.05), cave);
 	surface += light * mix(soil_light, leaf_light, meadow);
 	// A soft lamp-facing core adds warmth without shifting the gameplay light boundary.
 	vec2 core_offset = (p - lamp_position - lamp_radius * vec2(0.24, -0.18))
 		/ max(lamp_radius, 1.0) / vec2(0.30, 0.19);
 	float lamp_core = exp(-dot(core_offset, core_offset));
-	surface += lamp_core * light * vec3(0.42, 0.31, 0.07) * (1.0 - cave)
+	surface += lamp_core * light * vec3(0.22, 0.15, 0.045) * (1.0 - cave)
 		* mix(1.0, 0.4, meadow);
 	float boundary = 1.0 - smoothstep(world_size * 0.48, world_size * 0.5,
 		max(abs(p.x), abs(p.y)));

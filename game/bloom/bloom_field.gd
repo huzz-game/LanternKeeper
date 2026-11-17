@@ -14,6 +14,8 @@ const FLOWER_FRAMES: Array[int] = [0, 1, 4, 5, 0, 1, 4, 5, 2, 3, 6]
 @export var flower_texture: Texture2D
 @export var draw_half_extent: Vector2i = Vector2i(24, 15)
 @export var flower_stride: int = 1
+@export var flower_base_size: float = 42.0
+@export var flower_size_variation: float = 14.0
 
 var progress: PackedFloat32Array = PackedFloat32Array()
 var freshness: PackedFloat32Array = PackedFloat32Array()
@@ -256,7 +258,7 @@ func _draw() -> void:
 			var hash_value: int = absi((x * 73856093) ^ (y * 19349663))
 			if not cave:
 				hash_value = ((hash_value ^ (hash_value >> 13)) * 1274126177) & 0x7fffffff
-			if (cave and hash_value % 3 != 0) or (not cave and hash_value % 5 >= 2):
+			if (cave and hash_value % 3 != 0) or (not cave and hash_value % 5 >= 3):
 				continue
 			var jitter: Vector2 = Vector2(hash_value % 23 - 11,
 				floori(hash_value / 23.0) % 23 - 11)
@@ -265,8 +267,8 @@ func _draw() -> void:
 			var variation: int = absi((x * 83492791) ^ (y * 2971215073))
 			var size_roll: int = floori(variation / 17.0)
 			var frame_roll: int = floori(variation / 97.0) % FLOWER_FRAMES.size()
-			var size: float = (108.0 + float(hash_value % 29) if cave \
-				else 86.0 + float(size_roll % 22)) * amount
+			var size: float = (flower_base_size + float(size_roll % 22) / 21.0
+				* flower_size_variation) * amount * (1.2 if cave else 1.0)
 			var frame: int = 7 if cave else FLOWER_FRAMES[frame_roll]
 			var lit: float = 1.0 - smoothstep(light_radius * 0.7, light_radius * 1.1,
 				pos.distance_to(light_position))

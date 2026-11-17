@@ -1,0 +1,134 @@
+[
+  {
+    "name": "create_image_pro",
+    "description": "Create Image (Pro): best-quality pixel art, and one call returns a SET of\ncandidates, not one image -- how many is the canvas's band in the Cost ladder\nbelow. Takes up to 4 labelled reference_images, a style\nimage, and a palette as hex colours (1-bit, Game Boy, PICO-8, NES, Lospec).\n\nSiblings: create_image_pixflux for img2img, isometric or shading control;\ncreate_image_pixen for clean small sprites at 1 generation;\ncreate_image_pro_flash for ONE image at 5-9 generations. This one when quality\nmatters more than cost. No facing control: to turn a picture into 8 facings use\ncreate_object_pro_flash(first_frame_base64=..., n_directions=8). For new art in\nthe style of 1-4 unlabelled images: create_image_pro_from_style.\n\nGeneration time: ~1-10 minutes (async). Poll with get_image(job_id).\n\nCost: 10, 15 or 25 generations for the CALL, never per candidate, so a small\ncanvas buys more tries, not a discount. Price and candidate count are one\nascending ladder of contiguous bands -- find your own size and read that\nband's two numbers, because the price does NOT rise with size and a\nneighbouring band carries different ones. `size px: generations, candidates`\n= 16-32: 10, 64 | 33-35: 15, 49 | 36-41: 15, 36 | 42-42: 15, 25 |\n43-50: 10, 25 | 51-64: 10, 16 | 65-84: 15, 9 | 85-85: 15, 16 |\n86-128: 10, 4 | 129-170: 15, 4 | 171-256: 10, 1 | 257-341: 15, 1 |\n342-512: 25, 1. So 40x40 is 15 generations and 36 candidates while 48x48 is\n10 and 25, and 192x192 is 10 and a single candidate where 160x160 is 15 and\n4. A non-square canvas reads both sides, not the longer one: the submit\nreceipt's `cost: N generations` is exact, and a cancel after submitting\nusually still pays for it.\n\nFull reference (non-square prices, canvas maxima, references, style, palette):\nsearch_help(tool=\"create_image_pro\").",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "description": "What to draw (e.g. 'ornate iron key with a ruby inlay').",
+          "maxLength": 2000,
+          "type": "string"
+        },
+        "width": {
+          "default": 128,
+          "description": "Canvas width. The cap is an area of about a quarter megapixel by nearest aspect ratio: 512x512 square, 688x384 at 16:9, 792x336 the widest. Larger is refused before queueing.",
+          "minimum": 16,
+          "type": "integer"
+        },
+        "height": {
+          "default": 128,
+          "description": "Canvas height. Max depends on aspect ratio (see width).",
+          "minimum": 16,
+          "type": "integer"
+        },
+        "no_background": {
+          "default": true,
+          "description": "Transparent background (the default, for assets). False for scenes and backdrops.",
+          "type": "boolean"
+        },
+        "reference_images": {
+          "default": null,
+          "description": "Up to 4 labelled images, a JSON array of {\"url\" (preferred) or \"base64\", \"usage\"}, e.g. [{\"url\": \"https://...\", \"usage\": \"outfit and armour\"}]. \"usage\" says what to take from each. A \"url\" may be https, data: or an `upload:<id>` from get_upload_url.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "style_image_base64": {
+          "default": null,
+          "description": "An image whose art style (palette, outline, detail, shading) the result matches; style_copy narrows which.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style_image_url": {
+          "default": null,
+          "description": "https, data: or `upload:<id>` URL instead of style_image_base64; prefer it. Give one, not both.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style_copy": {
+          "default": null,
+          "description": "Any of color_palette, outline, detail, shading to take from the style image (needs one). Default all four; with a palette, all but color_palette, which is then refused.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "palette": {
+          "default": null,
+          "description": "2 to 256 hex colours, e.g. [\"#081820\", \"#346856\", \"#88c070\", \"#e0f8d0\"] for Game Boy; every pixel of the result is one of them.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "palette_name": {
+          "default": null,
+          "description": "Names the palette, e.g. 'Game Boy'; helps the look. Needs palette.",
+          "maxLength": 100,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_colors": {
+          "default": null,
+          "description": "At most this many colours in each image; with a palette, picked from it.",
+          "maximum": 64,
+          "minimum": 2,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seed": {
+          "default": null,
+          "description": "Seed for reproducible generation.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project_id": {
+          "default": null,
+          "description": "Internal Game Builder project context; the finished image is linked after generation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  }
+]

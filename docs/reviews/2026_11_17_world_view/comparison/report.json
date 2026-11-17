@@ -1,0 +1,962 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "classification": "mismatch",
+  "reference": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\production\\reference\\world_view_target.png",
+    "sha256": "ac9cafa8283eba9aa1cc4b85242bb261b03f3fcb24ead0e457755e1af2ca82b2",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_world_view\\world_gameplay.png",
+    "sha256": "22b40e2b8fd531471c8bf0b51496407662c5cabf7466745925ea162381bb5702",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "has_icc_profile": false,
+    "icc_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "transform": {
+    "kind": "none"
+  },
+  "thresholds": {
+    "max_mae": 0.25,
+    "max_rmse": 1.0,
+    "min_ssim": 0.999,
+    "pixel_tolerance": 2,
+    "max_changed_fraction": 0.001,
+    "max_tile_mae": 1.0,
+    "max_tile_changed_fraction": 0.01
+  },
+  "thresholds_changed_from_default": false,
+  "excluded_fraction": 0.0,
+  "unmasked_coverage": 1.0,
+  "exclusions": [],
+  "global": {
+    "mae": 23.973473831666404,
+    "rmse": 37.31322253228762,
+    "psnr_db": 16.693548444236757,
+    "psnr_infinite": false,
+    "alpha_mae": 0.0,
+    "max_channel_error": 252.0,
+    "exact_equal": false,
+    "changed_pixels": 1541005,
+    "changed_fraction": 0.9794407100254743,
+    "compared_pixels": 1573352,
+    "coverage": 1.0,
+    "ssim": {
+      "mean": 0.4907407035471033,
+      "minimum": -0.8278992335486686,
+      "p05": -0.05642445907769626,
+      "window_size": 7,
+      "valid_windows": 1557710,
+      "total_windows": 1557710,
+      "method": "uniform local luminance SSIM, population moments, valid windows only"
+    },
+    "max_tile_mae": 87.8095703125,
+    "max_tile_changed_fraction": 1.0,
+    "tile_size": 32,
+    "worst_tiles": [
+      {
+        "rect": [
+          32,
+          320,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 81.67545572916667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          928,
+          256,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 80.17578125,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          800,
+          448,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 79.583984375,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          384,
+          640,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 79.04850260416667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          832,
+          384,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 77.89908854166667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          512,
+          576,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 76.76334635416667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          608,
+          928,
+          32,
+          13
+        ],
+        "compared_pixels": 416,
+        "mae": 73.45272435897436,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          960,
+          576,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 72.0830078125,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          1600,
+          352,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 71.95084635416667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          480,
+          640,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 70.00911458333333,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          832,
+          416,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 69.41569010416667,
+        "changed_fraction": 1.0
+      },
+      {
+        "rect": [
+          1568,
+          800,
+          32,
+          32
+        ],
+        "compared_pixels": 1024,
+        "mae": 69.05078125,
+        "changed_fraction": 1.0
+      }
+    ],
+    "failures": [
+      "mae=23.973474 > max_mae=0.25",
+      "rmse=37.313223 > max_rmse=1.0",
+      "changed_fraction=0.97944071 > max_changed_fraction=0.001",
+      "max_tile_mae=87.80957 > max_tile_mae=1.0",
+      "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+      "ssim=0.4907407 < min_ssim=0.999"
+    ],
+    "passed": false
+  },
+  "regions": [
+    {
+      "mae": 26.626812413793104,
+      "rmse": 39.17900309704371,
+      "psnr_db": 16.26973598365229,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 251.0,
+      "exact_equal": false,
+      "changed_pixels": 723658,
+      "changed_fraction": 0.9981489655172414,
+      "compared_pixels": 725000,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.4298204036206229,
+        "minimum": -0.8278992335530536,
+        "p05": -0.07214877413116876,
+        "window_size": 7,
+        "valid_windows": 713336,
+        "total_windows": 713336,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 84.955078125,
+      "max_tile_changed_fraction": 1.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            832,
+            64,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 81.5830078125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            288,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 78.05631510416667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            704,
+            256,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 75.83365885416667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            416,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 73.65787760416667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            736,
+            192,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 73.40592447916667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            640,
+            160,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 67.935546875,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            128,
+            416,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 67.84895833333333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            864,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 67.57454427083333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            192,
+            64,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 66.60546875,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            832,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 66.158203125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            672,
+            256,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 65.1103515625,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            736,
+            224,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 65.01888020833333,
+          "changed_fraction": 1.0
+        }
+      ],
+      "name": "world_playfield",
+      "rect": [
+        100,
+        190,
+        1450,
+        500
+      ],
+      "failures": [
+        "mae=26.626812 > max_mae=0.25",
+        "rmse=39.179003 > max_rmse=1.0",
+        "changed_fraction=0.99814897 > max_changed_fraction=0.001",
+        "max_tile_mae=84.955078 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+        "ssim=0.4298204 < min_ssim=0.999"
+      ],
+      "passed": false
+    },
+    {
+      "mae": 35.87692486772487,
+      "rmse": 46.58602413218416,
+      "psnr_db": 14.765690662274586,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 251.0,
+      "exact_equal": false,
+      "changed_pixels": 157380,
+      "changed_fraction": 0.9992380952380953,
+      "compared_pixels": 157500,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.3844972418200831,
+        "minimum": -0.7278479360992574,
+        "p05": -0.09911039733642991,
+        "window_size": 7,
+        "valid_windows": 152736,
+        "total_windows": 152736,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 93.43326822916667,
+      "max_tile_changed_fraction": 1.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            160,
+            96,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 93.43326822916667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            160,
+            160,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 73.74934895833333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            128,
+            96,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 71.26985677083333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            288,
+            288,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 69.03645833333333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            192,
+            128,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 66.5078125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            320,
+            288,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 62.900716145833336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            128,
+            160,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 62.486328125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            288,
+            256,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 62.1630859375,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            192,
+            64,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 60.11328125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            352,
+            192,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 60.080403645833336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            160,
+            128,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 59.930338541666664,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            352,
+            224,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 57.992513020833336,
+          "changed_fraction": 1.0
+        }
+      ],
+      "name": "hero_and_ground",
+      "rect": [
+        650,
+        300,
+        450,
+        350
+      ],
+      "failures": [
+        "mae=35.876925 > max_mae=0.25",
+        "rmse=46.586024 > max_rmse=1.0",
+        "changed_fraction=0.9992381 > max_changed_fraction=0.001",
+        "max_tile_mae=93.433268 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+        "ssim=0.38449724 < min_ssim=0.999"
+      ],
+      "passed": false
+    },
+    {
+      "mae": 27.85922777777778,
+      "rmse": 39.163575126214745,
+      "psnr_db": 16.273157000849604,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 227.0,
+      "exact_equal": false,
+      "changed_pixels": 119906,
+      "changed_fraction": 0.9992166666666666,
+      "compared_pixels": 120000,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.347019104393685,
+        "minimum": -0.6795170018069145,
+        "p05": -0.07872279980530729,
+        "window_size": 7,
+        "valid_windows": 115836,
+        "total_windows": 115836,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 59.9384765625,
+      "max_tile_changed_fraction": 1.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            224,
+            160,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 59.9384765625,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            224,
+            32,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 59.6318359375,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            192,
+            32,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 58.524739583333336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            96,
+            128,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 57.933268229166664,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            160,
+            288,
+            32,
+            12
+          ],
+          "compared_pixels": 384,
+          "mae": 53.21180555555556,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            0,
+            288,
+            32,
+            12
+          ],
+          "compared_pixels": 384,
+          "mae": 52.95659722222222,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            384,
+            256,
+            16,
+            32
+          ],
+          "compared_pixels": 512,
+          "mae": 51.936848958333336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            256,
+            128,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 49.763020833333336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            384,
+            224,
+            16,
+            32
+          ],
+          "compared_pixels": 512,
+          "mae": 49.458984375,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            160,
+            256,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 48.4013671875,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            64,
+            128,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 48.3125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            224,
+            128,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 45.3125,
+          "changed_fraction": 1.0
+        }
+      ],
+      "name": "west_rocks",
+      "rect": [
+        100,
+        210,
+        400,
+        300
+      ],
+      "failures": [
+        "mae=27.859228 > max_mae=0.25",
+        "rmse=39.163575 > max_rmse=1.0",
+        "changed_fraction=0.99921667 > max_changed_fraction=0.001",
+        "max_tile_mae=59.938477 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+        "ssim=0.3470191 < min_ssim=0.999"
+      ],
+      "passed": false
+    },
+    {
+      "mae": 23.978063063063065,
+      "rmse": 36.70073863311495,
+      "psnr_db": 16.83730751107169,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 247.0,
+      "exact_equal": false,
+      "changed_pixels": 147446,
+      "changed_fraction": 0.9962567567567567,
+      "compared_pixels": 148000,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.4071439791223904,
+        "minimum": -0.739523579607163,
+        "p05": -0.15557417001050078,
+        "window_size": 7,
+        "valid_windows": 143416,
+        "total_windows": 143416,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 69.3876953125,
+      "max_tile_changed_fraction": 1.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            320,
+            224,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 69.3876953125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            352,
+            224,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 55.845377604166664,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            384,
+            0,
+            16,
+            32
+          ],
+          "compared_pixels": 512,
+          "mae": 53.380208333333336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 53.005859375,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            320,
+            352,
+            32,
+            18
+          ],
+          "compared_pixels": 576,
+          "mae": 52.35358796296296,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            288,
+            352,
+            32,
+            18
+          ],
+          "compared_pixels": 576,
+          "mae": 49.8587962962963,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            384,
+            64,
+            16,
+            32
+          ],
+          "compared_pixels": 512,
+          "mae": 48.371744791666664,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 46.97265625,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            192,
+            192,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 45.865885416666664,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 45.060872395833336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            224,
+            0,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 44.900716145833336,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            320,
+            32,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 44.397786458333336,
+          "changed_fraction": 1.0
+        }
+      ],
+      "name": "east_tree",
+      "rect": [
+        1270,
+        140,
+        400,
+        370
+      ],
+      "failures": [
+        "mae=23.978063 > max_mae=0.25",
+        "rmse=36.700739 > max_rmse=1.0",
+        "changed_fraction=0.99625676 > max_changed_fraction=0.001",
+        "max_tile_mae=69.387695 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+        "ssim=0.40714398 < min_ssim=0.999"
+      ],
+      "passed": false
+    }
+  ],
+  "runtime": {
+    "python": "3.14.8",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "policy": {
+    "max_excluded_fraction": 0.2,
+    "automatic_alignment": false,
+    "automatic_cropping": false,
+    "pixel_units": "unmanaged sRGB-like 0..255 encoded RGB; alpha checked separately",
+    "semantic_equivalence_proven": false,
+    "same_game_state_verified_by_tool": false
+  },
+  "command": [
+    "D:\\software\\Python314\\python.exe",
+    "E:\\code\\huzz-game\\LanternKeeper\\tools\\visual_compare.py",
+    "docs/production/reference/world_view_target.png",
+    "docs/reviews/2026_11_17_world_view/world_gameplay.png",
+    "--out",
+    "docs/reviews/2026_11_17_world_view/comparison",
+    "--config",
+    "docs/reviews/2026_11_17_world_view/comparison_config.json"
+  ],
+  "config": {
+    "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_world_view\\comparison_config.json",
+    "sha256": "8503d2e5fc8915b1a8788ed098a8217b0018d86c5e69349e4574130153935c5d"
+  },
+  "artifacts": {
+    "overlay": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_world_view\\comparison\\overlay.png",
+      "sha256": "b757ff5616f4b450226884df6803faee8d003f8a21ae229b0f08cec9047c2a8d"
+    },
+    "difference": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_world_view\\comparison\\difference.png",
+      "sha256": "8432cd15229808af08c6548ef17ab1cf684ca89256e73e80cd88359bf5ff6556"
+    },
+    "heatmap": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_world_view\\comparison\\heatmap.png",
+      "sha256": "cb00995760c8e0e1c17c48bd388125fdde6bac67119a4d8f151519c8f7853e68"
+    },
+    "coverage_mask": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\docs\\reviews\\2026_11_17_world_view\\comparison\\coverage_mask.png",
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    }
+  },
+  "heatmap_legend": {
+    "red": "max RGBA channel difference multiplied by 8, capped at 255",
+    "blue": "explicitly excluded; raw difference.png still includes these pixels"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "source": "OpenAI built-in imagegen, user-approved world-view reference followed by isolated props and alpha cleanup",
+  "reference": "docs/production/reference/world_view_target.png",
+  "transforms": "Per-object rectangular extraction, trim using alpha >20 bounds, transparent padding; RGBA pixels otherwise retained.",
+  "sprites": [
+    {
+      "name": "purple_tree",
+      "rect": [
+        0,
+        0,
+        545,
+        585
+      ],
+      "trim": [
+        13,
+        18,
+        544,
+        550
+      ],
+      "padding": 16,
+      "source_sha256": "1a760886b86c8683d7480e4bd2a712e4fa81e02f8971676e014499c38903d643",
+      "size": [
+        563,
+        564
+      ]
+    },
+    {
+      "name": "rock_cluster",
+      "rect": [
+        550,
+        120,
+        1060,
+        540
+      ],
+      "trim": [
+        11,
+        27,
+        476,
+        380
+      ],
+      "padding": 16,
+      "source_sha256": "1a760886b86c8683d7480e4bd2a712e4fa81e02f8971676e014499c38903d643",
+      "size": [
+        497,
+        385
+      ]
+    },
+    {
+      "name": "low_rock",
+      "rect": [
+        1080,
+        210,
+        1536,
+        540
+      ],
+      "trim": [
+        13,
+        19,
+        423,
+        279
+      ],
+      "padding": 16,
+      "source_sha256": "1a760886b86c8683d7480e4bd2a712e4fa81e02f8971676e014499c38903d643",
+      "size": [
+        442,
+        292
+      ]
+    },
+    {
+      "name": "blue_shrub",
+      "rect": [
+        20,
+        610,
+        530,
+        980
+      ],
+      "trim": [
+        23,
+        37,
+        479,
+        329
+      ],
+      "padding": 16,
+      "source_sha256": "1a760886b86c8683d7480e4bd2a712e4fa81e02f8971676e014499c38903d643",
+      "size": [
+        488,
+        324
+      ]
+    },
+    {
+      "name": "small_flowers",
+      "rect": [
+        550,
+        625,
+        1040,
+        985
+      ],
+      "trim": [
+        5,
+        50,
+        456,
+        301
+      ],
+      "padding": 16,
+      "source_sha256": "1a760886b86c8683d7480e4bd2a712e4fa81e02f8971676e014499c38903d643",
+      "size": [
+        483,
+        283
+      ]
+    },
+    {
+      "name": "flat_stone",
+      "rect": [
+        1080,
+        710,
+        1536,
+        975
+      ],
+      "trim": [
+        17,
+        38,
+        409,
+        214
+      ],
+      "padding": 16,
+      "source_sha256": "1a760886b86c8683d7480e4bd2a712e4fa81e02f8971676e014499c38903d643",
+      "size": [
+        424,
+        208
+      ]
+    }
+  ]
+}

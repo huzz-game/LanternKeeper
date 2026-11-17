@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: f7b8f922-f8de-41fd-a00a-114c7eff31a2\njob_id: f7b8f922-f8de-41fd-a00a-114c7eff31a2\nmodel: pro\ndescription: Seamlessly tileable orthographic TOP-DOWN ground texture for the approved nocturnal garden. Entire square filled with flat muted indigo blue slate soil, tiny dusty lavender pebbles and very sparse short desaturated teal grass tufts. MATCH reference night soil palette and fine painted texture. Even ambient illumination, no bright spot, no shadows, no center vignette, no large rock, tree, flower, character, building, UI, path, horizon or perspective depth. Edges must match seamlessly horizontally and vertically. Small quiet low-contrast details, suitable for repeating underneath gameplay. High quality illustrated pixel-compatible RPG texture, not chunky pixel blocks.\nsize: 256x256px\ntransparent: False\ncandidates: 1\nstyle_image: yes (color_palette, outline, detail, shading)\nseed: 171701\nasset_id: 633cd1b0-31de-5d44-a03a-948b3ef294d9\nasset_status: pending (saved when generation completes)\ncost: 10 generations\nstatus: processing (~1-10 min)\n\nhint: get_image(job_id=\"f7b8f922-f8de-41fd-a00a-114c7eff31a2\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/f7b8f922-f8de-41fd-a00a-114c7eff31a2/download (423 + Retry-After until ready; ?index=N for the Nth of several images)"
+      }
+    ],
+    "isError": false
+  }
+}

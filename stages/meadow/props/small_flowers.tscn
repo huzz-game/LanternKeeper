@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/meadow/props/art/small_flowers.png" id="1_xod02"]
+
+[node name="SmallFlowers" type="Node2D" unique_id=2115479828]
+texture_filter = 2
+position = Vector2(640, 500)
+
+[node name="Artwork" type="Sprite2D" parent="." unique_id=264775604]
+scale = Vector2(0.15139443, 0.15139443)
+texture = ExtResource("1_xod02")
+offset = Vector2(0, -125.5)

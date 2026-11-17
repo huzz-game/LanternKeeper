@@ -1,670 +1,403 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://stages/meadow/meadow_scenery.gd" id="1"]
-[ext_resource type="Texture2D" path="res://stages/meadow/world_props.png" id="2_nor4r"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/rock_cluster.tscn" id="2_honqb"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/purple_tree.tscn" id="3_vjco4"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/low_rock.tscn" id="4_27gd2"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/pixellab_rock.tscn" id="5_xplwd"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/blue_shrub.tscn" id="6_pr5n4"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/flat_stone.tscn" id="7_i3rls"]
 
 [node name="MeadowScenery" type="Node2D" unique_id=1220544261]
+y_sort_enabled = true
 texture_filter = 4
 script = ExtResource("1")
 
-[node name="Landmark00" type="Sprite2D" parent="." unique_id=763636430]
-position = Vector2(-350, -110)
+[node name="WestRocks" type="Node2D" parent="." unique_id=1606436784 instance=ExtResource("2_honqb")]
+texture_filter = 2
+position = Vector2(-360, -40)
+
+[node name="EastTree" type="Node2D" parent="." unique_id=619382322 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(445, -60)
+
+[node name="EastRocks" type="Node2D" parent="." unique_id=306504731 instance=ExtResource("2_honqb")]
+texture_filter = 2
+position = Vector2(380, 290)
+
+[node name="NorthRock" type="Node2D" parent="." unique_id=415713652 instance=ExtResource("4_27gd2")]
+texture_filter = 2
+position = Vector2(-260, -420)
+
+[node name="SouthTree" type="Node2D" parent="." unique_id=1799995326 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(-540, 590)
+
+[node name="WestTree" type="Node2D" parent="." unique_id=2062855578 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(-830, -160)
+
+[node name="NorthTree" type="Node2D" parent="." unique_id=1769020936 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(250, -760)
+
+[node name="FarRock" type="Node2D" parent="." unique_id=1901567517 instance=ExtResource("4_27gd2")]
+texture_filter = 2
+position = Vector2(740, 520)
+
+[node name="PixellabRockA" type="Node2D" parent="." unique_id=1065044896 instance=ExtResource("5_xplwd")]
+texture_filter = 2
+position = Vector2(-260, 410)
+
+[node name="PixellabRockB" type="Node2D" parent="." unique_id=632778954 instance=ExtResource("5_xplwd")]
+texture_filter = 2
+position = Vector2(650, -330)
+
+[node name="PixellabRockC" type="Node2D" parent="." unique_id=1483398 instance=ExtResource("5_xplwd")]
+texture_filter = 2
+position = Vector2(-710, -560)
+
+[node name="Shrub00" type="Node2D" parent="." unique_id=2122057935 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-490, -180)
+
+[node name="Shrub01" type="Node2D" parent="." unique_id=265955533 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-450, -270)
+
+[node name="Shrub02" type="Node2D" parent="." unique_id=443827829 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-210, -360)
+
+[node name="Shrub03" type="Node2D" parent="." unique_id=640560643 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(30, -350)
+
+[node name="Shrub04" type="Node2D" parent="." unique_id=30967134 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(240, -290)
+
+[node name="Shrub05" type="Node2D" parent="." unique_id=187415665 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(540, 210)
+
+[node name="Shrub06" type="Node2D" parent="." unique_id=322937455 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(470, 320)
+
+[node name="Shrub07" type="Node2D" parent="." unique_id=831524190 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-510, 220)
+
+[node name="Shrub08" type="Node2D" parent="." unique_id=1520601444 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-390, 360)
+
+[node name="Shrub09" type="Node2D" parent="." unique_id=1028069406 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-620, 60)
+
+[node name="Shrub10" type="Node2D" parent="." unique_id=101124100 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(620, -130)
+
+[node name="Shrub11" type="Node2D" parent="." unique_id=1568685237 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-640, 400)
+
+[node name="Shrub12" type="Node2D" parent="." unique_id=1406187749 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(180, 560)
+
+[node name="Shrub13" type="Node2D" parent="." unique_id=1406338618 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(450, 600)
+
+[node name="Shrub14" type="Node2D" parent="." unique_id=97765180 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-100, -650)
+
+[node name="Shrub15" type="Node2D" parent="." unique_id=1627784763 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(650, -610)
+
+[node name="Shrub16" type="Node2D" parent="." unique_id=1909548285 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-820, 690)
+
+[node name="Path0" type="Node2D" parent="." unique_id=2002226169 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-325, 430)
+scale = Vector2(1.12, 1.02)
+
+[node name="Path1" type="Node2D" parent="." unique_id=1099231017 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-301.45663, 400)
+rotation = 0.097384766
+scale = Vector2(1.2322172, 0.94674987)
+
+[node name="Path2" type="Node2D" parent="." unique_id=2082586567 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-278.04514, 370)
+rotation = -0.044252045
+scale = Vector2(1.0066952, 0.8343111)
+
+[node name="Path3" type="Node2D" parent="." unique_id=589459757 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-254.89197, 340)
+rotation = -0.077276446
+scale = Vector2(1.1221858, 0.84740674)
+
+[node name="Path4" type="Node2D" parent="." unique_id=314977421 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-232.11299, 310)
+rotation = 0.07936679
+scale = Vector2(1.2310978, 0.96685165)
+
+[node name="Path5" type="Node2D" parent="." unique_id=243171794 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-209.80879, 280)
+rotation = 0.041211847
+scale = Vector2(1.0056396, 1.0176587)
+
+[node name="Path6" type="Node2D" parent="." unique_id=1471135203 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-188.06049, 250)
+rotation = -0.09809362
+scale = Vector2(1.124371, 0.92539555)
+
+[node name="Path7" type="Node2D" parent="." unique_id=225054874 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-166.92644, 220)
+rotation = 0.0033623048
+scale = Vector2(1.2299471, 0.82522786)
+
+[node name="Path8" type="Node2D" parent="." unique_id=1385402504 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-146.4399, 190)
+rotation = 0.096565776
+scale = Vector2(1.0046163, 0.86390156)
+
+[node name="Path9" type="Node2D" parent="." unique_id=616347177 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-126.607544, 160)
+rotation = -0.0472422
+scale = Vector2(1.126555, 0.9847596)
+
+[node name="Path10" type="Node2D" parent="." unique_id=1309388951 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-107.409325, 130)
+rotation = -0.07509872
+scale = Vector2(1.2287652, 1.0107447)
+
+[node name="Path11" type="Node2D" parent="." unique_id=1615898544 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-88.7992, 100)
+rotation = 0.08136737
+scale = Vector2(1.0036256, 0.90378857)
+
+[node name="Path12" type="Node2D" parent="." unique_id=1522357221 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-70.70707, 70)
+rotation = 0.03812505
+scale = Vector2(1.1287371, 0.8205822)
+
+[node name="Path13" type="Node2D" parent="." unique_id=593601923 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-53.04162, 40)
+rotation = -0.09869155
+scale = Vector2(1.2275527, 0.8830232)
+
+[node name="Path14" type="Node2D" parent="." unique_id=183049208 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-35.69406, 10)
+rotation = 0.0067208074
+scale = Vector2(1.0026679, 0.9996352)
+
+[node name="Path15" type="Node2D" parent="." unique_id=160640566 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-18.542597, -20)
+rotation = 0.09563759
+scale = Vector2(1.1309167, 0.9995815)
+
+[node name="Path16" type="Node2D" parent="." unique_id=1392632549 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-1.4574028, -50)
+rotation = -0.05017893
+scale = Vector2(1.2263097, 0.88294065)
+
+[node name="Path17" type="Node2D" parent="." unique_id=1242149815 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(15.694061, -80)
+rotation = -0.07283608
+scale = Vector2(1.0017433, 0.82059187)
+
+[node name="Path18" type="Node2D" parent="." unique_id=141484036 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(33.04162, -110)
+rotation = 0.08327595
+scale = Vector2(1.1330932, 0.9038762)
+
+[node name="Path19" type="Node2D" parent="." unique_id=609625356 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(50.707073, -140)
+rotation = 0.03499514
+scale = Vector2(1.2250365, 1.010782)
+
+[node name="Path20" type="Node2D" parent="." unique_id=156940646 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(68.7992, -170)
+rotation = -0.09917788
+scale = Vector2(1.0008522, 0.9846919)
+
+[node name="Path21" type="Node2D" parent="." unique_id=1911649752 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(87.409325, -200)
+rotation = 0.01007171
+scale = Vector2(1.1352661, 0.86382806)
+
+[node name="Path22" type="Node2D" parent="." unique_id=1867857450 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(106.607544, -230)
+rotation = 0.09460126
+scale = Vector2(1.2237338, 0.8252562)
+
+[node name="Path23" type="Node2D" parent="." unique_id=677875811 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(126.43989, -260)
+rotation = -0.05305892
+scale = Vector2(0.99999475, 0.92548424)
+
+[node name="Path24" type="Node2D" parent="." unique_id=21667860 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(146.92644, -290)
+rotation = -0.07049106
+scale = Vector2(1.1374346, 1.0176778)
+
+[node name="Path25" type="Node2D" parent="." unique_id=932402665 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(168.06049, -320)
+rotation = 0.085090354
+scale = Vector2(1.2224017, 0.9667732)
+
+[node name="Path26" type="Node2D" parent="." unique_id=1686632143 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(189.80879, -350)
+rotation = 0.03182565
+scale = Vector2(0.99917126, 0.8473457)
+
+[node name="Path27" type="Node2D" parent="." unique_id=1595930866 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(212.11299, -380)
+rotation = -0.099552065
+scale = Vector2(1.1395981, 0.83435696)
+
+[node name="Path28" type="Node2D" parent="." unique_id=562112113 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(234.89197, -410)
+rotation = 0.013411223
+scale = Vector2(1.2210406, 0.94683546)
+
+[node name="Path29" type="Node2D" parent="." unique_id=1632490768 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(258.04514, -440)
+rotation = 0.093457945
+scale = Vector2(0.99838185, 1.02)
+
+[node name="Path30" type="Node2D" parent="." unique_id=1143171972 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(281.45663, -470)
+rotation = -0.055878904
+scale = Vector2(1.1417563, 0.9466643)
+
+[node name="Path31" type="Node2D" parent="." unique_id=2144531344 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(305, -500)
+rotation = -0.068066336
+scale = Vector2(1.219651, 0.83426535)
+
+[node name="AccentShrub0" type="Node2D" parent="." unique_id=722534279 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-330, -100)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub1" type="Node2D" parent="." unique_id=1030287632 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-280, -40)
+scale = Vector2(0.7, 0.7)
+
+[node name="AccentShrub2" type="Node2D" parent="." unique_id=556619951 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-430, 25)
+scale = Vector2(0.8, 0.8)
+
+[node name="AccentShrub3" type="Node2D" parent="." unique_id=243393852 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(390, -60)
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
 
-[node name="Landmark01" type="Sprite2D" parent="." unique_id=463893885]
-position = Vector2(330, 155)
-scale = Vector2(0.59, 0.59)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
+[node name="AccentShrub4" type="Node2D" parent="." unique_id=1880362556 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(490, -90)
+scale = Vector2(0.65, 0.65)
 
-[node name="Landmark02" type="Sprite2D" parent="." unique_id=1468225061]
-position = Vector2(470, -195)
+[node name="AccentShrub5" type="Node2D" parent="." unique_id=293930743 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-100, -330)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub6" type="Node2D" parent="." unique_id=245600442 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(120, -330)
+
+[node name="AccentShrub7" type="Node2D" parent="." unique_id=1492879634 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-365, 190)
+scale = Vector2(0.8, 0.8)
+
+[node name="AccentShrub8" type="Node2D" parent="." unique_id=1658106223 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-290, 300)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub9" type="Node2D" parent="." unique_id=47863088 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(355, 210)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub10" type="Node2D" parent="." unique_id=1629167766 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(430, 210)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 3
-
-[node name="Landmark03" type="Sprite2D" parent="." unique_id=1289282764]
-position = Vector2(-470, 190)
-scale = Vector2(0.46, 0.46)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark04" type="Sprite2D" parent="." unique_id=1999213152]
-position = Vector2(-490, -240)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark05" type="Sprite2D" parent="." unique_id=1672118707]
-position = Vector2(-140, -330)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark06" type="Sprite2D" parent="." unique_id=602164081]
-position = Vector2(145, -320)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark07" type="Sprite2D" parent="." unique_id=1854443165]
-position = Vector2(430, 50)
-scale = Vector2(0.43, 0.43)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark08" type="Sprite2D" parent="." unique_id=1584152820]
-position = Vector2(290, 300)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark09" type="Sprite2D" parent="." unique_id=1450441427]
-position = Vector2(-150, 310)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark10" type="Sprite2D" parent="." unique_id=1637708135]
-position = Vector2(-470, 45)
-scale = Vector2(0.46, 0.46)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark11" type="Sprite2D" parent="." unique_id=608877882]
-position = Vector2(490, 285)
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark12" type="Sprite2D" parent="." unique_id=669957845]
-position = Vector2(-923.8144, 510.7762)
-scale = Vector2(0.28615707, 0.28615707)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark13" type="Sprite2D" parent="." unique_id=1350719706]
-position = Vector2(745.7609, -682.9721)
-scale = Vector2(0.29402676, 0.29402676)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark14" type="Sprite2D" parent="." unique_id=150203419]
-position = Vector2(-801.30365, 293.84186)
-scale = Vector2(0.4119301, 0.4119301)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark15" type="Sprite2D" parent="." unique_id=1135664810]
-position = Vector2(255.92136, 125.71512)
-scale = Vector2(0.35206226, 0.35206226)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark16" type="Sprite2D" parent="." unique_id=321096446]
-position = Vector2(-739.85864, 905.1505)
-scale = Vector2(0.3665201, 0.3665201)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark17" type="Sprite2D" parent="." unique_id=1684004296]
-position = Vector2(794.3238, 22.089174)
-scale = Vector2(0.4196069, 0.4196069)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark18" type="Sprite2D" parent="." unique_id=150964560]
-position = Vector2(40.78128, 497.42786)
-scale = Vector2(0.2901356, 0.2901356)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark19" type="Sprite2D" parent="." unique_id=897661143]
-position = Vector2(-676.54767, 555.5979)
-scale = Vector2(0.26646104, 0.26646104)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark20" type="Sprite2D" parent="." unique_id=800556347]
-position = Vector2(691.88873, 157.8061)
-scale = Vector2(0.32784304, 0.32784304)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark21" type="Sprite2D" parent="." unique_id=1974773474]
-position = Vector2(-516.69586, -763.6909)
-scale = Vector2(0.25241387, 0.25241387)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark22" type="Sprite2D" parent="." unique_id=268807977]
-position = Vector2(531.07776, 669.8214)
-scale = Vector2(0.29056633, 0.29056633)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark23" type="Sprite2D" parent="." unique_id=1834102199]
-position = Vector2(-880.818, -615.5688)
-scale = Vector2(0.40914783, 0.40914783)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark24" type="Sprite2D" parent="." unique_id=1350448597]
-position = Vector2(713.41907, -295.4483)
-scale = Vector2(0.31718433, 0.31718433)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark25" type="Sprite2D" parent="." unique_id=1339926343]
-position = Vector2(-224.24863, 70.1009)
-scale = Vector2(0.27619395, 0.27619395)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark26" type="Sprite2D" parent="." unique_id=349493386]
-position = Vector2(-888.69604, -805.96063)
-scale = Vector2(0.4253016, 0.4253016)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark27" type="Sprite2D" parent="." unique_id=2141818473]
-position = Vector2(660.26746, 137.3301)
-scale = Vector2(0.26189366, 0.26189366)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark28" type="Sprite2D" parent="." unique_id=1813343284]
-position = Vector2(-786.5917, 594.67773)
-scale = Vector2(0.26030752, 0.26030752)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark29" type="Sprite2D" parent="." unique_id=1645301040]
-position = Vector2(-818.79565, 343.3287)
-scale = Vector2(0.28633237, 0.28633237)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark30" type="Sprite2D" parent="." unique_id=1406439810]
-position = Vector2(123.47245, 603.92664)
-scale = Vector2(0.26264337, 0.26264337)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark31" type="Sprite2D" parent="." unique_id=1228459018]
-position = Vector2(-760.91174, 671.1128)
-scale = Vector2(0.25866753, 0.25866753)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark32" type="Sprite2D" parent="." unique_id=2128038609]
-position = Vector2(-369.11057, -16.233566)
-scale = Vector2(0.3165615, 0.3165615)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark33" type="Sprite2D" parent="." unique_id=883045706]
-position = Vector2(-746.7557, 818.20465)
-scale = Vector2(0.28665617, 0.28665617)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark34" type="Sprite2D" parent="." unique_id=918626882]
-position = Vector2(668.2704, -305.3057)
-scale = Vector2(0.29695666, 0.29695666)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark35" type="Sprite2D" parent="." unique_id=2085401343]
-position = Vector2(942.6912, -136.69737)
-scale = Vector2(0.30168477, 0.30168477)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark36" type="Sprite2D" parent="." unique_id=1406811936]
-position = Vector2(896.8664, -245.87506)
-scale = Vector2(0.32583457, 0.32583457)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark37" type="Sprite2D" parent="." unique_id=238815198]
-position = Vector2(-797.0024, -277.05923)
-scale = Vector2(0.28742188, 0.28742188)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark38" type="Sprite2D" parent="." unique_id=802706215]
-position = Vector2(3.9090657, 324.08362)
-scale = Vector2(0.40336582, 0.40336582)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark39" type="Sprite2D" parent="." unique_id=875374899]
-position = Vector2(-165.88342, -671.3389)
-scale = Vector2(0.27595058, 0.27595058)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark40" type="Sprite2D" parent="." unique_id=1799919391]
-position = Vector2(-766.43317, 843.99304)
-scale = Vector2(0.29216048, 0.29216048)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark41" type="Sprite2D" parent="." unique_id=79330720]
-position = Vector2(51.176525, -681.06177)
-scale = Vector2(0.37601855, 0.37601855)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark42" type="Sprite2D" parent="." unique_id=939915110]
-position = Vector2(5.1192803, -518.70624)
-scale = Vector2(0.36505732, 0.36505732)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark43" type="Sprite2D" parent="." unique_id=1169369607]
-position = Vector2(-455.6211, 415.75073)
-scale = Vector2(0.32646304, 0.32646304)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark44" type="Sprite2D" parent="." unique_id=274321260]
-position = Vector2(336.78528, 465.10977)
-scale = Vector2(0.35306865, 0.35306865)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark45" type="Sprite2D" parent="." unique_id=1424069146]
-position = Vector2(220.40924, -319.32574)
-scale = Vector2(0.24304393, 0.24304393)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark46" type="Sprite2D" parent="." unique_id=1233197230]
-position = Vector2(-324.93408, -193.82292)
-scale = Vector2(0.35119677, 0.35119677)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark47" type="Sprite2D" parent="." unique_id=850098239]
-position = Vector2(892.79095, 109.15961)
-scale = Vector2(0.26607156, 0.26607156)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark48" type="Sprite2D" parent="." unique_id=1008615943]
-position = Vector2(-112.31708, -403.01343)
-scale = Vector2(0.31152606, 0.31152606)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark49" type="Sprite2D" parent="." unique_id=1760748448]
-position = Vector2(-655.6594, 345.55615)
-scale = Vector2(0.32746047, 0.32746047)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark50" type="Sprite2D" parent="." unique_id=46587231]
-position = Vector2(212.00163, -212.39243)
-scale = Vector2(0.37929788, 0.37929788)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Landmark51" type="Sprite2D" parent="." unique_id=1625023690]
-position = Vector2(-220.88031, 379.65826)
-scale = Vector2(0.27332768, 0.27332768)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 6
-
-[node name="Landmark52" type="Sprite2D" parent="." unique_id=566007828]
-position = Vector2(840.42126, -430.64203)
-scale = Vector2(0.25319326, 0.25319326)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-
-[node name="Landmark53" type="Sprite2D" parent="." unique_id=1323708737]
-position = Vector2(459.04822, -651.6797)
-scale = Vector2(0.42717353, 0.42717353)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 1
-
-[node name="Stones00" type="Sprite2D" parent="." unique_id=443653463]
-position = Vector2(793.00244, -980)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones01" type="Sprite2D" parent="." unique_id=323937368]
-position = Vector2(734.5514, -906)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones02" type="Sprite2D" parent="." unique_id=2022299034]
-position = Vector2(683.09406, -832)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones03" type="Sprite2D" parent="." unique_id=689015176]
-position = Vector2(634.73584, -758)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones04" type="Sprite2D" parent="." unique_id=97129649]
-position = Vector2(584.5276, -684)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones05" type="Sprite2D" parent="." unique_id=1463170846]
-position = Vector2(528.14966, -610)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones06" type="Sprite2D" parent="." unique_id=1879513490]
-position = Vector2(463.38226, -536)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones07" type="Sprite2D" parent="." unique_id=1022079296]
-position = Vector2(390.861, -462)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones08" type="Sprite2D" parent="." unique_id=476864836]
-position = Vector2(313.8604, -388)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones09" type="Sprite2D" parent="." unique_id=1170001705]
-position = Vector2(237.17961, -314)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones10" type="Sprite2D" parent="." unique_id=1170465709]
-position = Vector2(165.50887, -240)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones11" type="Sprite2D" parent="." unique_id=1516529327]
-position = Vector2(101.83326, -166)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones12" type="Sprite2D" parent="." unique_id=132987058]
-position = Vector2(46.416782, -92)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones13" type="Sprite2D" parent="." unique_id=159195171]
-position = Vector2(-3.2875712, -18)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones14" type="Sprite2D" parent="." unique_id=581105927]
-position = Vector2(-51.770905, 56)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones15" type="Sprite2D" parent="." unique_id=709792694]
-position = Vector2(-103.939896, 130)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones16" type="Sprite2D" parent="." unique_id=1852115875]
-position = Vector2(-163.44681, 204)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones17" type="Sprite2D" parent="." unique_id=196486429]
-position = Vector2(-231.44647, 278)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones18" type="Sprite2D" parent="." unique_id=1556151559]
-position = Vector2(-306.20325, 352)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones19" type="Sprite2D" parent="." unique_id=347576492]
-position = Vector2(-383.68167, 426)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones20" type="Sprite2D" parent="." unique_id=1593181800]
-position = Vector2(-458.92007, 500)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones21" type="Sprite2D" parent="." unique_id=1019783207]
-position = Vector2(-527.71906, 574)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones22" type="Sprite2D" parent="." unique_id=1107765461]
-position = Vector2(-588.0709, 648)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones23" type="Sprite2D" parent="." unique_id=963771441]
-position = Vector2(-640.84296, 722)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones24" type="Sprite2D" parent="." unique_id=1630856040]
-position = Vector2(-689.4822, 796)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones25" type="Sprite2D" parent="." unique_id=1175738827]
-position = Vector2(-738.84216, 870)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2
-
-[node name="Stones26" type="Sprite2D" parent="." unique_id=595340854]
-position = Vector2(-793.53125, 944)
-rotation = 0.3
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_nor4r")
-hframes = 4
-vframes = 2
-frame = 2

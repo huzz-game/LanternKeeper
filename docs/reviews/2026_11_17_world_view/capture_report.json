@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper",
+    "--resolution",
+    "1672x941",
+    "--fixed-fps",
+    "60",
+    "--verbose",
+    "--script",
+    "res://tools/capture_world_view.gd"
+  ],
+  "exit_code": 0,
+  "runtime_diagnostics": [],
+  "raw_diagnostics": [
+    "WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "ERROR: 1 resources still in use at exit."
+  ],
+  "known_seeded_rng_shutdown_reference": true,
+  "manifest": {
+    "captures": [
+      {
+        "description": "Seed 1117; controlled flower patch and 20 enemies",
+        "file": "world_gameplay.png",
+        "sha256": "22b40e2b8fd531471c8bf0b51496407662c5cabf7466745925ea162381bb5702"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_behind.png",
+        "sha256": "ac2b3826644893f2809f9e8c77a85a82b115d10f94adc8523732f1edf14d976b"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "tree_front.png",
+        "sha256": "2a7982dbcb0835fb4cad189e802bff43b3a367fa0d83837ccbace421fc9cd15a"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_behind.png",
+        "sha256": "1d1d3335ed4713f1f2daf1c4ad38cee3751c6d9955a6a87976953119caa8defd"
+      },
+      {
+        "description": "Actual Y sort at foot anchors; no depth overrides",
+        "file": "rock_front.png",
+        "sha256": "5bc28fc95e4c43c7aa02d9375936761e0562c24f2300556cc66a58891b141971"
+      }
+    ],
+    "resolution": "(1672, 941)",
+    "seed": 1117,
+    "user_data_dir": "C:/Users/wps/AppData/Local/Temp/lantern_world_view_je4xd0vk/roaming/Godot/app_userdata/Lantern Keeper"
+  }
+}

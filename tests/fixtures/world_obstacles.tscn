@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/player/ah_ying/lantern_hero.tscn" id="hero"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/rock_cluster.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/purple_tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://entities/enemies/shadows/shadow_enemy.tscn" id="enemy"]
+
+[sub_resource type="RectangleShape2D" id="ThinWall"]
+size = Vector2(4, 180)
+
+[node name="WorldObstacles" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Rock" parent="." instance=ExtResource("rock")]
+position = Vector2(0, 0)
+
+[node name="Tree" parent="." instance=ExtResource("tree")]
+position = Vector2(400, 0)
+
+[node name="ThinWall" type="StaticBody2D" parent="."]
+position = Vector2(-400, 0)
+collision_mask = 0
+
+[node name="Footprint" type="CollisionShape2D" parent="ThinWall"]
+shape = SubResource("ThinWall")
+
+[node name="Hero" parent="." instance=ExtResource("hero")]
+position = Vector2(0, 160)
+
+[node name="Enemy" parent="." instance=ExtResource("enemy")]
+position = Vector2(0, -160)

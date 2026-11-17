@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "id: 276b268a-7b34-4bc6-bc20-5cef37af73df\njob_id: 276b268a-7b34-4bc6-bc20-5cef37af73df\nmodel: pro\ndescription: ONE isolated low broad slate-purple boulder for this same night garden. Match reference rocks exactly in material, purple indigo hues, moss and elevated camera looking down 55 degrees. Broad clearly visible top face, short front face, naturally asymmetric footprint, a few tiny moss patches on top. Fully contained centered sprite with at least 20 pixel transparent margins. No grass beyond base, no background, no floating glow, no cast shadow, no ground platform. Consistent neutral night illumination, no warm spotlight. This is a solid ground obstacle seen from elevated orthographic three-quarter view, not side view, not an isometric cubic block.\nsize: 256x256px\ntransparent: True\ncandidates: 1\nstyle_image: yes (color_palette, outline, detail, shading)\nseed: 171702\nasset_id: e950e1c1-37a1-5764-b0e7-33b59ff8f246\nasset_status: pending (saved when generation completes)\ncost: 10 generations\nstatus: processing (~1-10 min)\n\nhint: get_image(job_id=\"276b268a-7b34-4bc6-bc20-5cef37af73df\")\nwithout get_image: GET https://api.pixellab.ai/mcp/images/276b268a-7b34-4bc6-bc20-5cef37af73df/download (423 + Retry-After until ready; ?index=N for the Nth of several images)"
+      }
+    ],
+    "isError": false
+  }
+}

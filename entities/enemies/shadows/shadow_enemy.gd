@@ -37,9 +37,14 @@ var _was_lit: bool = false
 var _rest_scale: float = 1.0
 var _entry_left: float = 0.0
 var _previous_behavior_left: float = 2.0
+var _avoidance_direction: Vector2 = Vector2.ZERO
+var _avoidance_sign: float = 1.0
+var _avoidance_probe_left: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animator: SpriteFrameAnimator = $FrameAnimator
+@onready var mover: WorldMover = $WorldMover
+@onready var shadow: Polygon2D = $Shadow
 
 
 func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
@@ -60,6 +65,8 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	_entry_left = 0.0
 	_previous_behavior_left = behavior_left
 	knockback = Vector2.ZERO
+	_avoidance_direction = Vector2.ZERO
+	_avoidance_probe_left = 0.0
 	destination = pos
 	var frames: SpriteFrames = ANIMATIONS.get(str(data.id), ANIMATIONS["round"]) as SpriteFrames
 	animator.set_library(frames, &"move")
@@ -69,6 +76,8 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	sprite.offset = Vector2(128.0 - bounds.get_center().x, 128.0 - bounds.end.y)
 	sprite.position = Vector2.ZERO
 	sprite.flip_h = false
+	mover.set_radius(clampf(float(data.size) * 0.16, 7.0, 22.0))
+	shadow.scale = Vector2.ONE * float(data.size) / 48.0
 	sprite.scale = Vector2.ONE * _rest_scale
 	sprite.rotation = 0.0
 	sprite.modulate = Color(0.42, 0.38, 0.65, 0.9)
@@ -111,7 +120,25 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	speed *= slow_factor
 	if root_left > 0.0:
 		speed = 0.0
-	position += position.direction_to(target) * speed * delta + knockback * delta
+	var direction: Vector2 = position.direction_to(target)
+	_avoidance_probe_left -= delta
+	if _avoidance_direction != Vector2.ZERO:
+		if _avoidance_probe_left <= 0.0:
+			_avoidance_probe_left = 0.2
+			if mover.can_reach(global_position + target - position):
+				_avoidance_direction = Vector2.ZERO
+		if _avoidance_direction != Vector2.ZERO:
+			direction = _avoidance_direction
+	position += mover.resolve_motion(direction * speed * delta
+		+ knockback * delta)
+	mover.force_update_transform()
+	if mover.blocked and speed > 0.0:
+		var tangent: Vector2 = mover.wall_normal.orthogonal()
+		if _avoidance_direction == Vector2.ZERO:
+			var alignment: float = tangent.dot(position.direction_to(target))
+			_avoidance_sign = signf(alignment) if absf(alignment) > 0.05 \
+				else (1.0 if get_index() % 2 == 0 else -1.0)
+		_avoidance_direction = (tangent * _avoidance_sign + mover.wall_normal * 0.12).normalized()
 	knockback = knockback.move_toward(Vector2.ZERO, 500.0 * delta)
 	sprite.position.y = sin(age * 4.0 + float(get_index())) * 2.0
 	sprite.flip_h = target.x < position.x
@@ -156,6 +183,8 @@ func on_pool_released() -> void:
 	alive = false
 	visible = false
 	knockback = Vector2.ZERO
+	_avoidance_direction = Vector2.ZERO
+	_avoidance_probe_left = 0.0
 	root_left = 0.0
 	slow_factor = 1.0
 	_reset_boss_cast()

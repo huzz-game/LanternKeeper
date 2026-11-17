@@ -1,0 +1,40 @@
+{
+  "regions": [
+    {
+      "name": "world_playfield",
+      "rect": [
+        100,
+        190,
+        1450,
+        500
+      ]
+    },
+    {
+      "name": "hero_and_ground",
+      "rect": [
+        650,
+        300,
+        450,
+        350
+      ]
+    },
+    {
+      "name": "west_rocks",
+      "rect": [
+        100,
+        210,
+        400,
+        300
+      ]
+    },
+    {
+      "name": "east_tree",
+      "rect": [
+        1270,
+        140,
+        400,
+        370
+      ]
+    }
+  ]
+}

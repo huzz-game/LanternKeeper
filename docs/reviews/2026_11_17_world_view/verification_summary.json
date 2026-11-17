@@ -1,0 +1,81 @@
+{
+  "lint": {
+    "ok": true,
+    "counts": {
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "parse_errors": 0
+    }
+  },
+  "validate": {
+    "ok": true,
+    "counts": {
+      "total": 2,
+      "errors": 0,
+      "parse_errors": 0,
+      "warnings": 0,
+      "info": 2
+    }
+  },
+  "tests": {
+    "ok": true,
+    "counts": {
+      "scripts": 17,
+      "tests": 85,
+      "passed": 85,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pending": 0,
+      "risky": 0,
+      "timed_out": 0,
+      "non_test_failures": 0
+    }
+  },
+  "physics_tests": {
+    "ok": true,
+    "counts": {
+      "scripts": 1,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pending": 0,
+      "risky": 0,
+      "timed_out": 0,
+      "non_test_failures": 0
+    }
+  },
+  "smoke": {
+    "ok": true,
+    "counts": {
+      "scenes": 79,
+      "passed": 79,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": 2
+    }
+  },
+  "run": {
+    "ok": true,
+    "counts": {
+      "total": 0,
+      "errors": 0,
+      "parse_errors": 0,
+      "warnings": 0,
+      "info": 0
+    }
+  },
+  "reference_comparison": {
+    "classification": "mismatch",
+    "pixel_identical": false,
+    "coverage": 1.0,
+    "transforms": [],
+    "report": "comparison/report.json"
+  },
+  "scope": "World perspective, feet anchoring, scenery collision, Y sorting, spawn clearance; shared UI is independently maintained.",
+  "shutdown_note": "Rendered capture retains a pre-existing SeededRng script reference at process exit; no SCRIPT ERROR. Dispatcher validation classifies its own shutdown references as info."
+}

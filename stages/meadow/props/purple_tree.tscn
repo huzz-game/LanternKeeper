@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/meadow/props/art/purple_tree.png" id="1_28o1g"]
+
+[node name="PurpleTree" type="Node2D" unique_id=619382322]
+texture_filter = 2
+position = Vector2(640, 500)
+
+[node name="Artwork" type="Sprite2D" parent="." unique_id=2137874677]
+scale = Vector2(0.56390977, 0.56390977)
+texture = ExtResource("1_28o1g")
+offset = Vector2(0, -266)
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=702102665]
+collision_mask = 0
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Solid" unique_id=1149173558]
+polygon = PackedVector2Array(-31, -17, -18, -29, 15, -29, 32, -16, 28, 0, -25, 0)

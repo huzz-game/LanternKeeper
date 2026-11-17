@@ -299,8 +299,25 @@ func spawn_enemy(index: int, required: bool = false) -> ShadowEnemy:
 	pos = pos.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
 	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
 	enemy.setup(CONTENT.enemies[index], pos, multiplier)
+	if not _place_enemy(enemy, pos):
+		_enemy_pool.release(enemy)
+		return null
 	enemies.append(enemy)
 	return enemy
+
+
+func _place_enemy(enemy: ShadowEnemy, desired: Vector2) -> bool:
+	for attempt: int in range(65):
+		var candidate: Vector2 = desired
+		if attempt > 0:
+			var ring: int = floori(float(attempt - 1) / 16.0) + 1
+			candidate += Vector2.from_angle(float(attempt - 1) * TAU / 16.0) * ring * 45.0
+		candidate = candidate.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
+		if enemy.mover.is_clear_at(to_global(candidate)):
+			enemy.position = candidate
+			enemy.mover.force_update_transform()
+			return true
+	return false
 
 
 func _tick_enemies(delta: float, radius: float) -> void:
@@ -420,8 +437,8 @@ func _resolve_boss_cast(enemy: ShadowEnemy) -> void:
 				and index < CONTENT.boss_third_phase_worms
 			var ring_enemy: ShadowEnemy = spawn_enemy(3 if worm_slot else 0)
 			if ring_enemy != null:
-				ring_enemy.position = enemy.boss_target + Vector2.from_angle(
-					index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
+				_place_enemy(ring_enemy, enemy.boss_target + Vector2.from_angle(
+					index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius)
 	burst(enemy.position, 150.0, Color(0.7, 0.45, 1.0))
 	queue_redraw()
 
@@ -896,8 +913,7 @@ func _tick_character_effects(delta: float) -> void:
 	if _dash_left > 0.0:
 		var step: float = minf(delta, _dash_left)
 		_dash_left = maxf(0.0, _dash_left - delta)
-		hero.position += _beam_direction * CONTENT.dash_distance / CONTENT.dash_seconds * step
-		hero.position = hero.position.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
+		hero.move_in_world(_beam_direction * CONTENT.dash_distance / CONTENT.dash_seconds * step)
 		area_damage(hero.position, 60.0, 40.0 * step / CONTENT.dash_seconds)
 		burst(hero.position, 28.0, Color(1.0, 0.82, 0.45, 0.5))
 	if _beam_left > 0.0:

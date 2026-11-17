@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/meadow/props/art/low_rock.png" id="1_x8t1a"]
+
+[node name="LowRock" type="Node2D" unique_id=415713652]
+texture_filter = 2
+position = Vector2(640, 500)
+
+[node name="Artwork" type="Sprite2D" parent="." unique_id=1020486501]
+scale = Vector2(0.3846154, 0.3846154)
+texture = ExtResource("1_x8t1a")
+offset = Vector2(0, -130)
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=175547714]
+collision_mask = 0
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Solid" unique_id=987531037]
+polygon = PackedVector2Array(-66, -25, -40, -48, 39, -48, 66, -23, 47, 0, -48, 0)

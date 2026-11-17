@@ -22,6 +22,7 @@ var _light_radius: float = 200.0
 @onready var aura: Sprite2D = $Aura
 @onready var camera: Camera2D = $Camera2D
 @onready var animator: SpriteFrameAnimator = $FrameAnimator
+@onready var mover: WorldMover = $WorldMover
 
 
 func _ready() -> void:
@@ -32,8 +33,7 @@ func step(delta: float, speed: float, bounds: float, radius: float) -> void:
 	var direction: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	if direction.length_squared() > 0.01:
 		facing = direction
-	position += direction * speed * delta
-	position = position.clamp(-Vector2.ONE * bounds, Vector2.ONE * bounds)
+	move_in_world(direction * speed * delta, bounds)
 	_phase += delta * (11.0 if direction.length_squared() > 0.01 else 2.5)
 	animator.set_locomotion(&"walk" if direction.length_squared() > 0.01 else &"idle")
 	animator.advance(delta)
@@ -58,6 +58,13 @@ func step(delta: float, speed: float, bounds: float, radius: float) -> void:
 func cast_feedback() -> void:
 	_cast_left = 0.3
 	animator.trigger(&"cast")
+
+
+func move_in_world(motion: Vector2, bounds: float = 990.0) -> void:
+	var bounded: Vector2 = (position + motion).clamp(-Vector2.ONE * bounds,
+		Vector2.ONE * bounds) - position
+	position += mover.resolve_motion(bounded)
+	mover.force_update_transform()
 
 
 func hurt_feedback() -> void:
