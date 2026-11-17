@@ -291,8 +291,12 @@ func _capture_integrity() -> void:
 		_failures.append("Missing unique run nonce")
 	var settings: Dictionary = {}
 	var effective: Dictionary = {}
+	var skipped_properties: Array[String] = []
 	for property: Dictionary in ProjectSettings.get_property_list():
 		var key: String = str(property.name)
+		if not ProjectSettings.has_setting(key):
+			skipped_properties.append(key)
+			continue
 		settings[key] = var_to_str(ProjectSettings.get_setting(key))
 		effective[key] = var_to_str(ProjectSettings.get_setting_with_override(key))
 	var autoloads: Dictionary = {}
@@ -315,6 +319,7 @@ func _capture_integrity() -> void:
 	_integrity = {"exe_path": OS.get_executable_path(),
 		"exe_sha256": FileAccess.get_sha256(OS.get_executable_path()),
 		"settings": settings, "effective_settings": effective, "autoloads": autoloads,
+		"skipped_non_setting_properties": skipped_properties,
 		"initial_profile": payload, "entry_scene": scene_file_path,
 		"current_scene": get_tree().current_scene.scene_file_path,
 		"user_data_dir": OS.get_user_data_dir()}
