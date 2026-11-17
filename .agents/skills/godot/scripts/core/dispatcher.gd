@@ -105,19 +105,64 @@ func _warm_checked_scene_inputs(params: Dictionary, held: Array[Script], seen: D
     var paths: Array[String] = []
     for extension: String in [".tscn", ".scn"]:
         paths.assign(paths + scanner.find_files(base_path, extension))
-    var nested_scenes: Dictionary = {}
+    var declarations: Dictionary = {}
+    var resources: Dictionary = {}
     for path: String in paths:
-        for entry: String in ResourceLoader.get_dependencies(path):
-            var dependency: String = _declared_dependency_path(entry)
-            if dependency.get_extension().to_lower() in ["tscn", "scn"]:
-                nested_scenes[dependency] = true
-    # Visit owners before their base/child scenes. Warming a base independently
-    # first can itself recreate the inherited-static loading order defect.
-    for path: String in paths:
-        if not nested_scenes.has(path):
-            _warm_declared_scripts(path, held, seen)
+        _collect_declared_script_paths(path, resources, declarations)
+    # A separate root may consume a base before the derived scene is visited.
+    # Resolve only these declarations' inheritance chains from source/metadata,
+    # then compile derived scripts first. No unrelated class path is opened.
+    var classes: Dictionary = {}
+    for entry: Dictionary in ProjectSettings.get_global_class_list():
+        classes[str(entry["class"])] = str(entry["path"])
+    var depths: Dictionary = {}
+    var ordered: Array = declarations.keys()
+    for path: String in ordered:
+        _script_inheritance_depth(path, classes, depths)
+    ordered.sort_custom(func(a: String, b: String) -> bool:
+        return depths[a] > depths[b] if depths[a] != depths[b] else a < b)
+    for path: String in ordered:
+        if int(depths[path]) > 0 and not seen.has(path):
+            seen[path] = true
+            var script: Resource = load(path)
+            if script is Script:
+                held.append(script as Script)
     for path: String in paths:
         _warm_declared_scripts(path, held, seen)
+
+func _collect_declared_script_paths(path: String, resources: Dictionary,
+        declarations: Dictionary) -> void:
+    if resources.has(path) or not ResourceLoader.exists(path):
+        return
+    resources[path] = true
+    for entry: String in ResourceLoader.get_dependencies(path):
+        var dependency: String = _declared_dependency_path(entry)
+        var extension: String = dependency.get_extension().to_lower()
+        if extension == "gd":
+            declarations[dependency] = true
+        elif extension in ["tscn", "scn", "tres", "res"]:
+            _collect_declared_script_paths(dependency, resources, declarations)
+
+func _script_inheritance_depth(path: String, classes: Dictionary, depths: Dictionary) -> int:
+    if depths.has(path):
+        return int(depths[path])
+    depths[path] = 0 # Break invalid inheritance cycles; normal validation still reports them.
+    if not FileAccess.file_exists(path):
+        return 0
+    var declaration: RegEx = RegEx.new()
+    declaration.compile("(?m)^extends[ \\t]+(?:\"([^\"]+)\"|'([^']+)'|([A-Za-z_][A-Za-z0-9_]*))")
+    var found: RegExMatch = declaration.search(FileAccess.get_file_as_string(path))
+    if found == null:
+        return 0
+    var base: String = found.get_string(1) + found.get_string(2)
+    if base.is_empty():
+        base = str(classes.get(found.get_string(3), ""))
+    elif not base.begins_with("res://") and not base.is_absolute_path():
+        base = path.get_base_dir().path_join(base).simplify_path()
+    if base.is_empty():
+        return 0
+    depths[path] = 1 + _script_inheritance_depth(base, classes, depths)
+    return int(depths[path])
 
 func _warm_scene_inputs(params: Dictionary, held: Array[Script], seen: Dictionary) -> void:
     for key: String in ["scene_path", "instance_scene_path"]:

@@ -105,6 +105,13 @@ class DispatcherLifecycleTests(unittest.TestCase):
     def test_check_project_holds_inherited_scene_scripts(self):
         self.run_operation("check_project", {})
 
+    def test_check_project_orders_shared_bases_across_separate_roots(self):
+        self.write("aaa_consumer.tscn", '[gd_scene format=3]\n'
+                   '[ext_resource type="PackedScene" path="res://base.tscn" id="1"]\n'
+                   '[node name="Consumer" type="Control"]\n'
+                   '[node name="Base" parent="." instance=ExtResource("1")]\n')
+        self.run_operation("check_project", {})
+
     def test_check_project_respects_subtree_and_gdignore(self):
         self.write("unrelated.gd", "THIS IS INTENTIONALLY NOT VALID GDSCRIPT")
         self.write("outside.tscn", BASE.replace("base.gd", "unrelated.gd"))

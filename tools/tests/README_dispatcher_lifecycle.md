@@ -75,22 +75,25 @@ The uid_utils .gdignore fix is independent and was not modified.
 `check_project` has no `scene_path` argument, so its full scan previously missed
 the declared-script warmup and reproduced 6 objects / 2 scripts at shutdown even
 with the touch scene's resource declarations corrected. A scoped warmup now uses
-the same `.gdignore`-aware scene inventory as the requested scan. It visits owner
-scenes before their nested/base scenes, holds their declared dependency scripts
-through the scan, and then releases those references. Warming base scenes first
-also reproduced the engine defect in the minimal project; owner-first traversal
-is covered by the regression.
+the same `.gdignore`-aware scene inventory as the requested scan. It collects the
+script declarations across all those scenes before loading any scripts, resolves
+their top-level GDScript inheritance chains, and loads derived declarations before
+their bases. It then warms the remaining scene dependencies and holds references
+through the scan. A separate root consuming the same base can defeat root-by-root
+traversal; that case is explicitly covered. The class-name metadata is used only
+to resolve an already-declared script's ancestor; unrelated class files are not
+opened or loaded.
 
-The suite now has eight passing methods, including full scan, a requested subtree
+The suite now has nine passing methods, including full scan, shared bases, a requested subtree
 with unrelated malformed resources outside it and beneath `.gdignore`, and an
 invalid declared script that must still fail. Test processes also isolate
-TEMP/TMP/TMPDIR. No game-specific paths, global class scan, diagnostic suppression,
+TEMP/TMP/TMPDIR. No game-specific paths, global script scan, diagnostic suppression,
 or scene instantiation were added to the warmup.
 
 Frozen real-project evidence is retained under
 `build/reports/qa_import_diagnosis_20261117/`: `full_check_verbose.log` reproduces
 the 6/2 failure, `full_check_touch_held.log` is the diagnostic control, and
-`general_fix_full_check.log` verifies the general implementation over 313 files
+`inheritance_order_full_check.log` verifies the final implementation over 313 files
 and 79 instantiated scenes with no raw warnings, errors or leaked instances.
 
 ## Scene save preserves ownership and inheritance
@@ -107,6 +110,10 @@ Three regressions failed before this change and pass afterward. They verify
 repeated host saves, exactly one child callback and one host callback per emitted
 signal, propagation of later child text/style changes, preservation of an explicit
 host override, and preservation of the root's base scene plus subsequent base
-property changes. Combined with the lifecycle suite, all 11 tests pass. Logs:
+property changes. Combined with the lifecycle suite, all 12 tests pass. Logs:
 `scene_save_before.log`, `scene_save_after.log`, and
 `combined_tool_regressions.log` in the same QA evidence directory above.
+The expanded shared-base cases and real-project repeat are recorded in
+`shared_base_tool_regressions.log` and `inheritance_order_full_check.log`.
+The unsuccessful owner-resource graph ordering probe is retained separately as
+`shared_base_full_check.log`; its 6/2 diagnostics were not accepted or filtered.
