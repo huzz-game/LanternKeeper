@@ -7,6 +7,7 @@
 [ext_resource type="Material" path="res://ui/run_end/reference_result/title_defeat_material.tres" id="4_tf7f8"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/stat_icons.png" id="5_dcva3"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/slot_outline.png" id="7_5w3ct"]
+[ext_resource type="StyleBox" path="res://ui/run_end/reference_result/stat_card.tres" id="8_xdl7f"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_leaf.tres" id="10_pl4ne"]
 [ext_resource type="Theme" path="res://ui/run_end/reference_result/footer_actions_theme.tres" id="11_slugd"]
 [ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/footer_lantern.tres" id="11_tiali"]
@@ -305,128 +306,137 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Statistics" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right" unique_id=1325924109]
+[node name="StatisticsMargin" type="MarginContainer" parent="Margin/Frame/Column/Body/Right" unique_id=990959124]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Statistics" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin" unique_id=1325924109]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_constants/separation = 10
 
-[node name="Time" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics" unique_id=1763154028]
+[node name="Time" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=1763154028]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("Inset")
+theme_override_styles/panel = ExtResource("8_xdl7f")
 
-[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Time" unique_id=1486066166]
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time" unique_id=1486066166]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Time/Column" unique_id=160378780]
-custom_minimum_size = Vector2(54, 54)
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column" unique_id=160378780]
+custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_hhjiq")
 horizontal_alignment = 1
 
-[node name="TimeValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Time/Column" unique_id=918706261]
+[node name="TimeValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column" unique_id=918706261]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "00:00"
 horizontal_alignment = 1
 
-[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Time/Column" unique_id=1444142309]
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Time/Column" unique_id=1444142309]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "守夜"
 horizontal_alignment = 1
 
-[node name="Bloom" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics" unique_id=2031854347]
+[node name="Bloom" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=2031854347]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("Inset")
+theme_override_styles/panel = ExtResource("8_xdl7f")
 
-[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom" unique_id=1148342574]
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom" unique_id=1148342574]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom/Column" unique_id=405561630]
-custom_minimum_size = Vector2(54, 54)
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column" unique_id=405561630]
+custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 0.55, 0.72, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_nhwie")
 horizontal_alignment = 1
 
-[node name="BloomValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom/Column" unique_id=409290152]
+[node name="BloomValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column" unique_id=409290152]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "0%"
 horizontal_alignment = 1
 
-[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Bloom/Column" unique_id=261506605]
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Bloom/Column" unique_id=261506605]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "花开"
 horizontal_alignment = 1
 
-[node name="Kills" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics" unique_id=1237730486]
+[node name="Kills" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=1237730486]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("Inset")
+theme_override_styles/panel = ExtResource("8_xdl7f")
 
-[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Kills" unique_id=1295876868]
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills" unique_id=1295876868]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Kills/Column" unique_id=314159749]
-custom_minimum_size = Vector2(54, 54)
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column" unique_id=314159749]
+custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.7, 0.45, 1, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_lvktq")
 horizontal_alignment = 1
 
-[node name="KillsValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Kills/Column" unique_id=702589259]
+[node name="KillsValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column" unique_id=702589259]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "0"
 horizontal_alignment = 1
 
-[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Kills/Column" unique_id=630171601]
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Kills/Column" unique_id=630171601]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "净化"
 horizontal_alignment = 1
 
-[node name="Reward" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/Statistics" unique_id=1254144659]
+[node name="Reward" type="PanelContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics" unique_id=1254144659]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("Inset")
+theme_override_styles/panel = ExtResource("8_xdl7f")
 
-[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/Statistics/Reward" unique_id=1274198661]
+[node name="Column" type="VBoxContainer" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward" unique_id=1274198661]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Reward/Column" unique_id=1811224769]
-custom_minimum_size = Vector2(54, 54)
+[node name="Icon" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column" unique_id=1811224769]
+custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_6bhhn")
 horizontal_alignment = 1
 
-[node name="RewardValue" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Reward/Column" unique_id=1935891795]
+[node name="RewardValue" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column" unique_id=1935891795]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "0"
 horizontal_alignment = 1
 
-[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/Statistics/Reward/Column" unique_id=410987354]
+[node name="Caption" type="Label" parent="Margin/Frame/Column/Body/Right/StatisticsMargin/Statistics/Reward/Column" unique_id=410987354]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "星砂"
