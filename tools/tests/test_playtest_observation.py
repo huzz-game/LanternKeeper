@@ -1,5 +1,7 @@
 """Offline telemetry arithmetic tests in disposable projects, without gameplay."""
 import json
+import re
+import subprocess
 from pathlib import Path
 import unittest
 from tools.tests import test_dispatcher_lifecycle as lifecycle
@@ -20,6 +22,25 @@ class PlaytestObservationTests(unittest.TestCase):
             'var observer: RefCounted = script.new()\n' + code})
         return next(json.loads(line)["result"] for line in result.stdout.splitlines()
                     if line.startswith("{") and '"result_type"' in line)
+
+    def test_helper_is_clean_with_actual_debug_runtime_flags(self):
+        self.write("observation.gd", HELPER.read_text(encoding="utf-8"))
+        self.write("debug_probe.gd", 'extends SceneTree\n'
+                   'const OBSERVER: GDScript = preload("res://observation.gd")\n'
+                   'func _init() -> void:\n'
+                   '\tvar observer: RefCounted = OBSERVER.new()\n'
+                   '\tobserver.call("reset", Vector2.ZERO, 0, 0.0)\n'
+                   '\tprint(JSON.stringify(observer.call("snapshot", 1000000, 1.0)))\n'
+                   '\tquit()\n')
+        result = subprocess.run([lifecycle.GODOT, "--headless", "--fixed-fps", "60",
+                                 "--debug", "--verbose", "--ignore-error-breaks",
+                                 "--path", str(self.project), "--script", "res://debug_probe.gd"],
+                                cwd=self.project, env=self.env, capture_output=True,
+                                text=True, encoding="utf-8", timeout=25)
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, output)
+        self.assertIsNone(re.search(r"(?m)^(SCRIPT ERROR:|ERROR:|WARNING:)", output), output)
+        self.assertNotIn("Leaked instance:", output)
 
     def test_closed_path_is_not_mistaken_for_stationary_motion(self):
         value = self.evaluate('''observer.call("reset", Vector2.ZERO, 1000000, 0.0)

@@ -76,3 +76,12 @@ Original four-case evidence is archived independently at
 `docs/reviews/2026_11_17_extended_natural_qa/`: two victories (1218, 1220), two
 external 150-second timeouts without terminal reports (1217, 1219). New diagnostic
 runs must get a separate report directory and cannot replace these failures.
+
+
+The first instrumented startup was rejected by strict diagnostics: Godot emits
+mixed-type nullable ternary warnings only with the actual `--debug` runtime flags.
+The helper now builds nullable fields through explicit dictionary assignments.
+A fourth regression invokes `--headless --fixed-fps 60 --debug --verbose
+--ignore-error-breaks`, reproduces those warnings before the fix, and is clean
+afterward. The rejected startup remains separate from both original gameplay
+failures and subsequent diagnostic replays.

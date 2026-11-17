@@ -59,11 +59,15 @@ func snapshot(wall_usec: int, game_time: float) -> Dictionary:
 		"hero_sampled_path_distance": _hero_distance,
 		"sampled_frames": _frames, "hero_blocked_frames": _blocked_frames,
 		"boss_instance_id": _boss_id,
-		"boss_position": [_boss_position.x, _boss_position.y] if _boss_id != 0 else null,
-		"boss_net_displacement": [boss_delta.x, boss_delta.y] if _boss_id != 0 else null,
-		"boss_sampled_path_distance": _boss_distance if _boss_id != 0 else null,
+		"boss_position": null,
+		"boss_net_displacement": null,
+		"boss_sampled_path_distance": null,
 		"boss_identity_changed_within_window": _boss_reset,
 	}
+	if _boss_id != 0:
+		result["boss_position"] = [_boss_position.x, _boss_position.y]
+		result["boss_net_displacement"] = [boss_delta.x, boss_delta.y]
+		result["boss_sampled_path_distance"] = _boss_distance
 	_hero_sample_position = _hero_position
 	_boss_sample_position = _boss_position
 	_hero_distance = 0.0
@@ -89,13 +93,20 @@ func describe_targets(hero_position: Vector2, positions: Array[Vector2],
 			in_radius += 1
 		if boss_id != 0 and distance < boss_distance:
 			closer_than_boss += 1
-	return {
+	var result: Dictionary = {
 		"alive_enemy_count": positions.size(),
 		"alive_enemies_within_effective_radius": in_radius,
-		"nearest_alive_enemy_distance": nearest if not positions.is_empty() else null,
+		"nearest_alive_enemy_distance": null,
 		"effective_light_radius": radius,
-		"hero_boss_distance": boss_distance if boss_id != 0 else null,
-		"boss_within_effective_radius": boss_distance < radius if boss_id != 0 else null,
-		"enemies_closer_than_boss": closer_than_boss if boss_id != 0 else null,
+		"hero_boss_distance": null,
+		"boss_within_effective_radius": null,
+		"enemies_closer_than_boss": null,
 		"target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
 	}
+	if not positions.is_empty():
+		result["nearest_alive_enemy_distance"] = nearest
+	if boss_id != 0:
+		result["hero_boss_distance"] = boss_distance
+		result["boss_within_effective_radius"] = boss_distance < radius
+		result["enemies_closer_than_boss"] = closer_than_boss
+	return result
