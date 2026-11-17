@@ -1,0 +1,2 @@
+{"ok": true, "exit_code": 0, "timed_out": false, "elapsed_seconds": 6.38, "command": ["D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe", "--headless", "--debug", "--ignore-error-breaks", "--path", "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_release_kh98r22g\\source", "--quit-after", "300"], "counts": {"total": 0, "errors": 0, "parse_errors": 0, "warnings": 0, "info": 0}, "diagnostics": []}
+

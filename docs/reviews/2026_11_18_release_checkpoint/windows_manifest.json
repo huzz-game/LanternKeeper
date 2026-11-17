@@ -1,0 +1,30 @@
+{
+  "ASSET_SOURCES.md": {
+    "bytes": 11607,
+    "sha256": "16eafc84ea545250bc4878b6d9ec9f65a8ab6de0657042ff7543957a59506287"
+  },
+  "LanternKeeper.exe": {
+    "bytes": 160985904,
+    "sha256": "18cb9d87b23b92b581f3c2993b99d67f63d46a8038163c40d56b8b368b567813"
+  },
+  "licenses/godot_mit.txt": {
+    "bytes": 1149,
+    "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+  },
+  "licenses/godot_third_party.txt": {
+    "bytes": 100108,
+    "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
+  },
+  "licenses/noto_sans_sc_ofl.txt": {
+    "bytes": 4388,
+    "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+  },
+  "licenses/pixellab_2026_11_17.md": {
+    "bytes": 1802,
+    "sha256": "7740a51417071234f56f286a5e5309ff68eacd52fd385adaaf05ba0b56ede439"
+  },
+  "README.txt": {
+    "bytes": 169,
+    "sha256": "61cafd7739ba5c98ba6624b4a9c8dac751be758dd208e2dc86aa50c78ded9ecc"
+  }
+}
