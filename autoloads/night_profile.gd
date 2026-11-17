@@ -3,7 +3,7 @@ extends Node
 
 signal profile_changed
 
-const VERSION: int = 2
+const VERSION: int = 3
 const SAVE_PATH: String = "user://lantern_profile.json"
 const CONTENT: NightContent = preload("res://core/data/night_content.tres")
 
@@ -13,6 +13,7 @@ var runs: int = 0
 var wins: int = 0
 var total_loops: int = 0
 var best_bloom: float = 0.0
+var best_bloom_ratio_per_map: Dictionary[String, float] = {}
 var buildings: Dictionary = {}
 var unlocked: Array[String] = ["ah_ying"]
 var discoveries: Array[String] = []
@@ -34,7 +35,7 @@ func payload() -> Dictionary:
 	return {"version": VERSION, "stardust": stardust, "shards": shards, "runs": runs,
 		"wins": wins, "total_loops": total_loops, "best_bloom": best_bloom,
 		"buildings": buildings, "unlocked": unlocked, "discoveries": discoveries,
-		"depths": depths}
+		"depths": depths, "best_bloom_ratio_per_map": best_bloom_ratio_per_map}
 
 
 func apply_payload(data: Dictionary) -> void:
@@ -44,6 +45,14 @@ func apply_payload(data: Dictionary) -> void:
 	wins = maxi(0, int(data.get("wins", 0)))
 	total_loops = maxi(0, int(data.get("total_loops", 0)))
 	best_bloom = clampf(float(data.get("best_bloom", 0.0)), 0.0, 1.0)
+	best_bloom_ratio_per_map.clear()
+	var records: Dictionary = data.get("best_bloom_ratio_per_map", {}) \
+		if data.get("best_bloom_ratio_per_map") is Dictionary else {}
+	for entry: Dictionary in CONTENT.maps:
+		var id: String = str(entry.id)
+		var raw: Variant = records.get(id, 0.0)
+		var ratio: float = float(raw) if raw is float or raw is int else 0.0
+		best_bloom_ratio_per_map[id] = clampf(ratio, 0.0, 1.0) if is_finite(ratio) else 0.0
 	buildings.clear()
 	var source: Dictionary = data.get("buildings", {}) if data.get("buildings") is Dictionary else {}
 	for entry: Dictionary in CONTENT.buildings:
@@ -86,6 +95,13 @@ func load_profile(path: String = SAVE_PATH) -> bool:
 			read_only = true
 			last_error = "存档来自更新版本，已禁止覆盖"
 			return false
+		if version == 2:
+			# A global record has no reliable map identity. Preserve it separately.
+			# Loading does not rewrite disk; the next successful save retains v2 as .bak.
+			data = data.duplicate(true)
+			data["version"] = VERSION
+			data["best_bloom_ratio_per_map"] = {}
+			version = VERSION
 		if version == VERSION:
 			apply_payload(data)
 			if candidate != path:
@@ -115,6 +131,10 @@ func settle(session: NightSession, victory: bool, path: String = SAVE_PATH) -> i
 	next.runs = runs + 1
 	next.total_loops = total_loops + session.loops
 	next.best_bloom = maxf(best_bloom, session.max_bloom)
+	if not CONTENT.find_entry(CONTENT.maps, session.map_id).is_empty():
+		next.best_bloom_ratio_per_map[session.map_id] = maxf(
+			best_bloom_ratio_per_map.get(session.map_id, 0.0),
+			clampf(session.max_bloom, 0.0, 1.0))
 	if victory:
 		next.wins = wins + 1
 		next.shards = shards + 4 + session.depth

@@ -331,6 +331,10 @@ func _show_codex() -> void:
 	page = "codex"
 	var text: String = "[color=#ffd27a]星座[/color]\n黎明 %d 次 · 圈光 %d 次 · 花海纪录 %d%%\n\n" \
 		% [NightProfile.wins, NightProfile.total_loops, roundi(NightProfile.best_bloom * 100)]
+	for map_entry: Dictionary in CONTENT.maps:
+		var record: float = NightProfile.best_bloom_ratio_per_map.get(str(map_entry.id), 0.0)
+		text += "%s · 花海纪录 %d%%\n" % [map_entry.name, roundi(record * 100)]
+	text += "\n"
 	for art: Dictionary in CONTENT.arts:
 		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
 		var discovered: bool = NightProfile.discoveries.has(str(art.id) + "_awaken")
