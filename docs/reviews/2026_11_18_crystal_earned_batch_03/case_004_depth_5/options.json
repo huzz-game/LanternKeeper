@@ -1,0 +1,56 @@
+{
+  "mode": "earned",
+  "depth": 5,
+  "seed": 1131,
+  "unlock_after": "",
+  "isolated_user_root": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_crystal_yxh5fi75\\users\\earned\\userdata",
+  "expected_profile": {
+    "best_bloom": 0.283203125,
+    "best_bloom_ratio_per_map": {
+      "crystal": 0.283203125,
+      "meadow": 0.279541015625
+    },
+    "buildings": {
+      "clinic": 0,
+      "clock": 0,
+      "flower": 0,
+      "glass": 0,
+      "lamp": 0,
+      "observatory": 0,
+      "oil": 0,
+      "workshop": 0
+    },
+    "depths": {
+      "crystal": 5,
+      "meadow": 10
+    },
+    "discoveries": [
+      "firefly",
+      "prism",
+      "thorn",
+      "pulse",
+      "thorn_awaken",
+      "prism_awaken",
+      "firefly_awaken",
+      "orbit",
+      "orbit_awaken",
+      "dandelion",
+      "dandelion_awaken",
+      "lantern",
+      "lantern_awaken",
+      "pulse_awaken",
+      "star",
+      "star_awaken"
+    ],
+    "runs": 14,
+    "shards": 113,
+    "stardust": 4659,
+    "total_loops": 749,
+    "unlocked": [
+      "ah_ying",
+      "hua_ling"
+    ],
+    "version": 3,
+    "wins": 14
+  }
+}
