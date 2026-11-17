@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "failures": [],
+  "frames": [
+    {
+      "label": "setup",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "441b7627cdc8cc336b7e0271802f08688495b1fdd15c2d26311df82dba6549a8",
+      "right_rgba_sha256": "441b7627cdc8cc336b7e0271802f08688495b1fdd15c2d26311df82dba6549a8"
+    },
+    {
+      "label": "dark_plateau",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "001f8d6d7dc2079a09108f4f5f3e84bd2a79cfe5bdb71b060c8ae79e2df9ec6a",
+      "right_rgba_sha256": "001f8d6d7dc2079a09108f4f5f3e84bd2a79cfe5bdb71b060c8ae79e2df9ec6a"
+    },
+    {
+      "label": "light_entry",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "8f66d1c938582ee577e89626ee24b5d01611abfe6a047d9057dba43a8c364785",
+      "right_rgba_sha256": "8f66d1c938582ee577e89626ee24b5d01611abfe6a047d9057dba43a8c364785"
+    },
+    {
+      "label": "light_plateau",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "aed83bc2e8ec4ec4a7c509c4d225dba195fbc42068ab1a86f2510dedd8489e8f",
+      "right_rgba_sha256": "aed83bc2e8ec4ec4a7c509c4d225dba195fbc42068ab1a86f2510dedd8489e8f"
+    },
+    {
+      "label": "direct_reveal",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "61423e00d126bc693ad56b2ab1949c47136107be75f3df0dd8e9fc78e3c172c9",
+      "right_rgba_sha256": "61423e00d126bc693ad56b2ab1949c47136107be75f3df0dd8e9fc78e3c172c9"
+    },
+    {
+      "label": "hit_peak",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "e2298235688efdeecb00f8e12f73fe34472d2c4436a3f0b56a9dd2ba5267cea5",
+      "right_rgba_sha256": "e2298235688efdeecb00f8e12f73fe34472d2c4436a3f0b56a9dd2ba5267cea5"
+    },
+    {
+      "label": "settings_same_frame",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "4b54c96b7247b54abe50953aa6fc398626591489c009cddedd8a5ab6727826d2",
+      "right_rgba_sha256": "4b54c96b7247b54abe50953aa6fc398626591489c009cddedd8a5ab6727826d2"
+    },
+    {
+      "label": "flash_reduced",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "4b54c96b7247b54abe50953aa6fc398626591489c009cddedd8a5ab6727826d2",
+      "right_rgba_sha256": "4b54c96b7247b54abe50953aa6fc398626591489c009cddedd8a5ab6727826d2"
+    },
+    {
+      "label": "flash_normal",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "e2298235688efdeecb00f8e12f73fe34472d2c4436a3f0b56a9dd2ba5267cea5",
+      "right_rgba_sha256": "e2298235688efdeecb00f8e12f73fe34472d2c4436a3f0b56a9dd2ba5267cea5"
+    },
+    {
+      "label": "hit_decay",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "bd3493234f7bbaef312b8897b55596f612bd002452feb85cf58690b949158e0b",
+      "right_rgba_sha256": "bd3493234f7bbaef312b8897b55596f612bd002452feb85cf58690b949158e0b"
+    },
+    {
+      "label": "hit_zero",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "afda15b0465d7bcacf7d1bc0721ab75bbc9a6e1959805756fd94a32e12ab5137",
+      "right_rgba_sha256": "afda15b0465d7bcacf7d1bc0721ab75bbc9a6e1959805756fd94a32e12ab5137"
+    },
+    {
+      "label": "light_exit",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "d7838e20ecaa80dbf24336db5927a169baebe67c0984edd022439cb7d539c374",
+      "right_rgba_sha256": "d7838e20ecaa80dbf24336db5927a169baebe67c0984edd022439cb7d539c374"
+    },
+    {
+      "label": "shared_material_isolation",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "e95d7b010c7e9411e3a8a6e925048c566be80b9e2d6f109d595e6634c5398121",
+      "right_rgba_sha256": "e95d7b010c7e9411e3a8a6e925048c566be80b9e2d6f109d595e6634c5398121"
+    },
+    {
+      "label": "death_no_tick",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "e95d7b010c7e9411e3a8a6e925048c566be80b9e2d6f109d595e6634c5398121",
+      "right_rgba_sha256": "e95d7b010c7e9411e3a8a6e925048c566be80b9e2d6f109d595e6634c5398121"
+    },
+    {
+      "label": "same_frame_reuse",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "febba45769dbe166fa663509beadc8986127b535b821af729ed0466b6bb01918",
+      "right_rgba_sha256": "febba45769dbe166fa663509beadc8986127b535b821af729ed0466b6bb01918"
+    },
+    {
+      "label": "reused_visible",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "72ff4e9c43a333265ed0ab22b737191d3792e92ddbf9150094d05f3322a863dd",
+      "right_rgba_sha256": "72ff4e9c43a333265ed0ab22b737191d3792e92ddbf9150094d05f3322a863dd"
+    },
+    {
+      "label": "repeat_setup",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "cd9ba12c344c7e79be4167af6361157b5ae7071370e811f9937fc4f4e3cf34f1",
+      "right_rgba_sha256": "cd9ba12c344c7e79be4167af6361157b5ae7071370e811f9937fc4f4e3cf34f1"
+    },
+    {
+      "label": "fixture_post_tick_assignment",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "98fc975e50c942f3444c863c4bf556871995286ab84696899274007317427197",
+      "right_rgba_sha256": "98fc975e50c942f3444c863c4bf556871995286ab84696899274007317427197"
+    },
+    {
+      "label": "witch_far",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "883b54ba8c98d3579090a92eba577fc727f8860a1ca0c748b513eb5b6a49c7c9",
+      "right_rgba_sha256": "883b54ba8c98d3579090a92eba577fc727f8860a1ca0c748b513eb5b6a49c7c9"
+    },
+    {
+      "label": "witch_near",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "1c8e57a7f7755514831cde2cbfbdaa80cadb6ee27bb2b3b10ad7a537709282ea",
+      "right_rgba_sha256": "1c8e57a7f7755514831cde2cbfbdaa80cadb6ee27bb2b3b10ad7a537709282ea"
+    },
+    {
+      "label": "witch_recovered",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "0d2417384bcf70c9e394989da890cc2868e73471803230eeb6a4a5f288fa447b",
+      "right_rgba_sha256": "0d2417384bcf70c9e394989da890cc2868e73471803230eeb6a4a5f288fa447b"
+    },
+    {
+      "label": "witch_reused",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "08e3b4b0a514855bef7abf5b1e11491bc8b9922865cb5a47080420dc5da8ec44",
+      "right_rgba_sha256": "08e3b4b0a514855bef7abf5b1e11491bc8b9922865cb5a47080420dc5da8ec44"
+    },
+    {
+      "label": "moving_animation",
+      "changed_pixels": 0,
+      "max_channel_error": 0,
+      "left_rgba_sha256": "4cde640426315b0d201f84aff733f3f22d4dc425395cc602d431f4ba85d4e78b",
+      "right_rgba_sha256": "4cde640426315b0d201f84aff733f3f22d4dc425395cc602d431f4ba85d4e78b"
+    }
+  ],
+  "baseline_self_repeat": false,
+  "left": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\b1_1280_final\\captures",
+  "right": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\c_1280_final\\captures",
+  "source_sha256": [
+    "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+    "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c"
+  ],
+  "policy": "exact full RGBA and state; no masks, alignment or thresholds"
+}

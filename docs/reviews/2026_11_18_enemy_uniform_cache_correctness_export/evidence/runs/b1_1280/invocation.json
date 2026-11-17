@@ -1,0 +1,23 @@
+{
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+    "--rendering-method",
+    "gl_compatibility",
+    "--resolution",
+    "1280x720",
+    "--position",
+    "40,40",
+    "--script",
+    "res://tools/capture_enemy_uniform_contract.gd"
+  ],
+  "cwd": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+  "timeout_seconds": 120,
+  "environment": {
+    "TEMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\b1_1280\\temp",
+    "TMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\b1_1280\\temp",
+    "APPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\b1_1280\\appdata",
+    "LOCALAPPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\b1_1280\\localappdata"
+  }
+}

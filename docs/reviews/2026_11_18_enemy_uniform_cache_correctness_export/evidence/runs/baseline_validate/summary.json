@@ -1,0 +1,19 @@
+{
+  "side": "baseline",
+  "stage": "validate",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 12.11,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_validate",
+  "engine_pid": 29644,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "total": 0,
+    "errors": 0,
+    "parse_errors": 0,
+    "warnings": 0,
+    "info": 0
+  }
+}

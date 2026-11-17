@@ -1,0 +1,24 @@
+{
+  "side": "baseline",
+  "stage": "test-direct",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 3.84,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_boss_shutdown_verified",
+  "engine_pid": 23968,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "errors": 0,
+    "failed": 0,
+    "non_test_failures": 0,
+    "passed": 7,
+    "pending": 0,
+    "risky": 0,
+    "scripts": 1,
+    "skipped": 0,
+    "tests": 7,
+    "timed_out": 0
+  }
+}

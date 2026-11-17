@@ -1,0 +1,47 @@
+{
+  "status": "offline_source_bundle_and_script_preparation_only",
+  "base_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "candidate_runtime_path": "entities/enemies/shadows/shadow_enemy.gd",
+  "baseline_runtime_sha256": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+  "candidate_runtime_sha256": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c",
+  "patch_sha256": "78da509f14dc3572442bc7027cf140531aff67195af98b8700c07dba0f1840e2",
+  "base_tree_manifest_sha256": "cf3f881d6b0058922d8e8edc9264b8a05a81c85af19611f86b96b5f6cced4e44",
+  "preset_name": "Windows Desktop (Steam)",
+  "preset_sha256": "7e4c5536772ebda9f1020f37e332cf19d93f213fc687d1525e3bc1ce979013f8",
+  "engine": {
+    "path": "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+    "version_from_prior_correctness_logs": "4.7.2.stable.official.ed1daf0bf"
+  },
+  "template": {
+    "path": "C:\\Users\\wps\\AppData\\Roaming\\Godot\\export_templates\\4.7.2.stable\\windows_release_x86_64.exe",
+    "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "version_directory": "4.7.2.stable"
+  },
+  "unchanged_guardrails": {
+    "game/bloom/bloom_field.gd": "e2b86af6ccd91d40fe7624eb98185144c1bff1e262e58489fa63846b80b95a6e",
+    ".agents/skills/godot/scripts/test/mini_test_runner.gd": "489e90aca61f511dc0824204933108c795e5240ede9a83985b287c9a0ea732e9"
+  },
+  "forbidden_additions": [
+    "tests/support/enemy_uniform_probe.gd",
+    "tests/test_enemy_uniform_contract.gd",
+    "tools/capture_enemy_uniform_contract.gd"
+  ],
+  "runtime_diff_allowlist": [
+    "entities/enemies/shadows/shadow_enemy.gd"
+  ],
+  "verification_runner_fix_included": false,
+  "rejected_mask_cache_included": false,
+  "instrumentation_added": false,
+  "exports_executed": 0,
+  "performance_runs": 0,
+  "timing_order": [
+    "B",
+    "C",
+    "C",
+    "B",
+    "B",
+    "C"
+  ],
+  "correctness_result": "../correctness_result.json"
+}

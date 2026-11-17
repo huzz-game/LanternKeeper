@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\candidate_project",
+    "--import"
+  ],
+  "cwd": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\candidate_project",
+  "timeout_seconds": 180,
+  "environment": {
+    "TEMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\c_import_01\\temp",
+    "TMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\c_import_01\\temp",
+    "APPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\c_import_01\\appdata",
+    "LOCALAPPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\c_import_01\\localappdata"
+  }
+}

@@ -1,0 +1,416 @@
+[
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "setup",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\setup\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "dark_plateau",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\dark_plateau\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "light_entry",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\light_entry\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "light_plateau",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\light_plateau\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "direct_reveal",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\direct_reveal\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "hit_peak",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\hit_peak\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "settings_same_frame",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\settings_same_frame\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "flash_reduced",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\flash_reduced\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "flash_normal",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\flash_normal\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "hit_decay",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\hit_decay\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "hit_zero",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\hit_zero\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "light_exit",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\light_exit\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "shared_material_isolation",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\shared_material_isolation\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "death_no_tick",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\death_no_tick\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "same_frame_reuse",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\same_frame_reuse\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "reused_visible",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\reused_visible\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "repeat_setup",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\repeat_setup\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "fixture_post_tick_assignment",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\fixture_post_tick_assignment\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "witch_far",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\witch_far\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "witch_near",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\witch_near\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "witch_recovered",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\witch_recovered\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "witch_reused",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\witch_reused\\report.json"
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "label": "moving_animation",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1280x720\\moving_animation\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "setup",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\setup\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "dark_plateau",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\dark_plateau\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "light_entry",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\light_entry\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "light_plateau",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\light_plateau\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "direct_reveal",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\direct_reveal\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "hit_peak",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\hit_peak\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "settings_same_frame",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\settings_same_frame\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "flash_reduced",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\flash_reduced\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "flash_normal",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\flash_normal\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "hit_decay",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\hit_decay\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "hit_zero",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\hit_zero\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "light_exit",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\light_exit\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "shared_material_isolation",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\shared_material_isolation\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "death_no_tick",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\death_no_tick\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "same_frame_reuse",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\same_frame_reuse\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "reused_visible",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\reused_visible\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "repeat_setup",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\repeat_setup\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "fixture_post_tick_assignment",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\fixture_post_tick_assignment\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "witch_far",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\witch_far\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "witch_near",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\witch_near\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "witch_recovered",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\witch_recovered\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "witch_reused",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\witch_reused\\report.json"
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "label": "moving_animation",
+    "classification": "pixel_identical",
+    "report": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\standard_visual\\1920x1080\\moving_animation\\report.json"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "side": "candidate",
+  "stage": "test",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 3.17,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_test_pool_reuse",
+  "engine_pid": 27936,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "scripts": 1,
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  }
+}
+{}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "D:\\software\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project\\.agents\\skills\\godot\\scripts\\debug\\validate_project.py",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+    "--godot-bin",
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--timeout",
+    "150",
+    "--warnings-as-errors",
+    "--pretty"
+  ],
+  "cwd": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+  "timeout_seconds": 180,
+  "stdout_sink": "file",
+  "environment": {
+    "TEMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_validate_final\\temp",
+    "TMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_validate_final\\temp",
+    "APPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_validate_final\\appdata",
+    "LOCALAPPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_validate_final\\localappdata"
+  }
+}

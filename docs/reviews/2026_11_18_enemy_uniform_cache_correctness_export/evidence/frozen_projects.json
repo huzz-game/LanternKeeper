@@ -1,0 +1,25 @@
+{
+  "base_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "tracked_files": 4734,
+  "frozen_bytes_per_tree": 595426873,
+  "projects": [
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\candidate_project"
+  ],
+  "runtime_differences": [
+    "entities/enemies/shadows/shadow_enemy.gd"
+  ],
+  "verification_overlay_sha256": {
+    "tests/support/enemy_uniform_probe.gd": "1091351435864c87c72790c38138d5038ecc840b8bcf13c2558d865b0ccb2dea",
+    "tests/test_enemy_uniform_contract.gd": "2fd797648c9da43c6d29cc2573b483c8baf40339b3952abf90c84743e681a710",
+    "tools/capture_enemy_uniform_contract.gd": "7fbbca67648b62e9eb034d08a172d3ac52a5c41ba26a01ba68bf7bca06af68f0"
+  },
+  "all_baseline_files_match_git": true,
+  "all_other_candidate_files_match_baseline": true,
+  "engine_executed": false,
+  "import_cache_present": false,
+  "source_sha256": [
+    "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+    "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c"
+  ]
+}

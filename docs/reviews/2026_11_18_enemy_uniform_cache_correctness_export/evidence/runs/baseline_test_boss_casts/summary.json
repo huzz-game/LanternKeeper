@@ -1,0 +1,28 @@
+{
+  "side": "baseline",
+  "stage": "test",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 3.76,
+  "errors": [
+    "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+  ],
+  "warnings": [
+    "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+  ],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_boss_casts",
+  "engine_pid": 6636,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "scripts": 1,
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  }
+}

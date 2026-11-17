@@ -1,0 +1,360 @@
+[
+  {
+    "label": "baseline_focus_expanded",
+    "exit_code": 0,
+    "summary": {
+      "side": "baseline",
+      "stage": "focus",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.7,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_focus_expanded",
+      "engine_pid": 23700,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "candidate_focus_expanded",
+    "exit_code": 0,
+    "summary": {
+      "side": "candidate",
+      "stage": "focus",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.65,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_focus_expanded",
+      "engine_pid": 8636,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "baseline_validate",
+    "exit_code": 0,
+    "summary": {
+      "side": "baseline",
+      "stage": "validate",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 12.11,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_validate",
+      "engine_pid": 29644,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "total": 0,
+        "errors": 0,
+        "parse_errors": 0,
+        "warnings": 0,
+        "info": 0
+      }
+    }
+  },
+  {
+    "label": "candidate_validate",
+    "exit_code": 0,
+    "summary": {
+      "side": "candidate",
+      "stage": "validate",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 12.15,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_validate",
+      "engine_pid": 26904,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "total": 0,
+        "errors": 0,
+        "parse_errors": 0,
+        "warnings": 0,
+        "info": 0
+      }
+    }
+  },
+  {
+    "label": "baseline_test_enemy_identity",
+    "exit_code": 0,
+    "summary": {
+      "side": "baseline",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.09,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_enemy_identity",
+      "engine_pid": 10636,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "candidate_test_enemy_identity",
+    "exit_code": 0,
+    "summary": {
+      "side": "candidate",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.17,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_test_enemy_identity",
+      "engine_pid": 24316,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "baseline_test_pool_reuse",
+    "exit_code": 0,
+    "summary": {
+      "side": "baseline",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.2,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_pool_reuse",
+      "engine_pid": 28060,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "candidate_test_pool_reuse",
+    "exit_code": 0,
+    "summary": {
+      "side": "candidate",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.17,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_test_pool_reuse",
+      "engine_pid": 27936,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "baseline_test_sprite_frame_animator",
+    "exit_code": 0,
+    "summary": {
+      "side": "baseline",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.21,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_sprite_frame_animator",
+      "engine_pid": 27244,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "candidate_test_sprite_frame_animator",
+    "exit_code": 0,
+    "summary": {
+      "side": "candidate",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.19,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_test_sprite_frame_animator",
+      "engine_pid": 26356,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "baseline_test_pixellab_runtime",
+    "exit_code": 0,
+    "summary": {
+      "side": "baseline",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.23,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_pixellab_runtime",
+      "engine_pid": 18944,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 5,
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "candidate_test_pixellab_runtime",
+    "exit_code": 0,
+    "summary": {
+      "side": "candidate",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.19,
+      "errors": [],
+      "warnings": [],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_test_pixellab_runtime",
+      "engine_pid": 18660,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 5,
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  {
+    "label": "baseline_test_boss_casts",
+    "exit_code": 1,
+    "summary": {
+      "side": "baseline",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.76,
+      "errors": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+      ],
+      "warnings": [
+        "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_boss_casts",
+      "engine_pid": 6636,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  }
+]

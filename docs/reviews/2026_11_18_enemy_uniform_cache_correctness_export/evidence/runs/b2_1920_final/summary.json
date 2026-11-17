@@ -1,0 +1,13 @@
+{
+  "side": "baseline",
+  "stage": "capture",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 29.32,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\b2_1920_final",
+  "engine_pid": 11908,
+  "parsed_ok": null,
+  "parsed_counts": null
+}

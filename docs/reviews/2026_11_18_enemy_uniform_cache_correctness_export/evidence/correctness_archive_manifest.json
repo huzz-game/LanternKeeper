@@ -1,0 +1,25 @@
+{
+  "scope": "selected authoritative records and raw failure/fix logs; linked image manifests remain in comparisons/ and standard_visual/",
+  "sha256": {
+    "correctness_result.json": "d204b8f77c1188bded007967d15a9f61aeeac5060a7610e0d187b6e169d7f7f9",
+    "correctness_checkpoint_before_resume.json": "5dff5bac7ac357e219a90349ffb3f25a2a1633c6bcfd3dc3d06187e3da041801",
+    "regression_summary.json": "5f1da2557cda9317d118c08967721b8d48d5f4eb32ed41688fa60ff6ec36a8f0",
+    "remaining_regression_summary.json": "cfe1cb30e5f0c5c2014a17b90af25919d670048c69977d96db5d3b30fa4e4691",
+    "post_validation_source_audit.json": "b9bf90f793e9659ba138e47e4ec825f0fe8f558842617e3f478256882119810f",
+    "candidate.patch": "78da509f14dc3572442bc7027cf140531aff67195af98b8700c07dba0f1840e2",
+    "runner_shutdown_fix/manifest.json": "8822cb4dac39761f2626d9ce1cfbcc9a4a9a0108534b29b12e6fb3bc36a71543",
+    "runner_shutdown_fix/runner.patch": "54eb82c6cb45c0ec15387acd08c4cacda1b4266a8c1b674b753a7a47067ff4c3",
+    "runner_shutdown_fix/mini_test_runner_original.gd": "489e90aca61f511dc0824204933108c795e5240ede9a83985b287c9a0ea732e9",
+    "runner_shutdown_fix/mini_test_runner_corrected.gd": "efb4a181863ef28cde7958b95f3728d3dbd78e7fdf6677dd8edc8546201f3412",
+    "runs/baseline_test_boss_casts/engine.log": "b806685f7b4bc94090822d1bfb765b34797356806d941411a6ef0664d2807bd3",
+    "runs/baseline_boss_verbose_buffered/stdout.log": "122b6a80c70a4305759f27b78f770610f844c0b2c5d8d4227536c78621602ec8",
+    "runs/baseline_boss_shutdown_verified/stdout.log": "ef60881fa3dba9f1f359a3bd732a00dc73032dfd36acccf1843c36599e04e240",
+    "runs/candidate_boss_shutdown_verified/stdout.log": "b6031983b352d30040dec1c3262f4e839c1c7e4656a5e602380d87a49441360c",
+    "release_bundle/release_manifest.json": "d96102e14fedd6efed1388bb12f94998740113863d5f17d8fe5ec6064c0970f2",
+    "release_bundle/release_export.py": "c7fff7eef54c887d5d0171e50e1f1752bf05f4f82fec708fd5ff21889c4e05db",
+    "release_bundle/base_tree_manifest.json": "cf3f881d6b0058922d8e8edc9264b8a05a81c85af19611f86b96b5f6cced4e44"
+  },
+  "runtime_frozen": true,
+  "release_exports_executed": 0,
+  "performance_runs": 0
+}

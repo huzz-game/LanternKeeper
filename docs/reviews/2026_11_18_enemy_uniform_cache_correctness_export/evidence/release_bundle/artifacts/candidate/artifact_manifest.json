@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "side": "candidate",
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "source": {
+    "side": "candidate",
+    "files": 4734,
+    "matched_pinned_source": true,
+    "runtime_sha256": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c",
+    "original_runner_sha256": "489e90aca61f511dc0824204933108c795e5240ede9a83985b287c9a0ea732e9"
+  },
+  "preset_sha256": "7e4c5536772ebda9f1020f37e332cf19d93f213fc687d1525e3bc1ce979013f8",
+  "engine": {
+    "path": "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+    "version_from_prior_correctness_logs": "4.7.2.stable.official.ed1daf0bf"
+  },
+  "template": {
+    "path": "C:\\Users\\wps\\AppData\\Roaming\\Godot\\export_templates\\4.7.2.stable\\windows_release_x86_64.exe",
+    "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "version_directory": "4.7.2.stable"
+  },
+  "artifact_sha256": "85594e7f3702bc3edfbb83801e70bf10cc5c5f402f0b55aecbc4075ac9dd3380",
+  "bytes": 162715376,
+  "source_provenance": "Pinned base commit plus candidate runtime delta only",
+  "base_tree_manifest_sha256": "cf3f881d6b0058922d8e8edc9264b8a05a81c85af19611f86b96b5f6cced4e44",
+  "runtime_sha256": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c",
+  "original_package": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\release_bundle\\artifacts\\candidate\\original_package",
+  "package_files": {
+    "LanternKeeper.exe": {
+      "sha256": "85594e7f3702bc3edfbb83801e70bf10cc5c5f402f0b55aecbc4075ac9dd3380",
+      "bytes": 162715376
+    }
+  },
+  "package_zip": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\release_bundle\\artifacts\\candidate\\LanternKeeper.zip",
+  "zip_prefix": "LanternKeeper/",
+  "package_zip_fingerprint": {
+    "sha256": "385b2ed78c6b14092248204212c25d3f2af9c5c9cfbb90c4fcc20c8c563cb113",
+    "bytes": 91698981
+  },
+  "exe_fingerprint": {
+    "sha256": "85594e7f3702bc3edfbb83801e70bf10cc5c5f402f0b55aecbc4075ac9dd3380",
+    "bytes": 162715376
+  },
+  "launch_performed": false,
+  "performance_runs": 0
+}

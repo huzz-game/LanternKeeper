@@ -1,0 +1,20 @@
+{
+  "side": "candidate",
+  "stage": "validate",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 11.96,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_validate_final",
+  "engine_pid": 23664,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "total": 0,
+    "errors": 0,
+    "parse_errors": 0,
+    "warnings": 0,
+    "info": 0
+  }
+}
+{}

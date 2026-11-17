@@ -1,0 +1,97 @@
+{
+  "status": "incomplete_baseline_boss_exit_resource_error",
+  "engine_window": "released",
+  "production_changed": false,
+  "performance_runs": 0,
+  "comparisons": {
+    "self_1280": {
+      "passed": true,
+      "frames": 23,
+      "changed_pixels": 0,
+      "failures": []
+    },
+    "ab_1280": {
+      "passed": true,
+      "frames": 23,
+      "changed_pixels": 0,
+      "failures": []
+    },
+    "self_1920": {
+      "passed": true,
+      "frames": 23,
+      "changed_pixels": 0,
+      "failures": []
+    },
+    "ab_1920": {
+      "passed": true,
+      "frames": 23,
+      "changed_pixels": 0,
+      "failures": []
+    }
+  },
+  "standard_visual_reports": 46,
+  "expanded_contract_tests_passed_per_side": 3,
+  "last_regression": {
+    "label": "baseline_test_boss_casts",
+    "exit_code": 1,
+    "summary": {
+      "side": "baseline",
+      "stage": "test",
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_wall_seconds": 3.76,
+      "errors": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+      ],
+      "warnings": [
+        "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_boss_casts",
+      "engine_pid": 6636,
+      "parsed_ok": true,
+      "parsed_counts": {
+        "scripts": 1,
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    }
+  },
+  "remaining": [
+    "baseline boss exit-resource diagnosis and clean rerun",
+    "candidate boss tests",
+    "world_obstacles both sides",
+    "night_polish both sides",
+    "full_capacity both sides",
+    "placement-failure fourth test draft not installed/run"
+  ],
+  "runtime_sha256": {
+    "baseline": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+    "candidate": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c"
+  },
+  "installed_verification_sha256": {
+    "baseline": {
+      "tests/support/enemy_uniform_probe.gd": "1091351435864c87c72790c38138d5038ecc840b8bcf13c2558d865b0ccb2dea",
+      "tests/test_enemy_uniform_contract.gd": "ee66cb8e21ba170dff241b3f4023ce1cf4fe183a49cd3ba7feaf816a3354c122",
+      "tools/capture_enemy_uniform_contract.gd": "ddda0b189d6b42d543d8e9db7e36f01e52d1353b818ce12ccb7dea0a80a3ecfc"
+    },
+    "candidate": {
+      "tests/support/enemy_uniform_probe.gd": "1091351435864c87c72790c38138d5038ecc840b8bcf13c2558d865b0ccb2dea",
+      "tests/test_enemy_uniform_contract.gd": "ee66cb8e21ba170dff241b3f4023ce1cf4fe183a49cd3ba7feaf816a3354c122",
+      "tools/capture_enemy_uniform_contract.gd": "ddda0b189d6b42d543d8e9db7e36f01e52d1353b818ce12ccb7dea0a80a3ecfc"
+    }
+  },
+  "draft_test_sha256": "1b02f015f1b24214ec1ece82b4e1f02a3d42f7d28b0c85013a4791cca5b2533d",
+  "wrapper_failures_retained": [
+    "runs/b1_1280",
+    "runs/b1_1280_retry",
+    "runs/b1_1280_clean",
+    "runs/b1_1280_verbose"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "base_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "status": "correctness_passed_runtime_frozen_export_and_timing_pending",
+  "changed_runtime_files": [
+    "entities/enemies/shadows/shadow_enemy.gd"
+  ],
+  "baseline_sha256": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+  "candidate_sha256": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c",
+  "evidence_sha256": {
+    "core/pool/object_pool.gd": "bc7598590cdb19d584ffe05b43eeae464ae8deb78c9733e9a6bd366e2256afe1",
+    "game/night/night_world.gd": "eb11906436b387aeb41c1830155229f2ebe6d9058971f56e9b4690bda906c4de",
+    "components/sprite_frame_animator/sprite_frame_animator.gd": "765aeb838d187378840b3029f8d1894523904a1abb7ae56ef61436b2dc9e5782",
+    "entities/enemies/shadows/shadow_enemy.tscn": "56a482ff0add2450520cd999888fed6104a2c37889746ae96ab5b72051f114a3",
+    "entities/enemies/shadows/enemy_instance_flash.gdshader": "8bbc7a601b135c0674dd3a551ff60ccde6f8eb44bbf69d70f9aa604abcbea6d6",
+    "entities/enemies/shadows/enemy_instance_flash.tres": "1852cddc99814b98b91e568a57e6740d82a23a7fb45640ad6b62eb006d3fed67",
+    "tools/capture_reference_fixture.gd": "85854b1fe3ef31360e1e6b0e3365c01a193c05f39c2019113ab2bcdd97082b36",
+    "tests/test_pool_reuse.gd": "27c8c3a60ad21db6c0855f7a26c4368fba5b71201f82bc2a0e7ba18669453667",
+    "tests/test_enemy_identity.gd": "b0b5873a541d4629355b218e4a40602a3bc34930be33ef867e756286a3c698cd"
+  },
+  "engine_executed": true,
+  "performance_claim": null,
+  "notes": "Correctness engine runs completed; see correctness_result.json. Release bundle is offline only; no export or timing run.",
+  "frozen_projects_record": "frozen_projects.json",
+  "full_static_lint": {
+    "baseline": "baseline_full_static_lint.json",
+    "candidate": "candidate_full_static_lint.json"
+  },
+  "correctness_result": "correctness_result.json",
+  "release_bundle": "release_bundle/release_manifest.json"
+}

@@ -1,0 +1,11 @@
+{
+  "baseline_tracked_source_changes": [
+    ".agents/skills/godot/scripts/test/mini_test_runner.gd"
+  ],
+  "baseline_candidate_runtime_differences": [
+    "entities/enemies/shadows/shadow_enemy.gd"
+  ],
+  "scope": "tracked code/scenes/resources/config/uid/import metadata, excluding ignored docs and asset source packs",
+  "engine_runtime_candidate_sha256": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c",
+  "verification_runner_sha256": "efb4a181863ef28cde7958b95f3728d3dbd78e7fdf6677dd8edc8546201f3412"
+}

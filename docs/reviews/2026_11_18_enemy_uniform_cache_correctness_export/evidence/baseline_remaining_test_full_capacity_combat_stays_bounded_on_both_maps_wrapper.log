@@ -1,0 +1,25 @@
+{
+  "side": "baseline",
+  "stage": "test",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 7.99,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_remaining_test_full_capacity_combat_stays_bounded_on_both_maps",
+  "engine_pid": 26148,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "scripts": 1,
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  }
+}
+{}

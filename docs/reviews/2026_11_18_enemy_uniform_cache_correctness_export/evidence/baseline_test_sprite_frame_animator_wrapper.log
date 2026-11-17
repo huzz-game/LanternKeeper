@@ -1,0 +1,25 @@
+{
+  "side": "baseline",
+  "stage": "test",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 3.21,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_test_sprite_frame_animator",
+  "engine_pid": 27244,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "scripts": 1,
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  }
+}
+{}

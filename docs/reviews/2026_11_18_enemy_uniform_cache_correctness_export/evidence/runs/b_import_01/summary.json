@@ -1,0 +1,13 @@
+{
+  "side": "baseline",
+  "stage": "import",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 33.83,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\b_import_01",
+  "engine_pid": 29100,
+  "parsed_ok": null,
+  "parsed_counts": null
+}

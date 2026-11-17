@@ -1,0 +1,68 @@
+CanvasItem.get_instance_shader_parameter  (method)
+  get_instance_shader_parameter(name: StringName) -> Variant [const]
+
+Viewport.get_texture  (method)
+  get_texture() -> ViewportTexture [const]
+
+Image.save_png  (method)
+  save_png(path: String) -> Error [const]
+
+SceneTree.process_frame  (signal)
+  process_frame()
+  connect: node.process_frame.connect(_on_process_frame)
+  handler: func _on_process_frame() -> void:
+
+RenderingServer.frame_post_draw  (signal)
+  frame_post_draw()
+  connect: node.frame_post_draw.connect(_on_frame_post_draw)
+  handler: func _on_frame_post_draw() -> void:
+
+Node.process_mode  (property)
+  process_mode: Node.ProcessMode = 0 (PROCESS_MODE_INHERIT)
+  setter set_process_mode / getter get_process_mode
+  values: ProcessMode: PROCESS_MODE_INHERIT = 0, PROCESS_MODE_PAUSABLE = 1, PROCESS_MODE_WHEN_PAUSED = 2, PROCESS_MODE_ALWAYS = 3, PROCESS_MODE_DISABLED = 4
+
+Window.size  (property)
+  size: Vector2i = Vector2i(100, 100)
+  setter set_size / getter get_size
+
+Camera2D.force_update_scroll  (method)
+  force_update_scroll() -> void
+
+Image.get_data  (method)
+  get_data() -> PackedByteArray [const]
+
+JSON.stringify  (method)
+  stringify(data: Variant, indent: String = "", sort_keys: bool = true, full_precision: bool = false) -> String [static]
+note: godot was not found on PATH; answering from the cached API in C:\Users\wps\.cache\godot-skill\api\4.7.2.stable.official.ed1daf0bf
+
+Engine.get_process_frames  (method)
+  get_process_frames() -> int [const]
+
+Engine.get_version_info  (method)
+  get_version_info() -> Dictionary [const]
+
+FileAccess.get_sha256  (method)
+  get_sha256(path: String) -> String [static]
+
+FileAccess.file_exists  (method)
+  file_exists(path: String) -> bool [static]
+
+FileAccess.open  (method)
+  open(path: String, flags: FileAccess.ModeFlags) -> FileAccess [static]
+
+DirAccess.make_dir_recursive_absolute  (method)
+  make_dir_recursive_absolute(path: String) -> Error [static]
+
+String.is_absolute_path  (method)
+  is_absolute_path() -> bool [const]
+
+Node.set_process  (method)
+  set_process(enable: bool) -> void
+
+Node.set_physics_process  (method)
+  set_physics_process(enable: bool) -> void
+
+Sprite2D.get_rect  (method)
+  get_rect() -> Rect2 [const]
+note: godot was not found on PATH; answering from the cached API in C:\Users\wps\.cache\godot-skill\api\4.7.2.stable.official.ed1daf0bf

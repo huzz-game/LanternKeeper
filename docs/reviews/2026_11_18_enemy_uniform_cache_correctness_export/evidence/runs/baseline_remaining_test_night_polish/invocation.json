@@ -1,0 +1,31 @@
+{
+  "command": [
+    "D:\\software\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project\\.agents\\skills\\godot\\scripts\\test\\run_tests.py",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+    "--framework",
+    "mini",
+    "--godot-bin",
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--select",
+    "test_night_polish",
+    "--timeout",
+    "100",
+    "--test-timeout",
+    "30",
+    "--log-file",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_remaining_test_night_polish\\engine.log",
+    "--pretty"
+  ],
+  "cwd": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+  "timeout_seconds": 120,
+  "stdout_sink": "file",
+  "environment": {
+    "TEMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_remaining_test_night_polish\\temp",
+    "TMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_remaining_test_night_polish\\temp",
+    "APPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_remaining_test_night_polish\\appdata",
+    "LOCALAPPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_remaining_test_night_polish\\localappdata"
+  }
+}

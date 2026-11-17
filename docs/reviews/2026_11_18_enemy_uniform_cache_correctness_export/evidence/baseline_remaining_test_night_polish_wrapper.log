@@ -1,0 +1,25 @@
+{
+  "side": "baseline",
+  "stage": "test",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 3.7,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_remaining_test_night_polish",
+  "engine_pid": 18572,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "scripts": 1,
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  }
+}
+{}

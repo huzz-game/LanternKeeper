@@ -1,0 +1,8 @@
+{
+  "original_sha256": "489e90aca61f511dc0824204933108c795e5240ede9a83985b287c9a0ea732e9",
+  "corrected_sha256": "efb4a181863ef28cde7958b95f3728d3dbd78e7fdf6677dd8edc8546201f3412",
+  "path_in_both_copies": ".agents/skills/godot/scripts/test/mini_test_runner.gd",
+  "production_changed": false,
+  "confirmation_log": "runs/baseline_boss_verbose_buffered/stdout.log",
+  "confirmed_leak": "AudioStreamWAV + AudioStreamPlaybackWAV: res://assets/audio/sfx/boss_alert.wav"
+}

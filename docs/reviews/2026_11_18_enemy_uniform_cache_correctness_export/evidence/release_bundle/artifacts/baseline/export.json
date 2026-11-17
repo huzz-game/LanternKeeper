@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\release_bundle\\clean_sources\\baseline",
+    "--export-release",
+    "Windows Desktop (Steam)",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\release_bundle\\artifacts\\baseline\\original_package\\LanternKeeper.exe"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "diagnostics": [],
+  "pid": 13200
+}

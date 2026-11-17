@@ -1,0 +1,16 @@
+[
+  {
+    "side": "baseline",
+    "files": 4734,
+    "matched_pinned_source": true,
+    "runtime_sha256": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+    "original_runner_sha256": "489e90aca61f511dc0824204933108c795e5240ede9a83985b287c9a0ea732e9"
+  },
+  {
+    "side": "candidate",
+    "files": 4734,
+    "matched_pinned_source": true,
+    "runtime_sha256": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c",
+    "original_runner_sha256": "489e90aca61f511dc0824204933108c795e5240ede9a83985b287c9a0ea732e9"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "side": "baseline",
+  "stage": "capture",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 21.53,
+  "errors": [
+    "ERROR: 1 resources still in use at exit."
+  ],
+  "warnings": [
+    "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+  ],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\b1_1280_verbose",
+  "engine_pid": 15780,
+  "parsed_ok": null,
+  "parsed_counts": null
+}

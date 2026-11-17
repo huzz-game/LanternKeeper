@@ -1,0 +1,24 @@
+{
+  "side": "candidate",
+  "stage": "focus",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 3.65,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\candidate_focus_expanded",
+  "engine_pid": 8636,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "scripts": 1,
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  }
+}

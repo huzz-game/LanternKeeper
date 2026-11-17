@@ -1,0 +1,168 @@
+{
+  "status": "approved_correctness_scope_passed",
+  "engine_window": "released",
+  "engine_processes_at_release": 0,
+  "production_changed": false,
+  "performance_runs": 0,
+  "performance_protocol": [
+    "B",
+    "C",
+    "C",
+    "B",
+    "B",
+    "C"
+  ],
+  "performance_requires_new_explicit_window": true,
+  "tests": {
+    "baseline": {
+      "tests": 38,
+      "passed": 38,
+      "suites": [
+        {
+          "label": "baseline_test_enemy_identity",
+          "tests": 1,
+          "passed": 1
+        },
+        {
+          "label": "baseline_test_pool_reuse",
+          "tests": 2,
+          "passed": 2
+        },
+        {
+          "label": "baseline_test_sprite_frame_animator",
+          "tests": 2,
+          "passed": 2
+        },
+        {
+          "label": "baseline_test_pixellab_runtime",
+          "tests": 5,
+          "passed": 5
+        },
+        {
+          "label": "baseline_boss_shutdown_verified",
+          "tests": 7,
+          "passed": 7
+        },
+        {
+          "label": "baseline_focus_placement",
+          "tests": 4,
+          "passed": 4
+        },
+        {
+          "label": "baseline_remaining_test_world_obstacles",
+          "tests": 9,
+          "passed": 9
+        },
+        {
+          "label": "baseline_remaining_test_night_polish",
+          "tests": 7,
+          "passed": 7
+        },
+        {
+          "label": "baseline_remaining_test_full_capacity_combat_stays_bounded_on_both_maps",
+          "tests": 1,
+          "passed": 1
+        }
+      ]
+    },
+    "candidate": {
+      "tests": 38,
+      "passed": 38,
+      "suites": [
+        {
+          "label": "candidate_test_enemy_identity",
+          "tests": 1,
+          "passed": 1
+        },
+        {
+          "label": "candidate_test_pool_reuse",
+          "tests": 2,
+          "passed": 2
+        },
+        {
+          "label": "candidate_test_sprite_frame_animator",
+          "tests": 2,
+          "passed": 2
+        },
+        {
+          "label": "candidate_test_pixellab_runtime",
+          "tests": 5,
+          "passed": 5
+        },
+        {
+          "label": "candidate_boss_shutdown_verified",
+          "tests": 7,
+          "passed": 7
+        },
+        {
+          "label": "candidate_focus_placement",
+          "tests": 4,
+          "passed": 4
+        },
+        {
+          "label": "candidate_remaining_test_world_obstacles",
+          "tests": 9,
+          "passed": 9
+        },
+        {
+          "label": "candidate_remaining_test_night_polish",
+          "tests": 7,
+          "passed": 7
+        },
+        {
+          "label": "candidate_remaining_test_full_capacity_combat_stays_bounded_on_both_maps",
+          "tests": 1,
+          "passed": 1
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "self_1280": {
+      "frames": 23,
+      "changed_pixels": 0,
+      "state_equal": true,
+      "passed": true
+    },
+    "ab_1280": {
+      "frames": 23,
+      "changed_pixels": 0,
+      "state_equal": true,
+      "passed": true
+    },
+    "self_1920": {
+      "frames": 23,
+      "changed_pixels": 0,
+      "state_equal": true,
+      "passed": true
+    },
+    "ab_1920": {
+      "frames": 23,
+      "changed_pixels": 0,
+      "state_equal": true,
+      "passed": true
+    }
+  },
+  "standard_visual_reports": 46,
+  "final_validate_and_lint": "zero errors and warnings in both copies",
+  "runner_fix": "runner_shutdown_fix/manifest.json",
+  "confirmed_original_failure_log": "runs/baseline_boss_verbose_buffered/stdout.log",
+  "source_audit": "post_validation_source_audit.json",
+  "source_sha256": {
+    "baseline": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+    "candidate": "b45d16c2cbf4d50c92af4e5f15acfb9ab6b1d162caab2b4243cbe6ef0dc7c70c"
+  },
+  "verification_sha256": {
+    "baseline": {
+      "tests/support/enemy_uniform_probe.gd": "1091351435864c87c72790c38138d5038ecc840b8bcf13c2558d865b0ccb2dea",
+      "tests/test_enemy_uniform_contract.gd": "1b02f015f1b24214ec1ece82b4e1f02a3d42f7d28b0c85013a4791cca5b2533d",
+      "tools/capture_enemy_uniform_contract.gd": "ddda0b189d6b42d543d8e9db7e36f01e52d1353b818ce12ccb7dea0a80a3ecfc"
+    },
+    "candidate": {
+      "tests/support/enemy_uniform_probe.gd": "1091351435864c87c72790c38138d5038ecc840b8bcf13c2558d865b0ccb2dea",
+      "tests/test_enemy_uniform_contract.gd": "1b02f015f1b24214ec1ece82b4e1f02a3d42f7d28b0c85013a4791cca5b2533d",
+      "tools/capture_enemy_uniform_contract.gd": "ddda0b189d6b42d543d8e9db7e36f01e52d1353b818ce12ccb7dea0a80a3ecfc"
+    }
+  },
+  "evidence_scope": "Controlled 23-state real-engine regression, not natural gameplay or whole-game visual acceptance. Legacy whole-page reference fixture script was preserved but not separately recaptured; its direct-reveal semantics are covered by the contract."
+}

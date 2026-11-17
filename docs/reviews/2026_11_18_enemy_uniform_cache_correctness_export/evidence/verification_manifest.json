@@ -1,0 +1,29 @@
+{
+  "status": "prepared_not_engine_validated",
+  "sha256": {
+    "verification/tests/support/enemy_uniform_probe.gd": "1091351435864c87c72790c38138d5038ecc840b8bcf13c2558d865b0ccb2dea",
+    "verification/tests/test_enemy_uniform_contract.gd": "2fd797648c9da43c6d29cc2573b483c8baf40339b3952abf90c84743e681a710",
+    "verification/tools/capture_enemy_uniform_contract.gd": "7fbbca67648b62e9eb034d08a172d3ac52a5c41ba26a01ba68bf7bca06af68f0",
+    "compare_captures.py": "c0310db68b285c7e394d8c32d95fe96b4a3b0a4083eac633356f74124e59730c"
+  },
+  "timing_order": [
+    "B",
+    "C",
+    "C",
+    "B",
+    "B",
+    "C"
+  ],
+  "engine_executed": false,
+  "width_errors": [],
+  "limited_static_lint_counts": {
+    "total": 0,
+    "errors": 0,
+    "warnings": 0,
+    "parse_errors": 0
+  },
+  "limited_static_lint_categories": [
+    "godot3_api",
+    "inference"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "side": "baseline",
+  "stage": "focus",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_wall_seconds": 4.29,
+  "errors": [],
+  "warnings": [],
+  "result_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\runs\\baseline_focus_placement",
+  "engine_pid": 29376,
+  "parsed_ok": true,
+  "parsed_counts": {
+    "scripts": 1,
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  }
+}

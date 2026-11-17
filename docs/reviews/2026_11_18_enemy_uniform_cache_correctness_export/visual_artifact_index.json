@@ -1,0 +1,4004 @@
+[
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/00_setup.png",
+    "sha256": "f78081d41a139516682c460206b665d46d8ae5adfe04add9901c784383ecfc8f",
+    "bytes": 1338927,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/01_dark_plateau.png",
+    "sha256": "1883393fc59b6c48ae321b5cba27b8ba701900ce34deb731742d5a96e0880eca",
+    "bytes": 1338709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/02_light_entry.png",
+    "sha256": "98c61632ab4bda5955fd46f0cae24c9004229383ded783b91a51fd5122316367",
+    "bytes": 1339742,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/03_light_plateau.png",
+    "sha256": "98761f6e5dd1b647fb9e379585c6c01a5cf6f6df5a6453efe443a56074617d15",
+    "bytes": 1339437,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/04_direct_reveal.png",
+    "sha256": "08ede21e3631bce10d843ee5853c763533fbd2f0447adbe59f4aba244fc75302",
+    "bytes": 1339413,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/05_hit_peak.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/06_settings_same_frame.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/07_flash_reduced.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/08_flash_normal.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/09_hit_decay.png",
+    "sha256": "85b96504ca8cb73a301699b214042e514bb6873d9e0a65e9573300a3a24dd28b",
+    "bytes": 1338881,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/10_hit_zero.png",
+    "sha256": "4a827c0092eb24ee1cf6dd9bd3f4699ef4d1e4c39bb0b7cec24609e1978ba0f2",
+    "bytes": 1338414,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/11_light_exit.png",
+    "sha256": "2da59eed213a8cc22d2fdcede936e1df105876accc24864457ad496cab17498a",
+    "bytes": 1338202,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/12_shared_material_isolation.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/13_death_no_tick.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/14_same_frame_reuse.png",
+    "sha256": "952be909c59217175734c3c0d88bbafb14328bd2ba252623fc981e3245751e38",
+    "bytes": 1339010,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/15_reused_visible.png",
+    "sha256": "573f7f905add72dadf9c58182adadf95666b7bce10049d8b837fa049d3db0457",
+    "bytes": 1339412,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/16_repeat_setup.png",
+    "sha256": "f75051233817b509f24c0a1cd276d8860219b1979698f03c4e51f044075caa80",
+    "bytes": 1339312,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "4ccda9d625aa6af154163e0e39cb374084ead4f6c1123cd20ec1097af9c95aa4",
+    "bytes": 1339625,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/18_witch_far.png",
+    "sha256": "5ce09f35471a7aac70ba9840f98fe4561c99a93aabb15da040333c9d09717881",
+    "bytes": 1349382,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/19_witch_near.png",
+    "sha256": "9c5c5877c3df4469586ba561478e0b30aa1b1e393a2bdbc79c8007cda9a6c473",
+    "bytes": 1348680,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/20_witch_recovered.png",
+    "sha256": "826c553457c6d703801ed5bea72223e54045f0014aeff864a9589d44fd25debd",
+    "bytes": 1357650,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/21_witch_reused.png",
+    "sha256": "5257870c17c1928d69552f01c986dbeaaf6e78fbe5618b3b57c7d51dbd00735b",
+    "bytes": 1339988,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_clean/captures/22_moving_animation.png",
+    "sha256": "fafb1c73bbe9703e94741d3308df4a4adc492178c5168160f60e09e2d1e2fa81",
+    "bytes": 1339912,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/00_setup.png",
+    "sha256": "f78081d41a139516682c460206b665d46d8ae5adfe04add9901c784383ecfc8f",
+    "bytes": 1338927,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/01_dark_plateau.png",
+    "sha256": "1883393fc59b6c48ae321b5cba27b8ba701900ce34deb731742d5a96e0880eca",
+    "bytes": 1338709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/02_light_entry.png",
+    "sha256": "98c61632ab4bda5955fd46f0cae24c9004229383ded783b91a51fd5122316367",
+    "bytes": 1339742,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/03_light_plateau.png",
+    "sha256": "98761f6e5dd1b647fb9e379585c6c01a5cf6f6df5a6453efe443a56074617d15",
+    "bytes": 1339437,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/04_direct_reveal.png",
+    "sha256": "08ede21e3631bce10d843ee5853c763533fbd2f0447adbe59f4aba244fc75302",
+    "bytes": 1339413,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/05_hit_peak.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/06_settings_same_frame.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/07_flash_reduced.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/08_flash_normal.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/09_hit_decay.png",
+    "sha256": "85b96504ca8cb73a301699b214042e514bb6873d9e0a65e9573300a3a24dd28b",
+    "bytes": 1338881,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/10_hit_zero.png",
+    "sha256": "4a827c0092eb24ee1cf6dd9bd3f4699ef4d1e4c39bb0b7cec24609e1978ba0f2",
+    "bytes": 1338414,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/11_light_exit.png",
+    "sha256": "2da59eed213a8cc22d2fdcede936e1df105876accc24864457ad496cab17498a",
+    "bytes": 1338202,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/12_shared_material_isolation.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/13_death_no_tick.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/14_same_frame_reuse.png",
+    "sha256": "952be909c59217175734c3c0d88bbafb14328bd2ba252623fc981e3245751e38",
+    "bytes": 1339010,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/15_reused_visible.png",
+    "sha256": "573f7f905add72dadf9c58182adadf95666b7bce10049d8b837fa049d3db0457",
+    "bytes": 1339412,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/16_repeat_setup.png",
+    "sha256": "f75051233817b509f24c0a1cd276d8860219b1979698f03c4e51f044075caa80",
+    "bytes": 1339312,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "4ccda9d625aa6af154163e0e39cb374084ead4f6c1123cd20ec1097af9c95aa4",
+    "bytes": 1339625,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/18_witch_far.png",
+    "sha256": "5ce09f35471a7aac70ba9840f98fe4561c99a93aabb15da040333c9d09717881",
+    "bytes": 1349382,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/19_witch_near.png",
+    "sha256": "9c5c5877c3df4469586ba561478e0b30aa1b1e393a2bdbc79c8007cda9a6c473",
+    "bytes": 1348680,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/20_witch_recovered.png",
+    "sha256": "826c553457c6d703801ed5bea72223e54045f0014aeff864a9589d44fd25debd",
+    "bytes": 1357650,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/21_witch_reused.png",
+    "sha256": "5257870c17c1928d69552f01c986dbeaaf6e78fbe5618b3b57c7d51dbd00735b",
+    "bytes": 1339988,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_final/captures/22_moving_animation.png",
+    "sha256": "fafb1c73bbe9703e94741d3308df4a4adc492178c5168160f60e09e2d1e2fa81",
+    "bytes": 1339912,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/00_setup.png",
+    "sha256": "f78081d41a139516682c460206b665d46d8ae5adfe04add9901c784383ecfc8f",
+    "bytes": 1338927,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/01_dark_plateau.png",
+    "sha256": "1883393fc59b6c48ae321b5cba27b8ba701900ce34deb731742d5a96e0880eca",
+    "bytes": 1338709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/02_light_entry.png",
+    "sha256": "98c61632ab4bda5955fd46f0cae24c9004229383ded783b91a51fd5122316367",
+    "bytes": 1339742,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/03_light_plateau.png",
+    "sha256": "98761f6e5dd1b647fb9e379585c6c01a5cf6f6df5a6453efe443a56074617d15",
+    "bytes": 1339437,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/04_direct_reveal.png",
+    "sha256": "08ede21e3631bce10d843ee5853c763533fbd2f0447adbe59f4aba244fc75302",
+    "bytes": 1339413,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/05_hit_peak.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/06_settings_same_frame.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/07_flash_reduced.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/08_flash_normal.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/09_hit_decay.png",
+    "sha256": "85b96504ca8cb73a301699b214042e514bb6873d9e0a65e9573300a3a24dd28b",
+    "bytes": 1338881,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/10_hit_zero.png",
+    "sha256": "4a827c0092eb24ee1cf6dd9bd3f4699ef4d1e4c39bb0b7cec24609e1978ba0f2",
+    "bytes": 1338414,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/11_light_exit.png",
+    "sha256": "2da59eed213a8cc22d2fdcede936e1df105876accc24864457ad496cab17498a",
+    "bytes": 1338202,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/12_shared_material_isolation.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/13_death_no_tick.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/14_same_frame_reuse.png",
+    "sha256": "952be909c59217175734c3c0d88bbafb14328bd2ba252623fc981e3245751e38",
+    "bytes": 1339010,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/15_reused_visible.png",
+    "sha256": "573f7f905add72dadf9c58182adadf95666b7bce10049d8b837fa049d3db0457",
+    "bytes": 1339412,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/16_repeat_setup.png",
+    "sha256": "f75051233817b509f24c0a1cd276d8860219b1979698f03c4e51f044075caa80",
+    "bytes": 1339312,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "4ccda9d625aa6af154163e0e39cb374084ead4f6c1123cd20ec1097af9c95aa4",
+    "bytes": 1339625,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/18_witch_far.png",
+    "sha256": "5ce09f35471a7aac70ba9840f98fe4561c99a93aabb15da040333c9d09717881",
+    "bytes": 1349382,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/19_witch_near.png",
+    "sha256": "9c5c5877c3df4469586ba561478e0b30aa1b1e393a2bdbc79c8007cda9a6c473",
+    "bytes": 1348680,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/20_witch_recovered.png",
+    "sha256": "826c553457c6d703801ed5bea72223e54045f0014aeff864a9589d44fd25debd",
+    "bytes": 1357650,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/21_witch_reused.png",
+    "sha256": "5257870c17c1928d69552f01c986dbeaaf6e78fbe5618b3b57c7d51dbd00735b",
+    "bytes": 1339988,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_retry/captures/22_moving_animation.png",
+    "sha256": "fafb1c73bbe9703e94741d3308df4a4adc492178c5168160f60e09e2d1e2fa81",
+    "bytes": 1339912,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/00_setup.png",
+    "sha256": "f78081d41a139516682c460206b665d46d8ae5adfe04add9901c784383ecfc8f",
+    "bytes": 1338927,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/01_dark_plateau.png",
+    "sha256": "1883393fc59b6c48ae321b5cba27b8ba701900ce34deb731742d5a96e0880eca",
+    "bytes": 1338709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/02_light_entry.png",
+    "sha256": "98c61632ab4bda5955fd46f0cae24c9004229383ded783b91a51fd5122316367",
+    "bytes": 1339742,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/03_light_plateau.png",
+    "sha256": "98761f6e5dd1b647fb9e379585c6c01a5cf6f6df5a6453efe443a56074617d15",
+    "bytes": 1339437,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/04_direct_reveal.png",
+    "sha256": "08ede21e3631bce10d843ee5853c763533fbd2f0447adbe59f4aba244fc75302",
+    "bytes": 1339413,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/05_hit_peak.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/06_settings_same_frame.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/07_flash_reduced.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/08_flash_normal.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/09_hit_decay.png",
+    "sha256": "85b96504ca8cb73a301699b214042e514bb6873d9e0a65e9573300a3a24dd28b",
+    "bytes": 1338881,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/10_hit_zero.png",
+    "sha256": "4a827c0092eb24ee1cf6dd9bd3f4699ef4d1e4c39bb0b7cec24609e1978ba0f2",
+    "bytes": 1338414,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/11_light_exit.png",
+    "sha256": "2da59eed213a8cc22d2fdcede936e1df105876accc24864457ad496cab17498a",
+    "bytes": 1338202,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/12_shared_material_isolation.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/13_death_no_tick.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/14_same_frame_reuse.png",
+    "sha256": "952be909c59217175734c3c0d88bbafb14328bd2ba252623fc981e3245751e38",
+    "bytes": 1339010,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/15_reused_visible.png",
+    "sha256": "573f7f905add72dadf9c58182adadf95666b7bce10049d8b837fa049d3db0457",
+    "bytes": 1339412,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/16_repeat_setup.png",
+    "sha256": "f75051233817b509f24c0a1cd276d8860219b1979698f03c4e51f044075caa80",
+    "bytes": 1339312,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "4ccda9d625aa6af154163e0e39cb374084ead4f6c1123cd20ec1097af9c95aa4",
+    "bytes": 1339625,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/18_witch_far.png",
+    "sha256": "5ce09f35471a7aac70ba9840f98fe4561c99a93aabb15da040333c9d09717881",
+    "bytes": 1349382,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/19_witch_near.png",
+    "sha256": "9c5c5877c3df4469586ba561478e0b30aa1b1e393a2bdbc79c8007cda9a6c473",
+    "bytes": 1348680,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/20_witch_recovered.png",
+    "sha256": "826c553457c6d703801ed5bea72223e54045f0014aeff864a9589d44fd25debd",
+    "bytes": 1357650,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/21_witch_reused.png",
+    "sha256": "5257870c17c1928d69552f01c986dbeaaf6e78fbe5618b3b57c7d51dbd00735b",
+    "bytes": 1339988,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1280_verbose/captures/22_moving_animation.png",
+    "sha256": "fafb1c73bbe9703e94741d3308df4a4adc492178c5168160f60e09e2d1e2fa81",
+    "bytes": 1339912,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/00_setup.png",
+    "sha256": "5fe5cc0d48bf2b1ddcf9f4ece59f894f31db396e4f0ecb498ebaaaeb4203149e",
+    "bytes": 2472048,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/01_dark_plateau.png",
+    "sha256": "dcb5d7ad5a7390a2a2dffb24afbbaaef5ab8049f86e8a8ce0624823ef5cfbef8",
+    "bytes": 2473620,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/02_light_entry.png",
+    "sha256": "0aeba1134de0d119e359a655ed67406729299eed02230ed21302da2dd9a508f4",
+    "bytes": 2474688,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/03_light_plateau.png",
+    "sha256": "e1118fb2131419e8fdd5cc445018afa1db26d3e163039296c7df308b72b8a8ad",
+    "bytes": 2474731,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/04_direct_reveal.png",
+    "sha256": "2d338bb12b224389650c46a0f92bd01dbf05a2e74baced515308bc1fc2618c34",
+    "bytes": 2474821,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/05_hit_peak.png",
+    "sha256": "ab64ab2d4f52f07a2e162aa916bb588cff39bfd89b792e79de0a6566f44eed87",
+    "bytes": 2471847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/06_settings_same_frame.png",
+    "sha256": "3ae1fa909134f5963008f44df0153d501dd9e0e642525353789fea25cd278cb2",
+    "bytes": 2474641,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/07_flash_reduced.png",
+    "sha256": "3ae1fa909134f5963008f44df0153d501dd9e0e642525353789fea25cd278cb2",
+    "bytes": 2474641,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/08_flash_normal.png",
+    "sha256": "ab64ab2d4f52f07a2e162aa916bb588cff39bfd89b792e79de0a6566f44eed87",
+    "bytes": 2471847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/09_hit_decay.png",
+    "sha256": "3d67cc1e1c45782cdceebcf19f44bc0152fb2d050d8e301006a044b3436fe6ed",
+    "bytes": 2473005,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/10_hit_zero.png",
+    "sha256": "fee643a21f991763c33c3848afa6a4aecd35044b2bb7e4d420430c08d49ab18d",
+    "bytes": 2472287,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/11_light_exit.png",
+    "sha256": "3b27562276dfebc34cdacd56ed53376c114ec203bf84fc54a6014219481ad1c3",
+    "bytes": 2471501,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/12_shared_material_isolation.png",
+    "sha256": "4b339fed4927334ec9821d1446f0be948badb62264f9b3bfa9e6dd16d306413c",
+    "bytes": 2469754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/13_death_no_tick.png",
+    "sha256": "4b339fed4927334ec9821d1446f0be948badb62264f9b3bfa9e6dd16d306413c",
+    "bytes": 2469754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/14_same_frame_reuse.png",
+    "sha256": "f61f1223391f5db47ca0ab66f280a3085263fd7a99e2dc1ef5d3e1cc9993c4f2",
+    "bytes": 2473581,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/15_reused_visible.png",
+    "sha256": "016a6cfcff11a7afc78bd3523945bd18bcc037e6343bbd65be4e84c32ee8e337",
+    "bytes": 2475097,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/16_repeat_setup.png",
+    "sha256": "879b01b2294abf71211759a02cc3205fbb89ec0098b51f3ffbfc76cb78a32196",
+    "bytes": 2473963,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "e4dd90915170615421344c9c3855fa467d661691d147934460a37baa57988461",
+    "bytes": 2475498,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/18_witch_far.png",
+    "sha256": "17658e95c18d8fc407973bdfc540c4bbc43d1789fb3dd8f602e51349d4ac0f50",
+    "bytes": 2495560,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/19_witch_near.png",
+    "sha256": "e446dc8a587bb6c5efb0e81541f0ecdc4382359e60513b0243804247af3914ea",
+    "bytes": 2482957,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/20_witch_recovered.png",
+    "sha256": "8b5f27a695aa73df3005b6a26858f2f7bb11f66ddd5247e86d25ef8c072191e2",
+    "bytes": 2505770,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/21_witch_reused.png",
+    "sha256": "bc5b52624eea17e326d71bfe39ee8bff17ffdbba1a90297042b71be17b258cf8",
+    "bytes": 2474570,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b1_1920_final/captures/22_moving_animation.png",
+    "sha256": "085ad134f1b0f1673aa010ad72f91fc4eeb0de5b3c8a707738d3adfdcf88e0ab",
+    "bytes": 2475443,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/00_setup.png",
+    "sha256": "f78081d41a139516682c460206b665d46d8ae5adfe04add9901c784383ecfc8f",
+    "bytes": 1338927,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/01_dark_plateau.png",
+    "sha256": "1883393fc59b6c48ae321b5cba27b8ba701900ce34deb731742d5a96e0880eca",
+    "bytes": 1338709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/02_light_entry.png",
+    "sha256": "98c61632ab4bda5955fd46f0cae24c9004229383ded783b91a51fd5122316367",
+    "bytes": 1339742,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/03_light_plateau.png",
+    "sha256": "98761f6e5dd1b647fb9e379585c6c01a5cf6f6df5a6453efe443a56074617d15",
+    "bytes": 1339437,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/04_direct_reveal.png",
+    "sha256": "08ede21e3631bce10d843ee5853c763533fbd2f0447adbe59f4aba244fc75302",
+    "bytes": 1339413,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/05_hit_peak.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/06_settings_same_frame.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/07_flash_reduced.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/08_flash_normal.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/09_hit_decay.png",
+    "sha256": "85b96504ca8cb73a301699b214042e514bb6873d9e0a65e9573300a3a24dd28b",
+    "bytes": 1338881,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/10_hit_zero.png",
+    "sha256": "4a827c0092eb24ee1cf6dd9bd3f4699ef4d1e4c39bb0b7cec24609e1978ba0f2",
+    "bytes": 1338414,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/11_light_exit.png",
+    "sha256": "2da59eed213a8cc22d2fdcede936e1df105876accc24864457ad496cab17498a",
+    "bytes": 1338202,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/12_shared_material_isolation.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/13_death_no_tick.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/14_same_frame_reuse.png",
+    "sha256": "952be909c59217175734c3c0d88bbafb14328bd2ba252623fc981e3245751e38",
+    "bytes": 1339010,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/15_reused_visible.png",
+    "sha256": "573f7f905add72dadf9c58182adadf95666b7bce10049d8b837fa049d3db0457",
+    "bytes": 1339412,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/16_repeat_setup.png",
+    "sha256": "f75051233817b509f24c0a1cd276d8860219b1979698f03c4e51f044075caa80",
+    "bytes": 1339312,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "4ccda9d625aa6af154163e0e39cb374084ead4f6c1123cd20ec1097af9c95aa4",
+    "bytes": 1339625,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/18_witch_far.png",
+    "sha256": "5ce09f35471a7aac70ba9840f98fe4561c99a93aabb15da040333c9d09717881",
+    "bytes": 1349382,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/19_witch_near.png",
+    "sha256": "9c5c5877c3df4469586ba561478e0b30aa1b1e393a2bdbc79c8007cda9a6c473",
+    "bytes": 1348680,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/20_witch_recovered.png",
+    "sha256": "826c553457c6d703801ed5bea72223e54045f0014aeff864a9589d44fd25debd",
+    "bytes": 1357650,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/21_witch_reused.png",
+    "sha256": "5257870c17c1928d69552f01c986dbeaaf6e78fbe5618b3b57c7d51dbd00735b",
+    "bytes": 1339988,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1280_final/captures/22_moving_animation.png",
+    "sha256": "fafb1c73bbe9703e94741d3308df4a4adc492178c5168160f60e09e2d1e2fa81",
+    "bytes": 1339912,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/00_setup.png",
+    "sha256": "5fe5cc0d48bf2b1ddcf9f4ece59f894f31db396e4f0ecb498ebaaaeb4203149e",
+    "bytes": 2472048,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/01_dark_plateau.png",
+    "sha256": "dcb5d7ad5a7390a2a2dffb24afbbaaef5ab8049f86e8a8ce0624823ef5cfbef8",
+    "bytes": 2473620,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/02_light_entry.png",
+    "sha256": "0aeba1134de0d119e359a655ed67406729299eed02230ed21302da2dd9a508f4",
+    "bytes": 2474688,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/03_light_plateau.png",
+    "sha256": "e1118fb2131419e8fdd5cc445018afa1db26d3e163039296c7df308b72b8a8ad",
+    "bytes": 2474731,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/04_direct_reveal.png",
+    "sha256": "2d338bb12b224389650c46a0f92bd01dbf05a2e74baced515308bc1fc2618c34",
+    "bytes": 2474821,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/05_hit_peak.png",
+    "sha256": "ab64ab2d4f52f07a2e162aa916bb588cff39bfd89b792e79de0a6566f44eed87",
+    "bytes": 2471847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/06_settings_same_frame.png",
+    "sha256": "3ae1fa909134f5963008f44df0153d501dd9e0e642525353789fea25cd278cb2",
+    "bytes": 2474641,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/07_flash_reduced.png",
+    "sha256": "3ae1fa909134f5963008f44df0153d501dd9e0e642525353789fea25cd278cb2",
+    "bytes": 2474641,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/08_flash_normal.png",
+    "sha256": "ab64ab2d4f52f07a2e162aa916bb588cff39bfd89b792e79de0a6566f44eed87",
+    "bytes": 2471847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/09_hit_decay.png",
+    "sha256": "3d67cc1e1c45782cdceebcf19f44bc0152fb2d050d8e301006a044b3436fe6ed",
+    "bytes": 2473005,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/10_hit_zero.png",
+    "sha256": "fee643a21f991763c33c3848afa6a4aecd35044b2bb7e4d420430c08d49ab18d",
+    "bytes": 2472287,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/11_light_exit.png",
+    "sha256": "3b27562276dfebc34cdacd56ed53376c114ec203bf84fc54a6014219481ad1c3",
+    "bytes": 2471501,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/12_shared_material_isolation.png",
+    "sha256": "4b339fed4927334ec9821d1446f0be948badb62264f9b3bfa9e6dd16d306413c",
+    "bytes": 2469754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/13_death_no_tick.png",
+    "sha256": "4b339fed4927334ec9821d1446f0be948badb62264f9b3bfa9e6dd16d306413c",
+    "bytes": 2469754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/14_same_frame_reuse.png",
+    "sha256": "f61f1223391f5db47ca0ab66f280a3085263fd7a99e2dc1ef5d3e1cc9993c4f2",
+    "bytes": 2473581,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/15_reused_visible.png",
+    "sha256": "016a6cfcff11a7afc78bd3523945bd18bcc037e6343bbd65be4e84c32ee8e337",
+    "bytes": 2475097,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/16_repeat_setup.png",
+    "sha256": "879b01b2294abf71211759a02cc3205fbb89ec0098b51f3ffbfc76cb78a32196",
+    "bytes": 2473963,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "e4dd90915170615421344c9c3855fa467d661691d147934460a37baa57988461",
+    "bytes": 2475498,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/18_witch_far.png",
+    "sha256": "17658e95c18d8fc407973bdfc540c4bbc43d1789fb3dd8f602e51349d4ac0f50",
+    "bytes": 2495560,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/19_witch_near.png",
+    "sha256": "e446dc8a587bb6c5efb0e81541f0ecdc4382359e60513b0243804247af3914ea",
+    "bytes": 2482957,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/20_witch_recovered.png",
+    "sha256": "8b5f27a695aa73df3005b6a26858f2f7bb11f66ddd5247e86d25ef8c072191e2",
+    "bytes": 2505770,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/21_witch_reused.png",
+    "sha256": "bc5b52624eea17e326d71bfe39ee8bff17ffdbba1a90297042b71be17b258cf8",
+    "bytes": 2474570,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/b2_1920_final/captures/22_moving_animation.png",
+    "sha256": "085ad134f1b0f1673aa010ad72f91fc4eeb0de5b3c8a707738d3adfdcf88e0ab",
+    "bytes": 2475443,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/00_setup.png",
+    "sha256": "f78081d41a139516682c460206b665d46d8ae5adfe04add9901c784383ecfc8f",
+    "bytes": 1338927,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/01_dark_plateau.png",
+    "sha256": "1883393fc59b6c48ae321b5cba27b8ba701900ce34deb731742d5a96e0880eca",
+    "bytes": 1338709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/02_light_entry.png",
+    "sha256": "98c61632ab4bda5955fd46f0cae24c9004229383ded783b91a51fd5122316367",
+    "bytes": 1339742,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/03_light_plateau.png",
+    "sha256": "98761f6e5dd1b647fb9e379585c6c01a5cf6f6df5a6453efe443a56074617d15",
+    "bytes": 1339437,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/04_direct_reveal.png",
+    "sha256": "08ede21e3631bce10d843ee5853c763533fbd2f0447adbe59f4aba244fc75302",
+    "bytes": 1339413,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/05_hit_peak.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/06_settings_same_frame.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/07_flash_reduced.png",
+    "sha256": "93026136cdc4a0a8bffa1a9b84fdbd288ce4fe26bd8da4e8247c9733bc5a6968",
+    "bytes": 1339636,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/08_flash_normal.png",
+    "sha256": "2b6b633ab487decfc616d81a8336288bd36b1ef7ef37b1d0564f85284628862f",
+    "bytes": 1338367,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/09_hit_decay.png",
+    "sha256": "85b96504ca8cb73a301699b214042e514bb6873d9e0a65e9573300a3a24dd28b",
+    "bytes": 1338881,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/10_hit_zero.png",
+    "sha256": "4a827c0092eb24ee1cf6dd9bd3f4699ef4d1e4c39bb0b7cec24609e1978ba0f2",
+    "bytes": 1338414,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/11_light_exit.png",
+    "sha256": "2da59eed213a8cc22d2fdcede936e1df105876accc24864457ad496cab17498a",
+    "bytes": 1338202,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/12_shared_material_isolation.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/13_death_no_tick.png",
+    "sha256": "f529da3d978d8719b5902b03535e62ab7a0d8c92e5985b31d8627fdf5e869520",
+    "bytes": 1337364,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/14_same_frame_reuse.png",
+    "sha256": "952be909c59217175734c3c0d88bbafb14328bd2ba252623fc981e3245751e38",
+    "bytes": 1339010,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/15_reused_visible.png",
+    "sha256": "573f7f905add72dadf9c58182adadf95666b7bce10049d8b837fa049d3db0457",
+    "bytes": 1339412,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/16_repeat_setup.png",
+    "sha256": "f75051233817b509f24c0a1cd276d8860219b1979698f03c4e51f044075caa80",
+    "bytes": 1339312,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "4ccda9d625aa6af154163e0e39cb374084ead4f6c1123cd20ec1097af9c95aa4",
+    "bytes": 1339625,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/18_witch_far.png",
+    "sha256": "5ce09f35471a7aac70ba9840f98fe4561c99a93aabb15da040333c9d09717881",
+    "bytes": 1349382,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/19_witch_near.png",
+    "sha256": "9c5c5877c3df4469586ba561478e0b30aa1b1e393a2bdbc79c8007cda9a6c473",
+    "bytes": 1348680,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/20_witch_recovered.png",
+    "sha256": "826c553457c6d703801ed5bea72223e54045f0014aeff864a9589d44fd25debd",
+    "bytes": 1357650,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/21_witch_reused.png",
+    "sha256": "5257870c17c1928d69552f01c986dbeaaf6e78fbe5618b3b57c7d51dbd00735b",
+    "bytes": 1339988,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1280_final/captures/22_moving_animation.png",
+    "sha256": "fafb1c73bbe9703e94741d3308df4a4adc492178c5168160f60e09e2d1e2fa81",
+    "bytes": 1339912,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/00_setup.png",
+    "sha256": "5fe5cc0d48bf2b1ddcf9f4ece59f894f31db396e4f0ecb498ebaaaeb4203149e",
+    "bytes": 2472048,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/01_dark_plateau.png",
+    "sha256": "dcb5d7ad5a7390a2a2dffb24afbbaaef5ab8049f86e8a8ce0624823ef5cfbef8",
+    "bytes": 2473620,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/02_light_entry.png",
+    "sha256": "0aeba1134de0d119e359a655ed67406729299eed02230ed21302da2dd9a508f4",
+    "bytes": 2474688,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/03_light_plateau.png",
+    "sha256": "e1118fb2131419e8fdd5cc445018afa1db26d3e163039296c7df308b72b8a8ad",
+    "bytes": 2474731,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/04_direct_reveal.png",
+    "sha256": "2d338bb12b224389650c46a0f92bd01dbf05a2e74baced515308bc1fc2618c34",
+    "bytes": 2474821,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/05_hit_peak.png",
+    "sha256": "ab64ab2d4f52f07a2e162aa916bb588cff39bfd89b792e79de0a6566f44eed87",
+    "bytes": 2471847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/06_settings_same_frame.png",
+    "sha256": "3ae1fa909134f5963008f44df0153d501dd9e0e642525353789fea25cd278cb2",
+    "bytes": 2474641,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/07_flash_reduced.png",
+    "sha256": "3ae1fa909134f5963008f44df0153d501dd9e0e642525353789fea25cd278cb2",
+    "bytes": 2474641,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/08_flash_normal.png",
+    "sha256": "ab64ab2d4f52f07a2e162aa916bb588cff39bfd89b792e79de0a6566f44eed87",
+    "bytes": 2471847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/09_hit_decay.png",
+    "sha256": "3d67cc1e1c45782cdceebcf19f44bc0152fb2d050d8e301006a044b3436fe6ed",
+    "bytes": 2473005,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/10_hit_zero.png",
+    "sha256": "fee643a21f991763c33c3848afa6a4aecd35044b2bb7e4d420430c08d49ab18d",
+    "bytes": 2472287,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/11_light_exit.png",
+    "sha256": "3b27562276dfebc34cdacd56ed53376c114ec203bf84fc54a6014219481ad1c3",
+    "bytes": 2471501,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/12_shared_material_isolation.png",
+    "sha256": "4b339fed4927334ec9821d1446f0be948badb62264f9b3bfa9e6dd16d306413c",
+    "bytes": 2469754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/13_death_no_tick.png",
+    "sha256": "4b339fed4927334ec9821d1446f0be948badb62264f9b3bfa9e6dd16d306413c",
+    "bytes": 2469754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/14_same_frame_reuse.png",
+    "sha256": "f61f1223391f5db47ca0ab66f280a3085263fd7a99e2dc1ef5d3e1cc9993c4f2",
+    "bytes": 2473581,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/15_reused_visible.png",
+    "sha256": "016a6cfcff11a7afc78bd3523945bd18bcc037e6343bbd65be4e84c32ee8e337",
+    "bytes": 2475097,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/16_repeat_setup.png",
+    "sha256": "879b01b2294abf71211759a02cc3205fbb89ec0098b51f3ffbfc76cb78a32196",
+    "bytes": 2473963,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/17_fixture_post_tick_assignment.png",
+    "sha256": "e4dd90915170615421344c9c3855fa467d661691d147934460a37baa57988461",
+    "bytes": 2475498,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/18_witch_far.png",
+    "sha256": "17658e95c18d8fc407973bdfc540c4bbc43d1789fb3dd8f602e51349d4ac0f50",
+    "bytes": 2495560,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/19_witch_near.png",
+    "sha256": "e446dc8a587bb6c5efb0e81541f0ecdc4382359e60513b0243804247af3914ea",
+    "bytes": 2482957,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/20_witch_recovered.png",
+    "sha256": "8b5f27a695aa73df3005b6a26858f2f7bb11f66ddd5247e86d25ef8c072191e2",
+    "bytes": 2505770,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/21_witch_reused.png",
+    "sha256": "bc5b52624eea17e326d71bfe39ee8bff17ffdbba1a90297042b71be17b258cf8",
+    "bytes": 2474570,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/runs/c_1920_final/captures/22_moving_animation.png",
+    "sha256": "085ad134f1b0f1673aa010ad72f91fc4eeb0de5b3c8a707738d3adfdcf88e0ab",
+    "bytes": 2475443,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/dark_plateau_overlay.png",
+    "sha256": "7f3f277c5ec1394908ae43281d8fd7e9c42fa1637cbc52f46a8523068acec13d",
+    "bytes": 1344059,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/dark_plateau_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/dark_plateau_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/death_no_tick_overlay.png",
+    "sha256": "3f28f38a683e5c6e0cd9b8f532a15159fd96f5144da3335a807149e4c9f0a9ae",
+    "bytes": 1342462,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/death_no_tick_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/death_no_tick_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/direct_reveal_overlay.png",
+    "sha256": "b9e026ed17e80bd55e29cc802273e5d1234101aba1cd1aa38ab1f2dbe4808e28",
+    "bytes": 1344709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/direct_reveal_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/direct_reveal_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/fixture_post_tick_assignment_overlay.png",
+    "sha256": "56c3a590d12fa7697548092098ae7744d8a0920dc78573337e320ed751abba43",
+    "bytes": 1344954,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/fixture_post_tick_assignment_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/fixture_post_tick_assignment_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/flash_normal_overlay.png",
+    "sha256": "f8079fe7d851f06cf48a76111d015f3ca0dd55b68c62d4e7182de9214e5de76f",
+    "bytes": 1343295,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/flash_normal_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/flash_normal_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/flash_reduced_overlay.png",
+    "sha256": "087555b1a57002e9fe4649f3c08385f55b6a02fd4987079bedd2e5c314e64d55",
+    "bytes": 1344247,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/flash_reduced_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/flash_reduced_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_decay_overlay.png",
+    "sha256": "a26200981581131a73dabbcfafd2c8b9aa9816cb047ce25fca50ce55429fbe31",
+    "bytes": 1343705,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_decay_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_decay_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_peak_overlay.png",
+    "sha256": "f8079fe7d851f06cf48a76111d015f3ca0dd55b68c62d4e7182de9214e5de76f",
+    "bytes": 1343295,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_peak_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_peak_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_zero_overlay.png",
+    "sha256": "99c81a594fa806a96125b8d9e33ed7c8d548822020d7336d70086a0804816576",
+    "bytes": 1343754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_zero_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/hit_zero_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_entry_overlay.png",
+    "sha256": "00cb14dcb832abc18590ce7098b94c3e8db31bfb1ae2fb996592cde27d2280b5",
+    "bytes": 1344854,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_entry_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_entry_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_exit_overlay.png",
+    "sha256": "81846b66e7385aad5fecee9dd6123dab0000066ea9dca4e19db6f80f179f31d3",
+    "bytes": 1343208,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_exit_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_exit_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_plateau_overlay.png",
+    "sha256": "3688d5beaaf6d6e514a481c91be1776373e3f0953b35cef467ffedd1ae7f35f6",
+    "bytes": 1344423,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_plateau_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/light_plateau_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/moving_animation_overlay.png",
+    "sha256": "52cc1f8e1309243d91bb5de7f7a1da786735315a061575fd43c06360ce0ba452",
+    "bytes": 1344723,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/moving_animation_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/moving_animation_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/repeat_setup_overlay.png",
+    "sha256": "e731ba1b1afdcc8d79f382c01b6ad6ff0f7f658dfbc4d8c8b6bb409e7efc722f",
+    "bytes": 1344366,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/repeat_setup_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/repeat_setup_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/reused_visible_overlay.png",
+    "sha256": "ff1f4a0b907acc5bcd38ff26b077009ded5e8bd59c137054fe688b5c467bb7bd",
+    "bytes": 1344587,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/reused_visible_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/reused_visible_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/same_frame_reuse_overlay.png",
+    "sha256": "92506817ebeb7313c98e64652a3270019236f62ca84fc4f89e60a9a14644b3b4",
+    "bytes": 1344050,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/same_frame_reuse_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/same_frame_reuse_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/settings_same_frame_overlay.png",
+    "sha256": "087555b1a57002e9fe4649f3c08385f55b6a02fd4987079bedd2e5c314e64d55",
+    "bytes": 1344247,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/settings_same_frame_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/settings_same_frame_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/setup_overlay.png",
+    "sha256": "bd29eaddd1a99c20c6bec367e93425e42371ddb0474f73734d040826a0cbc619",
+    "bytes": 1343724,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/setup_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/setup_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/shared_material_isolation_overlay.png",
+    "sha256": "3f28f38a683e5c6e0cd9b8f532a15159fd96f5144da3335a807149e4c9f0a9ae",
+    "bytes": 1342462,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/shared_material_isolation_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/shared_material_isolation_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_far_overlay.png",
+    "sha256": "49544ba1e33fd5d90d768ae0d572addaaf8b7ef69647acf13acc66469af9867f",
+    "bytes": 1356153,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_far_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_far_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_near_overlay.png",
+    "sha256": "7a862aec1c1b379d9426e7a79151f4c913d76af5ce9614c0806519d976a76d0a",
+    "bytes": 1352383,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_near_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_near_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_recovered_overlay.png",
+    "sha256": "fb770e9645da4ae85ce44863d4d41085c932d078e702620aba28ae8948f572f3",
+    "bytes": 1362608,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_recovered_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_recovered_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_reused_overlay.png",
+    "sha256": "cc804ea00e6f03c5165970cb2a2e6ecc559d2ddfa23e8f7dd0c0d761e16b10ff",
+    "bytes": 1344388,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_reused_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1280/witch_reused_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/dark_plateau_overlay.png",
+    "sha256": "cbe388d66e4f007b5a938442c777df0e085cbe6c8db7db7ea2e1b235aedfdbef",
+    "bytes": 2515066,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/dark_plateau_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/dark_plateau_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/death_no_tick_overlay.png",
+    "sha256": "0d65279ccc3c19dc3f759ce2eabe52ad047a0d27097b1d5dcc1010ca8b7fdd8a",
+    "bytes": 2511166,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/death_no_tick_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/death_no_tick_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/direct_reveal_overlay.png",
+    "sha256": "b94089b7a650afc85b9aeee0c091b6b84cb10e27f16a10415cdeacdffc973814",
+    "bytes": 2516107,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/direct_reveal_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/direct_reveal_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/fixture_post_tick_assignment_overlay.png",
+    "sha256": "65a94a6cfc0174890782200e135038fbb219a4585b7a0be23190d45f6944fdd1",
+    "bytes": 2516603,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/fixture_post_tick_assignment_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/fixture_post_tick_assignment_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/flash_normal_overlay.png",
+    "sha256": "57d7aa7e0effc6e6fc3a410b61d69799cdc800c27c9040d122c239ff1cd6e5b1",
+    "bytes": 2513442,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/flash_normal_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/flash_normal_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/flash_reduced_overlay.png",
+    "sha256": "8a4a43f648325b43dd7d727e6818326c0ef9410e0fd8a8dac55cb1a990e34988",
+    "bytes": 2515610,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/flash_reduced_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/flash_reduced_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_decay_overlay.png",
+    "sha256": "33fcf2bb9c1757500f2d8700d6d94278374b0dd3c59ed5c145c98ced91c7ee39",
+    "bytes": 2514486,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_decay_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_decay_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_peak_overlay.png",
+    "sha256": "57d7aa7e0effc6e6fc3a410b61d69799cdc800c27c9040d122c239ff1cd6e5b1",
+    "bytes": 2513442,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_peak_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_peak_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_zero_overlay.png",
+    "sha256": "5d94a2544c1b732527f51127f898b901714a132ce0641fab8ffacab18850bd2c",
+    "bytes": 2513847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_zero_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/hit_zero_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_entry_overlay.png",
+    "sha256": "cf19b9ca0685d17c435f99dab2e9a5353ecd19558e24d9153ee27a2ebec2ffde",
+    "bytes": 2515973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_entry_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_entry_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_exit_overlay.png",
+    "sha256": "add332b6e8c3e3e6d98e85f7f802134f5df9814ab7c5def9098fefd2968289c8",
+    "bytes": 2513191,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_exit_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_exit_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_plateau_overlay.png",
+    "sha256": "fcb86e164a4d6981cd9b5e5d148332c6fb28b4325b16e2fa3de739fa7655c8c8",
+    "bytes": 2515586,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_plateau_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/light_plateau_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/moving_animation_overlay.png",
+    "sha256": "cbe975fd37924f05a79c0a1a68e53d4bde147cf56f72266532823d4a5882b34b",
+    "bytes": 2516310,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/moving_animation_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/moving_animation_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/repeat_setup_overlay.png",
+    "sha256": "8ae62234fa0ca22f9f83ef080c63019e2c144b68201119170eb6fb0fa69180e2",
+    "bytes": 2515271,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/repeat_setup_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/repeat_setup_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/reused_visible_overlay.png",
+    "sha256": "1a0baac19506a002ed7a9a2a5e85e159504192f287af44c7b03594bcdaa23f95",
+    "bytes": 2516282,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/reused_visible_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/reused_visible_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/same_frame_reuse_overlay.png",
+    "sha256": "04c299d0db31db64c399582f6a64b738859bd966091482384ee8dcb1b745243d",
+    "bytes": 2514928,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/same_frame_reuse_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/same_frame_reuse_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/settings_same_frame_overlay.png",
+    "sha256": "8a4a43f648325b43dd7d727e6818326c0ef9410e0fd8a8dac55cb1a990e34988",
+    "bytes": 2515610,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/settings_same_frame_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/settings_same_frame_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/setup_overlay.png",
+    "sha256": "8bac03fb376b8f70b9ad979bed4022b0a958a7f53c8a33cde1cc6fa93a6ad348",
+    "bytes": 2513600,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/setup_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/setup_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/shared_material_isolation_overlay.png",
+    "sha256": "0d65279ccc3c19dc3f759ce2eabe52ad047a0d27097b1d5dcc1010ca8b7fdd8a",
+    "bytes": 2511166,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/shared_material_isolation_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/shared_material_isolation_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_far_overlay.png",
+    "sha256": "34ebb77a76cd0b1031f169c283d4ffdc9d438bc61a17294a4c54346f6f5b6fc5",
+    "bytes": 2537858,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_far_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_far_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_near_overlay.png",
+    "sha256": "757f97fe6bb63e69e1bb65efc98ec691bba476b62be8d4f4842f8702d9047abe",
+    "bytes": 2525405,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_near_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_near_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_recovered_overlay.png",
+    "sha256": "6ba0fcadbf68b4c9637ca35bfc9e31bc7b751909cf0f9d36cb0e0ee99eab4954",
+    "bytes": 2548916,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_recovered_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_recovered_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_reused_overlay.png",
+    "sha256": "32b77c0a0c71eebb33e39889bb76c7f40c920ce9789d889a829d2bcf71c1b71d",
+    "bytes": 2515444,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_reused_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/ab_1920/witch_reused_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/dark_plateau_overlay.png",
+    "sha256": "7f3f277c5ec1394908ae43281d8fd7e9c42fa1637cbc52f46a8523068acec13d",
+    "bytes": 1344059,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/dark_plateau_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/dark_plateau_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/death_no_tick_overlay.png",
+    "sha256": "3f28f38a683e5c6e0cd9b8f532a15159fd96f5144da3335a807149e4c9f0a9ae",
+    "bytes": 1342462,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/death_no_tick_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/death_no_tick_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/direct_reveal_overlay.png",
+    "sha256": "b9e026ed17e80bd55e29cc802273e5d1234101aba1cd1aa38ab1f2dbe4808e28",
+    "bytes": 1344709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/direct_reveal_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/direct_reveal_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/fixture_post_tick_assignment_overlay.png",
+    "sha256": "56c3a590d12fa7697548092098ae7744d8a0920dc78573337e320ed751abba43",
+    "bytes": 1344954,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/fixture_post_tick_assignment_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/fixture_post_tick_assignment_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/flash_normal_overlay.png",
+    "sha256": "f8079fe7d851f06cf48a76111d015f3ca0dd55b68c62d4e7182de9214e5de76f",
+    "bytes": 1343295,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/flash_normal_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/flash_normal_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/flash_reduced_overlay.png",
+    "sha256": "087555b1a57002e9fe4649f3c08385f55b6a02fd4987079bedd2e5c314e64d55",
+    "bytes": 1344247,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/flash_reduced_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/flash_reduced_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_decay_overlay.png",
+    "sha256": "a26200981581131a73dabbcfafd2c8b9aa9816cb047ce25fca50ce55429fbe31",
+    "bytes": 1343705,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_decay_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_decay_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_peak_overlay.png",
+    "sha256": "f8079fe7d851f06cf48a76111d015f3ca0dd55b68c62d4e7182de9214e5de76f",
+    "bytes": 1343295,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_peak_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_peak_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_zero_overlay.png",
+    "sha256": "99c81a594fa806a96125b8d9e33ed7c8d548822020d7336d70086a0804816576",
+    "bytes": 1343754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_zero_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/hit_zero_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_entry_overlay.png",
+    "sha256": "00cb14dcb832abc18590ce7098b94c3e8db31bfb1ae2fb996592cde27d2280b5",
+    "bytes": 1344854,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_entry_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_entry_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_exit_overlay.png",
+    "sha256": "81846b66e7385aad5fecee9dd6123dab0000066ea9dca4e19db6f80f179f31d3",
+    "bytes": 1343208,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_exit_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_exit_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_plateau_overlay.png",
+    "sha256": "3688d5beaaf6d6e514a481c91be1776373e3f0953b35cef467ffedd1ae7f35f6",
+    "bytes": 1344423,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_plateau_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/light_plateau_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/moving_animation_overlay.png",
+    "sha256": "52cc1f8e1309243d91bb5de7f7a1da786735315a061575fd43c06360ce0ba452",
+    "bytes": 1344723,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/moving_animation_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/moving_animation_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/repeat_setup_overlay.png",
+    "sha256": "e731ba1b1afdcc8d79f382c01b6ad6ff0f7f658dfbc4d8c8b6bb409e7efc722f",
+    "bytes": 1344366,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/repeat_setup_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/repeat_setup_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/reused_visible_overlay.png",
+    "sha256": "ff1f4a0b907acc5bcd38ff26b077009ded5e8bd59c137054fe688b5c467bb7bd",
+    "bytes": 1344587,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/reused_visible_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/reused_visible_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/same_frame_reuse_overlay.png",
+    "sha256": "92506817ebeb7313c98e64652a3270019236f62ca84fc4f89e60a9a14644b3b4",
+    "bytes": 1344050,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/same_frame_reuse_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/same_frame_reuse_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/settings_same_frame_overlay.png",
+    "sha256": "087555b1a57002e9fe4649f3c08385f55b6a02fd4987079bedd2e5c314e64d55",
+    "bytes": 1344247,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/settings_same_frame_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/settings_same_frame_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/setup_overlay.png",
+    "sha256": "bd29eaddd1a99c20c6bec367e93425e42371ddb0474f73734d040826a0cbc619",
+    "bytes": 1343724,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/setup_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/setup_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/shared_material_isolation_overlay.png",
+    "sha256": "3f28f38a683e5c6e0cd9b8f532a15159fd96f5144da3335a807149e4c9f0a9ae",
+    "bytes": 1342462,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/shared_material_isolation_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/shared_material_isolation_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_far_overlay.png",
+    "sha256": "49544ba1e33fd5d90d768ae0d572addaaf8b7ef69647acf13acc66469af9867f",
+    "bytes": 1356153,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_far_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_far_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_near_overlay.png",
+    "sha256": "7a862aec1c1b379d9426e7a79151f4c913d76af5ce9614c0806519d976a76d0a",
+    "bytes": 1352383,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_near_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_near_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_recovered_overlay.png",
+    "sha256": "fb770e9645da4ae85ce44863d4d41085c932d078e702620aba28ae8948f572f3",
+    "bytes": 1362608,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_recovered_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_recovered_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_reused_overlay.png",
+    "sha256": "cc804ea00e6f03c5165970cb2a2e6ecc559d2ddfa23e8f7dd0c0d761e16b10ff",
+    "bytes": 1344388,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_reused_rgb_diff.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1280/witch_reused_rgba_diff.png",
+    "sha256": "1888afb417795a8c083ca989c44b393ce328cf64ff5585b1e0b01f97f838b8d6",
+    "bytes": 3653,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/dark_plateau_overlay.png",
+    "sha256": "cbe388d66e4f007b5a938442c777df0e085cbe6c8db7db7ea2e1b235aedfdbef",
+    "bytes": 2515066,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/dark_plateau_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/dark_plateau_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/death_no_tick_overlay.png",
+    "sha256": "0d65279ccc3c19dc3f759ce2eabe52ad047a0d27097b1d5dcc1010ca8b7fdd8a",
+    "bytes": 2511166,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/death_no_tick_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/death_no_tick_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/direct_reveal_overlay.png",
+    "sha256": "b94089b7a650afc85b9aeee0c091b6b84cb10e27f16a10415cdeacdffc973814",
+    "bytes": 2516107,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/direct_reveal_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/direct_reveal_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/fixture_post_tick_assignment_overlay.png",
+    "sha256": "65a94a6cfc0174890782200e135038fbb219a4585b7a0be23190d45f6944fdd1",
+    "bytes": 2516603,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/fixture_post_tick_assignment_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/fixture_post_tick_assignment_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/flash_normal_overlay.png",
+    "sha256": "57d7aa7e0effc6e6fc3a410b61d69799cdc800c27c9040d122c239ff1cd6e5b1",
+    "bytes": 2513442,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/flash_normal_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/flash_normal_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/flash_reduced_overlay.png",
+    "sha256": "8a4a43f648325b43dd7d727e6818326c0ef9410e0fd8a8dac55cb1a990e34988",
+    "bytes": 2515610,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/flash_reduced_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/flash_reduced_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_decay_overlay.png",
+    "sha256": "33fcf2bb9c1757500f2d8700d6d94278374b0dd3c59ed5c145c98ced91c7ee39",
+    "bytes": 2514486,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_decay_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_decay_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_peak_overlay.png",
+    "sha256": "57d7aa7e0effc6e6fc3a410b61d69799cdc800c27c9040d122c239ff1cd6e5b1",
+    "bytes": 2513442,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_peak_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_peak_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_zero_overlay.png",
+    "sha256": "5d94a2544c1b732527f51127f898b901714a132ce0641fab8ffacab18850bd2c",
+    "bytes": 2513847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_zero_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/hit_zero_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_entry_overlay.png",
+    "sha256": "cf19b9ca0685d17c435f99dab2e9a5353ecd19558e24d9153ee27a2ebec2ffde",
+    "bytes": 2515973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_entry_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_entry_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_exit_overlay.png",
+    "sha256": "add332b6e8c3e3e6d98e85f7f802134f5df9814ab7c5def9098fefd2968289c8",
+    "bytes": 2513191,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_exit_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_exit_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_plateau_overlay.png",
+    "sha256": "fcb86e164a4d6981cd9b5e5d148332c6fb28b4325b16e2fa3de739fa7655c8c8",
+    "bytes": 2515586,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_plateau_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/light_plateau_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/moving_animation_overlay.png",
+    "sha256": "cbe975fd37924f05a79c0a1a68e53d4bde147cf56f72266532823d4a5882b34b",
+    "bytes": 2516310,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/moving_animation_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/moving_animation_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/repeat_setup_overlay.png",
+    "sha256": "8ae62234fa0ca22f9f83ef080c63019e2c144b68201119170eb6fb0fa69180e2",
+    "bytes": 2515271,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/repeat_setup_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/repeat_setup_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/reused_visible_overlay.png",
+    "sha256": "1a0baac19506a002ed7a9a2a5e85e159504192f287af44c7b03594bcdaa23f95",
+    "bytes": 2516282,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/reused_visible_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/reused_visible_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/same_frame_reuse_overlay.png",
+    "sha256": "04c299d0db31db64c399582f6a64b738859bd966091482384ee8dcb1b745243d",
+    "bytes": 2514928,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/same_frame_reuse_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/same_frame_reuse_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/settings_same_frame_overlay.png",
+    "sha256": "8a4a43f648325b43dd7d727e6818326c0ef9410e0fd8a8dac55cb1a990e34988",
+    "bytes": 2515610,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/settings_same_frame_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/settings_same_frame_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/setup_overlay.png",
+    "sha256": "8bac03fb376b8f70b9ad979bed4022b0a958a7f53c8a33cde1cc6fa93a6ad348",
+    "bytes": 2513600,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/setup_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/setup_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/shared_material_isolation_overlay.png",
+    "sha256": "0d65279ccc3c19dc3f759ce2eabe52ad047a0d27097b1d5dcc1010ca8b7fdd8a",
+    "bytes": 2511166,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/shared_material_isolation_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/shared_material_isolation_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_far_overlay.png",
+    "sha256": "34ebb77a76cd0b1031f169c283d4ffdc9d438bc61a17294a4c54346f6f5b6fc5",
+    "bytes": 2537858,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_far_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_far_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_near_overlay.png",
+    "sha256": "757f97fe6bb63e69e1bb65efc98ec691bba476b62be8d4f4842f8702d9047abe",
+    "bytes": 2525405,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_near_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_near_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_recovered_overlay.png",
+    "sha256": "6ba0fcadbf68b4c9637ca35bfc9e31bc7b751909cf0f9d36cb0e0ee99eab4954",
+    "bytes": 2548916,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_recovered_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_recovered_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_reused_overlay.png",
+    "sha256": "32b77c0a0c71eebb33e39889bb76c7f40c920ce9789d889a829d2bcf71c1b71d",
+    "bytes": 2515444,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_reused_rgb_diff.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/comparisons/self_1920/witch_reused_rgba_diff.png",
+    "sha256": "f9708f9f8361d467ddfc7575e35f49343096b3b5a76cd81faf9b1dfc99462381",
+    "bytes": 8119,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/dark_plateau/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/dark_plateau/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/dark_plateau/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/dark_plateau/overlay.png",
+    "sha256": "7f3f277c5ec1394908ae43281d8fd7e9c42fa1637cbc52f46a8523068acec13d",
+    "bytes": 1344059,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/death_no_tick/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/death_no_tick/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/death_no_tick/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/death_no_tick/overlay.png",
+    "sha256": "3f28f38a683e5c6e0cd9b8f532a15159fd96f5144da3335a807149e4c9f0a9ae",
+    "bytes": 1342462,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/direct_reveal/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/direct_reveal/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/direct_reveal/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/direct_reveal/overlay.png",
+    "sha256": "b9e026ed17e80bd55e29cc802273e5d1234101aba1cd1aa38ab1f2dbe4808e28",
+    "bytes": 1344709,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/fixture_post_tick_assignment/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/fixture_post_tick_assignment/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/fixture_post_tick_assignment/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/fixture_post_tick_assignment/overlay.png",
+    "sha256": "56c3a590d12fa7697548092098ae7744d8a0920dc78573337e320ed751abba43",
+    "bytes": 1344954,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_normal/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_normal/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_normal/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_normal/overlay.png",
+    "sha256": "f8079fe7d851f06cf48a76111d015f3ca0dd55b68c62d4e7182de9214e5de76f",
+    "bytes": 1343295,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_reduced/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_reduced/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_reduced/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/flash_reduced/overlay.png",
+    "sha256": "087555b1a57002e9fe4649f3c08385f55b6a02fd4987079bedd2e5c314e64d55",
+    "bytes": 1344247,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_decay/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_decay/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_decay/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_decay/overlay.png",
+    "sha256": "a26200981581131a73dabbcfafd2c8b9aa9816cb047ce25fca50ce55429fbe31",
+    "bytes": 1343705,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_peak/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_peak/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_peak/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_peak/overlay.png",
+    "sha256": "f8079fe7d851f06cf48a76111d015f3ca0dd55b68c62d4e7182de9214e5de76f",
+    "bytes": 1343295,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_zero/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_zero/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_zero/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/hit_zero/overlay.png",
+    "sha256": "99c81a594fa806a96125b8d9e33ed7c8d548822020d7336d70086a0804816576",
+    "bytes": 1343754,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_entry/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_entry/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_entry/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_entry/overlay.png",
+    "sha256": "00cb14dcb832abc18590ce7098b94c3e8db31bfb1ae2fb996592cde27d2280b5",
+    "bytes": 1344854,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_exit/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_exit/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_exit/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_exit/overlay.png",
+    "sha256": "81846b66e7385aad5fecee9dd6123dab0000066ea9dca4e19db6f80f179f31d3",
+    "bytes": 1343208,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_plateau/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_plateau/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_plateau/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/light_plateau/overlay.png",
+    "sha256": "3688d5beaaf6d6e514a481c91be1776373e3f0953b35cef467ffedd1ae7f35f6",
+    "bytes": 1344423,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/moving_animation/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/moving_animation/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/moving_animation/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/moving_animation/overlay.png",
+    "sha256": "52cc1f8e1309243d91bb5de7f7a1da786735315a061575fd43c06360ce0ba452",
+    "bytes": 1344723,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/repeat_setup/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/repeat_setup/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/repeat_setup/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/repeat_setup/overlay.png",
+    "sha256": "e731ba1b1afdcc8d79f382c01b6ad6ff0f7f658dfbc4d8c8b6bb409e7efc722f",
+    "bytes": 1344366,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/reused_visible/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/reused_visible/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/reused_visible/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/reused_visible/overlay.png",
+    "sha256": "ff1f4a0b907acc5bcd38ff26b077009ded5e8bd59c137054fe688b5c467bb7bd",
+    "bytes": 1344587,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/same_frame_reuse/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/same_frame_reuse/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/same_frame_reuse/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/same_frame_reuse/overlay.png",
+    "sha256": "92506817ebeb7313c98e64652a3270019236f62ca84fc4f89e60a9a14644b3b4",
+    "bytes": 1344050,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/settings_same_frame/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/settings_same_frame/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/settings_same_frame/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/settings_same_frame/overlay.png",
+    "sha256": "087555b1a57002e9fe4649f3c08385f55b6a02fd4987079bedd2e5c314e64d55",
+    "bytes": 1344247,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/setup/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/setup/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/setup/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/setup/overlay.png",
+    "sha256": "bd29eaddd1a99c20c6bec367e93425e42371ddb0474f73734d040826a0cbc619",
+    "bytes": 1343724,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/shared_material_isolation/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/shared_material_isolation/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/shared_material_isolation/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/shared_material_isolation/overlay.png",
+    "sha256": "3f28f38a683e5c6e0cd9b8f532a15159fd96f5144da3335a807149e4c9f0a9ae",
+    "bytes": 1342462,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_far/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_far/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_far/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_far/overlay.png",
+    "sha256": "49544ba1e33fd5d90d768ae0d572addaaf8b7ef69647acf13acc66469af9867f",
+    "bytes": 1356153,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_near/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_near/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_near/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_near/overlay.png",
+    "sha256": "7a862aec1c1b379d9426e7a79151f4c913d76af5ce9614c0806519d976a76d0a",
+    "bytes": 1352383,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_recovered/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_recovered/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_recovered/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_recovered/overlay.png",
+    "sha256": "fb770e9645da4ae85ce44863d4d41085c932d078e702620aba28ae8948f572f3",
+    "bytes": 1362608,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_reused/coverage_mask.png",
+    "sha256": "30adc2977689c91b34d683da6336add64025386f01246b12d5826df3d5700449",
+    "bytes": 2425,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_reused/difference.png",
+    "sha256": "85afa9a15482ed8a9a79d3a44c593674d51a70f03e66d075d6dc04388ff0a0d2",
+    "bytes": 973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_reused/heatmap.png",
+    "sha256": "20f08885b32fd899b85bcdfc5d390a99015ecd71de0242214234ec1efba549e7",
+    "bytes": 2760,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1280x720/witch_reused/overlay.png",
+    "sha256": "cc804ea00e6f03c5165970cb2a2e6ecc559d2ddfa23e8f7dd0c0d761e16b10ff",
+    "bytes": 1344388,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/dark_plateau/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/dark_plateau/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/dark_plateau/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/dark_plateau/overlay.png",
+    "sha256": "cbe388d66e4f007b5a938442c777df0e085cbe6c8db7db7ea2e1b235aedfdbef",
+    "bytes": 2515066,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/death_no_tick/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/death_no_tick/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/death_no_tick/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/death_no_tick/overlay.png",
+    "sha256": "0d65279ccc3c19dc3f759ce2eabe52ad047a0d27097b1d5dcc1010ca8b7fdd8a",
+    "bytes": 2511166,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/direct_reveal/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/direct_reveal/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/direct_reveal/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/direct_reveal/overlay.png",
+    "sha256": "b94089b7a650afc85b9aeee0c091b6b84cb10e27f16a10415cdeacdffc973814",
+    "bytes": 2516107,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/fixture_post_tick_assignment/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/fixture_post_tick_assignment/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/fixture_post_tick_assignment/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/fixture_post_tick_assignment/overlay.png",
+    "sha256": "65a94a6cfc0174890782200e135038fbb219a4585b7a0be23190d45f6944fdd1",
+    "bytes": 2516603,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_normal/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_normal/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_normal/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_normal/overlay.png",
+    "sha256": "57d7aa7e0effc6e6fc3a410b61d69799cdc800c27c9040d122c239ff1cd6e5b1",
+    "bytes": 2513442,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_reduced/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_reduced/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_reduced/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/flash_reduced/overlay.png",
+    "sha256": "8a4a43f648325b43dd7d727e6818326c0ef9410e0fd8a8dac55cb1a990e34988",
+    "bytes": 2515610,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_decay/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_decay/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_decay/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_decay/overlay.png",
+    "sha256": "33fcf2bb9c1757500f2d8700d6d94278374b0dd3c59ed5c145c98ced91c7ee39",
+    "bytes": 2514486,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_peak/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_peak/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_peak/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_peak/overlay.png",
+    "sha256": "57d7aa7e0effc6e6fc3a410b61d69799cdc800c27c9040d122c239ff1cd6e5b1",
+    "bytes": 2513442,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_zero/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_zero/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_zero/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/hit_zero/overlay.png",
+    "sha256": "5d94a2544c1b732527f51127f898b901714a132ce0641fab8ffacab18850bd2c",
+    "bytes": 2513847,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_entry/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_entry/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_entry/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_entry/overlay.png",
+    "sha256": "cf19b9ca0685d17c435f99dab2e9a5353ecd19558e24d9153ee27a2ebec2ffde",
+    "bytes": 2515973,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_exit/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_exit/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_exit/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_exit/overlay.png",
+    "sha256": "add332b6e8c3e3e6d98e85f7f802134f5df9814ab7c5def9098fefd2968289c8",
+    "bytes": 2513191,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_plateau/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_plateau/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_plateau/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/light_plateau/overlay.png",
+    "sha256": "fcb86e164a4d6981cd9b5e5d148332c6fb28b4325b16e2fa3de739fa7655c8c8",
+    "bytes": 2515586,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/moving_animation/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/moving_animation/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/moving_animation/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/moving_animation/overlay.png",
+    "sha256": "cbe975fd37924f05a79c0a1a68e53d4bde147cf56f72266532823d4a5882b34b",
+    "bytes": 2516310,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/repeat_setup/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/repeat_setup/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/repeat_setup/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/repeat_setup/overlay.png",
+    "sha256": "8ae62234fa0ca22f9f83ef080c63019e2c144b68201119170eb6fb0fa69180e2",
+    "bytes": 2515271,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/reused_visible/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/reused_visible/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/reused_visible/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/reused_visible/overlay.png",
+    "sha256": "1a0baac19506a002ed7a9a2a5e85e159504192f287af44c7b03594bcdaa23f95",
+    "bytes": 2516282,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/same_frame_reuse/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/same_frame_reuse/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/same_frame_reuse/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/same_frame_reuse/overlay.png",
+    "sha256": "04c299d0db31db64c399582f6a64b738859bd966091482384ee8dcb1b745243d",
+    "bytes": 2514928,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/settings_same_frame/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/settings_same_frame/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/settings_same_frame/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/settings_same_frame/overlay.png",
+    "sha256": "8a4a43f648325b43dd7d727e6818326c0ef9410e0fd8a8dac55cb1a990e34988",
+    "bytes": 2515610,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/setup/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/setup/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/setup/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/setup/overlay.png",
+    "sha256": "8bac03fb376b8f70b9ad979bed4022b0a958a7f53c8a33cde1cc6fa93a6ad348",
+    "bytes": 2513600,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/shared_material_isolation/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/shared_material_isolation/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/shared_material_isolation/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/shared_material_isolation/overlay.png",
+    "sha256": "0d65279ccc3c19dc3f759ce2eabe52ad047a0d27097b1d5dcc1010ca8b7fdd8a",
+    "bytes": 2511166,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_far/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_far/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_far/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_far/overlay.png",
+    "sha256": "34ebb77a76cd0b1031f169c283d4ffdc9d438bc61a17294a4c54346f6f5b6fc5",
+    "bytes": 2537858,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_near/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_near/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_near/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_near/overlay.png",
+    "sha256": "757f97fe6bb63e69e1bb65efc98ec691bba476b62be8d4f4842f8702d9047abe",
+    "bytes": 2525405,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_recovered/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_recovered/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_recovered/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_recovered/overlay.png",
+    "sha256": "6ba0fcadbf68b4c9637ca35bfc9e31bc7b751909cf0f9d36cb0e0ee99eab4954",
+    "bytes": 2548916,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_reused/coverage_mask.png",
+    "sha256": "14645054dc7231bd00e019241e6972105cb117b61945fabcbb573e21291dd5a0",
+    "bytes": 4270,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_reused/difference.png",
+    "sha256": "ba066b09aee8ba319e67e36883944ba5285b1a48941baa79ecd144182737c41d",
+    "bytes": 2090,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_reused/heatmap.png",
+    "sha256": "0f52608dd021e7069ef19f9d8f46f6d651aaf5cbac5154465092de3574cf8514",
+    "bytes": 6109,
+    "included": false
+  },
+  {
+    "path": "E:/code/huzz-game/LanternKeeper/build/enemy_uniform_cache_candidate/standard_visual/1920x1080/witch_reused/overlay.png",
+    "sha256": "32b77c0a0c71eebb33e39889bb76c7f40c920ce9789d889a829d2bcf71c1b71d",
+    "bytes": 2515444,
+    "included": false
+  }
+]

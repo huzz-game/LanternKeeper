@@ -1,0 +1,3 @@
+# Original evidence bytes must survive staging and checkout without EOL conversion.
+evidence/** -text
+final_verification/** -text

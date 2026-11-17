@@ -1,0 +1,23 @@
+{
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--verbose",
+    "--headless",
+    "--debug",
+    "--ignore-error-breaks",
+    "--path",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+    "--script",
+    "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project\\.agents\\skills\\godot\\scripts\\test\\mini_test_runner.gd",
+    "{\"tests_dir\": \"tests\", \"select\": \"test_boss_casts\", \"test_timeout_seconds\": 30.0, \"strict\": false}"
+  ],
+  "cwd": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\baseline_project",
+  "timeout_seconds": 120,
+  "stdout_sink": "memory_then_utf8_archive",
+  "environment": {
+    "TEMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_boss_verbose_buffered\\temp",
+    "TMP": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_boss_verbose_buffered\\temp",
+    "APPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_boss_verbose_buffered\\appdata",
+    "LOCALAPPDATA": "E:\\code\\huzz-game\\LanternKeeper\\build\\enemy_uniform_cache_candidate\\isolated_env\\baseline_boss_verbose_buffered\\localappdata"
+  }
+}
