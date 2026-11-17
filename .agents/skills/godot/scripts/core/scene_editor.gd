@@ -18,6 +18,8 @@ const TRACED_COLLISION_META = "skill_traced_collision"
 
 var scene_path := ""
 var scene_root: Node = null
+var _explicit_properties: Dictionary[int, Dictionary] = {}
+var _base_scene_state: SceneState = null
 
 func open_existing_scene(scene_path_value: Variant) -> bool:
     scene_path = _normalize_res_path(scene_path_value)
@@ -44,10 +46,13 @@ func open_existing_scene(scene_path_value: Variant) -> bool:
     # editable marker. They load correctly, but pack() otherwise drops them.
     # Only paths actually serialized by this host require this provenance.
     var state: SceneState = scene.get_state()
+    _base_scene_state = state.get_base_scene_state()
     for index: int in range(state.get_node_count()):
         var node: Node = scene_root.get_node_or_null(state.get_node_path(index))
         if node:
             _prepare_nested_override(node)
+            for property_index: int in range(state.get_node_property_count(index)):
+                _record_explicit_property(node, state.get_node_property_name(index, property_index))
     return true
 
 func _prepare_nested_override(node: Node) -> void:
@@ -94,6 +99,8 @@ func cleanup() -> void:
     if is_instance_valid(scene_root):
         scene_root.free()
     scene_root = null
+    _explicit_properties.clear()
+    _base_scene_state = null
 
 func save_scene(save_path_value: Variant = "") -> bool:
     if not is_instance_valid(scene_root):
@@ -112,7 +119,14 @@ func save_scene(save_path_value: Variant = "") -> bool:
         return false
 
     var packed_scene = PackedScene.new()
+    # Instantiation duplicates scene-local textures. pack() mistakes that identity
+    # difference for a host override. Use the inherited resource only during pack,
+    # and only if neither the original host nor this operation explicitly wrote it.
+    var restored_properties: Array[Dictionary] = []
+    _canonicalize_viewport_resources(scene_root, restored_properties)
     var pack_error = packed_scene.pack(scene_root)
+    for entry: Dictionary in restored_properties:
+        entry.node.set(entry.property, entry.value)
     if pack_error != OK:
         utils_script.log_error("Failed to pack scene: " + str(pack_error))
         return false
@@ -123,6 +137,62 @@ func save_scene(save_path_value: Variant = "") -> bool:
         return false
 
     return variant_codec.save_touched_external_resources()
+
+func _record_explicit_property(node: Node, property: StringName) -> void:
+    var instance_id: int = node.get_instance_id()
+    if not _explicit_properties.has(instance_id):
+        _explicit_properties[instance_id] = {}
+    _explicit_properties[instance_id][str(property).get_slice(":", 0)] = true
+
+func _state_property(state: SceneState, path: NodePath, property: StringName) -> Variant:
+    if not state:
+        return null
+    for index: int in range(state.get_node_count()):
+        if state.get_node_path(index) != path:
+            continue
+        for property_index: int in range(state.get_node_property_count(index)):
+            if state.get_node_property_name(index, property_index) == property:
+                return state.get_node_property_value(index, property_index)
+    return _state_property(state.get_base_scene_state(), path, property)
+
+func _inherited_viewport_resource(node: Node, property: StringName) -> ViewportTexture:
+    var inherited: Variant = _state_property(
+        _base_scene_state, scene_root.get_path_to(node), property)
+    if inherited is ViewportTexture:
+        return inherited
+    # Outer scene overrides take precedence over defaults in deeper instances.
+    var ancestors: Array[Node] = []
+    var ancestor: Node = node
+    while ancestor and ancestor != scene_root:
+        if not ancestor.scene_file_path.is_empty():
+            ancestors.push_front(ancestor)
+        ancestor = ancestor.get_parent()
+    for instance: Node in ancestors:
+        var source: PackedScene = load(instance.scene_file_path) as PackedScene
+        if source:
+            inherited = _state_property(source.get_state(), instance.get_path_to(node), property)
+            if inherited is ViewportTexture:
+                return inherited
+    return null
+
+func _canonicalize_viewport_resources(node: Node, restored: Array[Dictionary]) -> void:
+    var explicit: Dictionary = _explicit_properties.get(node.get_instance_id(), {})
+    for info: Dictionary in node.get_property_list():
+        var property: StringName = info.name
+        if not (int(info.usage) & PROPERTY_USAGE_STORAGE) or explicit.has(str(property)):
+            continue
+        var value: Variant = node.get(property)
+        if not (value is ViewportTexture) or not value.resource_local_to_scene:
+            continue
+        var inherited: ViewportTexture = _inherited_viewport_resource(node, property)
+        if not inherited or not inherited.resource_local_to_scene:
+            continue
+        if value.viewport_path != inherited.viewport_path or value.resource_name != inherited.resource_name:
+            continue
+        restored.append({"node": node, "property": property, "value": value})
+        node.set(property, inherited)
+    for child: Node in node.get_children():
+        _canonicalize_viewport_resources(child, restored)
 
 func run_batch(params: Dictionary) -> bool:
     var actions = params.get("actions", [])
@@ -563,6 +633,7 @@ func load_sprite(params: Dictionary) -> bool:
         utils_script.log_error("Failed to load texture: " + texture_path)
         return false
 
+    _record_explicit_property(node, &"texture")
     node.texture = texture
     return true
 
@@ -1478,6 +1549,9 @@ func _apply_properties(target: Object, raw_properties: Variant, use_indexed: boo
     # properties when a name is misspelled.
     if raw_properties == null:
         return true
+    if target is Node and raw_properties is Dictionary:
+        for property: Variant in raw_properties:
+            _record_explicit_property(target, StringName(str(property)))
     return variant_codec.apply_properties(target, raw_properties, context, use_indexed)
 
 func _apply_side_values(control: Control, raw_values: Variant, anchors: bool) -> bool:

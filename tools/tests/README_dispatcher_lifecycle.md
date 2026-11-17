@@ -146,3 +146,28 @@ risk: rename the child's viewport and update its own texture path, and an untouc
 host inherits that change, while a previously packed host retains the stale path
 and reports an invalid node path. Existing same-version rendering still works in
 the minimal fixture; subsequent child-default propagation is what fails here.
+
+
+## Local ViewportTexture provenance
+
+The follow-up repair tracks original host properties from its SceneState and all
+explicit `properties`/`indexed_properties` writes in the current editor operation.
+It never removes a serialized texture field by text filtering. Before pack, only
+an unclaimed local ViewportTexture still matching its inherited source receives
+the canonical source reference temporarily; the editing instance is restored
+immediately after pack. Outer instance overrides take precedence over deeper
+child defaults. Explicit host overrides remain explicit even when their value
+happens to equal the old default.
+
+`test_viewport_texture_preservation.py` covers base viewport renames, old and new
+host overrides, indexed edits (including a write equal to the default), newly
+instantiated children, and an inherited root. The baseline fails the unmodified
+host case while preserving the intentional overrides. Regression output is kept
+in the same nested-save diagnosis evidence directory.
+
+Verified follow-up: all 24 lifecycle, nested-save, and viewport tests pass in
+`viewport_after.log`. The saved disposable copy of the real result scene retains
+87 nodes, 13 connections, and all 8 external slot style overrides, with no host
+ViewportTexture subresource. `viewport_result_inspect.log` reports zero warnings;
+`viewport_project_validate.json` records clean full-project validation. Production
+result scenes were not edited by this verification.
