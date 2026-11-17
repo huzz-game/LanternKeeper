@@ -1,0 +1,11 @@
+{
+  "key": "flower_clumps_broad",
+  "path": "stages/meadow/flower_clumps_broad.png",
+  "source": "C:/Users/wps/.codex/generated_images/01a1e8f9-5c2c-7cd1-a5a2-20e625a5fdb6/exec-3f658772-c3a8-4018-810d-72e33454dba9.png",
+  "tool": "OpenAI built-in imagegen",
+  "date": "2026-11-17",
+  "reference": "docs/production/reference/combat_target.png",
+  "transparent_background": true,
+  "prompt": "Create a production game sprite atlas extracted in style from the supplied Lantern Keeper reference. Transparent background. EXACTLY 4 columns x 2 rows of eight isolated separate vegetation clumps, each centered in an equal square cell with 12% transparent padding. No text, no grid lines, no backdrop, no UI, no character. Match the reference's LEFT LOWER flowering meadow closely: big broad rounded mint/teal leaves, pink five-petal flowers with butter yellow centers, creamy yellow small flowers, softly painted thick leaves, thin dark blue contour, clean warm cozy fantasy videogame illustration, NOT pixel art, NOT realistic botany, NOT fine linework. Row1: lush pink blossom clump with 3 large blossoms and broad leaves; cream daisy clump; mostly broad mint leaves with one pink blossom; dense low leafy mound. Row2: three tall pink flowers and broad leafy base; pale gold buttercups with leaves; ground-cover broad leaves with 2 pink buds; cool cyan crystal-fern variant for cave. Large readable shapes, few details, coherent scale. Each clump occupies 75% cell width and 70% height, no shadows or light halos beyond silhouette. New atlas only; reference image is style reference, not to reproduce its composition.",
+  "note": "Unedited generated original PNG. Runtime slices 4x2 atlas; Godot import generates mipmaps."
+}

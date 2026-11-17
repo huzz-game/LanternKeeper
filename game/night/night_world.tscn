@@ -3,78 +3,124 @@
 [ext_resource type="Script" path="res://game/night/night_world.gd" id="1"]
 [ext_resource type="PackedScene" path="res://game/bloom/bloom_field.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://game/bloom/trail_recorder.tscn" id="3"]
+[ext_resource type="Script" path="res://game/bloom/bloom_field.gd" id="3_or26a"]
 [ext_resource type="PackedScene" path="res://entities/player/ah_ying/lantern_hero.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://stages/meadow/flower_clumps_broad.png" id="4_uqp6j"]
 [ext_resource type="Script" path="res://core/pool/object_pool.gd" id="5"]
+[ext_resource type="PackedScene" path="res://stages/meadow/meadow_scenery.tscn" id="5_kg5rx"]
 [ext_resource type="PackedScene" path="res://entities/enemies/shadows/shadow_enemy.tscn" id="6"]
+[ext_resource type="Script" path="res://game/bloom/trail_recorder.gd" id="6_kg5rx"]
+[ext_resource type="Script" path="res://stages/meadow/meadow_scenery.gd" id="6_uqp6j"]
 [ext_resource type="PackedScene" path="res://entities/projectiles/glimmer_shot/glimmer_shot.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://entities/pickups/glimmer/glimmer.tscn" id="8"]
+[ext_resource type="Script" path="res://entities/pickups/street_lamp/street_lamp.gd" id="8_uqp6j"]
 [ext_resource type="PackedScene" path="res://assets/vfx/bloom_burst.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://entities/pickups/street_lamp/street_lamp.tscn" id="10"]
+[ext_resource type="Texture2D" path="res://stages/meadow/world_props.png" id="11_uqp6j"]
+[ext_resource type="Script" path="res://entities/player/ah_ying/lantern_hero.gd" id="14_xje4w"]
 
-[node name="NightWorld" type="Node2D"]
-texture_filter = 2
+[node name="NightWorld" type="Node2D" unique_id=383855494]
+texture_filter = 4
 script = ExtResource("1")
 
-[node name="BloomField" parent="." instance=ExtResource("2")]
+[node name="BloomField" type="Node2D" parent="." unique_id=1398353563 instance=ExtResource("2")]
+texture_filter = 2
+script = ExtResource("3_or26a")
+flower_texture = ExtResource("4_uqp6j")
 
-[node name="TrailRecorder" parent="." instance=ExtResource("3")]
+[node name="MeadowScenery" type="Node2D" parent="." unique_id=1220544261 instance=ExtResource("5_kg5rx")]
+texture_filter = 4
+script = ExtResource("6_uqp6j")
 
-[node name="Lamps" type="Node2D" parent="."]
+[node name="TrailRecorder" type="Node2D" parent="." unique_id=460966652 instance=ExtResource("3")]
+script = ExtResource("6_kg5rx")
 
-[node name="LampNorth" parent="Lamps" instance=ExtResource("10")]
+[node name="Lamps" type="Node2D" parent="." unique_id=1906236854]
+
+[node name="LampNorth" type="Node2D" parent="Lamps" unique_id=226619974 instance=ExtResource("10")]
 position = Vector2(0, -520)
+script = ExtResource("8_uqp6j")
 
-[node name="LampEast" parent="Lamps" instance=ExtResource("10")]
+[node name="LampEast" type="Node2D" parent="Lamps" unique_id=399160496 instance=ExtResource("10")]
 position = Vector2(520, 0)
+script = ExtResource("8_uqp6j")
 
-[node name="LampSouth" parent="Lamps" instance=ExtResource("10")]
+[node name="LampSouth" type="Node2D" parent="Lamps" unique_id=228175531 instance=ExtResource("10")]
 position = Vector2(0, 520)
+script = ExtResource("8_uqp6j")
 
-[node name="LampWest" parent="Lamps" instance=ExtResource("10")]
+[node name="LampWest" type="Node2D" parent="Lamps" unique_id=90776418 instance=ExtResource("10")]
 position = Vector2(-520, 0)
+script = ExtResource("8_uqp6j")
 
-[node name="Crystals" type="Node2D" parent="."]
+[node name="Crystals" type="Node2D" parent="." unique_id=14438261]
 visible = false
 
-[node name="CrystalOne" type="Polygon2D" parent="Crystals"]
+[node name="CrystalOne" type="Polygon2D" parent="Crystals" unique_id=918842977]
 position = Vector2(-400, -350)
+color = Color(0, 0, 0, 0)
 polygon = PackedVector2Array(0, -48, 20, -12, 12, 12, -12, 12, -20, -12)
-color = Color(0.55, 0.8, 1, 0.9)
 
-[node name="CrystalTwo" type="Polygon2D" parent="Crystals"]
+[node name="Artwork" type="Sprite2D" parent="Crystals/CrystalOne" unique_id=357262941]
+position = Vector2(0, -22)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("11_uqp6j")
+hframes = 4
+vframes = 2
+frame = 5
+
+[node name="CrystalTwo" type="Polygon2D" parent="Crystals" unique_id=1246470679]
 position = Vector2(260, 360)
+color = Color(0, 0, 0, 0)
 polygon = PackedVector2Array(0, -48, 20, -12, 12, 12, -12, 12, -20, -12)
-color = Color(0.7, 0.5, 1, 0.9)
 
-[node name="CrystalThree" type="Polygon2D" parent="Crystals"]
+[node name="Artwork" type="Sprite2D" parent="Crystals/CrystalTwo" unique_id=339324442]
+position = Vector2(0, -22)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("11_uqp6j")
+hframes = 4
+vframes = 2
+frame = 5
+
+[node name="CrystalThree" type="Polygon2D" parent="Crystals" unique_id=243949117]
 position = Vector2(-380, 470)
+color = Color(0, 0, 0, 0)
 polygon = PackedVector2Array(0, -48, 20, -12, 12, 12, -12, 12, -20, -12)
-color = Color(0.5, 0.95, 0.85, 0.9)
 
-[node name="EnemyPool" type="Node2D" parent="."]
+[node name="Artwork" type="Sprite2D" parent="Crystals/CrystalThree" unique_id=1370378874]
+position = Vector2(0, -22)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("11_uqp6j")
+hframes = 4
+vframes = 2
+frame = 5
+
+[node name="EnemyPool" type="Node2D" parent="." unique_id=844912002]
 script = ExtResource("5")
 scene = ExtResource("6")
 initial_size = 184
 grow = false
 
-[node name="GlimmerPool" type="Node2D" parent="."]
+[node name="GlimmerPool" type="Node2D" parent="." unique_id=180049216]
 script = ExtResource("5")
 scene = ExtResource("8")
 initial_size = 400
 grow = false
 
-[node name="ShotPool" type="Node2D" parent="."]
+[node name="ShotPool" type="Node2D" parent="." unique_id=871865557]
 script = ExtResource("5")
 scene = ExtResource("7")
 initial_size = 128
 grow = false
 
-[node name="Orbit" type="Line2D" parent="."]
+[node name="Orbit" type="Line2D" parent="." unique_id=1452913767]
 width = 2.0
 
-[node name="LanternHero" parent="." instance=ExtResource("4")]
+[node name="LanternHero" type="Node2D" parent="." unique_id=1841689349 instance=ExtResource("4")]
+texture_filter = 2
+script = ExtResource("14_xje4w")
 
-[node name="BurstPool" type="Node2D" parent="."]
+[node name="BurstPool" type="Node2D" parent="." unique_id=149226325]
 script = ExtResource("5")
 scene = ExtResource("9")
 initial_size = 64

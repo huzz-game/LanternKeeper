@@ -16,6 +16,26 @@ extends Resource
 @export var spawn_interval: float = 1.0
 @export var tide_interval: float = 90.0
 @export var ultimate_charge: float = 300.0
+@export var active_costs: Dictionary[String, float] = {
+	"ah_ying": 20.0, "hua_ling": 15.0, "xing_chuan": 20.0, "tong_hu": 15.0}
+@export var active_cooldowns: Dictionary[String, float] = {
+	"ah_ying": 8.0, "hua_ling": 7.0, "xing_chuan": 9.0, "tong_hu": 6.0}
+@export var ultimate_durations: Dictionary[String, float] = {
+	"ah_ying": 6.0, "hua_ling": 1.0, "xing_chuan": 8.0, "tong_hu": 15.0}
+@export var flare_boost_seconds: float = 3.0
+@export var flare_radius_multiplier: float = 1.3
+@export var sun_brightness_multiplier: float = 1.5
+@export var meteor_count: int = 24
+@export var meteor_damage: float = 90.0
+@export var dash_distance: float = 240.0
+@export var dash_seconds: float = 0.3
+@export var beam_seconds: float = 1.2
+@export var seed_root_seconds: float = 1.5
+@export var bell_refill_hits: int = 5
+@export var bell_refill_fuel: float = 5.0
+@export var river_interval: float = 0.12
+@export var sunwheel_count: int = 6
+@export var constellation_fraction: float = 0.6
 @export var characters: Array[Dictionary] = []
 @export var arts: Array[Dictionary] = []
 @export var wicks: Array[Dictionary] = []

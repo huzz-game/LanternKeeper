@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/night/flower_map.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/bloom/bloom_field.tscn" id="2"]
+
+[sub_resource type="ViewportTexture" id="MapTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("SubViewport")
+
+[node name="FlowerMap" type="TextureRect"]
+custom_minimum_size = Vector2(220, 220)
+mouse_filter = 2
+texture = SubResource("MapTexture")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+size = Vector2i(512, 512)
+render_target_update_mode = 1
+
+[node name="BloomField" parent="SubViewport" instance=ExtResource("2")]
+position = Vector2(256, 256)
+scale = Vector2(0.25, 0.25)
+draw_half_extent = Vector2i(34, 34)
+flower_stride = 7

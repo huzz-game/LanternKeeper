@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/living_meadow.gdshader" id="1_dbe6i"]
+[ext_resource type="Texture2D" path="res://stages/meadow/ground_atlas.png" id="2_nb85k"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_dbe6i")
+shader_parameter/ground_atlas = ExtResource("2_nb85k")
+shader_parameter/lamp_position = null
+shader_parameter/lamp_radius = null
+shader_parameter/world_size = null
+shader_parameter/cave = null

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/night/night_card.tscn" id="1"]
+
+[node name="UpgradeCard" instance=ExtResource("1")]
+custom_minimum_size = Vector2(270, 310)
+theme_override_constants/icon_max_width = 128
+theme_override_font_sizes/font_size = 22

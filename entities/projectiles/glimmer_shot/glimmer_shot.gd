@@ -9,9 +9,13 @@ var life: float = 0.0
 var age: float = 0.0
 var kind: String = "firefly"
 var hits: Dictionary[int, bool] = {}
+var evolved: bool = false
+var _history: PackedVector2Array = PackedVector2Array()
+var _returning: bool = false
 
 @onready var sprite: Polygon2D = $Sprite
 @onready var trail: Line2D = $Trail
+@onready var art: Sprite2D = $Art
 
 
 func setup(pos: Vector2, dir: Vector2, amount: float, velocity: float, type: String) -> void:
@@ -25,16 +29,38 @@ func setup(pos: Vector2, dir: Vector2, amount: float, velocity: float, type: Str
 	hits.clear()
 	sprite.color = Color(1, 0.82, 0.4) if kind != "dandelion" else Color(0.6, 1, 0.8)
 	visible = true
+	evolved = false
+	_returning = false
+	_history.resize(14)
+	_history.fill(pos)
+	trail.top_level = true
+	trail.position = Vector2.ZERO
+	trail.rotation = 0.0
+	art.frame = 3 if kind == "star" else (7 if kind == "dandelion" else 0)
+	art.scale = Vector2.ONE * (24.0 if kind == "star" else 19.0) \
+		/ (art.texture.get_width() / 4.0)
+	art.rotation = 0.0
+	sprite.visible = false
 
 
 func tick(delta: float, hero_pos: Vector2) -> void:
 	age += delta
 	life -= delta
 	if kind == "star" and age > 0.7:
+		if not _returning:
+			hits.clear()
+			_returning = true
 		direction = position.direction_to(hero_pos)
 	position += direction * speed * delta
-	sprite.rotation += delta * 10.0
-	trail.rotation = direction.angle()
+	if kind == "star":
+		art.rotation += delta * 10.0
+	else:
+		art.rotation = direction.angle() + PI * 0.5
+	for i: int in range(_history.size() - 1):
+		_history[i] = _history[i + 1]
+	_history[-1] = position
+	trail.points = _history
+	trail.width = 4.0 if evolved else 2.0
 
 
 func on_pool_acquired() -> void:
@@ -44,3 +70,4 @@ func on_pool_acquired() -> void:
 func on_pool_released() -> void:
 	visible = false
 	hits.clear()
+	trail.clear_points()

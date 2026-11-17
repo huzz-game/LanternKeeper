@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-17",
+  "tool": "OpenAI built-in imagegen",
+  "reference": "docs/reviews/2026_11_17_visual_direction/01_combat_target.png",
+  "note": "Original generated PNGs copied without pixel editing. Game renders use atlas regions and linear mipmaps. AI content must be declared in Steam submission. Asset licensing registry is concurrently owned by coordinator.",
+  "assets": [
+    {
+      "key": "flowers",
+      "prompt": "Create production game sprite sheet for Lantern Keeper matching the provided concept reference ONLY in visual style. Transparent background. Precisely 4 columns x 2 rows equal square cells, landscape 2:1 sheet. Eight separate small flower/leaf clumps viewed from a high topdown 2D game camera: pink wildflowers mint leaves, cream daisies, amber tiny blossoms, lavender bellflowers, pink buds, mint fern, cream clover, cyan cave mushrooms. Each cell contains one isolated compact asymmetrical clump centered, substantial transparent margins, none touches another cell. Handpainted clean illustrated game art with dark indigo outlines, muted mint foliage and pastel petals, soft internal shading, no ground patches, no shadows outside each clump, NO glow halo, NO square backgrounds, NO typography, NO border, NO labels, NO UI. Full flower and foliage silhouette should fill central 75 percent of cell. All plants similar scale. This will be sliced as a uniform 4x2 atlas, must have precise alignment.",
+      "transparent_background": true,
+      "path": "stages/meadow/flower_clumps.png"
+    },
+    {
+      "key": "icons",
+      "prompt": "Production ability icon sprite sheet, transparent background, exact 4 columns x 2 rows equally sized square cells landscape 2:1. Match the provided cozy handpainted Lantern Keeper art direction, beautiful readable polished illustrated icons with dark indigo outline and warm golden amber edges. Eight independent icons in exact row order: row1 living golden firefly flame with tiny wings; three orbiting fireballs in a circle; antique ringing bell with a wave; four-point gold throwing star. Row2 multicolored glass prism; pink flowering thorn vine; brass glass hanging lantern; white dandelion seed tuft with mint wind wisps. No backing cards or frames, no numbers, no labels, no text, no UI. Each icon is centered in its own equal square cell, 20 percent transparent margin, wholly separated with no overlapping across cells. Must be readable at 48px. Use colored silhouettes and simple detail, no particles extending outside cell.",
+      "transparent_background": true,
+      "path": "assets/vfx/ability_icons.png"
+    },
+    {
+      "key": "props",
+      "prompt": "Production 2D top-down game environmental sprite sheet on transparent background, exact 4 columns x2 rows, all equal square cells, wide 2:1 canvas. Cozy hand painted clean game illustration matching supplied Lantern Keeper reference. Exact order: upper row large blue-purple rock with mint leaves at base; dark indigo bush with tiny pink buds; flat irregular mossy cobblestone stepping stone cluster; dark purple tree canopy with crooked trunk. Bottom row old slender brass glass street lamp glowing gold on stone base; cyan crystal cluster on stone base; mint fern and wild grasses; squat closed brass and wood treasure chest. Precisely one isolated object centered per cell inside central 75% with clear transparent gutters. High oblique topdown game view consistent with reference. No background, NO glow outside silhouette, no ground rectangle, no text, no labels, no border. Street lamp and tree fully visible not cut. World objects designed for 70-200px gameplay display.",
+      "path": "stages/meadow/world_props.png"
+    },
+    {
+      "key": "enemies",
+      "prompt": "Create production eight enemy sprite sheet transparent background exact uniform 4 columns by 2 rows, 2:1 landscape canvas. Matching reference Lantern Keeper cozy clean dark purple shadow creatures, ivory luminous eyes, subtle gold rim and dark indigo outlines, handpainted not pixel art. Each isolated centered in its cell within central 70%, transparent gutters. Exact row order: top row simple round glossy purple shadow blob with two large ivory eyes; fluffy black-purple bat with open wings; round tiny moth cream fuzzy antennae; cute segmented dark purple caterpillar with mint leaf antenna. Bottom row bigger swirling mist blob; hooded armored shadow knight bronze helmet; single huge amber eye inside round dark purple cloud (boss); round shadow witch wearing purple star patterned hat (boss). No glow beyond creature silhouettes, NO colored sheet background, NO gradient backgrounds, NO floor, NO text, NO borders. Clear separated whole-body sprites all similar cell footprint. Reference is style only, generate sprite assets not a scene.",
+      "path": "entities/enemies/shadows/shadows_clean.png"
+    },
+    {
+      "key": "wicks",
+      "prompt": "Create production accessory item icons for Lantern Keeper, clean hand-painted cozy game art, transparent background. Exact 5 columns by 2 rows equal square cells, wide 2.5:1 atlas. Each icon centered in central 72% of its cell with transparent gutters, no overlaps. Dark indigo outlines, brass and wood, golden amber, mint, cream and pink highlights, visually readable at 64px. EXACT order top row: rolled long braided candle wick with glowing tip; curved translucent glass lantern shade; small brass oil can with spout; glass bottle containing three tiny fireflies; little bronze handbell. EXACT order bottom row: unfolded navy star chart paper with constellations; silver gardener pruning shears with mint handles; hanging brass wind chime with feather; loop of red silk ribbon; small cast iron hearth stove with glowing embers. Objects only, no backgrounds or panels, no labels, no letters, no numbers, no frames. Use supplied image for illustration style only. Production uniform atlas asset, not a mockup.",
+      "transparent_background": true,
+      "path": "assets/vfx/wick_icons.png"
+    }
+  ]
+}

@@ -12,6 +12,12 @@ var behavior_left: float = 0.0
 var flash_left: float = 0.0
 var knockback: Vector2 = Vector2.ZERO
 var destination: Vector2 = Vector2.ZERO
+var root_left: float = 0.0
+var slow_factor: float = 1.0
+var _reveal: float = 0.0
+var _was_lit: bool = false
+var _rest_scale: float = 1.0
+var _entry_left: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -26,16 +32,26 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	attack_left = 0.6
 	behavior_left = 2.0
 	flash_left = 0.0
+	root_left = 0.0
+	slow_factor = 1.0
+	_reveal = 0.0
+	_was_lit = false
+	_entry_left = 0.0
 	knockback = Vector2.ZERO
 	destination = pos
 	sprite.frame = int(data.frame)
 	var frame_width: float = sprite.texture.get_width() / 4.0
-	sprite.scale = Vector2.ONE * float(data.size) / frame_width
+	_rest_scale = float(data.size) / (frame_width * 0.60)
+	sprite.scale = Vector2.ONE * _rest_scale
+	sprite.rotation = 0.0
+	sprite.modulate = Color(0.42, 0.38, 0.65, 0.9)
+	(sprite.material as ShaderMaterial).set_shader_parameter("flash_amount", 0.0)
+	(sprite.material as ShaderMaterial).set_shader_parameter("edge_light", 0.0)
 	visible = true
 
 
 func is_boss() -> bool:
-	return int(data.get("frame", 0)) >= 6
+	return bool(data.get("is_boss", false))
 
 
 func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
@@ -43,18 +59,45 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	attack_left -= delta
 	behavior_left -= delta
 	flash_left = maxf(0.0, flash_left - delta)
+	root_left = maxf(0.0, root_left - delta)
+	_entry_left = maxf(0.0, _entry_left - delta)
+	if lit and not _was_lit:
+		_entry_left = 0.55
+	if lit and not _was_lit and str(data.get("id", "")) == "bat":
+		root_left = maxf(root_left, 0.5)
+	_was_lit = lit
+	_reveal = move_toward(_reveal, 1.0 if lit else 0.0, delta * 5.0)
 	var speed: float = float(data.get("speed", 60.0))
 	if str(data.get("id", "")) == "bat" and not lit:
 		speed *= 1.4
 	if flower:
 		speed *= 0.75
+	speed *= slow_factor
+	if root_left > 0.0:
+		speed = 0.0
 	position += position.direction_to(target) * speed * delta + knockback * delta
 	knockback = knockback.move_toward(Vector2.ZERO, 500.0 * delta)
 	sprite.position.y = sin(age * 4.0 + float(get_index())) * 2.0
 	sprite.flip_h = target.x < position.x
-	sprite.modulate = Color.WHITE if lit else Color(0.42, 0.38, 0.65, 0.9)
-	if flash_left > 0.0:
-		sprite.modulate = Color(1.3, 1.15, 1.0) if not Settings.reduce_flashing else Color.WHITE
+	sprite.modulate = Color(0.76, 0.74, 0.94, 1.0).lerp(Color(1.0, 0.91, 0.83), _reveal)
+	(sprite.material as ShaderMaterial).set_shader_parameter("edge_light", _reveal)
+	var squash: float = sin(age * 8.0) * 0.035 + flash_left * 1.4
+	var pop: float = smoothstep(0.0, 0.22, age)
+	sprite.scale = Vector2(1.0 + squash, 1.0 - squash) * _rest_scale * pop
+	(sprite.material as ShaderMaterial).set_shader_parameter("flash_amount",
+		flash_left / 0.09 * (0.18 if Settings.reduce_flashing else 0.85))
+	queue_redraw()
+
+
+func _draw() -> void:
+	if not alive or _entry_left <= 0.0:
+		return
+	var top: float = -float(data.get("size", 48.0)) * 0.65
+	var tint: Color = Color(1.0, 0.83, 0.38, minf(1.0, _entry_left * 4.0))
+	for index: int in range(3):
+		var direction: Vector2 = Vector2.from_angle(-PI * 0.5 + (index - 1) * 0.5)
+		draw_line(Vector2(0, top) + direction * 5.0,
+			Vector2(0, top) + direction * 13.0, tint, 2.5, true)
 
 
 func hit(amount: float, origin: Vector2) -> bool:

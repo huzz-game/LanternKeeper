@@ -3,10 +3,36 @@
 [ext_resource type="Script" path="res://ui/night/night_shell.gd" id="1"]
 [ext_resource type="Theme" path="res://ui/theme/night_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://ui/menus/village/village.png" id="3"]
+[ext_resource type="StyleBox" path="res://ui/theme/hud_track.tres" id="4_nu8lf"]
+[ext_resource type="PackedScene" path="res://ui/night/ability_slot.tscn" id="4_tuxy6"]
+[ext_resource type="StyleBox" path="res://ui/theme/hud_health.tres" id="5_eb0p5"]
+[ext_resource type="Script" path="res://ui/night/ability_slot.gd" id="5_mat0b"]
+[ext_resource type="StyleBox" path="res://ui/theme/hud_fuel.tres" id="6_1jnqj"]
+[ext_resource type="PackedScene" path="res://ui/night/flower_map.tscn" id="6_5rdk8"]
+[ext_resource type="Script" path="res://ui/night/flower_map.gd" id="7_mgpoi"]
+[ext_resource type="StyleBox" path="res://ui/theme/hud_xp.tres" id="7_qe6wt"]
+[ext_resource type="StyleBox" path="res://ui/theme/hud_dawn.tres" id="8_esv2l"]
+[ext_resource type="Shader" path="res://assets/shaders/reference_hud.gdshader" id="9_eb0p5"]
+[ext_resource type="Texture2D" path="res://ui/night/art/reference_hud.png" id="10_1jnqj"]
+[ext_resource type="StyleBox" path="res://ui/theme/empty_style.tres" id="13_qe6wt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb0p5"]
+resource_local_to_scene = true
+shader = ExtResource("9_eb0p5")
+shader_parameter/health = null
+shader_parameter/fuel = null
+shader_parameter/experience = null
+shader_parameter/dawn = null
+shader_parameter/active_ready = null
+shader_parameter/ultimate_charge = null
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1jnqj"]
+viewport_path = NodePath("SubViewport")
 
 [node name="NightShell" type="Control" unique_id=1097903763]
+texture_filter = 4
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -240,9 +266,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -310.0
-offset_top = -290.0
+offset_top = -330.0
 offset_right = 310.0
-offset_bottom = 290.0
+offset_bottom = 330.0
 
 [node name="VBox" type="VBoxContainer" parent="Options" unique_id=952201762]
 layout_mode = 2
@@ -310,6 +336,15 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "全屏"
 
+[node name="KeyBindings" type="Button" parent="Options/VBox" unique_id=616144159]
+layout_mode = 2
+text = "键位设置"
+
+[node name="GuidanceCheck" type="CheckButton" parent="Options/VBox" unique_id=1213312603]
+unique_name_in_owner = true
+layout_mode = 2
+text = "首夜引导"
+
 [node name="Back" type="Button" parent="Options/VBox" unique_id=969025733]
 layout_mode = 2
 text = "← 返回"
@@ -322,6 +357,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 
 [node name="Top" type="HBoxContainer" parent="HUD" unique_id=646190958]
+visible = false
 layout_mode = 0
 anchor_right = 1.0
 offset_left = 24.0
@@ -340,9 +376,10 @@ text = "♥  生命"
 
 [node name="HealthBar" type="ProgressBar" parent="HUD/Top/Vitals" unique_id=2097496829]
 unique_name_in_owner = true
-modulate = Color(1, 0.5, 0.6, 1)
-custom_minimum_size = Vector2(210, 12)
+custom_minimum_size = Vector2(210, 22)
 layout_mode = 2
+theme_override_styles/background = ExtResource("4_nu8lf")
+theme_override_styles/fill = ExtResource("5_eb0p5")
 value = 100.0
 show_percentage = false
 
@@ -353,8 +390,10 @@ text = "✦  灯火"
 
 [node name="FuelBar" type="ProgressBar" parent="HUD/Top/Vitals" unique_id=1387716227]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(210, 12)
+custom_minimum_size = Vector2(210, 22)
 layout_mode = 2
+theme_override_styles/background = ExtResource("4_nu8lf")
+theme_override_styles/fill = ExtResource("6_1jnqj")
 value = 100.0
 show_percentage = false
 
@@ -371,15 +410,18 @@ horizontal_alignment = 1
 
 [node name="XPBar" type="ProgressBar" parent="HUD/Top/Progress" unique_id=1344007132]
 unique_name_in_owner = true
-modulate = Color(0.6, 1, 1, 1)
-custom_minimum_size = Vector2(0, 9)
+custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
+theme_override_styles/background = ExtResource("4_nu8lf")
+theme_override_styles/fill = ExtResource("7_qe6wt")
 show_percentage = false
 
 [node name="DawnBar" type="ProgressBar" parent="HUD/Top/Progress" unique_id=1506551786]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 9)
+custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
+theme_override_styles/background = ExtResource("4_nu8lf")
+theme_override_styles/fill = ExtResource("8_esv2l")
 show_percentage = false
 
 [node name="DawnCaption" type="Label" parent="HUD/Top/Progress" unique_id=441433946]
@@ -388,40 +430,24 @@ theme_override_font_sizes/font_size = 14
 text = "☾     花开，让黎明提前     ☀"
 horizontal_alignment = 1
 
-[node name="PauseButton" type="Button" parent="HUD/Top" unique_id=1385352163]
-custom_minimum_size = Vector2(105, 48)
-layout_mode = 2
-size_flags_vertical = 0
-text = "Ⅱ  Esc"
-
 [node name="Bottom" type="HBoxContainer" parent="HUD" unique_id=367509101]
+visible = false
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = -76.0
+offset_top = -134.0
 offset_right = -24.0
 offset_bottom = -22.0
 
 [node name="BuildLabel" type="Label" parent="HUD/Bottom" unique_id=154235331]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "✦ 萤弹  ◆◇◇◇◇"
-
-[node name="SkillButton" type="Button" parent="HUD/Bottom" unique_id=720638199]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 48)
-layout_mode = 2
-text = "灯爆  Space"
-
-[node name="UltimateButton" type="Button" parent="HUD/Bottom" unique_id=1926459444]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(170, 48)
-layout_mode = 2
-text = "小太阳  Q"
 
 [node name="Boss" type="VBoxContainer" parent="HUD" unique_id=511464759]
 layout_mode = 0
@@ -444,6 +470,164 @@ custom_minimum_size = Vector2(520, 12)
 layout_mode = 2
 show_percentage = false
 
+[node name="ReferenceLayout" type="Control" parent="HUD" unique_id=450503232]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="HUD/ReferenceLayout" unique_id=1313073335]
+material = SubResource("ShaderMaterial_eb0p5")
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("10_1jnqj")
+expand_mode = 1
+
+[node name="BuildSlots" type="HBoxContainer" parent="HUD/ReferenceLayout" unique_id=1079331063]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 613.0
+offset_right = 317.0
+offset_bottom = 695.0
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="Slot1" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=741024201 instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(62, 82)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("13_qe6wt")
+script = ExtResource("5_mat0b")
+
+[node name="Slot2" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=142015003 instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(62, 82)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("13_qe6wt")
+script = ExtResource("5_mat0b")
+
+[node name="Slot3" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=335874425 instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(62, 82)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("13_qe6wt")
+script = ExtResource("5_mat0b")
+
+[node name="Slot4" type="PanelContainer" parent="HUD/ReferenceLayout/BuildSlots" unique_id=767477446 instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(62, 82)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("13_qe6wt")
+script = ExtResource("5_mat0b")
+
+[node name="SkillButton" type="Button" parent="HUD/ReferenceLayout" unique_id=720638199]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 540.0
+offset_right = 1190.0
+offset_bottom = 700.0
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("13_qe6wt")
+theme_override_styles/pressed = ExtResource("13_qe6wt")
+theme_override_styles/hover = ExtResource("13_qe6wt")
+theme_override_styles/disabled = ExtResource("13_qe6wt")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="UltimateButton" type="Button" parent="HUD/ReferenceLayout" unique_id=1926459444]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1190.0
+offset_top = 578.0
+offset_right = 1277.0
+offset_bottom = 687.0
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("13_qe6wt")
+theme_override_styles/pressed = ExtResource("13_qe6wt")
+theme_override_styles/hover = ExtResource("13_qe6wt")
+theme_override_styles/disabled = ExtResource("13_qe6wt")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="PauseButton" type="Button" parent="HUD/ReferenceLayout" unique_id=1385352163]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1204.0
+offset_top = 44.0
+offset_right = 1270.0
+offset_bottom = 104.0
+size_flags_vertical = 0
+theme_override_styles/normal = ExtResource("13_qe6wt")
+theme_override_styles/pressed = ExtResource("13_qe6wt")
+theme_override_styles/hover = ExtResource("13_qe6wt")
+theme_override_styles/disabled = ExtResource("13_qe6wt")
+
+[node name="LevelBadge" type="Label" parent="HUD/ReferenceLayout" unique_id=1824603695]
+layout_mode = 0
+offset_left = 619.0
+offset_top = 25.0
+offset_right = 672.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 30
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BloomBadge" type="Label" parent="HUD/ReferenceLayout" unique_id=165007046]
+layout_mode = 0
+offset_left = 1107.0
+offset_top = 53.0
+offset_right = 1184.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 27
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActiveKey" type="Label" parent="HUD/ReferenceLayout" unique_id=1296734473]
+layout_mode = 0
+offset_left = 1080.0
+offset_top = 669.0
+offset_right = 1156.0
+offset_bottom = 701.0
+theme_override_font_sizes/font_size = 18
+text = "Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UltimateKey" type="Label" parent="HUD/ReferenceLayout" unique_id=284119350]
+layout_mode = 0
+offset_left = 1210.0
+offset_top = 660.0
+offset_right = 1254.0
+offset_bottom = 690.0
+theme_override_font_sizes/font_size = 18
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActiveCooldown" type="Label" parent="HUD/ReferenceLayout" unique_id=65811795]
+layout_mode = 0
+offset_left = 1084.0
+offset_top = 627.0
+offset_right = 1149.0
+offset_bottom = 655.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Upgrade" type="PanelContainer" parent="." unique_id=910194407]
 visible = false
 layout_mode = 0
@@ -452,9 +636,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -480.0
-offset_top = -220.0
+offset_top = -285.0
 offset_right = 480.0
-offset_bottom = 220.0
+offset_bottom = 285.0
 
 [node name="VBox" type="VBoxContainer" parent="Upgrade" unique_id=1795377452]
 layout_mode = 2
@@ -535,10 +719,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -340.0
-offset_top = -260.0
-offset_right = 340.0
-offset_bottom = 260.0
+offset_left = -450.0
+offset_top = -310.0
+offset_right = 450.0
+offset_bottom = 310.0
 
 [node name="VBox" type="VBoxContainer" parent="Result" unique_id=1370662478]
 layout_mode = 2
@@ -550,10 +734,25 @@ theme_override_font_sizes/font_size = 42
 text = "黎 明 降 临"
 horizontal_alignment = 1
 
-[node name="ResultInfo" type="Label" parent="Result/VBox" unique_id=231749678]
+[node name="Summary" type="HBoxContainer" parent="Result/VBox" unique_id=1231408537]
+layout_mode = 2
+
+[node name="FlowerMap" type="TextureRect" parent="Result/VBox/Summary" unique_id=1123433279 instance=ExtResource("6_5rdk8")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("ViewportTexture_1jnqj")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("7_mgpoi")
+
+[node name="ResultInfo" type="Label" parent="Result/VBox/Summary" unique_id=231749678]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
 text = "今晚的花，记得你的光。"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -587,12 +786,22 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -530.0
-offset_top = -128.0
+offset_top = -176.0
 offset_right = 530.0
-offset_bottom = -92.0
+offset_bottom = -142.0
 theme_override_colors/font_color = Color(1, 0.87, 0.55, 1)
+theme_override_font_sizes/font_size = 18
 text = "让夜晚开花"
 horizontal_alignment = 1
+
+[node name="CardFlight" type="TextureRect" parent="." unique_id=1861510224]
+visible = false
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="pressed" from="Menu/VBox/PlayButton" to="." method="_on_pressed" binds= ["prepare"]]
 [connection signal="pressed" from="Menu/VBox/VillageButton" to="." method="_on_pressed" binds= ["shop"]]
@@ -612,10 +821,12 @@ horizontal_alignment = 1
 [connection signal="value_changed" from="Options/VBox/ShakeSlider" to="." method="_on_slider_changed" binds= ["shake"]]
 [connection signal="toggled" from="Options/VBox/FlashCheck" to="." method="_on_toggled" binds= ["flash"]]
 [connection signal="toggled" from="Options/VBox/FullscreenCheck" to="." method="_on_toggled" binds= ["fullscreen"]]
+[connection signal="pressed" from="Options/VBox/KeyBindings" to="." method="_on_pressed" binds= ["key_bindings"]]
+[connection signal="toggled" from="Options/VBox/GuidanceCheck" to="." method="_on_toggled" binds= ["guidance"]]
 [connection signal="pressed" from="Options/VBox/Back" to="." method="_on_pressed" binds= ["settings_back"]]
-[connection signal="pressed" from="HUD/Top/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
-[connection signal="pressed" from="HUD/Bottom/SkillButton" to="." method="_on_pressed" binds= ["active"]]
-[connection signal="pressed" from="HUD/Bottom/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
+[connection signal="pressed" from="HUD/ReferenceLayout/SkillButton" to="." method="_on_pressed" binds= ["active"]]
+[connection signal="pressed" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
+[connection signal="pressed" from="HUD/ReferenceLayout/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
 [connection signal="pressed" from="Upgrade/VBox/Footer/RerollButton" to="." method="_on_pressed" binds= ["reroll"]]
 [connection signal="pressed" from="Upgrade/VBox/Footer/Skip" to="." method="_on_pressed" binds= ["skip"]]
 [connection signal="pressed" from="Pause/VBox/ResumeButton" to="." method="_on_pressed" binds= ["resume"]]

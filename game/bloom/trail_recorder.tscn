@@ -1,14 +1,38 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/bloom/trail_recorder.gd" id="1"]
+[ext_resource type="Material" path="res://assets/shaders/trail_additive.tres" id="2_3nqht"]
+[ext_resource type="Texture2D" path="res://assets/shaders/trail_feather.tres" id="3_b8sot"]
 
-[node name="TrailRecorder" type="Node2D"]
+[node name="TrailRecorder" type="Node2D" unique_id=1710853992]
 script = ExtResource("1")
 
-[node name="Line2D" type="Line2D" parent="."]
+[node name="SoftGlow" type="Line2D" parent="." unique_id=492880695]
+material = ExtResource("2_3nqht")
+width = 24.0
+default_color = Color(1, 0.65, 0.18, 0.12)
+texture = ExtResource("3_b8sot")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Glow" type="Line2D" parent="." unique_id=170403832]
+material = ExtResource("2_3nqht")
+width = 15.0
+default_color = Color(1, 0.72, 0.25, 0.32)
+texture = ExtResource("3_b8sot")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=862911142]
 points = PackedVector2Array(-80, 35, -40, 50, 0, 20, 25, -20)
 width = 9.0
-default_color = Color(1, 0.82, 0.45, 0.75)
+default_color = Color(1, 0.95, 0.72, 1)
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2

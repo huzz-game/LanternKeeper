@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lantern_aura.gdshader" id="1_tvkfj"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_tvkfj")
+shader_parameter/pulse = null
+shader_parameter/intensity = null

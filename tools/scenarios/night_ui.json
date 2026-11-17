@@ -7,6 +7,11 @@
   "settle_frames": 6,
   "steps": [
     {
+      "type": "set_property",
+      "property": "pause_on_focus_loss",
+      "value": false
+    },
+    {
       "type": "dump_tree",
       "node_path": "UI/NightShell/Menu",
       "label": "main_menu"

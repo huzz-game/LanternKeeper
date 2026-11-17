@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://entities/pickups/street_lamp/street_lamp.gd" id="1"]
+[ext_resource type="Texture2D" path="res://stages/meadow/world_props.png" id="2_o4eeo"]
 
 [sub_resource type="Gradient" id="Gradient"]
 colors = PackedColorArray(1, 0.75, 0.3, 0.22, 1, 0.75, 0.3, 0)
@@ -13,25 +14,38 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="StreetLamp" type="Node2D"]
+[node name="StreetLamp" type="Node2D" unique_id=307712522]
 script = ExtResource("1")
 
-[node name="Glow" type="Sprite2D" parent="."]
+[node name="Glow" type="Sprite2D" parent="." unique_id=923938250]
 visible = false
 texture = SubResource("GlowTexture")
 
-[node name="Post" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-6, 12, 6, 12, 4, -48, -4, -48)
+[node name="Post" type="Polygon2D" parent="." unique_id=1461663629]
+visible = false
 color = Color(0.48, 0.32, 0.18, 1)
+polygon = PackedVector2Array(-6, 12, 6, 12, 4, -48, -4, -48)
 
-[node name="Roof" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-19, -48, 0, -65, 19, -48)
+[node name="Roof" type="Polygon2D" parent="." unique_id=741173261]
+visible = false
 color = Color(0.73, 0.51, 0.26, 1)
+polygon = PackedVector2Array(-19, -48, 0, -65, 19, -48)
 
-[node name="Glass" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-13, -46, 13, -46, 10, -24, -10, -24)
+[node name="Glass" type="Polygon2D" parent="." unique_id=1200740715]
+visible = false
 color = Color(0.25, 0.3, 0.42, 1)
+polygon = PackedVector2Array(-13, -46, 13, -46, 10, -24, -10, -24)
 
-[node name="Foot" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-12, 12, 12, 12, 9, 6, -9, 6)
+[node name="Foot" type="Polygon2D" parent="." unique_id=2094388115]
+visible = false
 color = Color(0.7, 0.5, 0.29, 1)
+polygon = PackedVector2Array(-12, 12, 12, 12, 9, 6, -9, 6)
+
+[node name="Artwork" type="Sprite2D" parent="." unique_id=2129945601]
+texture_filter = 4
+position = Vector2(0, -35)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_o4eeo")
+hframes = 4
+vframes = 2
+frame = 4

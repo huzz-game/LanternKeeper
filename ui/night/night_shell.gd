@@ -5,9 +5,13 @@ extends Control
 signal command_requested(action: String, value: String)
 
 const CARD: PackedScene = preload("res://ui/night/night_card.tscn")
+const UPGRADE_CARD: PackedScene = preload("res://ui/night/upgrade_card.tscn")
 
 var _pages: Dictionary[String, Control] = {}
 var _notice_left: float = 0.0
+var _slots: Array[NightAbilitySlot] = []
+var _flight_tween: Tween
+var _active_page: String = "menu"
 
 @onready var backdrop: TextureRect = $Backdrop
 @onready var currency: Label = %Currency
@@ -46,9 +50,19 @@ var _notice_left: float = 0.0
 @onready var shake_slider: HSlider = %ShakeSlider
 @onready var flash_check: CheckButton = %FlashCheck
 @onready var fullscreen_check: CheckButton = %FullscreenCheck
+@onready var flower_map: NightFlowerMap = %FlowerMap
+@onready var card_flight: TextureRect = $CardFlight
+@onready var reference_hud: TextureRect = $HUD/ReferenceLayout/Artwork
+@onready var level_badge: Label = $HUD/ReferenceLayout/LevelBadge
+@onready var bloom_badge: Label = $HUD/ReferenceLayout/BloomBadge
+@onready var active_key: Label = $HUD/ReferenceLayout/ActiveKey
+@onready var ultimate_key: Label = $HUD/ReferenceLayout/UltimateKey
+@onready var active_cooldown: Label = $HUD/ReferenceLayout/ActiveCooldown
 
 
 func _ready() -> void:
+	for child: Node in $HUD/ReferenceLayout/BuildSlots.get_children():
+		_slots.append(child as NightAbilitySlot)
 	_pages = {"menu": $Menu, "prepare": $Prepare, "shop": $Shop,
 		"codex": $Book, "settings": $Options, "hud": $HUD,
 		"upgrade": $Upgrade, "pause": $Pause, "result": $Result}
@@ -57,10 +71,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_notice_left = maxf(0.0, _notice_left - delta)
-	notice.visible = _notice_left > 0.0
+	notice.visible = _notice_left > 0.0 and _active_page not in ["upgrade", "pause", "result"]
 
 
 func show_page(page: String, keep_world: bool = false) -> void:
+	_active_page = page
+	if page in ["upgrade", "pause", "result"]:
+		notice.hide()
 	for key: String in _pages:
 		_pages[key].visible = key == page or (keep_world and key == "hud")
 	backdrop.visible = not keep_world and page != "hud"
@@ -97,10 +114,14 @@ func populate(container: Container, cards: Array[Dictionary], action: String) ->
 		container.remove_child(child)
 		child.queue_free()
 	for entry: Dictionary in cards:
-		var card: NightCard = CARD.instantiate() as NightCard
+		var scene: PackedScene = UPGRADE_CARD if action == "upgrade" else CARD
+		var card: NightCard = scene.instantiate() as NightCard
 		container.add_child(card)
 		card.setup(str(entry.id), str(entry.heading), str(entry.body), bool(entry.get("enabled", true)))
-		card.selected.connect(_on_card_selected.bind(action))
+		card.set_art(str(entry.get("art_id", "")))
+		card.selected.connect(_on_card_selected.bind(action, card))
+		if action == "upgrade":
+			card.reveal(float(card.get_index()) * 0.08)
 	if action == "upgrade" and container.get_child_count() > 0:
 		(container.get_child(0) as Control).grab_focus()
 
@@ -115,15 +136,36 @@ func update_hud(data: Dictionary) -> void:
 	dawn_bar.value = float(data.dawn) * 100.0
 	stats.text = str(data.stats)
 	build_label.text = str(data.build)
-	skill_button.text = str(data.skill)
+	skill_button.tooltip_text = str(data.skill)
 	skill_button.disabled = not bool(data.skill_ready)
-	ultimate_button.text = str(data.ultimate)
+	ultimate_button.tooltip_text = str(data.ultimate)
 	ultimate_button.disabled = not bool(data.ultimate_ready)
 	boss_bar.visible = float(data.boss_hp) > 0.0
 	boss_label.visible = boss_bar.visible
 	boss_bar.max_value = maxf(1.0, float(data.boss_max))
 	boss_bar.value = float(data.boss_hp)
 	boss_label.text = str(data.boss_name)
+	var skin: ShaderMaterial = reference_hud.material as ShaderMaterial
+	skin.set_shader_parameter("health", float(data.health) / maxf(1.0, float(data.max_health)))
+	skin.set_shader_parameter("fuel", float(data.fuel) / maxf(1.0, float(data.max_fuel)))
+	skin.set_shader_parameter("experience", float(data.xp) / maxf(1.0, float(data.xp_required)))
+	skin.set_shader_parameter("dawn", float(data.dawn))
+	var cooldown_left: float = float(data.get("active_left", 0.0))
+	var cooldown_total: float = maxf(1.0, float(data.get("active_cooldown", 8.0)))
+	skin.set_shader_parameter("active_ready", 1.0 - cooldown_left / cooldown_total)
+	skin.set_shader_parameter("ultimate_charge", float(data.get("charge_fraction", 0.0)))
+	level_badge.text = str(data.get("level", 1))
+	bloom_badge.text = "%d%%" % roundi(float(data.get("bloom_ratio", 0.0)) * 100.0)
+	active_key.text = Settings.key_label(&"flare").split("/")[0].strip_edges()
+	ultimate_key.text = Settings.key_label(&"ultimate").split("/")[0].strip_edges()
+	active_cooldown.text = "%.1f" % cooldown_left if cooldown_left > 0.0 else ""
+	%PauseButton.tooltip_text = Settings.key_label(&"pause")
+	var arts: Dictionary = data.get("arts", {})
+	var awakened: Dictionary = data.get("awakened", {})
+	var ids: Array = arts.keys()
+	for index: int in range(_slots.size()):
+		var id: String = str(ids[index]) if index < ids.size() else ""
+		_slots[index].present(id, int(arts.get(id, 0)), awakened.has(id))
 
 
 func fill_settings(data: Dictionary) -> void:
@@ -133,13 +175,29 @@ func fill_settings(data: Dictionary) -> void:
 	shake_slider.set_value_no_signal(float(data.shake))
 	flash_check.set_pressed_no_signal(bool(data.flash))
 	fullscreen_check.set_pressed_no_signal(bool(data.fullscreen))
+	%GuidanceCheck.set_pressed_no_signal(bool(data.get("guidance", true)))
 
 
 func _on_pressed(action: String) -> void:
 	command_requested.emit(action, "")
 
 
-func _on_card_selected(id: String, action: String) -> void:
+func _on_card_selected(id: String, action: String, card: NightCard) -> void:
+	if action == "upgrade" and card.icon != null:
+		if _flight_tween != null:
+			_flight_tween.kill()
+		card_flight.texture = card.icon
+		card_flight.global_position = card.get_global_rect().get_center() - Vector2(32, 32)
+		card_flight.scale = Vector2.ONE
+		card_flight.modulate = Color.WHITE
+		card_flight.visible = true
+		var target: Vector2 = _slots[0].get_global_rect().get_center() - Vector2(32, 32)
+		_flight_tween = create_tween().set_ignore_time_scale(true)
+		_flight_tween.tween_property(card_flight, "global_position", target, 0.3) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		_flight_tween.parallel().tween_property(card_flight, "scale", Vector2(0.75, 0.75), 0.3)
+		_flight_tween.tween_property(card_flight, "modulate:a", 0.0, 0.12)
+		_flight_tween.tween_callback(card_flight.hide)
 	command_requested.emit(action, id)
 
 

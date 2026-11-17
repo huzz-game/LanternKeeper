@@ -1,14 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://entities/enemies/shadows/shadow_enemy.gd" id="1"]
-[ext_resource type="Texture2D" path="res://entities/enemies/shadows/shadows.png" id="2"]
+[ext_resource type="Shader" path="res://assets/shaders/actor_flash.gdshader" id="2_lu81a"]
+[ext_resource type="Texture2D" path="res://entities/enemies/shadows/shadows_clean.png" id="3_vw0dh"]
 
-[node name="ShadowEnemy" type="Node2D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_688gv"]
+resource_local_to_scene = true
+shader = ExtResource("2_lu81a")
+shader_parameter/flash_amount = null
+shader_parameter/flash_color = null
+
+[node name="ShadowEnemy" type="Node2D" unique_id=1316668466]
 texture_filter = 2
 script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1301278679]
+texture_filter = 4
+material = SubResource("ShaderMaterial_688gv")
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("3_vw0dh")
 hframes = 4
 vframes = 2
-scale = Vector2(0.14, 0.14)

@@ -1,0 +1,53 @@
+shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D ground_atlas : source_color, filter_linear_mipmap;
+uniform sampler2D bloom_mask : filter_linear, repeat_disable;
+uniform vec2 lamp_position = vec2(0.0);
+uniform float lamp_radius = 200.0;
+uniform float world_size = 2048.0;
+uniform float cave = 0.0;
+varying vec2 ground_position;
+
+float scatter_hash(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+void vertex() {
+	ground_position = VERTEX;
+}
+
+void fragment() {
+	vec2 p = ground_position;
+	vec2 uv = (p + world_size * 0.5) / world_size;
+	float grain = sin(p.x * 0.071 + sin(p.y * 0.053) * 2.0)
+		* sin(p.y * 0.063 + cos(p.x * 0.039));
+	vec2 warp = vec2(sin(p.y * 0.043), cos(p.x * 0.051)) * 0.003;
+	float growth = texture(bloom_mask, uv + warp).r;
+	float meadow = smoothstep(0.2, 0.85, growth + grain * 0.055);
+	vec2 tile = fract(p / 512.0) * 0.496 + vec2(0.002, cave * 0.5 + 0.002);
+	vec3 source = texture(ground_atlas, tile).rgb;
+	float light = 1.0 - smoothstep(lamp_radius * 0.55, lamp_radius * 1.08,
+		length(p - lamp_position));
+	vec3 night = mix(vec3(0.035, 0.055, 0.16), vec3(0.075, 0.12, 0.22),
+		clamp(dot(source, vec3(0.333)) * 2.5, 0.0, 1.0));
+	vec3 grass = mix(vec3(0.13, 0.30, 0.29), vec3(0.20, 0.41, 0.35),
+		clamp(source.g * 1.7 + grain * 0.12, 0.0, 1.0));
+	grass = mix(grass, vec3(0.15, 0.26, 0.34), cave * 0.35);
+	vec3 surface = mix(night, grass, meadow * 0.85);
+	vec2 patch = floor(p / 48.0);
+	float seed = scatter_hash(patch);
+	vec2 local = fract(p / 48.0) * 48.0 - vec2(12.0 + seed * 24.0,
+		12.0 + scatter_hash(patch + 19.0) * 24.0);
+	float angle = seed * 6.283185;
+	local = mat2(vec2(cos(angle), -sin(angle)), vec2(sin(angle), cos(angle))) * local;
+	float leaf = 1.0 - smoothstep(0.75, 1.05, length(local / vec2(2.5, 6.0)));
+	leaf = max(leaf, 1.0 - smoothstep(0.75, 1.05,
+		length((local - vec2(4.0, 3.0)) / vec2(4.5, 2.0))));
+	leaf *= step(0.8, seed);
+	surface = mix(surface, mix(vec3(0.12, 0.24, 0.26), grass, meadow), leaf * 0.18);
+	surface += light * mix(vec3(0.23, 0.17, 0.07), vec3(0.15, 0.17, 0.05), meadow);
+	float boundary = 1.0 - smoothstep(world_size * 0.48, world_size * 0.5,
+		max(abs(p.x), abs(p.y)));
+	COLOR = vec4(surface * mix(0.4, 1.0, boundary), 1.0);
+}

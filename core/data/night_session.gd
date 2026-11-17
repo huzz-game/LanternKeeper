@@ -139,7 +139,7 @@ func choices() -> Array[Dictionary]:
 			var card: Dictionary = wick.duplicate()
 			card["kind"] = "wick"
 			pool.append(card)
-	if level >= 5:
+	if level in [5, 15, 25]:
 		for id: String in ["wide", "focus"]:
 			if lens != id:
 				pool.append({"id": id, "kind": "lens", "icon": "◇",

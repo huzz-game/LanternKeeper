@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/reference_hud.gdshader" id="1_5p0ak"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_5p0ak")
+shader_parameter/health = null
+shader_parameter/fuel = null
+shader_parameter/experience = null
+shader_parameter/dawn = null
+shader_parameter/active_ready = null
+shader_parameter/ultimate_charge = null
