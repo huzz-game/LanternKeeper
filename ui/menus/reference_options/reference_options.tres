@@ -107,6 +107,8 @@ shadow_color = Color(1, 0.65, 0.15, 0.3)
 shadow_size = 4
 
 [sub_resource type="StyleBoxFlat" id="Track"]
+expand_margin_top = 4.0
+expand_margin_bottom = 0.0
 bg_color = Color(0.035, 0.026, 0.065, 1)
 border_width_left = 2
 border_width_top = 2
@@ -121,6 +123,8 @@ content_margin_top = 7.0
 content_margin_bottom = 7.0
 
 [sub_resource type="StyleBoxFlat" id="Fill"]
+expand_margin_top = 1.0
+expand_margin_bottom = -3.0
 bg_color = Color(1, 0.72, 0.19, 1)
 border_width_left = 2
 border_width_top = 2
@@ -133,8 +137,8 @@ corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
 content_margin_top = 6.0
 content_margin_bottom = 6.0
-shadow_color = Color(1, 0.48, 0.05, 0.35)
-shadow_size = 3
+shadow_color = Color(1, 0.48, 0.05, 0.4)
+shadow_size = 5
 
 [sub_resource type="StyleBoxLine" id="Rule"]
 color = Color(0.86, 0.62, 0.25, 0.8)
@@ -169,6 +173,7 @@ CheckButton/styles/focus = SubResource("Focus")
 CheckButton/font_sizes/font_size = 21
 Panel/styles/panel = SubResource("Panel")
 PanelContainer/styles/panel = SubResource("Card")
+HSlider/constants/grabber_offset = -2
 HSlider/styles/slider = SubResource("Track")
 HSlider/styles/grabber_area = SubResource("Fill")
 HSlider/styles/grabber_area_highlight = SubResource("Fill")

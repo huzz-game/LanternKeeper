@@ -6,6 +6,7 @@ signal command_requested(action: String, value: String)
 @export var action: String = "flash"
 
 @onready var toggle: CheckButton = $Toggle
+@onready var _on_glow: TextureRect = $Toggle/OnGlow
 @onready var _on_text: Label = $Toggle/OnText
 @onready var _off_text: Label = $Toggle/OffText
 
@@ -35,5 +36,6 @@ func _on_toggled(enabled: bool) -> void:
 func _refresh_state() -> void:
 	toggle.text = ""
 	toggle.accessibility_name = "开启" if toggle.button_pressed else "关闭"
+	_on_glow.visible = toggle.button_pressed
 	_on_text.visible = toggle.button_pressed
 	_off_text.visible = not toggle.button_pressed

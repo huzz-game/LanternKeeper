@@ -657,6 +657,12 @@ focus_previous = NodePath("../../../FullscreenCard/Fullscreen/Toggle")
 focus_neighbor_bottom = NodePath("../../../KeyBindings")
 focus_neighbor_top = NodePath("../../../FullscreenCard/Fullscreen/Toggle")
 
+[node name="OnGlow" parent="Center/Panel/Body/Switches/FlashCard/Flash/Toggle"]
+visible = true
+
+[node name="OnGlow" parent="Center/Panel/Body/Switches/GuidanceCard/Guidance/Toggle"]
+visible = true
+
 [connection signal="pressed" from="Center/Panel/Close" to="." method="_on_pressed" binds= ["settings_back"]]
 [connection signal="command_requested" from="Center/Panel/Body/Sliders/MasterCard/Row/Master" to="." method="_on_command_requested"]
 [connection signal="command_requested" from="Center/Panel/Body/Sliders/MusicCard/Row/Music" to="." method="_on_command_requested"]

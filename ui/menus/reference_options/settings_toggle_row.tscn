@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://ui/menus/reference_options/settings_toggle_row.gd" id="Script"]
 [ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="Theme"]
 
+[ext_resource type="Texture2D" path="res://ui/menus/reference_options/icons/toggle_glow.svg" id="Glow"]
+
 [sub_resource type="StyleBoxEmpty" id="Empty"]
 
 [node name="SettingsToggleRow" type="HBoxContainer" unique_id=1975869514]
@@ -42,6 +44,7 @@ theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
 theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
 theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
 theme_override_constants/h_separation = 0
+theme_override_constants/check_v_offset = -4
 theme_override_styles/normal = SubResource("Empty")
 theme_override_styles/pressed = SubResource("Empty")
 theme_override_styles/hover = SubResource("Empty")
@@ -49,14 +52,34 @@ theme_override_styles/hover_pressed = SubResource("Empty")
 theme_override_icons/checked = ExtResource("On")
 theme_override_icons/unchecked = ExtResource("Off")
 
+[node name="OnGlow" type="TextureRect" parent="Toggle"]
+visible = false
+show_behind_parent = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -28.0
+offset_right = 56.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("Glow")
+
 [node name="OnText" type="Label" parent="Toggle" unique_id=1877445691]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -4.0
 offset_left = 4.0
 offset_right = -36.0
-theme_override_colors/font_color = Color(1, 0.92941177, 0.72156864, 1)
+theme_override_colors/font_color = Color(0.172549, 0.090196, 0.031373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
 theme_override_font_sizes/font_size = 24
 text = "开"
 horizontal_alignment = 1
@@ -66,6 +89,8 @@ vertical_alignment = 1
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -4.0
 offset_left = 36.0
 offset_right = -4.0
 theme_override_colors/font_color = Color(1, 0.92941177, 0.72156864, 1)
