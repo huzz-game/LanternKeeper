@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://autoloads/audio_manager.gd" id="1_tr7pb"]
+
+[node name="AudioManager" type="Node" unique_id=328799334]
+script = ExtResource("1_tr7pb")
+
+[node name="SfxPlayer1" type="AudioStreamPlayer" parent="." unique_id=446024220]
+bus = &"SFX"
+
+[node name="SfxPlayer2" type="AudioStreamPlayer" parent="." unique_id=1507078754]
+bus = &"SFX"
+
+[node name="SfxPlayer3" type="AudioStreamPlayer" parent="." unique_id=549947743]
+bus = &"SFX"
+
+[node name="SfxPlayer4" type="AudioStreamPlayer" parent="." unique_id=1172412215]
+bus = &"SFX"
+
+[node name="SfxPlayer5" type="AudioStreamPlayer" parent="." unique_id=444647518]
+bus = &"SFX"
+
+[node name="SfxPlayer6" type="AudioStreamPlayer" parent="." unique_id=1126599029]
+bus = &"SFX"

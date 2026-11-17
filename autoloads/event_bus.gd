@@ -1,0 +1,23 @@
+extends Node
+## 全局跨系统生命周期信号总线（Autoload 单例，禁止声明 class_name）。
+
+@warning_ignore("unused_signal")
+signal run_started(seed_value: int)
+@warning_ignore("unused_signal")
+signal run_ended(victory: bool, embers_earned: int)
+@warning_ignore("unused_signal")
+signal run_time_updated(elapsed: float, target: float)
+@warning_ignore("unused_signal")
+signal player_health_changed(current: int, maximum: int)
+@warning_ignore("unused_signal")
+signal player_fuel_changed(current_fuel: float, max_fuel: float, effective_radius: float)
+@warning_ignore("unused_signal")
+signal xp_changed(current_xp: int, required_xp: int, level: int)
+@warning_ignore("unused_signal")
+signal player_leveled_up(new_level: int, choices: Array[UpgradeData])
+@warning_ignore("unused_signal")
+signal upgrade_chosen(upgrade: UpgradeData)
+@warning_ignore("unused_signal")
+signal kill_recorded(total_kills: int, world_pos: Vector2, xp_value: int, fuel_value: float)
+@warning_ignore("unused_signal")
+signal pause_toggled(is_paused: bool)
