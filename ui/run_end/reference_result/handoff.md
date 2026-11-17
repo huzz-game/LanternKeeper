@@ -16,7 +16,8 @@
 - `focus_default()`：复活状态聚焦复活，其余聚焦再来一夜。
 - `snapshot() -> Image`：导出与所见同一 SubViewport；缺少有效完整快照返回 null。
   调用方应在 fill 后至少经过一次渲染，再读图片。
-- `set_photo_status(message: String)`：独立花海导出反馈，不改变进度保存状态。
+- `set_photo_status(message: String, detail: String = "")`：独立花海导出反馈，不改变进度保存
+  状态。界面显示短句，`detail` 放完整路径等 tooltip；为空时回退到 message。
 - `get_result_data() -> Dictionary`：深复制当前数据。
 - `detail_requested(data: Dictionary)`：八槽共用组件的真实物品/配方信息；本页也有滚动详情区。
 
@@ -57,7 +58,7 @@ PNG 的透明区 RGB 仍有棕色，但 alpha 为 0；不得丢掉 alpha。此�
 
 证据在 `build/result_landscape/`：
 
-- `tests.log`：7 专项、86 断言；状态、完整/错误快照、满/空八槽、五级/觉醒/灯芯、数据不变异、
+- `tests.log`：7 专项、90 断言；状态、完整/错误快照、满/空八槽、五级/觉醒/灯芯、数据不变异、
   鼠标悬停、方向键、手柄 D-pad、Esc/B 不隐式结算、长错误主体不位移。
 - `validate.log`：全项目加载实例化，0 error / 0 warning；`run.log`：独立场景运行0诊断。
 - `smoke.log`：本工作线两个场景各 2 秒输入与鼠标模糊测试，2/2，0 error/warning/finding。
@@ -90,12 +91,50 @@ PNG 的透明区 RGB 仍有棕色，但 alpha 为 0；不得丢掉 alpha。此�
 ## 仍未通过的视觉项
 
 原图的蓝紫植被、花型密度和有机花路，与当前真实引擎地图的地形/进度形状仍有区别；不能用
-伪造的参考花海替换。标题字体、叶枝、框角与槽边的精确曲率/发光、外部背景也还未逐项一致。
+伪造的参考花海替换。标题仍使用 Noto Sans，字体字形、叶枝、主框角和局部发光未逐项一致。
+外部背景已改用批准设置页树林，但其具体植被构图不等同于结算原稿。
 参考中普通状态 footer 的状态文字位置，与本页统一保存失败预留高度的排布也有差异。
 严格图像门禁保持 **未通过**。这些差异不以功能测试、构建或导出成功抵消。
 
 ## 工具链注意
 
-本机 dispatcher `scene_batch` 保存含共享槽的宿主时会把实例内部信号重复写入宿主，并覆盖
-ViewportTexture 的本地化实例。已仅在本页清理这些重复项，并重新 `inspect_scene` 核对13条
-本页静态连接。后续不要对该页盲目执行批处理再假定退出码0等于无运行错误。
+历史问题：旧 dispatcher `scene_batch` 保存共享场景实例时曾重复写入子场景信号，并覆盖
+ViewportTexture 的本地化实例。`a25d767` 已通过 `GEN_EDIT_STATE_MAIN` /
+`GEN_EDIT_STATE_INSTANCE` 保留实例来源，修复此问题。后续优先使用 dispatcher；保存后仍须
+核对本页13条静态连接、实例内部信号和本地 ViewportTexture，并跑实际运行验证。
+
+本轮 `a25d767` 之后的保存仍复现另一缺口：8个 Visual/Icon 的已有与新覆盖未持久化，
+FlowerMap 的 ViewportTexture 又被写为宿主覆盖。本页已恢复这些覆盖、删除宿主纹理覆盖，
+并用 inspect/专项/运行核实；没有改共享槽或工具链。完整复现留在
+`build/result_landscape/dispatcher_revision_{original,before_repair,restored}.tscn` 与
+`revision_ops.json`，已交总控/QA，后续修复状态以其工具提交为准。
+
+## 透明素材与标题背景修订
+
+2026-11-17 后续修订使用 built-in imagegen 提取四统计符号及单个透明空框，源码图片逐字节
+复制，未做后期抠色。来源路径、原参考哈希、完整提示词见 `art/transparency_revision.json`。
+四图标保持54×54控件；空框用整张透明 TextureRect，连续圆角底为 `slot_inset.tres`，消除
+旧九宫格不透明边条/透明中央造成的拼缝。八个真实装备纹理仍由 NightIcons 提供。
+
+标题48px Noto Sans，通过原58px占位上的独立子Label上移14px显示，未扩大VBox行高。
+页外复用设置页 `settings_parts_revision.png` 的四条树林Atlas与深蓝底，不引用完整设置页
+作为运行时图片。PhotoStatus新增可选detail参数，不改变24px反馈区域与操作位置。
+
+冻结1149文件后的同源 A/B 位于 `build/result_landscape/transparency_revision/`：
+`before/` 为 a256ccc 两个结算控制/场景文件，`after/` 为本轮生产版本，其余源码一致。
+每组18张引擎截图；两组最终捕获均0错误/0警告、前后源码哈希稳定。18组坐标记录只有Title
+从(360,50,560,58)变为(360,36,560,72)，其余10个记录控件全部相同，Body/footer未推移。
+首轮与未完成导入重叠的捕获已被错误门禁拒绝，单独保留 `invalid_import_overlap/INVALID.txt`，
+不参与比较。最终用导入完成后的捕获。
+
+`comparison_summary.json` 与 `compare_{before,after}_{state}/` 保留同原图/原阈值比较，
+覆盖率100%，无排除、配准、调色或阈值变更：
+
+| 状态 | MAE 修订前→后 | SSIM 修订前→后 | 门禁 |
+|---|---:|---:|---|
+| 胜利 | 39.0308 → 37.7114 | 0.36599 → 0.38010 | 未通过 |
+| 保存失败 | 38.6462 → 37.4892 | 0.35581 → 0.36811 | 未通过 |
+| 待复活 | 38.5278 → 37.3914 | 0.35684 → 0.36838 | 未通过 |
+
+本轮修复了统计方底、空槽矩形拼缝、标题比例、星空背景四项；上述指标不是完成百分比。
+字体和地图等剩余差异继续保持严格视觉 FAIL，不宣称商业终验完成。

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-17",
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": true,
+  "original_approval_targets_unchanged": true,
+  "assets": [
+    {
+      "path": "ui/run_end/reference_result/art/stat_icons.png",
+      "source": "C:\\Users\\wps\\.codex\\generated_images\\01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44\\exec-f9d903da-cd71-4a3c-ac86-1713991ec61d.png",
+      "sha256": "6d3b18405a12f63cb2e892ce19fd9f519f1b3f265b62880a2c95b2846061b020",
+      "reference": "ui/run_end/reference_result/art/result_parts.png",
+      "reference_sha256": "aa67614388547ac6a0d7872002f0539bbfdfcbeb8c8c02d42883b7e80af5d7d9",
+      "prompt": "Edit target: supplied production UI component atlas. Output a NEW transparent sprite sheet containing ONLY the four functional statistic symbols from the lower-right row, preserving their exact identities and painted designs: gold round clock with dark face and gold hands; pink five-petal flower; purple hooded ghost with small yellow face and a single gold sparkle; cluster of three gold four-point stars. Arrange these four symbols in one evenly spaced horizontal row, each centered in a separate equal-width square cell, no other content. Remove ALL square purple plates, ALL gold surrounding frames, and ALL colored backgrounds around each object. Empty area between and around symbols must be alpha=0. Retain dark enclosed area inside clock face and ghost silhouette, but NO rectangular card backings or colored haze. True transparent PNG. Generous transparent padding around the four silhouettes; no text, no labels, no checkerboard. This is a production asset extraction, not a redesign or a screen mockup. Preserve identity, coloration and relative icon scale."
+    },
+    {
+      "path": "ui/run_end/reference_result/art/slot_outline.png",
+      "source": "C:\\Users\\wps\\.codex\\generated_images\\01a1e9e2-4ea4-7fc0-8ed2-a26bdf681c44\\exec-5f643503-3475-4919-a62a-6358a388a28a.png",
+      "sha256": "33696455478037efd87757eb6c23d1e1378a4149c72a5db68992c334e48abaf0",
+      "reference": "docs/production/reference/result_save_failed_landscape_proposal.png",
+      "reference_sha256": "f89556bedef5896e9c73d4b1aed0944e3b881e19d0782747e340699faf7e1f8b",
+      "prompt": "Extract ONE production UI empty equipment slot frame based on the small rounded gold equipment frames on the right side of this approved result screen reference. Output a square transparent PNG containing only one single thin softly rounded gold/amber luminous outline frame, centered, filling about90% of canvas. Rounded corners must smoothly match the reference slots, no angular octagonal beveled corners, no extra flourishes. The frame should have a delicate amber outer edge, slender pale-gold highlight, restrained warm glow close to edge. Interior MUST be completely transparent alpha0; exterior also completely transparent alpha0, apart from narrow antialiasing and warm glow at the frame edge. Do not include any dark purple inner panel, NO icon, NO clock, NO item, NO letter, NO rank dots, NO badges. It will be nine-sliced over a separate continuous dark purple panel in a real Godot UI. The reference is only for the exact elegant frame silhouette/style. Produce an isolated hollow frame, not a screenshot."
+    }
+  ],
+  "implementation_note": "Generated alpha preserved byte-for-byte. Atlas regions crop at rendering only. Hollow frame displayed whole over continuous inset, avoiding nine-slice dark seams. Shared equipment item textures unchanged. Noto Sans remains; font shape difference remains unresolved.",
+  "background_reuse": {
+    "path": "ui/menus/reference_options/art/settings_parts_revision.png",
+    "sha256": "85f8e077c74bb41773366960ea69dff618f4782e3ae9859aa18716f64205d668",
+    "regions": [
+      [
+        0,
+        0,
+        1672,
+        164
+      ],
+      [
+        0,
+        748,
+        1672,
+        193
+      ],
+      [
+        0,
+        164,
+        211,
+        584
+      ],
+      [
+        1462,
+        164,
+        210,
+        584
+      ]
+    ],
+    "purpose": "Approved settings woodland outer strips only; no settings controls."
+  }
+}

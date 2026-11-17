@@ -10,6 +10,7 @@ var _data: Dictionary = {}
 var _has_data: bool = false
 
 @onready var _title: Label = %Title
+@onready var _title_plate: Label = %TitlePlate
 @onready var _time: Label = %TimeValue
 @onready var _bloom: Label = %BloomValue
 @onready var _kills: Label = %KillsValue
@@ -49,7 +50,7 @@ func fill(data: Dictionary) -> void:
 	if not is_node_ready():
 		return
 	_title.text = str(_data.title)
-	_title.theme_type_variation = &"VictoryTitle" if bool(_data.get("victory", false)) \
+	_title_plate.theme_type_variation = &"VictoryTitle" if bool(_data.get("victory", false)) \
 		else &"DefeatTitle"
 	_time.text = str(_data.time_text)
 	_bloom.text = str(_data.bloom_text)
@@ -65,6 +66,7 @@ func fill(data: Dictionary) -> void:
 	if valid_map:
 		_map.present(_data.progress, bool(_data.get("cave", false)))
 	_photo_status.text = ""
+	_photo_status.tooltip_text = ""
 	_detail.text = "选择灯术或灯芯查看详情"
 	_revive.visible = bool(_data.get("can_revive", false))
 	_discard.visible = bool(_data.show_discard)
@@ -112,9 +114,9 @@ func get_action_control(action: String) -> Button:
 	return null
 
 
-func set_photo_status(message: String) -> void:
+func set_photo_status(message: String, detail: String = "") -> void:
 	_photo_status.text = message
-	_photo_status.tooltip_text = message
+	_photo_status.tooltip_text = detail if not detail.is_empty() else message
 
 
 func snapshot() -> Image:

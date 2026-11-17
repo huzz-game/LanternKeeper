@@ -29,6 +29,12 @@ func test_states_intents_and_independent_export_feedback() -> void:
 	var before: String = status.text
 	view.call("set_photo_status", "花海图片导出失败：目录不可写")
 	assert_eq(status.text, before)
+	var photo_status: RichTextLabel = view.get_node("%PhotoStatus") as RichTextLabel
+	assert_eq(photo_status.tooltip_text, photo_status.text)
+	view.call("set_photo_status", "花海图已保存（悬停查看位置）", "C:/captures/flower_map.png")
+	assert_eq(photo_status.text, "花海图已保存（悬停查看位置）")
+	assert_eq(photo_status.tooltip_text, "C:/captures/flower_map.png")
+	assert_eq(status.text, before)
 	(view.get_node("%Discard") as Button).pressed.emit()
 	assert_signal_emitted_with(view, "action_requested", ["discard_unsaved"])
 	(view.get_node("%Return") as Button).pressed.emit()
