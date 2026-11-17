@@ -1,0 +1,348 @@
+{
+  "ok": true,
+  "source_commit": "4b4715dd62eef779a2d4a12089dd3da1168974e8",
+  "runs": [
+    {
+      "order": 1,
+      "variant": "baseline",
+      "frames": 1098,
+      "mean_ms": 18.227471766848815,
+      "p95_ms": 31.85,
+      "p99_ms": 40.494,
+      "draw_mean": 334.613843351548,
+      "render_cpu_mean_ms": 7.6802741373823,
+      "observer_mean_ms": 0.107720400728598,
+      "population_observations": 77,
+      "gpu_available": false,
+      "sample_seconds": 20.013807,
+      "end_run_state": {
+        "elapsed": 29.083333333333,
+        "health": 100.0,
+        "kills": 0,
+        "level": 3,
+        "page": "hud"
+      },
+      "device": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)",
+      "processor": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz",
+      "driver": "opengl3_angle",
+      "engine": {
+        "build": "official",
+        "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "hex": 263938,
+        "major": 4,
+        "minor": 7,
+        "patch": 2,
+        "status": "stable",
+        "string": "4.7.2-stable (official)",
+        "timestamp": 0
+      },
+      "build_context": "Standalone run using Godot editor executable; not an exported release"
+    },
+    {
+      "order": 2,
+      "variant": "candidate",
+      "frames": 1131,
+      "mean_ms": 17.683697612732097,
+      "p95_ms": 31.225,
+      "p99_ms": 39.35,
+      "draw_mean": 327.21308576481,
+      "render_cpu_mean_ms": 7.59094076025918,
+      "observer_mean_ms": 0.104290893015032,
+      "population_observations": 77,
+      "gpu_available": false,
+      "sample_seconds": 20.000298,
+      "end_run_state": {
+        "elapsed": 29.033333333333,
+        "health": 100.0,
+        "kills": 0,
+        "level": 3,
+        "page": "hud"
+      },
+      "device": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)",
+      "processor": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz",
+      "driver": "opengl3_angle",
+      "engine": {
+        "build": "official",
+        "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "hex": 263938,
+        "major": 4,
+        "minor": 7,
+        "patch": 2,
+        "status": "stable",
+        "string": "4.7.2-stable (official)",
+        "timestamp": 0
+      },
+      "build_context": "Standalone run using Godot editor executable; not an exported release"
+    },
+    {
+      "order": 3,
+      "variant": "candidate",
+      "frames": 1103,
+      "mean_ms": 18.133883046237536,
+      "p95_ms": 31.832,
+      "p99_ms": 38.98,
+      "draw_mean": 335.140525838622,
+      "render_cpu_mean_ms": 7.79733001461703,
+      "observer_mean_ms": 0.106764279238441,
+      "population_observations": 77,
+      "gpu_available": false,
+      "sample_seconds": 20.001714,
+      "end_run_state": {
+        "elapsed": 29.0666666666663,
+        "health": 100.0,
+        "kills": 0,
+        "level": 3,
+        "page": "hud"
+      },
+      "device": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)",
+      "processor": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz",
+      "driver": "opengl3_angle",
+      "engine": {
+        "build": "official",
+        "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "hex": 263938,
+        "major": 4,
+        "minor": 7,
+        "patch": 2,
+        "status": "stable",
+        "string": "4.7.2-stable (official)",
+        "timestamp": 0
+      },
+      "build_context": "Standalone run using Godot editor executable; not an exported release"
+    },
+    {
+      "order": 4,
+      "variant": "baseline",
+      "frames": 1041,
+      "mean_ms": 19.2178530259366,
+      "p95_ms": 33.786,
+      "p99_ms": 46.085,
+      "draw_mean": 336.043227665706,
+      "render_cpu_mean_ms": 7.91353986975554,
+      "observer_mean_ms": 0.113955811719501,
+      "population_observations": 78,
+      "gpu_available": false,
+      "sample_seconds": 20.005819,
+      "end_run_state": {
+        "elapsed": 29.0499999999996,
+        "health": 100.0,
+        "kills": 0,
+        "level": 3,
+        "page": "hud"
+      },
+      "device": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)",
+      "processor": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz",
+      "driver": "opengl3_angle",
+      "engine": {
+        "build": "official",
+        "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "hex": 263938,
+        "major": 4,
+        "minor": 7,
+        "patch": 2,
+        "status": "stable",
+        "string": "4.7.2-stable (official)",
+        "timestamp": 0
+      },
+      "build_context": "Standalone run using Godot editor executable; not an exported release"
+    },
+    {
+      "order": 5,
+      "variant": "baseline",
+      "frames": 1065,
+      "mean_ms": 18.78748262910798,
+      "p95_ms": 32.745,
+      "p99_ms": 38.713,
+      "draw_mean": 334.423474178404,
+      "render_cpu_mean_ms": 7.89514271865988,
+      "observer_mean_ms": 0.109243192488263,
+      "population_observations": 77,
+      "gpu_available": false,
+      "sample_seconds": 20.008713,
+      "end_run_state": {
+        "elapsed": 29.0499999999996,
+        "health": 100.0,
+        "kills": 0,
+        "level": 3,
+        "page": "hud"
+      },
+      "device": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)",
+      "processor": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz",
+      "driver": "opengl3_angle",
+      "engine": {
+        "build": "official",
+        "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "hex": 263938,
+        "major": 4,
+        "minor": 7,
+        "patch": 2,
+        "status": "stable",
+        "string": "4.7.2-stable (official)",
+        "timestamp": 0
+      },
+      "build_context": "Standalone run using Godot editor executable; not an exported release"
+    },
+    {
+      "order": 6,
+      "variant": "candidate",
+      "frames": 1140,
+      "mean_ms": 17.55177105263158,
+      "p95_ms": 30.364,
+      "p99_ms": 40.112,
+      "draw_mean": 328.799122807018,
+      "render_cpu_mean_ms": 7.57428684276447,
+      "observer_mean_ms": 0.103857894736843,
+      "population_observations": 77,
+      "gpu_available": false,
+      "sample_seconds": 20.009067,
+      "end_run_state": {
+        "elapsed": 29.0499999999996,
+        "health": 100.0,
+        "kills": 0,
+        "level": 3,
+        "page": "hud"
+      },
+      "device": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)",
+      "processor": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz",
+      "driver": "opengl3_angle",
+      "engine": {
+        "build": "official",
+        "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "hex": 263938,
+        "major": 4,
+        "minor": 7,
+        "patch": 2,
+        "status": "stable",
+        "string": "4.7.2-stable (official)",
+        "timestamp": 0
+      },
+      "build_context": "Standalone run using Godot editor executable; not an exported release"
+    }
+  ],
+  "groups": {
+    "baseline": {
+      "mean_ms": {
+        "mean": 18.744269140631133,
+        "min": 18.227471766848815,
+        "max": 19.2178530259366,
+        "stdev": 0.49660277262398556
+      },
+      "p95_ms": {
+        "mean": 32.79366666666667,
+        "min": 31.85,
+        "max": 33.786,
+        "stdev": 0.9689170931165026
+      },
+      "p99_ms": {
+        "mean": 41.764,
+        "min": 38.713,
+        "max": 46.085,
+        "stdev": 3.846592128105084
+      },
+      "draw_mean": {
+        "mean": 335.02684839855266,
+        "min": 334.423474178404,
+        "max": 336.043227665706,
+        "stdev": 0.8853418642226715
+      },
+      "render_cpu_mean_ms": {
+        "mean": 7.829652241932573,
+        "min": 7.6802741373823,
+        "max": 7.91353986975554,
+        "stdev": 0.12969185549364076
+      },
+      "observer_mean_ms": {
+        "mean": 0.11030646831212067,
+        "min": 0.107720400728598,
+        "max": 0.113955811719501,
+        "stdev": 0.00325084668426068
+      }
+    },
+    "candidate": {
+      "mean_ms": {
+        "mean": 17.78978390386707,
+        "min": 17.55177105263158,
+        "max": 18.133883046237536,
+        "stdev": 0.30521192498009636
+      },
+      "p95_ms": {
+        "mean": 31.140333333333334,
+        "min": 30.364,
+        "max": 31.832,
+        "stdev": 0.7376532609114755
+      },
+      "p99_ms": {
+        "mean": 39.480666666666664,
+        "min": 38.98,
+        "max": 40.112,
+        "stdev": 0.5772012935998463
+      },
+      "draw_mean": {
+        "mean": 330.38424480348334,
+        "min": 327.21308576481,
+        "max": 335.140525838622,
+        "stdev": 4.194703247993693
+      },
+      "render_cpu_mean_ms": {
+        "mean": 7.654185872546893,
+        "min": 7.57428684276447,
+        "max": 7.79733001461703,
+        "stdev": 0.12424581400887026
+      },
+      "observer_mean_ms": {
+        "mean": 0.10497102233010533,
+        "min": 0.103857894736843,
+        "max": 0.106764279238441,
+        "stdev": 0.0015680241170654462
+      }
+    }
+  },
+  "paired_differences": [
+    {
+      "pair": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "mean_delta_ms": -0.5437741541167185,
+      "mean_reduction_percent": 2.9832670217364243,
+      "p95_delta_ms": -0.625
+    },
+    {
+      "pair": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "mean_delta_ms": -1.083969979699063,
+      "mean_reduction_percent": 5.6404322493055155,
+      "p95_delta_ms": -1.9540000000000006
+    },
+    {
+      "pair": 3,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "mean_delta_ms": -1.235711576476401,
+      "mean_reduction_percent": 6.577313208326685,
+      "p95_delta_ms": -2.3809999999999967
+    }
+  ],
+  "group_mean_reductions_percent": {
+    "mean_ms": 5.0921443221014435,
+    "p95_ms": 5.041623890791913,
+    "p99_ms": 5.467228554097636,
+    "draw_mean": 1.3857407599603522,
+    "render_cpu_mean_ms": 2.241049333531697
+  },
+  "population_observations": 463,
+  "percentile_summary": "Arithmetic mean of three per-run nearest-rank P95/P99 values, not pooled percentiles",
+  "caveats": [
+    "Three fresh processes per variant; no significance claim; all raw samples retained.",
+    "Real-time input scheduling is unchanged but not a frame-identical trajectory; draw count differences are not proof of rendering cuts.",
+    "No CPU function/block instrumentation or cumulative timing arrays. Identical common observer cost is retained, never subtracted.",
+    "Editor executable, fixed stress fixture, Dummy audio, not exported release/mobile or natural-play evidence.",
+    "GPU timing unavailable, not zero GPU execution time. No CPU self-time conclusion from this uninstrumented experiment."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "variant": "baseline",
+      "ok": true
+    },
+    {
+      "variant": "candidate",
+      "ok": true
+    }
+  ],
+  "production_changed": false
+}
