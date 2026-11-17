@@ -1,0 +1,66 @@
+{
+  "components/world_mover/world_mover.gd": {
+    "bytes": 2349,
+    "sha256": "7266c557fbec91872b89413d7be50af5ad877026ec9a348530030198cc3e0174"
+  },
+  "components/world_mover/world_mover.gd.uid": {
+    "bytes": 20,
+    "sha256": "044aa57f0300aeeda01e7976b0477d58b0e1edae638843360f6a17339f85cafa"
+  },
+  "entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7963,
+    "sha256": "da8bc8cbe5a95b93a6e40ecc99b04d3ebd3d2bab2a5f37834c2c47bb9588622d"
+  },
+  "entities/enemies/shadows/shadow_enemy.gd.uid": {
+    "bytes": 20,
+    "sha256": "b1f65e0f30719174539d9ac054b79f3da4f4e1c922e208f7f7bd5d6d762779b0"
+  },
+  "game/night/night_world.gd": {
+    "bytes": 38089,
+    "sha256": "e91919605cfa7132f37b6c3546f18c4071019731b71a88844c841faced144c3d"
+  },
+  "game/night/night_world.gd.uid": {
+    "bytes": 20,
+    "sha256": "0c239eee7ea2aaa8576bc10d2e16a97197c5387ca20968e4a10f73f5a9cc820c"
+  },
+  "tests/boss_test_helper.gd": {
+    "bytes": 1993,
+    "sha256": "558cb0885ac9a0ded0d68c4eeec4581eef2e359f9af225001b7223834b189807"
+  },
+  "tests/boss_test_helper.gd.uid": {
+    "bytes": 20,
+    "sha256": "09ba2a4f3086ed7bdd7705109c555e04352a61888cebea5ef0e951f50e4d823d"
+  },
+  "tests/fixtures/boss_warning_capture.gd": {
+    "bytes": 324,
+    "sha256": "4953bb2a773676a5a38e95b54583878bf2d3154c53f63e8ba318ee9dd7a9d41c"
+  },
+  "tests/fixtures/boss_warning_capture.gd.uid": {
+    "bytes": 20,
+    "sha256": "69497cd18ffa84388a37789490b2317cb0c9799be8749f69b5fe878d1fa75e02"
+  },
+  "tests/fixtures/boss_warning_capture.tscn": {
+    "bytes": 310,
+    "sha256": "a7caa5b6ee935bd2224674444cf3096de2cdd222f909c42c9f93920d6735ea9f"
+  },
+  "tests/fixtures/boss_warning_obstacle.tscn": {
+    "bytes": 640,
+    "sha256": "d3896dc2fb96701d8a377a3879cf9d8349bf02c891a1cf24adb94bafa1bd02c2"
+  },
+  "tests/test_boss_warning_slots.gd": {
+    "bytes": 10932,
+    "sha256": "3a760bebc309c9b2bd86365cf4d00a9858c766e327547895ee70b32053565f4d"
+  },
+  "tests/test_boss_warning_slots.gd.uid": {
+    "bytes": 20,
+    "sha256": "fededbc47ae84784af34f9861fd5c905ef420828168bd1948e7284ed8232c45e"
+  },
+  "tests/test_crystal_timers.gd": {
+    "bytes": 5697,
+    "sha256": "c06063f1cdfa93aa3a2bed5d0edaf8b3320797f50a32ba54675f6944ee68cce5"
+  },
+  "tests/test_crystal_timers.gd.uid": {
+    "bytes": 20,
+    "sha256": "d930d83dedaebe25e175c9a9aa99c4bf31818034655433f9e63c003abf93890e"
+  }
+}

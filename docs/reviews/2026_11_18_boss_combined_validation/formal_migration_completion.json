@@ -1,0 +1,6 @@
+{
+  "reason": "Ensure all four still-applicable original candidate regressions also run in future formal release_gate; no bad-position characterization migrated",
+  "added_methods": 4,
+  "original_map_preserved": "explicit crystal argument",
+  "assertions_unchanged": true
+}

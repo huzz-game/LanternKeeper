@@ -1,0 +1,94 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "combined.patch": {
+    "bytes": 30333,
+    "sha256": "1175c25984365bebe2bb94e48bf6481d69acd35212d066ecbdee512fbdefd345"
+  },
+  "execution_plan.json": {
+    "bytes": 1147,
+    "sha256": "ebb50128472cfc1f2a2e38b361b67b411ac4400377172b6a8c34c3b6bd2aa228"
+  },
+  "input_manifest.json": {
+    "bytes": 206227,
+    "sha256": "b2bbf2f1572547078af19cd6d27d63141d46973c59fe19e6ba1f6ae06e3879ee"
+  },
+  "minimal_files.json": {
+    "bytes": 2421,
+    "sha256": "1cf3ba45e7acfdacfbd8a23b64b9b9ee28c97ea532f655dafc1a40678ac6d2fe"
+  },
+  "overlay/components/world_mover/world_mover.gd": {
+    "bytes": 2349,
+    "sha256": "7266c557fbec91872b89413d7be50af5ad877026ec9a348530030198cc3e0174"
+  },
+  "overlay/components/world_mover/world_mover.gd.uid": {
+    "bytes": 20,
+    "sha256": "044aa57f0300aeeda01e7976b0477d58b0e1edae638843360f6a17339f85cafa"
+  },
+  "overlay/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7963,
+    "sha256": "da8bc8cbe5a95b93a6e40ecc99b04d3ebd3d2bab2a5f37834c2c47bb9588622d"
+  },
+  "overlay/entities/enemies/shadows/shadow_enemy.gd.uid": {
+    "bytes": 20,
+    "sha256": "b1f65e0f30719174539d9ac054b79f3da4f4e1c922e208f7f7bd5d6d762779b0"
+  },
+  "overlay/game/night/night_world.gd": {
+    "bytes": 38089,
+    "sha256": "e91919605cfa7132f37b6c3546f18c4071019731b71a88844c841faced144c3d"
+  },
+  "overlay/game/night/night_world.gd.uid": {
+    "bytes": 20,
+    "sha256": "0c239eee7ea2aaa8576bc10d2e16a97197c5387ca20968e4a10f73f5a9cc820c"
+  },
+  "overlay/tests/boss_test_helper.gd": {
+    "bytes": 1993,
+    "sha256": "558cb0885ac9a0ded0d68c4eeec4581eef2e359f9af225001b7223834b189807"
+  },
+  "overlay/tests/boss_test_helper.gd.uid": {
+    "bytes": 20,
+    "sha256": "09ba2a4f3086ed7bdd7705109c555e04352a61888cebea5ef0e951f50e4d823d"
+  },
+  "overlay/tests/fixtures/boss_warning_capture.gd": {
+    "bytes": 324,
+    "sha256": "4953bb2a773676a5a38e95b54583878bf2d3154c53f63e8ba318ee9dd7a9d41c"
+  },
+  "overlay/tests/fixtures/boss_warning_capture.gd.uid": {
+    "bytes": 20,
+    "sha256": "69497cd18ffa84388a37789490b2317cb0c9799be8749f69b5fe878d1fa75e02"
+  },
+  "overlay/tests/fixtures/boss_warning_capture.tscn": {
+    "bytes": 310,
+    "sha256": "a7caa5b6ee935bd2224674444cf3096de2cdd222f909c42c9f93920d6735ea9f"
+  },
+  "overlay/tests/fixtures/boss_warning_obstacle.tscn": {
+    "bytes": 640,
+    "sha256": "d3896dc2fb96701d8a377a3879cf9d8349bf02c891a1cf24adb94bafa1bd02c2"
+  },
+  "overlay/tests/test_boss_warning_slots.gd": {
+    "bytes": 10932,
+    "sha256": "3a760bebc309c9b2bd86365cf4d00a9858c766e327547895ee70b32053565f4d"
+  },
+  "overlay/tests/test_boss_warning_slots.gd.uid": {
+    "bytes": 20,
+    "sha256": "fededbc47ae84784af34f9861fd5c905ef420828168bd1948e7284ed8232c45e"
+  },
+  "overlay/tests/test_crystal_timers.gd": {
+    "bytes": 5697,
+    "sha256": "c06063f1cdfa93aa3a2bed5d0edaf8b3320797f50a32ba54675f6944ee68cce5"
+  },
+  "overlay/tests/test_crystal_timers.gd.uid": {
+    "bytes": 20,
+    "sha256": "d930d83dedaebe25e175c9a9aa99c4bf31818034655433f9e63c003abf93890e"
+  },
+  "readme.md": {
+    "bytes": 2945,
+    "sha256": "2d9480f7c9b4b7c332a50e716c37da627ea27340c9ce7ab1b349674437278119"
+  },
+  "status.json": {
+    "bytes": 2533,
+    "sha256": "57fb2817ea9d0a05ea91b031cc1d747650fe2b65654d89342a3e5396acc442e5"
+  }
+}

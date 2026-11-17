@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "distinct_selected_tests": 36,
+  "final_reports": [
+    {
+      "name": "final_formal_slots",
+      "counts": {
+        "scripts": 1,
+        "tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      },
+      "assertions": 1110,
+      "orphans": 0
+    },
+    {
+      "name": "final_formal_timers",
+      "counts": {
+        "scripts": 1,
+        "tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      },
+      "assertions": 39,
+      "orphans": 0
+    },
+    {
+      "name": "original_boss",
+      "counts": {
+        "scripts": 1,
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      },
+      "assertions": 60,
+      "orphans": 0
+    },
+    {
+      "name": "original_collisions",
+      "counts": {
+        "scripts": 1,
+        "tests": 9,
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      },
+      "assertions": 1021,
+      "orphans": 0
+    },
+    {
+      "name": "original_pool",
+      "counts": {
+        "scripts": 1,
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      },
+      "assertions": 12,
+      "orphans": 0
+    }
+  ],
+  "strict_validate": "zero_error_zero_warning",
+  "formal_new_script_uids": "four engine-generated files retained",
+  "existing_production_uids": "three unchanged",
+  "original_worm_body_sha256": "83d2dd6c8f320f26f61c2b1ed5c1f17d0a37bee919cd1034dce5a5d2a083b22c",
+  "source_base": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "visual_evidence_commit": "51010fe",
+  "visual_manual_review": "coordinator approved v3 four frames; camera boundary issue assigned separately; no production zoom change",
+  "production_applied": false,
+  "tests_scope": "36 requested regressions, not an assertion that every test in the repository was rerun"
+}

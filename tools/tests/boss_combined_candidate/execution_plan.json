@@ -1,0 +1,22 @@
+{
+  "production_base": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "patch_order": [
+    "9205602 warning slots",
+    "51010fe independent crystal timer"
+  ],
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_combined_vh00ju71\\source",
+  "userdata": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_combined_vh00ju71\\u",
+  "status": "validated_ready_for_authorized_production_apply",
+  "formal_test_files": [
+    "tests/boss_test_helper.gd",
+    "tests/test_boss_warning_slots.gd",
+    "tests/test_crystal_timers.gd",
+    "tests/fixtures/boss_warning_obstacle.tscn",
+    "tests/fixtures/boss_warning_capture.gd",
+    "tests/fixtures/boss_warning_capture.tscn"
+  ],
+  "original_worm_body_sha256": "83d2dd6c8f320f26f61c2b1ed5c1f17d0a37bee919cd1034dce5a5d2a083b22c",
+  "uid_policy": "Import generates real UIDs for four new formal GDScripts; retain existing three script UIDs",
+  "formal_slot_suite": "8 new slot requirements + 4 migrated original lifecycle/pool regressions; explicit crystal map preserves original fixture input",
+  "formal_timer_suite": "5 new timer requirements + original unchanged worm body"
+}

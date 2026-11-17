@@ -1,0 +1,801 @@
+--- a/components/world_mover/world_mover.gd
++++ b/components/world_mover/world_mover.gd
+@@ -8,6 +8,7 @@
+ 
+ var blocked: bool = false
+ var wall_normal: Vector2 = Vector2.ZERO
++var _query_circle: CircleShape2D = CircleShape2D.new()
+ 
+ @onready var footprint: CollisionShape2D = $Footprint
+ 
+@@ -40,10 +41,19 @@
+ 
+ 
+ func is_clear_at(world_position: Vector2) -> bool:
++	return _is_shape_clear_at(world_position, footprint.shape)
++
++
++func is_circle_clear_at(world_position: Vector2, radius: float) -> bool:
++	_query_circle.radius = maxf(1.0, radius)
++	return _is_shape_clear_at(world_position, _query_circle)
++
++
++func _is_shape_clear_at(world_position: Vector2, shape: Shape2D) -> bool:
+ 	# Pool activation is deferred. Query the world directly even while this body's
+ 	# process mode is still disabled and its RID has not rejoined the space.
+ 	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+-	query.shape = footprint.shape
++	query.shape = shape
+ 	query.transform = Transform2D(0.0, world_position)
+ 	query.collision_mask = collision_mask
+ 	query.margin = collision_margin
+--- a/entities/enemies/shadows/shadow_enemy.gd
++++ b/entities/enemies/shadows/shadow_enemy.gd
+@@ -22,6 +22,7 @@
+ var age: float = 0.0
+ var attack_left: float = 0.0
+ var behavior_left: float = 0.0
++var crystal_probe_left: float = 0.0
+ var flash_left: float = 0.0
+ var knockback: Vector2 = Vector2.ZERO
+ var destination: Vector2 = Vector2.ZERO
+@@ -32,6 +33,8 @@
+ var boss_target: Vector2 = Vector2.ZERO
+ var boss_secondary_target: Vector2 = Vector2.ZERO
+ var boss_has_secondary: bool = false
++var boss_ring_positions: PackedVector2Array = PackedVector2Array()
++var boss_ring_kinds: PackedInt32Array = PackedInt32Array()
+ var _reveal: float = 0.0
+ var _was_lit: bool = false
+ var _rest_scale: float = 1.0
+@@ -56,6 +59,7 @@
+ 	age = 0.0
+ 	attack_left = 0.6
+ 	behavior_left = 2.0
++	crystal_probe_left = 2.0
+ 	flash_left = 0.0
+ 	root_left = 0.0
+ 	slow_factor = 1.0
+@@ -77,7 +81,7 @@
+ 	sprite.offset = Vector2(128.0 - bounds.get_center().x, 128.0 - bounds.end.y)
+ 	sprite.position = Vector2.ZERO
+ 	sprite.flip_h = false
+-	mover.set_radius(clampf(float(data.size) * 0.16, 7.0, 22.0))
++	mover.set_radius(collision_radius_for(data))
+ 	shadow.scale = Vector2.ONE * float(data.size) / 48.0
+ 	sprite.scale = Vector2.ONE * _rest_scale
+ 	sprite.rotation = 0.0
+@@ -85,6 +89,10 @@
+ 	sprite.set_instance_shader_parameter("flash_amount", 0.0)
+ 	sprite.set_instance_shader_parameter("edge_light", 0.0)
+ 	visible = true
++
++
++static func collision_radius_for(entry: Dictionary) -> float:
++	return clampf(float(entry.size) * 0.16, 7.0, 22.0)
+ 
+ 
+ func is_boss() -> bool:
+@@ -102,6 +110,7 @@
+ 	age += delta
+ 	attack_left -= delta
+ 	behavior_left -= delta
++	crystal_probe_left -= delta
+ 	_previous_behavior_left = behavior_left
+ 	animator.advance(delta)
+ 	flash_left = maxf(0.0, flash_left - delta)
+@@ -186,6 +195,7 @@
+ 
+ 
+ func on_pool_released() -> void:
++	crystal_probe_left = 0.0
+ 	alive = false
+ 	visible = false
+ 	knockback = Vector2.ZERO
+@@ -204,3 +214,5 @@
+ 	boss_target = Vector2.ZERO
+ 	boss_secondary_target = Vector2.ZERO
+ 	boss_has_secondary = false
++	boss_ring_positions.clear()
++	boss_ring_kinds.clear()
+--- a/game/night/night_world.gd
++++ b/game/night/night_world.gd
+@@ -297,7 +297,7 @@
+ 	var angle: float = session.rng.randf_range(0.0, TAU)
+ 	var pos: Vector2 = hero.position + Vector2.from_angle(angle) * 560.0
+ 	pos = pos.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
+-	var multiplier: float = 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
++	var multiplier: float = _enemy_health_multiplier()
+ 	enemy.setup(CONTENT.enemies[index], pos, multiplier)
+ 	if not _place_enemy(enemy, pos):
+ 		_enemy_pool.release(enemy)
+@@ -306,18 +306,64 @@
+ 	return enemy
+ 
+ 
++func _enemy_health_multiplier() -> float:
++	return 1.0 + session.dawn * 0.6 + (session.depth - 1) * 0.12
++
++
+ func _place_enemy(enemy: ShadowEnemy, desired: Vector2) -> bool:
+ 	for attempt: int in range(65):
+-		var candidate: Vector2 = desired
+-		if attempt > 0:
+-			var ring: int = floori(float(attempt - 1) / 16.0) + 1
+-			candidate += Vector2.from_angle(float(attempt - 1) * TAU / 16.0) * ring * 45.0
+-		candidate = candidate.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
++		var candidate: Vector2 = _enemy_placement_candidate(desired, attempt)
+ 		if enemy.mover.is_clear_at(to_global(candidate)):
+ 			enemy.position = candidate
+ 			enemy.mover.force_update_transform()
+ 			return true
+ 	return false
++
++
++func _enemy_placement_candidate(desired: Vector2, attempt: int) -> Vector2:
++	var candidate: Vector2 = desired
++	if attempt > 0:
++		var ring: int = floori(float(attempt - 1) / 16.0) + 1
++		candidate += Vector2.from_angle(float(attempt - 1) * TAU / 16.0) * ring * 45.0
++	return candidate.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
++
++
++func _plan_boss_ring(enemy: ShadowEnemy) -> void:
++	enemy.boss_ring_positions.clear()
++	enemy.boss_ring_kinds.clear()
++	if enemy.boss_phase < 2:
++		return
++	for index: int in range(CONTENT.boss_ring_count):
++		var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
++			and index < CONTENT.boss_third_phase_worms
++		var kind: int = 3 if worm_slot else 0
++		var radius: float = ShadowEnemy.collision_radius_for(CONTENT.enemies[kind])
++		var desired: Vector2 = enemy.boss_target + Vector2.from_angle(
++			index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
++		for attempt: int in range(65):
++			var point: Vector2 = _enemy_placement_candidate(desired, attempt)
++			# All shadow enemies use the same prefab mover mask and margin.
++			if enemy.mover.is_circle_clear_at(to_global(point), radius):
++				enemy.boss_ring_positions.append(point)
++				enemy.boss_ring_kinds.append(kind)
++				break
++
++
++func _spawn_boss_ring_slot(kind: int, point: Vector2) -> void:
++	if enemies.size() >= CONTENT.max_enemies:
++		return
++	var summoned: ShadowEnemy = _enemy_pool.acquire() as ShadowEnemy
++	if summoned == null:
++		return
++	# Preserve the old per-acquisition random draw; it no longer chooses a fallback.
++	session.rng.randf_range(0.0, TAU)
++	var multiplier: float = _enemy_health_multiplier()
++	summoned.setup(CONTENT.enemies[kind], point, multiplier)
++	if not summoned.mover.is_clear_at(to_global(point)):
++		_enemy_pool.release(summoned)
++		return
++	summoned.mover.force_update_transform()
++	enemies.append(summoned)
+ 
+ 
+ func _tick_enemies(delta: float, radius: float) -> void:
+@@ -355,8 +401,8 @@
+ 					and enemy.position.x < crystal.position.x + 288.0:
+ 					enemy.root_left = 2.0
+ 					break
+-		if field.cave and enemy.behavior_left <= 0.0 and not enemy.is_boss():
+-			enemy.behavior_left = 0.6
++		if field.cave and enemy.crystal_probe_left <= 0.0 and not enemy.is_boss():
++			enemy.crystal_probe_left = 0.6
+ 			for crystal: Node2D in crystals:
+ 				if crystal.position.distance_to(hero.position) < radius \
+ 					and absf(enemy.position.y - crystal.position.y) < 30.0 \
+@@ -406,6 +452,7 @@
+ 	if session.depth >= CONTENT.boss_third_phase_depth \
+ 			and enemy.hp < enemy.maximum_hp * CONTENT.boss_third_phase_ratio:
+ 		enemy.boss_phase = 3
++	_plan_boss_ring(enemy)
+ 	var phase_label: String = "三阶段 · " if enemy.boss_phase == 3 else ""
+ 	if str(enemy.data.id) == "witch":
+ 		if enemy.boss_phase == 3:
+@@ -431,14 +478,10 @@
+ 		_fog_center = enemy.boss_target
+ 		_fog_has_lamp = enemy.boss_has_secondary
+ 		_fog_lamp_center = enemy.boss_secondary_target
+-	if enemy.boss_phase >= 2:
+-		for index: int in range(CONTENT.boss_ring_count):
+-			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
+-				and index < CONTENT.boss_third_phase_worms
+-			var ring_enemy: ShadowEnemy = spawn_enemy(3 if worm_slot else 0)
+-			if ring_enemy != null:
+-				_place_enemy(ring_enemy, enemy.boss_target + Vector2.from_angle(
+-					index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius)
++	for index: int in range(enemy.boss_ring_positions.size()):
++		_spawn_boss_ring_slot(enemy.boss_ring_kinds[index], enemy.boss_ring_positions[index])
++	enemy.boss_ring_positions.clear()
++	enemy.boss_ring_kinds.clear()
+ 	burst(enemy.position, 150.0, Color(0.7, 0.45, 1.0))
+ 	queue_redraw()
+ 
+@@ -843,14 +886,10 @@
+ 	else:
+ 		_draw_warning_circle(enemy.position, float(enemy.data.size) * 0.65,
+ 			progress, Color(1.0, 0.78, 0.34))
+-	if enemy.boss_phase >= 2:
+-		for index: int in range(CONTENT.boss_ring_count):
+-			var point: Vector2 = enemy.boss_target + Vector2.from_angle(
+-				index * TAU / CONTENT.boss_ring_count) * CONTENT.boss_ring_radius
+-			var worm_slot: bool = str(enemy.data.id) == "eye" and enemy.boss_phase == 3 \
+-				and index < CONTENT.boss_third_phase_worms
+-			_draw_warning_circle(point, 24.0, progress,
+-				Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
++	for index: int in range(enemy.boss_ring_positions.size()):
++		var worm_slot: bool = enemy.boss_ring_kinds[index] == 3
++		_draw_warning_circle(enemy.boss_ring_positions[index], 24.0, progress,
++			Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
+ 
+ 
+ func _draw_warning_circle(center: Vector2, radius: float, progress: float, tint: Color) -> void:
+--- /dev/null
++++ b/tests/boss_test_helper.gd
+@@ -0,0 +1,63 @@
++extends "res://tests/test_case.gd"
++## Shared controlled Boss fixtures; no test methods in this helper.
++
++const CONTENT: NightContent = preload("res://core/data/night_content.tres")
++
++var _profile_before: Dictionary = {}
++var _guidance_before: bool = true
++
++
++func before_each() -> void:
++	_profile_before = NightProfile.payload().duplicate(true)
++	_guidance_before = Settings.first_night_guidance
++
++
++func after_each() -> void:
++	get_tree().paused = false
++	NightProfile.apply_payload(_profile_before)
++	Settings.first_night_guidance = _guidance_before
++
++
++func _world(scene_path: String = "res://game/night/night_world.tscn",
++		map_id: String = "meadow") -> NightWorld:
++	var world: NightWorld = add_scene(scene_path) as NightWorld
++	world.set_physics_process(false)
++	var model: NightSession = NightSession.new()
++	model.setup(CONTENT, "ah_ying", {}, 8821)
++	model.depth = 8
++	model.map_id = map_id
++	world.start(model)
++	return world
++
++
++func _boss(world: NightWorld, index: int = 6) -> ShadowEnemy:
++	var enemy: ShadowEnemy = world.spawn_enemy(index, true)
++	assert_not_null(enemy)
++	enemy.hp = enemy.maximum_hp * 0.2
++	enemy.behavior_left = 0.0
++	return enemy
++
++
++func _assert_cast_reset(enemy: ShadowEnemy) -> void:
++	assert_almost_eq(enemy.boss_windup_left, 0.0)
++	assert_eq(enemy.boss_phase, 1)
++	assert_eq(enemy.boss_target, Vector2.ZERO)
++	assert_eq(enemy.boss_secondary_target, Vector2.ZERO)
++	assert_false(enemy.boss_has_secondary)
++
++
++func _activate_both_effects(world: NightWorld) -> void:
++	world.hero.position = Vector2(96, 144)
++	world.lamps[0].position = Vector2(-160, 240)
++	world.lamps[0].lit = true
++	var witch: ShadowEnemy = _boss(world, 7)
++	world._tick_boss_cast(witch, 0.0)
++	world._tick_boss_cast(witch, 1.0)
++	var eye: ShadowEnemy = _boss(world, 6)
++	world._tick_boss_cast(eye, 0.0)
++	world._tick_boss_cast(eye, 1.0)
++	assert_gt(world._fog_left, 0.0)
++	assert_gt(world.eclipse_left, 0.0)
++	assert_true(world._fog_has_lamp)
++	assert_ne(world._fog_center, Vector2.ZERO)
++	assert_ne(world._fog_lamp_center, Vector2.ZERO)
+--- /dev/null
++++ b/tests/boss_test_helper.gd.uid
+@@ -0,0 +1 @@
++uid://cghkvb8krv62o
+--- /dev/null
++++ b/tests/fixtures/boss_warning_capture.gd
+@@ -0,0 +1,9 @@
++extends "res://game/night/night_world.gd"
++## Records the actual warning call arguments; this is not a rendered visual test.
++
++var warning_centers: PackedVector2Array = PackedVector2Array()
++
++
++func _draw_warning_circle(center: Vector2, _radius: float, _progress: float,
++		_tint: Color) -> void:
++	warning_centers.append(center)
+--- /dev/null
++++ b/tests/fixtures/boss_warning_capture.gd.uid
+@@ -0,0 +1 @@
++uid://dos80ejg5h0sp
+--- /dev/null
++++ b/tests/fixtures/boss_warning_capture.tscn
+@@ -0,0 +1,7 @@
++[gd_scene format=3]
++
++[ext_resource type="PackedScene" path="res://tests/fixtures/boss_warning_obstacle.tscn" id="base"]
++[ext_resource type="Script" path="res://tests/fixtures/boss_warning_capture.gd" id="capture"]
++
++[node name="WarningCaptureWorld" instance=ExtResource("base")]
++script = ExtResource("capture")
+--- /dev/null
++++ b/tests/fixtures/boss_warning_obstacle.tscn
+@@ -0,0 +1,20 @@
++[gd_scene format=3]
++
++[ext_resource type="PackedScene" path="res://game/night/night_world.tscn" id="world"]
++
++[sub_resource type="RectangleShape2D" id="blocker_shape"]
++size = Vector2(140, 140)
++
++[node name="ObstacleWorld" instance=ExtResource("world")]
++
++[node name="RingBlocker" type="StaticBody2D" parent="."]
++position = Vector2(310, 0)
++collision_layer = 1
++collision_mask = 0
++
++[node name="Shape" type="CollisionShape2D" parent="RingBlocker"]
++shape = SubResource("blocker_shape")
++
++[node name="Footprint" type="Polygon2D" parent="RingBlocker"]
++polygon = PackedVector2Array(-70, -70, 70, -70, 70, 70, -70, 70)
++color = Color(0.7, 0.2, 0.2, 0.45)
+--- /dev/null
++++ b/tests/test_boss_warning_slots.gd
+@@ -0,0 +1,274 @@
++extends "res://tests/boss_test_helper.gd"
++## New requirements for the separate repair overlay. Original baseline stays immutable.
++
++const CAPTURE: String = "res://tests/fixtures/boss_warning_capture.tscn"
++
++
++func _assert_spawned_slots(world: NightWorld, eye: ShadowEnemy,
++		points: PackedVector2Array, kinds: PackedInt32Array) -> void:
++	assert_eq(world.enemies.size(), points.size() + 1)
++	var index: int = 0
++	for enemy: ShadowEnemy in world.enemies:
++		if enemy == eye:
++			continue
++		assert_eq(enemy.position, points[index])
++		assert_eq(str(enemy.data.id), str(CONTENT.enemies[kinds[index]].id))
++		assert_true(enemy.mover.is_clear_at(world.to_global(enemy.position)))
++		index += 1
++
++
++func test_one_second_locked_slots_types_and_single_resolution() -> void:
++	var world: NightWorld = _world()
++	var eye: ShadowEnemy = _boss(world)
++	world._tick_boss_cast(eye, 0.0)
++	var points: PackedVector2Array = eye.boss_ring_positions.duplicate()
++	var kinds: PackedInt32Array = eye.boss_ring_kinds.duplicate()
++	assert_eq(points.size(), CONTENT.boss_ring_count)
++	assert_eq(kinds, PackedInt32Array([3, 3, 3, 0, 0, 0]))
++	world.hero.position = Vector2(-700, -700)
++	world._tick_boss_cast(eye, 0.99)
++	assert_eq(world.enemies.size(), 1)
++	assert_eq(eye.boss_ring_positions, points)
++	world._tick_boss_cast(eye, 0.011)
++	_assert_spawned_slots(world, eye, points, kinds)
++	assert_eq(eye.boss_ring_positions.size(), 0)
++	assert_eq(eye.boss_ring_kinds.size(), 0)
++	world._tick_boss_cast(eye, 0.1)
++	assert_eq(world.enemies.size(), 7)
++
++
++func test_phase_one_empty_and_phase_two_round_slots() -> void:
++	var world: NightWorld = _world()
++	var eye: ShadowEnemy = _boss(world)
++	eye.hp = eye.maximum_hp
++	world._begin_boss_cast(eye)
++	assert_eq(eye.boss_ring_positions.size(), 0)
++	eye.hp = eye.maximum_hp * 0.4
++	world._begin_boss_cast(eye)
++	assert_eq(eye.boss_ring_positions.size(), CONTENT.boss_ring_count)
++	assert_eq(eye.boss_ring_kinds, PackedInt32Array([0, 0, 0, 0, 0, 0]))
++
++
++func test_boundary_actual_warning_arguments_equal_spawn_positions() -> void:
++	var world: NightWorld = _world(CAPTURE)
++	await get_tree().physics_frame
++	world.hero.position = Vector2(900, 0)
++	var eye: ShadowEnemy = _boss(world)
++	world._tick_boss_cast(eye, 0.0)
++	var points: PackedVector2Array = eye.boss_ring_positions.duplicate()
++	var kinds: PackedInt32Array = eye.boss_ring_kinds.duplicate()
++	assert_eq(points.size(), 6)
++	world._draw_boss_warning(eye)
++	var warnings: PackedVector2Array = world.get("warning_centers")
++	assert_eq(warnings.slice(1), points, "First warning is the eye itself; rest are ring slots")
++	for point: Vector2 in points:
++		assert_true(absf(point.x) <= 990.0 and absf(point.y) <= 990.0)
++	world._tick_boss_cast(eye, 1.0)
++	_assert_spawned_slots(world, eye, points, kinds)
++
++
++func test_obstacle_planned_once_warning_and_spawn_use_same_points() -> void:
++	var world: NightWorld = _world(CAPTURE)
++	await get_tree().physics_frame
++	var eye: ShadowEnemy = _boss(world)
++	assert_false(eye.mover.is_clear_at(world.to_global(Vector2(310, 0))))
++	world._tick_boss_cast(eye, 0.0)
++	var points: PackedVector2Array = eye.boss_ring_positions.duplicate()
++	var kinds: PackedInt32Array = eye.boss_ring_kinds.duplicate()
++	assert_eq(points.size(), 6)
++	assert_ne(points[0], Vector2(310, 0))
++	world._draw_boss_warning(eye)
++	var warnings: PackedVector2Array = world.get("warning_centers")
++	assert_eq(warnings.slice(1), points)
++	world._tick_boss_cast(eye, 1.0)
++	_assert_spawned_slots(world, eye, points, kinds)
++
++
++func test_late_obstacle_cancels_slot_without_relocation_or_pool_leak() -> void:
++	var world: NightWorld = _world(CAPTURE)
++	await get_tree().physics_frame
++	var eye: ShadowEnemy = _boss(world)
++	world._tick_boss_cast(eye, 0.0)
++	var points: PackedVector2Array = eye.boss_ring_positions.duplicate()
++	assert_eq(points.size(), 6)
++	var blocker: StaticBody2D = world.get_node("RingBlocker") as StaticBody2D
++	blocker.position = points[1]
++	blocker.force_update_transform()
++	await get_tree().physics_frame
++	assert_false(eye.mover.is_clear_at(world.to_global(points[1])))
++	world._tick_boss_cast(eye, 1.0)
++	assert_lt(world.enemies.size(), 7)
++	for enemy: ShadowEnemy in world.enemies:
++		if enemy != eye:
++			assert_true(points.has(enemy.position), "No random fallback or relocation")
++			assert_ne(enemy.position, points[1])
++	assert_eq(world._enemy_pool.in_use_count(), world.enemies.size())
++	var count_after: int = world.enemies.size()
++	blocker.position = Vector2(310, 0)
++	world._tick_boss_cast(eye, 0.1)
++	assert_eq(world.enemies.size(), count_after, "Cancelled slots never retry")
++
++
++func test_full_pool_cancels_all_slots_without_eviction_or_late_fill() -> void:
++	var world: NightWorld = _world()
++	var eye: ShadowEnemy = _boss(world)
++	world._tick_boss_cast(eye, 0.0)
++	var ids: Array[int] = [eye.get_instance_id()]
++	for index: int in range(CONTENT.max_enemies - 1):
++		var enemy: ShadowEnemy = world.spawn_enemy(0)
++		assert_not_null(enemy)
++		ids.append(enemy.get_instance_id())
++	world._tick_boss_cast(eye, 1.0)
++	assert_eq(world.enemies.size(), CONTENT.max_enemies)
++	for enemy: ShadowEnemy in world.enemies:
++		assert_true(ids.has(enemy.get_instance_id()))
++	assert_eq(eye.boss_ring_positions.size(), 0)
++	world._remove_enemy(world.enemies.back())
++	world._tick_boss_cast(eye, 0.1)
++	assert_eq(world.enemies.size(), CONTENT.max_enemies - 1)
++
++
++func test_partial_capacity_uses_first_slots_once() -> void:
++	var world: NightWorld = _world()
++	var eye: ShadowEnemy = _boss(world)
++	world._tick_boss_cast(eye, 0.0)
++	var points: PackedVector2Array = eye.boss_ring_positions.duplicate()
++	for index: int in range(CONTENT.max_enemies - 3):
++		assert_not_null(world.spawn_enemy(0))
++	world._tick_boss_cast(eye, 1.0)
++	assert_eq(world.enemies.size(), CONTENT.max_enemies)
++	assert_eq(world.enemies[-2].position, points[0])
++	assert_eq(world.enemies[-1].position, points[1])
++	assert_eq(world._enemy_pool.in_use_count(), world.enemies.size())
++	world._remove_enemy(world.enemies.back())
++	world._tick_boss_cast(eye, 0.1)
++	assert_eq(world.enemies.size(), CONTENT.max_enemies - 1)
++
++
++func test_nonzero_slots_reset_on_release_reuse_stop_and_start() -> void:
++	var world: NightWorld = _world()
++	world.hero.position = Vector2(128, 192)
++	var eye: ShadowEnemy = _boss(world)
++	world._begin_boss_cast(eye)
++	assert_gt(eye.boss_ring_positions.size(), 0)
++	world._remove_enemy(eye)
++	assert_eq(eye.boss_ring_positions.size(), 0)
++	assert_eq(eye.boss_ring_kinds.size(), 0)
++	var witch: ShadowEnemy = _boss(world, 7)
++	assert_eq(witch, eye)
++	assert_eq(witch.boss_ring_positions.size(), 0)
++	world._begin_boss_cast(witch)
++	assert_gt(witch.boss_ring_positions.size(), 0)
++	world.stop()
++	assert_eq(witch.boss_ring_positions.size(), 0)
++	assert_eq(witch.boss_ring_kinds.size(), 0)
++	var next: NightSession = NightSession.new()
++	next.setup(CONTENT, "ah_ying", {}, 8822)
++	world.start(next)
++	assert_eq(world.enemies.size(), 0)
++	assert_eq(world._enemy_pool.in_use_count(), 0)
++
++
++func test_nonzero_witch_eye_witch_pool_reuse_clears_all_cast_fields() -> void:
++	var world: NightWorld = _world("res://game/night/night_world.tscn", "crystal")
++	world.hero.position = Vector2(128, 192)
++	world.lamps[0].position = Vector2(-160, 320)
++	world.lamps[0].lit = true
++	var previous: ShadowEnemy = null
++	for index: int in [7, 6, 7]:
++		var enemy: ShadowEnemy = _boss(world, index)
++		if previous != null:
++			assert_eq(enemy, previous, "The same pool object must change boss identity")
++		_assert_cast_reset(enemy)
++		world._tick_boss_cast(enemy, 0.0)
++		assert_eq(enemy.boss_target, world.hero.position)
++		assert_eq(enemy.boss_phase, 3)
++		if index == 7:
++			assert_true(enemy.boss_has_secondary)
++			assert_eq(enemy.boss_secondary_target, world.lamps[0].position)
++		else:
++			assert_false(enemy.boss_has_secondary)
++			assert_eq(enemy.boss_secondary_target, Vector2.ZERO)
++		world._remove_enemy(enemy)
++		_assert_cast_reset(enemy)
++		previous = enemy
++
++
++func test_active_effects_pause_stop_and_restart_clear_state() -> void:
++	var world: NightWorld = _world("res://game/night/night_world.tscn", "crystal")
++	_activate_both_effects(world)
++	var fog_before: float = world._fog_left
++	var eclipse_before: float = world.eclipse_left
++	var flowers_before: int = world.field.flower_count
++	get_tree().paused = true
++	world._physics_process(1.5)
++	get_tree().paused = false
++	assert_almost_eq(world._fog_left, fog_before)
++	assert_almost_eq(world.eclipse_left, eclipse_before)
++	assert_eq(world.field.flower_count, flowers_before)
++	world.stop()
++	assert_almost_eq(world._fog_left, 0.0)
++	assert_almost_eq(world._fog_tick, 0.0)
++	assert_almost_eq(world.eclipse_left, 0.0)
++	assert_false(world._fog_has_lamp)
++	assert_eq(world.enemies.size(), 0)
++	var next: NightSession = NightSession.new()
++	next.setup(CONTENT, "ah_ying", {}, 8822)
++	world.start(next)
++	assert_eq(world._fog_center, Vector2.ZERO)
++	assert_eq(world._fog_lamp_center, Vector2.ZERO)
++	assert_almost_eq(world._fog_left, 0.0)
++	assert_almost_eq(world.eclipse_left, 0.0)
++	assert_false(world._fog_has_lamp)
++
++
++func test_active_effects_real_pause_menu_and_new_run_lifecycle() -> void:
++	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
++	Settings.first_night_guidance = false
++	app.start_run(8823)
++	var world: NightWorld = app.world as NightWorld
++	world.set_physics_process(false)
++	world.session.depth = 8
++	_activate_both_effects(world)
++	var fog_before: float = world._fog_left
++	var eclipse_before: float = world.eclipse_left
++	app._on_command_requested("pause", "")
++	world._physics_process(1.5)
++	assert_true(get_tree().paused)
++	assert_almost_eq(world._fog_left, fog_before)
++	assert_almost_eq(world.eclipse_left, eclipse_before)
++	app._on_command_requested("resume", "")
++	assert_false(get_tree().paused)
++	assert_true(world.running)
++	assert_almost_eq(world._fog_left, fog_before)
++	app._on_command_requested("menu", "")
++	assert_eq(app.page, "menu")
++	assert_false(world.running)
++	assert_almost_eq(world._fog_left, 0.0)
++	assert_almost_eq(world.eclipse_left, 0.0)
++	assert_false(world._fog_has_lamp)
++	app.start_run(8824)
++	assert_eq(app.page, "hud")
++	assert_eq(world._fog_center, Vector2.ZERO)
++	assert_eq(world._fog_lamp_center, Vector2.ZERO)
++	assert_almost_eq(world._fog_left, 0.0)
++	assert_almost_eq(world.eclipse_left, 0.0)
++	assert_eq(NightProfile.payload(), _profile_before, "No settlement or permanent injection")
++
++
++func test_full_pool_skips_ring_without_eviction_or_late_retry() -> void:
++	var world: NightWorld = _world("res://game/night/night_world.tscn", "crystal")
++	var eye: ShadowEnemy = _boss(world, 6)
++	for index: int in range(CONTENT.max_enemies - 1):
++		assert_not_null(world.spawn_enemy(0))
++	var identities: Array[int] = []
++	for enemy: ShadowEnemy in world.enemies:
++		identities.append(enemy.get_instance_id())
++	world._tick_boss_cast(eye, 0.0)
++	world._tick_boss_cast(eye, 1.0)
++	assert_eq(world.enemies.size(), CONTENT.max_enemies)
++	for enemy: ShadowEnemy in world.enemies:
++		assert_true(identities.has(enemy.get_instance_id()))
++	world._remove_enemy(world.enemies.back())
++	world._tick_boss_cast(eye, 0.1)
++	assert_eq(world.enemies.size(), CONTENT.max_enemies - 1)
+--- /dev/null
++++ b/tests/test_boss_warning_slots.gd.uid
+@@ -0,0 +1 @@
++uid://c4iiaktnfc6jo
+--- /dev/null
++++ b/tests/test_crystal_timers.gd
+@@ -0,0 +1,156 @@
++extends "res://tests/boss_test_helper.gd"
++## Independent timer fix requirements; original inherited worm case is not rewritten.
++
++
++func _world(scene_path: String = "res://game/night/night_world.tscn",
++		map_id: String = "crystal") -> NightWorld:
++	return super._world(scene_path, map_id)
++
++
++func _isolate_crystals(world: NightWorld) -> void:
++	for crystal: Node2D in world.crystals:
++		crystal.position = Vector2(10000, 10000)
++	world.hero.position = Vector2(-700, -700)
++
++
++func test_timer_crystal_first_two_seconds_then_point_six_without_behavior_reset() -> void:
++	var world: NightWorld = _world()
++	_isolate_crystals(world)
++	world.crystals[0].position = Vector2.ZERO
++	world.hero.position = Vector2(-500, 0)
++	var enemy: ShadowEnemy = world.spawn_enemy(0)
++	enemy.position = Vector2(80, 0)
++	enemy.hp = 10000.0
++	enemy.root_left = 99.0
++	assert_almost_eq(enemy.crystal_probe_left, 2.0)
++	world._tick_enemies(1.99, 1000.0)
++	assert_almost_eq(enemy.hp, 10000.0)
++	world._tick_enemies(0.02, 1000.0)
++	assert_lt(enemy.hp, 10000.0)
++	assert_lt(enemy.behavior_left, 0.0, "Crystal probe must not reset behavior")
++	assert_almost_eq(enemy.crystal_probe_left, 0.6)
++	var after_first: float = enemy.hp
++	world._tick_enemies(0.59, 1000.0)
++	assert_almost_eq(enemy.hp, after_first)
++	world._tick_enemies(0.02, 1000.0)
++	assert_lt(enemy.hp, after_first)
++	assert_almost_eq(enemy.crystal_probe_left, 0.6)
++
++
++func test_timer_worm_erodes_and_retargets_without_crystal_clock_interference() -> void:
++	var world: NightWorld = _world()
++	_isolate_crystals(world)
++	world.field.reset()
++	var first: Vector2 = world.field.center(world.field.world_cell(Vector2(128, 128)))
++	var second: Vector2 = first + Vector2(96, 0)
++	world.field.illuminate(first, 20.0, 4.0)
++	world.field.illuminate(second, 20.0, 4.0)
++	var worm: ShadowEnemy = world.spawn_enemy(3)
++	worm.position = first
++	worm.behavior_left = 0.0
++	worm.crystal_probe_left = 0.0
++	world._tick_enemies(0.0, 200.0)
++	assert_false(world.field.is_flower(first))
++	assert_almost_eq(worm.behavior_left, 1.0)
++	assert_almost_eq(worm.crystal_probe_left, 0.6)
++	world._tick_enemies(1.0, 200.0)
++	assert_almost_eq(worm.behavior_left, 0.0)
++	assert_almost_eq(worm.crystal_probe_left, 0.6)
++	world._tick_enemies(0.0, 200.0)
++	assert_eq(worm.destination, second)
++	assert_almost_eq(worm.behavior_left, 1.0)
++	for tick: int in range(600):
++		world._tick_enemies(1.0 / 60.0, 200.0)
++		if not world.field.is_flower(second):
++			break
++	assert_false(world.field.is_flower(second))
++
++
++func test_timer_scissors_cut_again_at_original_point_seven_interval() -> void:
++	var world: NightWorld = _world()
++	_isolate_crystals(world)
++	var scissors: ShadowEnemy = world.spawn_enemy(9)
++	scissors.position = Vector2(144, 144)
++	scissors.root_left = 99.0
++	scissors.behavior_left = 0.0
++	scissors.crystal_probe_left = 0.0
++	world.trail.positions = PackedVector2Array([scissors.position])
++	world.trail.times = PackedFloat32Array([0.0])
++	world._tick_enemies(0.0, 200.0)
++	assert_eq(world.trail.positions.size(), 0)
++	assert_almost_eq(scissors.behavior_left, 0.7)
++	assert_almost_eq(scissors.crystal_probe_left, 0.6)
++	world.trail.positions = PackedVector2Array([scissors.position])
++	world.trail.times = PackedFloat32Array([0.0])
++	world._tick_enemies(0.7, 200.0)
++	assert_eq(world.trail.positions.size(), 1)
++	assert_almost_eq(scissors.behavior_left, 0.0)
++	world._tick_enemies(0.0, 200.0)
++	assert_eq(world.trail.positions.size(), 0)
++	assert_almost_eq(scissors.behavior_left, 0.7)
++
++
++func test_timer_pool_release_and_reuse_reset_independent_probe() -> void:
++	var world: NightWorld = _world()
++	var worm: ShadowEnemy = world.spawn_enemy(3)
++	worm.crystal_probe_left = -4.0
++	worm.behavior_left = 0.37
++	world._remove_enemy(worm)
++	assert_almost_eq(worm.crystal_probe_left, 0.0)
++	var scissors: ShadowEnemy = world.spawn_enemy(9)
++	assert_eq(scissors, worm)
++	assert_almost_eq(scissors.crystal_probe_left, 2.0)
++	assert_almost_eq(scissors.behavior_left, 2.0)
++	world.stop()
++	assert_almost_eq(scissors.crystal_probe_left, 0.0)
++
++
++func test_timer_boss_excluded_from_probe_damage_keeps_root_branch() -> void:
++	var world: NightWorld = _world()
++	_isolate_crystals(world)
++	world.crystals[0].position = Vector2.ZERO
++	world.hero.position = Vector2(-500, 0)
++	var eye: ShadowEnemy = _boss(world, 6)
++	eye.position = Vector2(80, 0)
++	eye.behavior_left = 10.0
++	eye.crystal_probe_left = 0.0
++	eye.root_left = 0.0
++	var health: float = eye.hp
++	world._tick_enemies(0.0, 1000.0)
++	assert_almost_eq(eye.hp, health)
++	assert_almost_eq(eye.root_left, 2.0)
++	assert_almost_eq(eye.crystal_probe_left, 0.0)
++	assert_almost_eq(eye.behavior_left, 10.0)
++
++
++func test_spawned_worm_selects_flower_moves_and_erodes_it() -> void:
++	var world: NightWorld = _world()
++	var eye: ShadowEnemy = _boss(world, 6)
++	world._tick_boss_cast(eye, 0.0)
++	world._tick_boss_cast(eye, 1.0)
++	var worm: ShadowEnemy = null
++	for enemy: ShadowEnemy in world.enemies:
++		if str(enemy.data.id) == "worm":
++			worm = enemy
++			break
++	if not assert_not_null(worm):
++		return
++	for enemy: ShadowEnemy in world.enemies.duplicate():
++		if enemy != worm:
++			world._remove_enemy(enemy)
++	world.field.reset()
++	var flower: Vector2 = world.field.center(world.field.world_cell(Vector2(128, 128)))
++	world.field.illuminate(flower, 20.0, 4.0)
++	assert_true(world.field.is_flower(flower))
++	worm.position = flower - Vector2(96, 0)
++	worm.behavior_left = 0.0
++	world.hero.position = Vector2(-700, -700)
++	world._tick_enemies(0.0, 200.0)
++	assert_eq(worm.destination, flower)
++	var distance_before: float = worm.position.distance_to(flower)
++	for tick: int in range(600):
++		world._tick_enemies(1.0 / 60.0, 200.0)
++		if not world.field.is_flower(flower):
++			break
++	assert_lt(worm.position.distance_to(flower), distance_before)
++	assert_false(world.field.is_flower(flower))
+--- /dev/null
++++ b/tests/test_crystal_timers.gd.uid
+@@ -0,0 +1 @@
++uid://dkews2r0pou8k
