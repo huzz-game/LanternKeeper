@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pixellab": {
+      "command": "python3",
+      "args": [
+        "/Users/huzz/Documents/code/huzz-game/DemoGame/tools/pixellab_mcp_stdio.py"
+      ]
+    }
+  }
+}

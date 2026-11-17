@@ -1,5 +1,10 @@
 extends Node
-## 音频播放管理器：通过预制子场景中的 MusicPlayer 循环播放氛围 BGM，并使用 SfxPlayer 池播放音效。
+## 音频播放管理器：管理双曲目 BGM 切换（圣所慢节奏哥特弦乐 vs 深渊/Boss 高燃工业合成器）与 6 路 SFX 对象池。
+
+const BGM_STREAMS: Dictionary[StringName, AudioStream] = {
+	&"sanctuary": preload("res://assets/audio/music/sanctuary_theme.wav"),
+	&"abyss_battle": preload("res://assets/audio/music/abyss_battle_theme.wav"),
+}
 
 const SFX_STREAMS: Dictionary[StringName, AudioStream] = {
 	&"shoot": preload("res://assets/audio/sfx/shoot.wav"),
@@ -13,6 +18,7 @@ const SFX_STREAMS: Dictionary[StringName, AudioStream] = {
 var _players: Array[AudioStreamPlayer] = []
 var _next_index: int = 0
 var _bgm_enabled: bool = true
+var _current_bgm: StringName = &"sanctuary"
 
 @onready var _music_player: AudioStreamPlayer = %MusicPlayer
 
@@ -24,6 +30,23 @@ func _ready() -> void:
 		if player != null and player != _music_player:
 			_players.append(player)
 	if _music_player != null and DisplayServer.get_name() != "headless":
+		_music_player.play()
+
+
+func play_bgm(bgm_name: StringName) -> void:
+	if _music_player == null:
+		return
+	var stream_variant: Variant = BGM_STREAMS.get(bgm_name, null)
+	var stream: AudioStream = stream_variant as AudioStream
+	if stream == null:
+		return
+	if _current_bgm == bgm_name and _music_player.stream == stream:
+		if not _music_player.playing and DisplayServer.get_name() != "headless":
+			_music_player.play()
+		return
+	_current_bgm = bgm_name
+	_music_player.stream = stream
+	if DisplayServer.get_name() != "headless":
 		_music_player.play()
 
 
@@ -50,5 +73,5 @@ func play_sfx(sfx_name: StringName, pitch_jitter: float = 0.04) -> void:
 
 
 func _on_music_player_finished() -> void:
-	if _bgm_enabled and _music_player != null:
+	if _bgm_enabled and _music_player != null and DisplayServer.get_name() != "headless":
 		_music_player.play()

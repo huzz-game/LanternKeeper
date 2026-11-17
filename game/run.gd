@@ -90,6 +90,7 @@ func refresh_touch_controls() -> void:
 
 func _apply_stage_selection() -> void:
 	var use_ruins: bool = (stage_data != null and stage_data.id == &"abyssal_ruins")
+	AudioManager.play_bgm(&"abyss_battle" if use_ruins else &"sanctuary")
 	if _graveyard_stage != null:
 		_graveyard_stage.visible = not use_ruins
 		_graveyard_stage.process_mode = (
@@ -117,12 +118,15 @@ func _on_upgrade_chosen(upgrade: UpgradeData) -> void:
 
 
 func _on_boss_spawned(_boss_name: String, _max_hp: int) -> void:
-	AudioManager.set_music_pitch(1.08)
+	AudioManager.play_bgm(&"abyss_battle")
+	AudioManager.set_music_pitch(1.05)
 	if _run_camera != null:
 		_run_camera.add_trauma(0.55)
 
 
 func _on_wave_spawner_boss_defeated(_world_pos: Vector2) -> void:
+	var use_ruins: bool = (stage_data != null and stage_data.id == &"abyssal_ruins")
+	AudioManager.play_bgm(&"abyss_battle" if use_ruins else &"sanctuary")
 	AudioManager.set_music_pitch(1.0)
 	trigger_hit_stop(0.08, 0.12)
 	if _run_camera != null:

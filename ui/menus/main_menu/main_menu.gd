@@ -13,6 +13,7 @@ const OPTIONS_SCENE: String = "res://ui/menus/options/options_menu.tscn"
 func _ready() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
+	AudioManager.play_bgm(&"sanctuary")
 	AudioManager.set_music_pitch(1.0)
 	_refresh_meta_info()
 	if OS.has_feature("ios") or OS.has_feature("web"):
