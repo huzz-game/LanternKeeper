@@ -1,0 +1,756 @@
+{
+  "engine_started_for_audit": false,
+  "cache_root": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache",
+  "cache_root_chars": 177,
+  "cache_inventory": [
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasOcclusionShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasOcclusionShaderGLES3",
+      "length": 204,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.623515+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasOcclusionShaderGLES3\\666a95ff2e1790fc4d82f0e5e0e6c18fc7bd4471d6d0a004702136fffb55f25c",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasOcclusionShaderGLES3/666a95ff2e1790fc4d82f0e5e0e6c18fc7bd4471d6d0a004702136fffb55f25c",
+      "length": 269,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.623515+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasSdfShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasSdfShaderGLES3",
+      "length": 198,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.383041+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasSdfShaderGLES3\\e33316c379c2b1b42b91c2f5b3e87543c5aa4b49da1b5af2a784c1b37e575eb5",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasSdfShaderGLES3/e33316c379c2b1b42b91c2f5b3e87543c5aa4b49da1b5af2a784c1b37e575eb5",
+      "length": 263,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.383041+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3",
+      "length": 195,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.620000+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd",
+      "length": 260,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:33.430049+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\12f23fa1506e81bbd6e2fefb2a81d164176e1365.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/12f23fa1506e81bbd6e2fefb2a81d164176e1365.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 27387,
+      "modified_utc": "2026-11-17T22:48:31.633369+00:00",
+      "sha256": "cb70eed4963ebeaead9048f4a5decd3e4da3eac6f3059928a0c07b780011bf4c"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\21f550a7ce1d55c8fa610213ffd6cc6471f4670d.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/21f550a7ce1d55c8fa610213ffd6cc6471f4670d.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 29321,
+      "modified_utc": "2026-11-17T22:48:31.689110+00:00",
+      "sha256": "874186c2af2bf4cd0d836e543940815845828af8e40de39dc475fb564428b794"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\49b197385606c03ba09e7e753db274b446bab0a3.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/49b197385606c03ba09e7e753db274b446bab0a3.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 27625,
+      "modified_utc": "2026-11-17T22:48:33.331110+00:00",
+      "sha256": "886071e1a59930ef9ef67eb1a22fe4d03b7e7994f8bb8ce22be1d9d3b7778d4f"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\4f1f65ec7425860a80cb49dc61695fd70f4b4f4e.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/4f1f65ec7425860a80cb49dc61695fd70f4b4f4e.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 27727,
+      "modified_utc": "2026-11-17T22:48:33.397686+00:00",
+      "sha256": "ba7d5d460611b3619a3825b94c76f791b8debda370b28fe0a7755276cda98ca3"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\62b3c68d6a4cf3efe92f7e78cd15e8cbe31bb4ec.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/62b3c68d6a4cf3efe92f7e78cd15e8cbe31bb4ec.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 83442,
+      "modified_utc": "2026-11-17T22:48:31.566314+00:00",
+      "sha256": "2dcab372904f5db6639600eeb7083cfed39afe503325a343a561655cb0a991d2"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\8c939227576e7e90e39507f5c3a1af28da0589c9.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/8c939227576e7e90e39507f5c3a1af28da0589c9.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 27313,
+      "modified_utc": "2026-11-17T22:48:33.430652+00:00",
+      "sha256": "ced5232d5a546d83ff6285efa0316b8b684de6127e7231bd03fc3d6d93b77ba2"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\94aa829c4bad88c6b5a91f2efc1595ae422cc771.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/94aa829c4bad88c6b5a91f2efc1595ae422cc771.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 28584,
+      "modified_utc": "2026-11-17T22:48:33.366182+00:00",
+      "sha256": "b9624013e257296e5f9ab5e29c47961674e932bd97296c18f847c13541d56370"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CanvasShaderGLES3\\1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd\\fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "length": 307,
+      "kind": "file",
+      "bytes": 86666,
+      "modified_utc": "2026-11-17T22:48:33.301393+00:00",
+      "sha256": "eb8471c07ac5e0eb90b93abdd560f31e350dabb798ed156f87d6dc006b69ad4a"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CopyShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CopyShaderGLES3",
+      "length": 193,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.399812+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CopyShaderGLES3\\f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CopyShaderGLES3/f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b",
+      "length": 258,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.574166+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CopyShaderGLES3\\f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b\\fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CopyShaderGLES3/f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "length": 305,
+      "kind": "file",
+      "bytes": 118612,
+      "modified_utc": "2026-11-17T22:48:27.574166+00:00",
+      "sha256": "db5264ea164a2441ef862d94a563cf56a407bd61c7ef9c53cd3e076f583080e8"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CubemapFilterShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CubemapFilterShaderGLES3",
+      "length": 202,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.579255+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\CubemapFilterShaderGLES3\\5818289b8c04ee67fe7692afdbee95ec476fdb8615fafd410c4ecf4cbe7785ef",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CubemapFilterShaderGLES3/5818289b8c04ee67fe7692afdbee95ec476fdb8615fafd410c4ecf4cbe7785ef",
+      "length": 267,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.578255+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL",
+      "length": 181,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:33.429011+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\4JzLRycC5I0_qZLpNLC4OS2jjVc=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/4JzLRycC5I0_qZLpNLC4OS2jjVc=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 6758,
+      "modified_utc": "2026-11-17T22:48:33.337919+00:00",
+      "sha256": "1c4ee8c0f348aee5991c8f27f1f8cf347586c76567818d6bee1cf52ae5806dc8"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\6Q7xTydzhvSl3CMJCmmBdK0H3SM=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/6Q7xTydzhvSl3CMJCmmBdK0H3SM=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 10455,
+      "modified_utc": "2026-11-17T22:48:31.482798+00:00",
+      "sha256": "e1fe25fb0bd2e58dce586288acf71877e404b4a382b4d4f77877b8a3c4c5fd1c"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\7QiTOurlXb965jQZFcuTfrdKAHw=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/7QiTOurlXb965jQZFcuTfrdKAHw=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 1553,
+      "modified_utc": "2026-11-17T22:48:27.547780+00:00",
+      "sha256": "319531e46b0c7c3fc9cfc5b85eb41d85bad796490118f517405f95920ead1dc4"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\84qzfLjiwcbNpuQHQT19MH0e9LY=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/84qzfLjiwcbNpuQHQT19MH0e9LY=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2042,
+      "modified_utc": "2026-11-17T22:48:27.614869+00:00",
+      "sha256": "461cc95f045dbb94aa7e4bff7241183208c2c3143052e54e53c0d365ec9f66d7"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\9rv6dNmw61syfLCRpoV1D+SpQFo=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/9rv6dNmw61syfLCRpoV1D+SpQFo=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 7715,
+      "modified_utc": "2026-11-17T22:48:33.307481+00:00",
+      "sha256": "5a5c4ddc467068cddff2164199c4c92cd472b39f6e67cb1ddd24e79713a2b88d"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\A+UnbfWWErZFushITpUiHPY8VSw=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/A+UnbfWWErZFushITpUiHPY8VSw=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 6706,
+      "modified_utc": "2026-11-17T22:48:33.435660+00:00",
+      "sha256": "7998adfb4e703771e752fa30f18477f83d785ce4bd7c9ee8f7d6e8277a7ff4f3"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\ai53Ulvv1tzqrZxk4M+S3JOmagE=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/ai53Ulvv1tzqrZxk4M+S3JOmagE=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 6909,
+      "modified_utc": "2026-11-17T22:48:33.371847+00:00",
+      "sha256": "a367ead09ba2201b88b62c8fbd643c3f8f3281e4826591cae6940d31978376e7"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\aJBUVRW62mInt7NLmr5YKmmOmSY=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/aJBUVRW62mInt7NLmr5YKmmOmSY=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 6798,
+      "modified_utc": "2026-11-17T22:48:31.639870+00:00",
+      "sha256": "c936c98d80f67c3f0300bd0e90c922770285a9df13c209dfba69517f04a8e898"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\CjpzYw0nhS1o55seT6Gsme8Zx+A=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/CjpzYw0nhS1o55seT6Gsme8Zx+A=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2529,
+      "modified_utc": "2026-11-17T22:48:27.566926+00:00",
+      "sha256": "5a21685cbbba591571b8e7af220bc56ea7f5c0c75218af04a5952a7f7ef67734"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\eH0vVVd9k0_HDEd85rMvht6LfXQ=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/eH0vVVd9k0_HDEd85rMvht6LfXQ=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2397,
+      "modified_utc": "2026-11-17T22:48:27.508600+00:00",
+      "sha256": "8819a531d23f479f2f9253754296d2b5150cc481d139aee4f950dae7b95ad13a"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\ffFul9vZo852a14UXvHKwN3Iqrs=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/ffFul9vZo852a14UXvHKwN3Iqrs=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 7049,
+      "modified_utc": "2026-11-17T22:48:31.695801+00:00",
+      "sha256": "82c99e62af04f24a9339488f4be0ea103032bc7f9fd6fe469e7c1477802d63a2"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\fsmwbPELkkr6mYTUG1NfXlrboeI=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/fsmwbPELkkr6mYTUG1NfXlrboeI=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 43660,
+      "modified_utc": "2026-11-17T22:48:30.012621+00:00",
+      "sha256": "0d53ab5652f8b1b22c09d582ad0df75606b81d7abf7ff3a6db7c3b6610f21145"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\gSIKGzCCIZu0Cm_dHFP5gXVwFhQ=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/gSIKGzCCIZu0Cm_dHFP5gXVwFhQ=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 5985,
+      "modified_utc": "2026-11-17T22:48:30.060370+00:00",
+      "sha256": "b31184e7749689e7b5dec9dd31586ce12ede6cb5dbfbc7c61e128a3e4ae149e5"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\GXatcltvt0izSzlUnvB3LdTd150=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/GXatcltvt0izSzlUnvB3LdTd150=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 4286,
+      "modified_utc": "2026-11-17T22:48:27.604845+00:00",
+      "sha256": "933b893e1a250191327817e0f81dd4d7863ef534a8c1fbd0f4f38a9c0657ebdb"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\Hw6XRJhKGN+wLKB9GHOe_5IwMd4=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/Hw6XRJhKGN+wLKB9GHOe_5IwMd4=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2051,
+      "modified_utc": "2026-11-17T22:48:27.490205+00:00",
+      "sha256": "db298d6448cb604a86f6b4ac9ae6134b6c5147ef506be2e8413debb4d942d2b4"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\joKk_v33oxquTgRw5LyDKxqC5F8=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/joKk_v33oxquTgRw5LyDKxqC5F8=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 43248,
+      "modified_utc": "2026-11-17T22:48:28.805549+00:00",
+      "sha256": "d653645f92b884f9b3474881cb6ab1d9a15269c90e72fbd8ef9e0d7af557588f"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\KbF0LJgWD+DhSk9pX18XbIRMxMw=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/KbF0LJgWD+DhSk9pX18XbIRMxMw=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2981,
+      "modified_utc": "2026-11-17T22:48:27.523209+00:00",
+      "sha256": "013bc553017d2d54610f655abd1b7ea65a4f79dc6754bd694d8a104d8502c520"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\KZH69D4iRDaKzEr07ZdtUgOZGlU=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/KZH69D4iRDaKzEr07ZdtUgOZGlU=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 10278,
+      "modified_utc": "2026-11-17T22:48:33.255939+00:00",
+      "sha256": "58521be788c5428e8a9b1e8f420d9998785288f036a0a4834e20cadbc3519a27"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\lpueBwygqIZkQ7RQsHe7hA4yV6k=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/lpueBwygqIZkQ7RQsHe7hA4yV6k=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 6744,
+      "modified_utc": "2026-11-17T22:48:33.403351+00:00",
+      "sha256": "ca698f4e39c233318bb770f26c6eba3a70cd60e484a3e541ddc818a500313ccb"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\n6yN1aLtwzR0_pc40MbZH3eksUg=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/n6yN1aLtwzR0_pc40MbZH3eksUg=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 5462,
+      "modified_utc": "2026-11-17T22:48:30.033547+00:00",
+      "sha256": "0d1d2351fb865cd5f6c63e442e92730225dde2e877644bb47ab55e1a692da066"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\pAAQg0zrjzNWMWXbZihnwIW5TN4=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/pAAQg0zrjzNWMWXbZihnwIW5TN4=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 1884,
+      "modified_utc": "2026-11-17T22:48:27.553292+00:00",
+      "sha256": "5bab66643b44ab7cc456e58e0153404451a8acda4cd874380638eaea82a3a353"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\R2PmFNv15cZR7m9MgzAPwHEcnxM=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/R2PmFNv15cZR7m9MgzAPwHEcnxM=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 5821,
+      "modified_utc": "2026-11-17T22:48:31.663015+00:00",
+      "sha256": "9b123aae02531e92d74f8caa77d35c657fc59e00adf1e00f59e0b8e1cc10c9da"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\r4NmmEYrvuxk5FN3v2Vipvt7Kow=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/r4NmmEYrvuxk5FN3v2Vipvt7Kow=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2163,
+      "modified_utc": "2026-11-17T22:48:27.527712+00:00",
+      "sha256": "5d5a1c0cd00d67165159ab80c0b8f1a4c3286d4b5924d0e927e648c11c5deb3b"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\reZYGRD8pU_Rd6DBM3HTkaflp4s=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/reZYGRD8pU_Rd6DBM3HTkaflp4s=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2255,
+      "modified_utc": "2026-11-17T22:48:27.503560+00:00",
+      "sha256": "5e114a9eb558eea48831b866fdf6aa56e790e1b8f0e6dc234f7a7d1117d1aa07"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\rIvQYKpERxsN6iObm9bFNSLZImA=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/rIvQYKpERxsN6iObm9bFNSLZImA=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2479,
+      "modified_utc": "2026-11-17T22:48:27.574166+00:00",
+      "sha256": "f4ce68c06ea06a8001b20499c3e74be7a6aa66c72e2d631df5e0c263113887c7"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\rVHCVHJ4eA1x63zxx7QcukpK12Q=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/rVHCVHJ4eA1x63zxx7QcukpK12Q=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2873,
+      "modified_utc": "2026-11-17T22:48:27.543443+00:00",
+      "sha256": "50f6a324be142d745cc8c67af88754c07c8ca36f18d3ce68836282152c69c109"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\tuLKQHB6zIjsY5w_DOmnyyvGQ8A=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/tuLKQHB6zIjsY5w_DOmnyyvGQ8A=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 6470,
+      "modified_utc": "2026-11-17T22:48:31.610503+00:00",
+      "sha256": "fc4c41bfdc4f9518a5ef4c1c57b596be6ccf6b19fb4ce896e366397f05b12020"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\VlFwGElNwf3FIBQLBgA0DMMuHps=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/VlFwGElNwf3FIBQLBgA0DMMuHps=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2401,
+      "modified_utc": "2026-11-17T22:48:27.515158+00:00",
+      "sha256": "6d61a3eb37cd1a8cf8a855113c668676096b9cd0cab5985cb5df0668acc1ae61"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\wT8r3_AaM_FkjsrT0hS4_n9fS_Y=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/wT8r3_AaM_FkjsrT0hS4_n9fS_Y=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2494,
+      "modified_utc": "2026-11-17T22:48:27.560409+00:00",
+      "sha256": "224a1bbb7980e56119c5039a0e32776a2f22121b20dd8cb16dd9600242d17117"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\xpVmo0xCQ_Vl0JBgB1LnuJIGe5Q=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/xpVmo0xCQ_Vl0JBgB1LnuJIGe5Q=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 2202,
+      "modified_utc": "2026-11-17T22:48:27.496219+00:00",
+      "sha256": "39d5f03d2b72e9dfe86763d1d3cf95086048bcf1705ff66441a96e9af0121325"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\EGL\\y7_wziNlNoAh1j723O8aev5hMEo=.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/y7_wziNlNoAh1j723O8aev5hMEo=.cache",
+      "length": 216,
+      "kind": "file",
+      "bytes": 10278,
+      "modified_utc": "2026-11-17T22:48:31.576264+00:00",
+      "sha256": "58521be788c5428e8a9b1e8f420d9998785288f036a0a4834e20cadbc3519a27"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\FeedShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/FeedShaderGLES3",
+      "length": 193,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.607850+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\FeedShaderGLES3\\28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/FeedShaderGLES3/28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c",
+      "length": 258,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.614869+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\FeedShaderGLES3\\28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c\\fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/FeedShaderGLES3/28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "length": 305,
+      "kind": "file",
+      "bytes": 7863,
+      "modified_utc": "2026-11-17T22:48:27.614869+00:00",
+      "sha256": "ec19edc12abac1cdce642d2ae4411821aaef0edc368e10f0148a0f7e0f6ffabf"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\GlowShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/GlowShaderGLES3",
+      "length": 193,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.582765+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\GlowShaderGLES3\\39ea1192a880a942b5a3eda0a0e2b6044414fac39a30b68575b06e7b08681b4a",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/GlowShaderGLES3/39ea1192a880a942b5a3eda0a0e2b6044414fac39a30b68575b06e7b08681b4a",
+      "length": 258,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.582765+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\ParticlesCopyShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/ParticlesCopyShaderGLES3",
+      "length": 202,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.396806+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\ParticlesCopyShaderGLES3\\634ebe92929ab3799ba4881c016758678e931be49e4196c3465225eb5b184cd1",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/ParticlesCopyShaderGLES3/634ebe92929ab3799ba4881c016758678e931be49e4196c3465225eb5b184cd1",
+      "length": 267,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.396806+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\ParticlesShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/ParticlesShaderGLES3",
+      "length": 198,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.393239+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\ParticlesShaderGLES3\\d6d8202394ac1db97fd61161b34076fcf8fa51310cd68be1caa6aae6b767b9c4",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/ParticlesShaderGLES3/d6d8202394ac1db97fd61161b34076fcf8fa51310cd68be1caa6aae6b767b9c4",
+      "length": 263,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.393239+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\PostShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/PostShaderGLES3",
+      "length": 193,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.585765+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\PostShaderGLES3\\6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/PostShaderGLES3/6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793",
+      "length": 258,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.604845+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\PostShaderGLES3\\6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793\\fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/PostShaderGLES3/6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "length": 305,
+      "kind": "file",
+      "bytes": 15563,
+      "modified_utc": "2026-11-17T22:48:27.604845+00:00",
+      "sha256": "73c171207ace69cf9adbffa6956f15cf2fb76d766b1405a311bd9c3ce32e59ee"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SceneShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SceneShaderGLES3",
+      "length": 194,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.629515+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SceneShaderGLES3\\83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SceneShaderGLES3/83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74",
+      "length": 259,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:30.060370+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SceneShaderGLES3\\83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74\\fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SceneShaderGLES3/83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+      "length": 306,
+      "kind": "file",
+      "bytes": 729732,
+      "modified_utc": "2026-11-17T22:48:30.061910+00:00",
+      "sha256": "eda55934f10206824e1f1ac90b12e8a33ad69286172bbe5359818554c7f26a6b"
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SkeletonShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SkeletonShaderGLES3",
+      "length": 197,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.388743+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SkeletonShaderGLES3\\67362cd90c1e2834408bf3d7f14ca881ceb3d5aff3cf4f249fdca29ee1bb0188",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SkeletonShaderGLES3/67362cd90c1e2834408bf3d7f14ca881ceb3d5aff3cf4f249fdca29ee1bb0188",
+      "length": 262,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:27.388743+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SkyShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SkyShaderGLES3",
+      "length": 192,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:30.065135+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\SkyShaderGLES3\\082b9ea8d33c8c1b6fb656655e8e25d91773cbd3ccacb5b8c919909b28a07c91",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SkyShaderGLES3/082b9ea8d33c8c1b6fb656655e8e25d91773cbd3ccacb5b8c919909b28a07c91",
+      "length": 257,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:30.065135+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\TexBlitShaderGLES3",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/TexBlitShaderGLES3",
+      "length": 196,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:30.070132+00:00",
+      "sha256": null
+    },
+    {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\photo_button_candidate\\layout_review\\engine_trial_d5003362\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\shader_cache\\TexBlitShaderGLES3\\86abd733df0894d211b9c047848fc9dd84a05576d5f0252d3a9aba267291842b",
+      "relative": "isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/TexBlitShaderGLES3/86abd733df0894d211b9c047848fc9dd84a05576d5f0252d3a9aba267291842b",
+      "length": 261,
+      "kind": "directory",
+      "bytes": null,
+      "modified_utc": "2026-11-17T22:48:30.070132+00:00",
+      "sha256": null
+    }
+  ],
+  "hash_directory_inventory": [
+    {
+      "shader": "CanvasOcclusionShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 269
+    },
+    {
+      "shader": "CanvasSdfShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 263
+    },
+    {
+      "shader": "CanvasShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 260
+    },
+    {
+      "shader": "CopyShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 258
+    },
+    {
+      "shader": "CubemapFilterShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 267
+    },
+    {
+      "shader": "FeedShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 258
+    },
+    {
+      "shader": "GlowShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 258
+    },
+    {
+      "shader": "ParticlesCopyShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 267
+    },
+    {
+      "shader": "ParticlesShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 263
+    },
+    {
+      "shader": "PostShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 258
+    },
+    {
+      "shader": "SceneShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 259
+    },
+    {
+      "shader": "SkeletonShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 262
+    },
+    {
+      "shader": "SkyShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 257
+    },
+    {
+      "shader": "TexBlitShaderGLES3",
+      "hash_directories": 1,
+      "expected_hash_path_length": 261
+    }
+  ],
+  "frozen_UI_changes": {
+    "ui/run_end/reference_result/photo_button/photo_button.tscn": {
+      "initial_sha256": "be49f91af1c54cc2662de029aa2bd863a069bb27d5bea5af0b5506a30d500004",
+      "final_sha256": "890a1105adc83760a20811de525d459d8e40868b46c231033a810be953983faf"
+    }
+  },
+  "exact_error_source": "Official ed1daf0bf shader_gles3.cpp raw lines800-802: failed changing into base_sha256 directory, then make_dir(base_sha256) returned non-OK.",
+  "not_observed": [
+    "No font24 image or capture_manifest was produced.",
+    "No SCRIPT ERROR or geometry assertion appears in complete font24.log.",
+    "No numeric filesystem error or failing directory name is printed.",
+    "No pre-position22 cache inventory was recorded; cold/warm mechanism remains unproven.",
+    "Normal absolute path stat failed WinError3 on269-character directory, extended Windows path read succeeded. Earlier empty-directory interpretation withdrawn."
+  ],
+  "known_execution_difference": [
+    "Scene diff is only explicit font_size24.",
+    "Both graphics invocations use same isolated APPDATA/TEMP/TMP, rendererANGLE and Dummy audio.",
+    "Position22 normal-only environment flag1; font24 flag0 enables four states.",
+    "Between graphics invocations: scene mutation, inspect, static lint, headless validation and13 headless tests.",
+    "Same cache reused; all14 shader hash directories exist via extended paths, lengths257-269. Long directories are unreadable via ordinary absolute paths. Hypothesis: warm change_dir fails then make_dir reports existing directory; engine causality unproven."
+  ],
+  "minimal_future_diagnostic_plan": [
+    "No replay of failed batch. Wait for explicit engine window.",
+    "Use a new short isolated APPDATA/TEMP path for a bounded startup-only probe; same engine/source/ANGLE/font24 bytes, log verbose runtime and user/cache paths.",
+    "Preflight expected longest hash/file path well below260; snapshot cold profile before startup.",
+    "If first startup succeeds, repeat same bounded startup once against warmed profile; preserve both logs and cache inventories.",
+    "Stop on first error. Only after startup behavior is understood consider the already authorized screenshot batch in a separately recorded run."
+  ],
+  "production_unchanged": true
+}

@@ -1,0 +1,366 @@
+{
+  "raw/22_to_24.diff": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/22_to_24.diff",
+    "sha256": "619a7af718cc31213f6386a36034f49d7bfaf6bca49a3ef067b98dc899086c94"
+  },
+  "raw/alpha_import.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/alpha_import.log",
+    "sha256": "1d45fb91aedb692fbdb726d41e2c9cbb0678c43e26b77ddb658c9110c2a397e5"
+  },
+  "raw/font24.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/font24.log",
+    "sha256": "804d3e6dcd40c77e01b566795d3fa0ee62c3f1fb8bfed145893a1750fe67280e"
+  },
+  "raw/font24.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/font24.tscn",
+    "sha256": "890a1105adc83760a20811de525d459d8e40868b46c231033a810be953983faf"
+  },
+  "raw/font24_check.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/font24_check.log",
+    "sha256": "cd6fbe3ce707eaa801f489489915a167cdf2ba143b5f96c1b03761c4b902f04f"
+  },
+  "raw/font24_lint.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/font24_lint.log",
+    "sha256": "52632204cfaba16b96622f4a8d6b23691d90b7b43e87bb1af424923009dc8c6e"
+  },
+  "raw/godot_rasterizer_gles3.cpp": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/godot_rasterizer_gles3.cpp",
+    "sha256": "7906073ee78a23816dfa0a0a21ec5879980f10f4eb5119ffa39051aba957311e"
+  },
+  "raw/godot_shader_gles3.cpp": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/godot_shader_gles3.cpp",
+    "sha256": "17c01277dc3468a1d53081f01a6f7665f5d0f82e7882a8198e1f486ee344d5d8"
+  },
+  "raw/imported_photo_decoded.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/imported_photo_decoded.png",
+    "sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "raw/imported_pixels.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/imported_pixels.log",
+    "sha256": "d725b70bd50eacff6fb78acb433b0b782bc40439956e59208c9e04e9b949afc0"
+  },
+  "raw/imported_rgba_audit.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/imported_rgba_audit.json",
+    "sha256": "2402eab3e059eb5bbe72805c87df7ca4868a9cfd416558da3c44bf9221e94902"
+  },
+  "raw/initial_import.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/initial_import.log",
+    "sha256": "d2cfc13e51c044d23bf69b6cb5bccb76e4949b8f24ffa8d7aad3351e14a4e8cf"
+  },
+  "raw/inspect_baseline.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/inspect_baseline.log",
+    "sha256": "19b747151bbd9b4d3086e59a578729322ce50a6be8dd32990ba0b100e77715c4"
+  },
+  "raw/inspect_font24.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/inspect_font24.log",
+    "sha256": "fd43f53dcd5c75571264e1ebe6a53c58d213e3b9c3529d33e3c03c61993e53f3"
+  },
+  "raw/inspect_photo_prefab22.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/inspect_photo_prefab22.log",
+    "sha256": "5761f511888a49cba8fd91b87944623a44cd2eb62866a243032be96cd8f47bf6"
+  },
+  "raw/inspect_position22.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/inspect_position22.log",
+    "sha256": "fd43f53dcd5c75571264e1ebe6a53c58d213e3b9c3529d33e3c03c61993e53f3"
+  },
+  "raw/offline_startup_audit.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/offline_startup_audit.json",
+    "sha256": "08b683af7408f5c207a40b0139d69c4d923f58ad45a1ad28447d3d90f4907303"
+  },
+  "raw/photo_icon_final.png.import": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/photo_icon_final.png.import",
+    "sha256": "b09debdb5cc080fb12f54f2955d153b2f21d6f4d9aa7ac37685e40f6ffa6119e"
+  },
+  "raw/photo_icon_initial.png.import": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/photo_icon_initial.png.import",
+    "sha256": "6b4202843ca9fc6f2c3e702854d8f9bd362e08852524c47cd498e02de32b7fde"
+  },
+  "raw/position22.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/position22.log",
+    "sha256": "fa1476210eeaf90c4606278498db505bc067ac736d33ddb70ef5b67b867579c5"
+  },
+  "raw/position22.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/position22.tscn",
+    "sha256": "be49f91af1c54cc2662de029aa2bd863a069bb27d5bea5af0b5506a30d500004"
+  },
+  "raw/position22_crop_4x.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/position22_crop_4x.png",
+    "sha256": "0a916d7f564f3fc3054a883f54a13e5af6ba583ee0c405b25312f40297f262b9"
+  },
+  "raw/post_stop_review.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/post_stop_review.json",
+    "sha256": "bf631aaa7e01321a893b3e00a7952f2ff333ec20b11eeb07fe88c05d76c10d93"
+  },
+  "raw/production_host.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/production_host.tscn",
+    "sha256": "04049dfa63d7652bd0fafdc2f20dc0b6515082fb0ce4af2a6bd3fa2d5bc6c336"
+  },
+  "raw/report.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/report.json",
+    "sha256": "84fb071e3e7cac279491caf9752e7233d8c561e480d6edf247fae06d6bd400fe"
+  },
+  "raw/result_tests.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/result_tests.log",
+    "sha256": "27488c4da89aaa7e1224202793702b8b62954871a1bd19d39837a74ca1158969"
+  },
+  "raw/scoped_check.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/scoped_check.log",
+    "sha256": "cd6fbe3ce707eaa801f489489915a167cdf2ba143b5f96c1b03761c4b902f04f"
+  },
+  "raw/scoped_lint.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/scoped_lint.log",
+    "sha256": "52632204cfaba16b96622f4a8d6b23691d90b7b43e87bb1af424923009dc8c6e"
+  },
+  "raw/position22/capture_manifest.json": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/position22/capture_manifest.json",
+    "sha256": "6ee499e7fd2425a52438d66b5b75f37b57d64d5f85b3c6d8e182aea67a0e278a"
+  },
+  "raw/position22/host.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/position22/host.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "raw/position22/photo_normal_1280.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/position22/photo_normal_1280.png",
+    "sha256": "683af8a6f862cacf103421c8a41e7ea25524f1f03c456b3c6f04192b70e85531"
+  },
+  "raw/position22/photo_normal_1672.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/position22/photo_normal_1672.png",
+    "sha256": "e7fd6c9bab0c14fdacf718eac8af29ebce3d7d2a6710bd7e3199dbd7ab3ea882"
+  },
+  "raw/isolated/roaming/Godot/editor_settings-4.7.tres": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/editor_settings-4.7.tres",
+    "sha256": "ccb6e9bd80b1e65c8b4bad78bc409e3442f89bdc39959c10b1928f7a06750b4e"
+  },
+  "raw/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot.log",
+    "sha256": "a21fafe7b6c8b9cb9489c57528609dff4146ce9d7d7c44cd400dbcc222a40120"
+  },
+  "raw/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.34.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.34.log",
+    "sha256": "dbc2ef8f7b9fee8a1ca49555f20a382f1580defd5e1b249580987d209564cf36"
+  },
+  "raw/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.38.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.38.log",
+    "sha256": "d2b193308d5e9107f0a978325b27af5a0ab14fdd4cba06ee29591a77be62784a"
+  },
+  "raw/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.40.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.40.log",
+    "sha256": "a215b7b351fc9439dded644e3ab0bf1382431a23a55dcc7cbd825a748aa217ce"
+  },
+  "raw/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.47.log": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/logs/godot2026-11-18T06.48.47.log",
+    "sha256": "5910e90f333bf0784ee8b5126b3ae503af847fd9e40e126980d74787658c4ee0"
+  },
+  "cache_entries/0006.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/12f23fa1506e81bbd6e2fefb2a81d164176e1365.cache",
+    "sha256": "cb70eed4963ebeaead9048f4a5decd3e4da3eac6f3059928a0c07b780011bf4c"
+  },
+  "cache_entries/0007.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/21f550a7ce1d55c8fa610213ffd6cc6471f4670d.cache",
+    "sha256": "874186c2af2bf4cd0d836e543940815845828af8e40de39dc475fb564428b794"
+  },
+  "cache_entries/0008.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/49b197385606c03ba09e7e753db274b446bab0a3.cache",
+    "sha256": "886071e1a59930ef9ef67eb1a22fe4d03b7e7994f8bb8ce22be1d9d3b7778d4f"
+  },
+  "cache_entries/0009.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/4f1f65ec7425860a80cb49dc61695fd70f4b4f4e.cache",
+    "sha256": "ba7d5d460611b3619a3825b94c76f791b8debda370b28fe0a7755276cda98ca3"
+  },
+  "cache_entries/0010.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/62b3c68d6a4cf3efe92f7e78cd15e8cbe31bb4ec.cache",
+    "sha256": "2dcab372904f5db6639600eeb7083cfed39afe503325a343a561655cb0a991d2"
+  },
+  "cache_entries/0011.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/8c939227576e7e90e39507f5c3a1af28da0589c9.cache",
+    "sha256": "ced5232d5a546d83ff6285efa0316b8b684de6127e7231bd03fc3d6d93b77ba2"
+  },
+  "cache_entries/0012.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/94aa829c4bad88c6b5a91f2efc1595ae422cc771.cache",
+    "sha256": "b9624013e257296e5f9ab5e29c47961674e932bd97296c18f847c13541d56370"
+  },
+  "cache_entries/0013.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CanvasShaderGLES3/1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "eb8471c07ac5e0eb90b93abdd560f31e350dabb798ed156f87d6dc006b69ad4a"
+  },
+  "cache_entries/0016.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/CopyShaderGLES3/f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "db5264ea164a2441ef862d94a563cf56a407bd61c7ef9c53cd3e076f583080e8"
+  },
+  "cache_entries/0020.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/4JzLRycC5I0_qZLpNLC4OS2jjVc=.cache",
+    "sha256": "1c4ee8c0f348aee5991c8f27f1f8cf347586c76567818d6bee1cf52ae5806dc8"
+  },
+  "cache_entries/0021.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/6Q7xTydzhvSl3CMJCmmBdK0H3SM=.cache",
+    "sha256": "e1fe25fb0bd2e58dce586288acf71877e404b4a382b4d4f77877b8a3c4c5fd1c"
+  },
+  "cache_entries/0022.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/7QiTOurlXb965jQZFcuTfrdKAHw=.cache",
+    "sha256": "319531e46b0c7c3fc9cfc5b85eb41d85bad796490118f517405f95920ead1dc4"
+  },
+  "cache_entries/0023.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/84qzfLjiwcbNpuQHQT19MH0e9LY=.cache",
+    "sha256": "461cc95f045dbb94aa7e4bff7241183208c2c3143052e54e53c0d365ec9f66d7"
+  },
+  "cache_entries/0024.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/9rv6dNmw61syfLCRpoV1D+SpQFo=.cache",
+    "sha256": "5a5c4ddc467068cddff2164199c4c92cd472b39f6e67cb1ddd24e79713a2b88d"
+  },
+  "cache_entries/0025.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/A+UnbfWWErZFushITpUiHPY8VSw=.cache",
+    "sha256": "7998adfb4e703771e752fa30f18477f83d785ce4bd7c9ee8f7d6e8277a7ff4f3"
+  },
+  "cache_entries/0026.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/ai53Ulvv1tzqrZxk4M+S3JOmagE=.cache",
+    "sha256": "a367ead09ba2201b88b62c8fbd643c3f8f3281e4826591cae6940d31978376e7"
+  },
+  "cache_entries/0027.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/aJBUVRW62mInt7NLmr5YKmmOmSY=.cache",
+    "sha256": "c936c98d80f67c3f0300bd0e90c922770285a9df13c209dfba69517f04a8e898"
+  },
+  "cache_entries/0028.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/CjpzYw0nhS1o55seT6Gsme8Zx+A=.cache",
+    "sha256": "5a21685cbbba591571b8e7af220bc56ea7f5c0c75218af04a5952a7f7ef67734"
+  },
+  "cache_entries/0029.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/eH0vVVd9k0_HDEd85rMvht6LfXQ=.cache",
+    "sha256": "8819a531d23f479f2f9253754296d2b5150cc481d139aee4f950dae7b95ad13a"
+  },
+  "cache_entries/0030.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/ffFul9vZo852a14UXvHKwN3Iqrs=.cache",
+    "sha256": "82c99e62af04f24a9339488f4be0ea103032bc7f9fd6fe469e7c1477802d63a2"
+  },
+  "cache_entries/0031.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/fsmwbPELkkr6mYTUG1NfXlrboeI=.cache",
+    "sha256": "0d53ab5652f8b1b22c09d582ad0df75606b81d7abf7ff3a6db7c3b6610f21145"
+  },
+  "cache_entries/0032.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/gSIKGzCCIZu0Cm_dHFP5gXVwFhQ=.cache",
+    "sha256": "b31184e7749689e7b5dec9dd31586ce12ede6cb5dbfbc7c61e128a3e4ae149e5"
+  },
+  "cache_entries/0033.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/GXatcltvt0izSzlUnvB3LdTd150=.cache",
+    "sha256": "933b893e1a250191327817e0f81dd4d7863ef534a8c1fbd0f4f38a9c0657ebdb"
+  },
+  "cache_entries/0034.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/Hw6XRJhKGN+wLKB9GHOe_5IwMd4=.cache",
+    "sha256": "db298d6448cb604a86f6b4ac9ae6134b6c5147ef506be2e8413debb4d942d2b4"
+  },
+  "cache_entries/0035.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/joKk_v33oxquTgRw5LyDKxqC5F8=.cache",
+    "sha256": "d653645f92b884f9b3474881cb6ab1d9a15269c90e72fbd8ef9e0d7af557588f"
+  },
+  "cache_entries/0036.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/KbF0LJgWD+DhSk9pX18XbIRMxMw=.cache",
+    "sha256": "013bc553017d2d54610f655abd1b7ea65a4f79dc6754bd694d8a104d8502c520"
+  },
+  "cache_entries/0037.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/KZH69D4iRDaKzEr07ZdtUgOZGlU=.cache",
+    "sha256": "58521be788c5428e8a9b1e8f420d9998785288f036a0a4834e20cadbc3519a27"
+  },
+  "cache_entries/0038.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/lpueBwygqIZkQ7RQsHe7hA4yV6k=.cache",
+    "sha256": "ca698f4e39c233318bb770f26c6eba3a70cd60e484a3e541ddc818a500313ccb"
+  },
+  "cache_entries/0039.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/n6yN1aLtwzR0_pc40MbZH3eksUg=.cache",
+    "sha256": "0d1d2351fb865cd5f6c63e442e92730225dde2e877644bb47ab55e1a692da066"
+  },
+  "cache_entries/0040.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/pAAQg0zrjzNWMWXbZihnwIW5TN4=.cache",
+    "sha256": "5bab66643b44ab7cc456e58e0153404451a8acda4cd874380638eaea82a3a353"
+  },
+  "cache_entries/0041.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/R2PmFNv15cZR7m9MgzAPwHEcnxM=.cache",
+    "sha256": "9b123aae02531e92d74f8caa77d35c657fc59e00adf1e00f59e0b8e1cc10c9da"
+  },
+  "cache_entries/0042.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/r4NmmEYrvuxk5FN3v2Vipvt7Kow=.cache",
+    "sha256": "5d5a1c0cd00d67165159ab80c0b8f1a4c3286d4b5924d0e927e648c11c5deb3b"
+  },
+  "cache_entries/0043.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/reZYGRD8pU_Rd6DBM3HTkaflp4s=.cache",
+    "sha256": "5e114a9eb558eea48831b866fdf6aa56e790e1b8f0e6dc234f7a7d1117d1aa07"
+  },
+  "cache_entries/0044.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/rIvQYKpERxsN6iObm9bFNSLZImA=.cache",
+    "sha256": "f4ce68c06ea06a8001b20499c3e74be7a6aa66c72e2d631df5e0c263113887c7"
+  },
+  "cache_entries/0045.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/rVHCVHJ4eA1x63zxx7QcukpK12Q=.cache",
+    "sha256": "50f6a324be142d745cc8c67af88754c07c8ca36f18d3ce68836282152c69c109"
+  },
+  "cache_entries/0046.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/tuLKQHB6zIjsY5w_DOmnyyvGQ8A=.cache",
+    "sha256": "fc4c41bfdc4f9518a5ef4c1c57b596be6ccf6b19fb4ce896e366397f05b12020"
+  },
+  "cache_entries/0047.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/VlFwGElNwf3FIBQLBgA0DMMuHps=.cache",
+    "sha256": "6d61a3eb37cd1a8cf8a855113c668676096b9cd0cab5985cb5df0668acc1ae61"
+  },
+  "cache_entries/0048.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/wT8r3_AaM_FkjsrT0hS4_n9fS_Y=.cache",
+    "sha256": "224a1bbb7980e56119c5039a0e32776a2f22121b20dd8cb16dd9600242d17117"
+  },
+  "cache_entries/0049.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/xpVmo0xCQ_Vl0JBgB1LnuJIGe5Q=.cache",
+    "sha256": "39d5f03d2b72e9dfe86763d1d3cf95086048bcf1705ff66441a96e9af0121325"
+  },
+  "cache_entries/0050.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/EGL/y7_wziNlNoAh1j723O8aev5hMEo=.cache",
+    "sha256": "58521be788c5428e8a9b1e8f420d9998785288f036a0a4834e20cadbc3519a27"
+  },
+  "cache_entries/0053.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/FeedShaderGLES3/28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "ec19edc12abac1cdce642d2ae4411821aaef0edc368e10f0148a0f7e0f6ffabf"
+  },
+  "cache_entries/0062.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/PostShaderGLES3/6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "73c171207ace69cf9adbffa6956f15cf2fb76d766b1405a311bd9c3ce32e59ee"
+  },
+  "cache_entries/0065.bin": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/isolated/roaming/Godot/app_userdata/Lantern Keeper/shader_cache/SceneShaderGLES3/83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+    "sha256": "eda55934f10206824e1f1ac90b12e8a33ad69286172bbe5359818554c7f26a6b"
+  },
+  "tools/prepare_engine_trial.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/prepare_engine_trial.py",
+    "sha256": "ce621d4d253b60b2068c179c11735fceee82e01de455b38ee71adda5d31deab7"
+  },
+  "tools/run_engine_trial.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/run_engine_trial.py",
+    "sha256": "a399055ec6f753f9ba4292e7c6ff8cb39444b9280ebd7b6a3830b0288131a1ca"
+  },
+  "tools/check_stopped_trial.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/check_stopped_trial.py",
+    "sha256": "4e0c0ae5e9935fb73ddade0406c0ccdf3d93474382a4921f32a852e652067c3d"
+  },
+  "tools/archive_stopped_trial.py": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/archive_stopped_trial.py",
+    "sha256": "74f38e5976930745c83214a4ceee15b5b706462d891c2181b296188d9c786beb"
+  },
+  "frozen_source/ui/run_end/reference_result/photo_button/capture_photo_states.gd": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/ui/run_end/reference_result/photo_button/capture_photo_states.gd",
+    "sha256": "dc9428e88f117939f4c9733ac2e86bf2a2969587c5487b72e35d9ce81ea7c665"
+  },
+  "frozen_source/ui/run_end/reference_result/photo_button/photo_button.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/ui/run_end/reference_result/photo_button/photo_button.tscn",
+    "sha256": "890a1105adc83760a20811de525d459d8e40868b46c231033a810be953983faf"
+  },
+  "frozen_source/ui/run_end/reference_result/photo_button/art/photo_icon.png": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/ui/run_end/reference_result/photo_button/art/photo_icon.png",
+    "sha256": "f7ec59a647187fca6553bed87f37708a15a1520e2853c83a1f7941aac66daca2"
+  },
+  "frozen_source/ui/run_end/reference_result/photo_button/art/photo_icon.png.import": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/ui/run_end/reference_result/photo_button/art/photo_icon.png.import",
+    "sha256": "b09debdb5cc080fb12f54f2955d153b2f21d6f4d9aa7ac37685e40f6ffa6119e"
+  },
+  "frozen_source/ui/run_end/reference_result/reference_result.tscn": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/ui/run_end/reference_result/reference_result.tscn",
+    "sha256": "890a4794bf2dd3e3ab0cd91be688b4d91a4c5b817ec06ff0dfbc9537dce9887f"
+  },
+  "frozen_source/project.godot": {
+    "source": "build/result_landscape/photo_button_candidate/layout_review/engine_trial_d5003362/source/project.godot",
+    "sha256": "5f1eeff7b555a1a2dca2f91b0f6f98e1586d319f392aeedf9e27e7ad54bfad57"
+  }
+}

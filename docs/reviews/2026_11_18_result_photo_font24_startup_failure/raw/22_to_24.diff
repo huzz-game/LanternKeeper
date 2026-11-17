@@ -1,0 +1,10 @@
+--- position22.tscn
++++ font24.tscn
+@@ -53,6 +53,7 @@
+ theme_override_styles/hover = SubResource("Hover")
+ theme_override_styles/pressed = SubResource("Pressed")
+ theme_override_styles/disabled = SubResource("Disabled")
++theme_override_font_sizes/font_size = 24
+ alignment = 0
+ text = "保存花海图"
+ icon = ExtResource("Icon")

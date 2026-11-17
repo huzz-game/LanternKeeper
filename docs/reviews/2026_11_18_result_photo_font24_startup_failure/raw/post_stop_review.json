@@ -1,0 +1,90 @@
+{
+  "status": "font24_graphics_initialization_failed_no_capture_no_retry",
+  "position22_offline_checks": [
+    {
+      "file": "photo_normal_1280.png",
+      "outside_Photo": 0,
+      "changed_pixels": 2340,
+      "geometry_data_passed": true
+    },
+    {
+      "file": "photo_normal_1672.png",
+      "outside_Photo": 0,
+      "changed_pixels": 4450,
+      "geometry_data_passed": true
+    }
+  ],
+  "position22_bright_bounds": {
+    "icon": [
+      {
+        "red": 170,
+        "green": 110,
+        "bounds": [
+          378,
+          717,
+          419,
+          750
+        ]
+      },
+      {
+        "red": 190,
+        "green": 130,
+        "bounds": [
+          378,
+          717,
+          419,
+          750
+        ]
+      },
+      {
+        "red": 210,
+        "green": 150,
+        "bounds": [
+          379,
+          717,
+          419,
+          750
+        ]
+      }
+    ],
+    "text": [
+      {
+        "red": 170,
+        "green": 110,
+        "bounds": [
+          442,
+          723,
+          583,
+          750
+        ]
+      },
+      {
+        "red": 190,
+        "green": 130,
+        "bounds": [
+          443,
+          723,
+          583,
+          750
+        ]
+      },
+      {
+        "red": 210,
+        "green": 150,
+        "bounds": [
+          443,
+          724,
+          582,
+          749
+        ]
+      }
+    ]
+  },
+  "font24_error": "Condition err != OK at drivers/gles3/shader_gles3.cpp:802; stopped immediately by error guard",
+  "font24_geometry": "unobserved; earlier speculative script assertion/minimum-height diagnosis withdrawn",
+  "font24_tests": "13 passed, strict scoped validation and inspect passed; not visual acceptance",
+  "production_unchanged": true,
+  "engine_window": "released",
+  "position22_export_input_limit": "Normal-only control does not activate button/export. Those remain untested in this new position candidate.",
+  "offline_helper_correction": "First ad-hoc post-stop read used default GBK and failed decoding UTF8 manifest. This saved helper explicitly reads UTF8; no engine retry or evidence change."
+}
