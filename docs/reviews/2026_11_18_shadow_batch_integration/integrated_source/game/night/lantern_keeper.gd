@@ -1,0 +1,552 @@
+extends Node
+## 应用控制器：场景内静态信号由 tscn 连接，UI 不直接写模型。
+
+const CONTENT: NightContent = preload("res://core/data/night_content.tres")
+const FIRST_NIGHT_GUIDE: Script = preload("res://core/data/first_night_guide.gd")
+
+@export var pause_on_focus_loss: bool = true
+
+var session: NightSession
+var page: String = "menu"
+var selected_hero: String = "ah_ying"
+var selected_map: String = "meadow"
+var selected_depth: int = 1
+var long_night: bool = false
+var _choices: Array[Dictionary] = []
+var _settings_origin: String = "menu"
+var _settings_opener: Control
+var _bindings_opener: Control
+var _page_openers: Dictionary[String, Control] = {}
+var _pause_opener: Control
+var _last_victory: bool = false
+var _result_can_revive: bool = false
+var _hud_left: float = 0.0
+var _guide: RefCounted = FIRST_NIGHT_GUIDE.new()
+var _guide_last_position: Vector2 = Vector2.ZERO
+var _guide_distance: float = 0.0
+var _guide_active_uses: int = 0
+var _quitting: bool = false
+var _auto_accept_quit_before: bool = true
+
+@onready var world: NightWorld = $NightWorld
+@onready var ui: NightShell = $UI/NightShell
+@onready var input_settings: Control = $UI/InputSettings
+
+
+func _ready() -> void:
+	_auto_accept_quit_before = get_tree().auto_accept_quit
+	get_tree().auto_accept_quit = false
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	world.stop()
+	_guide.guide_completed.connect(_on_guide_completed)
+	_refresh_profile()
+	ui.show_page("menu")
+	AudioManager.play_bgm(&"flowers")
+	if not NightProfile.last_error.is_empty():
+		ui.status.text = NightProfile.last_error
+
+
+func _exit_tree() -> void:
+	get_tree().auto_accept_quit = _auto_accept_quit_before
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_request_quit()
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and page == "hud" and pause_on_focus_loss:
+		_pause()
+
+
+func _process(delta: float) -> void:
+	if session == null:
+		return
+	_update_guide(delta)
+	_hud_left -= delta
+	if _hud_left > 0.0:
+		return
+	_hud_left = 0.1
+	var minutes: int = floori(session.elapsed / 60.0)
+	var seconds: int = int(session.elapsed) % 60
+	var build: String = _build_description()
+	ui.update_hud({"health": session.health, "max_health": session.max_health(),
+		"level": session.level, "bloom_ratio": world.field.ratio(),
+		"active_left": world.active_left,
+		"active_cooldown": CONTENT.active_cooldowns[str(session.character.id)],
+		"charge_fraction": session.charge / CONTENT.ultimate_charge,
+		"fuel": session.fuel, "max_fuel": session.max_fuel(), "xp": session.xp,
+		"xp_required": NightSession.xp_required(session.level), "dawn": session.dawn,
+		"stats": "Lv.%d     花开 %d%%     %02d:%02d     净化 %d" \
+			% [session.level, roundi(world.field.ratio() * 100), minutes, seconds, session.kills],
+		"build": build, "arts": session.arts, "awakened": session.awakened,
+		"skill": "%s  %s" % [str(session.character.active),
+			Settings.key_label(&"flare") + " / X" if world.active_left <= 0.0 \
+			else "%.1fs" % world.active_left],
+		"skill_ready": page == "hud" and world.active_left <= 0.0 \
+			and session.fuel >= CONTENT.active_costs[str(session.character.id)],
+		"ultimate": "%s  %s" % [str(session.character.ultimate),
+			Settings.key_label(&"ultimate") + " / Y" if session.charge >= CONTENT.ultimate_charge \
+			else "%d%%" % roundi(session.charge / CONTENT.ultimate_charge * 100)],
+		"ultimate_ready": page == "hud" and session.charge >= CONTENT.ultimate_charge,
+		"boss_hp": world.boss_hp, "boss_max": world.boss_max, "boss_name": world.boss_name})
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if input_settings.visible:
+		return
+	if event.is_action_pressed(&"pause") \
+		or (page != "hud" and event.is_action_pressed(&"ui_cancel")):
+		if page == "hud":
+			_pause()
+		elif page == "pause":
+			_resume()
+		elif page == "settings":
+			_on_command_requested("settings_back", "")
+		elif page in ["prepare", "shop", "codex"]:
+			_close_menu_page()
+		get_viewport().set_input_as_handled()
+	elif page == "hud" and event.is_action_pressed(&"flare"):
+		_use_active()
+		get_viewport().set_input_as_handled()
+	elif page == "hud" and event.is_action_pressed(&"ultimate"):
+		world.use_ultimate()
+		get_viewport().set_input_as_handled()
+
+
+func _on_command_requested(action: String, value: String) -> void:
+	match action:
+		"prepare":
+			_page_openers["prepare"] = get_viewport().gui_get_focus_owner()
+			_show_prepare()
+		"menu":
+			_close_menu_page()
+		"hero":
+			if NightProfile.unlocked.has(value) or NightProfile.unlock_character(value):
+				selected_hero = value
+			else:
+				ui.post_notice("击败夜魇获得灯芯碎片，解锁更多灯灵")
+			_show_prepare()
+		"map":
+			var requested_map: String = value
+			if requested_map.is_empty():
+				requested_map = "crystal" if selected_map == "meadow" else "meadow"
+			if requested_map == "meadow" or (requested_map == "crystal" and NightProfile.wins > 0):
+				selected_map = requested_map
+				selected_depth = 1
+			else:
+				ui.post_notice("迎来一次黎明后，晶石洞开放")
+			_show_prepare()
+		"depth":
+			selected_depth = selected_depth % int(NightProfile.depths.get(selected_map, 1)) + 1
+			_show_prepare()
+		"mode":
+			long_night = not long_night
+			_show_prepare()
+		"start":
+			start_run()
+		"shop":
+			_page_openers["shop"] = get_viewport().gui_get_focus_owner()
+			_show_shop()
+		"buy":
+			if NightProfile.buy_building(value):
+				AudioManager.play_sfx(&"level_up", 0.0)
+				ui.post_notice("萤乡又亮起了一扇窗")
+			elif not NightProfile.last_error.is_empty():
+				ui.post_notice(NightProfile.last_error)
+			_show_shop()
+		"codex":
+			_page_openers["codex"] = get_viewport().gui_get_focus_owner()
+			_show_codex()
+		"pause":
+			_pause()
+		"resume":
+			_resume()
+		"settings":
+			_settings_opener = get_viewport().gui_get_focus_owner()
+			_settings_origin = page
+			page = "settings"
+			ui.fill_settings({"master": Settings.master_volume, "music": Settings.music_volume,
+				"effects": Settings.sfx_volume, "shake": Settings.screen_shake_scale,
+				"flash": Settings.reduce_flashing, "fullscreen": Settings.fullscreen,
+				"guidance": Settings.first_night_guidance})
+			ui.show_page("settings", _settings_origin == "pause")
+		"settings_back":
+			if _settings_origin == "pause":
+				_pause()
+			else:
+				_show_menu()
+			_restore_focus(_settings_opener)
+		"key_bindings":
+			if page == "settings":
+				_bindings_opener = get_viewport().gui_get_focus_owner()
+				input_settings.call("open")
+		"master":
+			Settings.set_master_volume(float(value))
+		"music":
+			Settings.set_music_volume(float(value))
+		"effects":
+			Settings.set_sfx_volume(float(value))
+		"shake":
+			Settings.set_screen_shake_scale(float(value))
+		"flash":
+			Settings.set_reduce_flashing(value == "1")
+		"fullscreen":
+			Settings.set_fullscreen(value == "1")
+		"guidance":
+			if Settings.set_first_night_guidance(value == "1"):
+				if value != "1":
+					_guide.skip()
+				elif session != null:
+					_start_guide()
+		"active":
+			_use_active()
+		"ultimate":
+			world.use_ultimate()
+		"upgrade":
+			var index: int = int(value)
+			if page == "upgrade" and index >= 0 and index < _choices.size():
+				session.apply_choice(_choices[index])
+				if str(_choices[index].kind) == "awaken":
+					ui.post_notice("灯术觉醒 · " + str(_choices[index].awaken))
+					world.burst(world.hero.position, 260.0, Color(1.0, 0.85, 0.5))
+					world.hero.cast_feedback()
+				AudioManager.play_sfx(&"level_up", 0.0)
+				_continue_after_choice()
+		"reroll":
+			if page == "upgrade" and session.rerolls > 0:
+				session.rerolls -= 1
+				_on_choices_requested()
+		"skip":
+			if page == "upgrade":
+				session.pending_levels = maxi(0, session.pending_levels - 1)
+				session.fuel = minf(session.max_fuel(), session.fuel + 10.0)
+				_continue_after_choice()
+		"revive":
+			if page == "result" and _result_can_revive and world.revive():
+				_resume()
+		"return", "retry":
+			if page == "result":
+				NightProfile.settle(session, _last_victory)
+				if not session.settled:
+					_result_can_revive = false
+					_present_result()
+					_refresh_profile()
+					return
+				if action == "retry":
+					start_run()
+				else:
+					_show_menu()
+		"discard_unsaved":
+			if page == "result" and not session.settled and not _result_can_revive:
+				_show_menu()
+				ui.post_notice("已返回萤乡；本局奖励未保存，原有进度未改动。")
+		"abandon":
+			if session != null:
+				_show_result(false, false)
+		"photo":
+			_save_flower_map()
+		"quit":
+			_request_quit()
+	_refresh_profile()
+
+
+func _request_quit() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	world.stop()
+	NightProfile.save_profile()
+	var audio_drained: bool = await AudioManager.shutdown()
+	if not audio_drained:
+		push_warning("Audio output did not drain before the shutdown deadline")
+	get_tree().quit()
+
+
+func start_run(seed_override: int = 0) -> void:
+	get_tree().paused = false
+	session = NightSession.new()
+	var seed_value: int = seed_override if seed_override != 0 else Time.get_ticks_usec()
+	session.setup(CONTENT, selected_hero, NightProfile.buildings, seed_value)
+	session.map_id = selected_map
+	session.depth = selected_depth
+	session.long_night = long_night
+	page = "hud"
+	ui.show_page("hud", true)
+	world.start(session)
+	_start_guide()
+	_hud_left = 0.0
+
+
+func _show_menu() -> void:
+	get_tree().paused = false
+	world.stop()
+	page = "menu"
+	ui.show_page("menu")
+	_refresh_profile()
+
+
+func _refresh_profile() -> void:
+	ui.present_profile(NightProfile.stardust, NightProfile.shards)
+	ui.status.text = "灯守 · v0.5.0  |  键盘 / 手柄移动 · %s 灯术 · %s 大招" \
+		% [Settings.key_label(&"flare"), Settings.key_label(&"ultimate")] \
+		if NightProfile.last_error.is_empty() else NightProfile.last_error
+
+
+func _show_prepare() -> void:
+	page = "prepare"
+	var cards: Array[Dictionary] = []
+	for entry: Dictionary in CONTENT.characters:
+		var card: Dictionary = entry.duplicate()
+		card["owned"] = NightProfile.unlocked.has(str(entry.id))
+		card["selected"] = str(entry.id) == selected_hero
+		cards.append(card)
+	var character: Dictionary = CONTENT.find_entry(CONTENT.characters, selected_hero)
+	ui.present_prepare({"heroes": cards, "map_id": selected_map,
+		"map_name": "萤火草坡" if selected_map == "meadow" else "晶石洞",
+		"crystal_unlocked": NightProfile.wins > 0, "depth": selected_depth,
+		"mode": "长夜" if long_night else "标准夜",
+		"active": "%s  %s" % [Settings.key_label(&"flare"), str(character.active)],
+		"ultimate": "%s  %s" % [Settings.key_label(&"ultimate"), str(character.ultimate)],
+		"can_start": NightProfile.unlocked.has(selected_hero)})
+	ui.show_page("prepare")
+
+
+func _show_shop() -> void:
+	page = "shop"
+	var cards: Array[Dictionary] = []
+	for entry: Dictionary in CONTENT.buildings:
+		var rank: int = int(NightProfile.buildings.get(str(entry.id), 0))
+		var cost: int = NightProfile.building_cost(entry)
+		var maxed: bool = rank >= int(entry.max)
+		cards.append({"id": entry.id, "heading": "%s  %d/%d" % [entry.name, rank, entry.max],
+			"body": str(entry.description) + "\n" + ("已点亮" if maxed else "✦ %d" % cost),
+			"enabled": not maxed and NightProfile.stardust >= cost and not NightProfile.read_only})
+	ui.populate(ui.shop_cards, cards, "buy")
+	ui.show_page("shop")
+
+
+func _show_codex() -> void:
+	page = "codex"
+	var text: String = "[color=#ffd27a]星座[/color]\n黎明 %d 次 · 圈光 %d 次 · 花海纪录 %d%%\n\n" \
+		% [NightProfile.wins, NightProfile.total_loops, roundi(NightProfile.best_bloom * 100)]
+	for art: Dictionary in CONTENT.arts:
+		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
+		var discovered: bool = NightProfile.discoveries.has(str(art.id) + "_awaken")
+		text += "[color=#ffd27a]%s %s[/color]  %s\n" % [art.icon, art.name, art.description]
+		text += "    %s 五级 + %s → %s  %s\n\n" \
+			% [art.name, wick.name, art.awaken, "✦ 已觉醒" if discovered else "待点亮"]
+	text += "\n[color=#ffd27a]旅途提示[/color]\n光照开花，花地回复灯火。"
+	text += "\n让光迹闭合成圈，圈内开花并净化影团。"
+	text += "\n灯术满五级，持有对应灯芯，下次升级就有机会觉醒。"
+	text += "\n夜魇出现时黎明暂停；圈住夜魇，净化伤害提升。"
+	ui.codex.text = text
+	ui.show_page("codex")
+
+
+func _equipment_entries(owned: Dictionary, kind: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var catalog: Array[Dictionary] = CONTENT.arts if kind == "art" else CONTENT.wicks
+	for id: String in owned:
+		var source: Dictionary = CONTENT.find_entry(catalog, id)
+		if source.is_empty():
+			continue
+		var awakened: bool = kind == "art" and session != null and session.awakened.has(id)
+		var recipe: Dictionary = {}
+		if kind == "art":
+			recipe = CONTENT.find_entry(CONTENT.wicks, str(source.get("wick", "")))
+		else:
+			for art: Dictionary in CONTENT.arts:
+				if str(art.get("wick", "")) == id:
+					recipe = art
+					break
+		result.append({"id": id, "kind": kind, "rank": int(owned[id]),
+			"name": str(source.awaken) if awakened else str(source.name),
+			"description": str(source.get("awaken_description", source.description)) \
+				if awakened else str(source.description),
+			"awakened": awakened, "recipe_id": str(recipe.get("id", "")),
+			"recipe_name": str(recipe.get("name", "")),
+			"recipe_description": str(recipe.get("description", ""))})
+	return result
+
+
+func _pause() -> void:
+	if session == null:
+		return
+	if page == "hud":
+		_pause_opener = get_viewport().gui_get_focus_owner()
+	world.running = false
+	get_tree().paused = true
+	page = "pause"
+	ui.pause_info.text = "光域 %.0f   亮度 %d%%   光迹 %.1fs\n\n%s\n\n灯芯 %s\n种子 %d" \
+		% [session.radius(), roundi(session.brightness() * 100), session.trail_duration(),
+			_build_description(), _wick_description(), session.seed_value]
+	ui.show_page("pause", true)
+
+
+func _resume() -> void:
+	page = "hud"
+	ui.show_page("hud", true)
+	get_tree().paused = false
+	world.running = true
+	_restore_focus(_pause_opener)
+
+
+func _on_choices_requested() -> void:
+	get_tree().paused = true
+	world.running = false
+	page = "upgrade"
+	_choices = session.choices()
+	var cards: Array[Dictionary] = []
+	for index: int in range(_choices.size()):
+		var choice: Dictionary = _choices[index]
+		var kind: String = str(choice.kind)
+		var label: String = str(choice.name)
+		var next_rank: int = 0
+		if kind == "awaken":
+			label = str(choice.awaken)
+		elif kind == "art" or kind == "wick":
+			var rank: int = session.arts.get(str(choice.id), 0) if kind == "art" \
+				else session.rank(str(choice.id))
+			next_rank = rank + 1
+		cards.append({"art_id": str(choice.id), "name": label, "level": next_rank,
+			"description": str(choice.description), "kind": kind,
+			"recipe": _recipe_hint(choice).strip_edges()})
+	ui.show_page("upgrade", true)
+	ui.present_choices(cards, session.rerolls)
+
+
+func _continue_after_choice() -> void:
+	if session.pending_levels > 0:
+		_on_choices_requested()
+	else:
+		_resume()
+
+
+func _on_player_fell() -> void:
+	_show_result(false, true)
+
+
+func _on_dawn_reached() -> void:
+	_show_result(true, false)
+
+
+func _show_result(victory: bool, allow_revive: bool) -> void:
+	world.running = false
+	get_tree().paused = true
+	page = "result"
+	_last_victory = victory
+	session.max_bloom = maxf(session.max_bloom, world.field.ratio())
+	_result_can_revive = not victory and allow_revive and session.revives < 1
+	if not _result_can_revive:
+		NightProfile.settle(session, victory)
+	_present_result()
+	ui.show_page("result", true)
+	_refresh_profile()
+
+
+func _present_result() -> void:
+	ui.present_result({"victory": _last_victory, "elapsed": session.elapsed,
+		"bloom_ratio": session.max_bloom, "kills": session.kills,
+		"reward": session.reward(_last_victory), "saved": session.settled,
+		"can_revive": _result_can_revive, "save_error": NightProfile.last_error,
+		"can_discard_unsaved": not _result_can_revive and not session.settled,
+		"progress": world.field.progress, "cave": world.field.cave,
+		"arts": _equipment_entries(session.arts, "art"),
+		"wicks": _equipment_entries(session.wicks, "wick")})
+
+
+func _on_input_settings_closed() -> void:
+	_refresh_profile()
+	_hud_left = 0.0
+	ui.show_page("settings", _settings_origin == "pause")
+	_restore_focus(_bindings_opener)
+
+
+func _restore_focus(control: Control) -> void:
+	if is_instance_valid(control) and control.is_visible_in_tree():
+		control.grab_focus()
+
+
+func _close_menu_page() -> void:
+	var opener: Control = _page_openers.get(page)
+	_show_menu()
+	_restore_focus(opener)
+
+
+func _start_guide() -> void:
+	_guide_distance = 0.0
+	_guide_active_uses = 0
+	_guide_last_position = world.hero.position
+	var message: String = _guide.start(Settings.first_night_guidance)
+	if not message.is_empty():
+		ui.post_notice(message)
+
+
+func _update_guide(delta: float) -> void:
+	if page != "hud" or not world.running or not _guide.is_active():
+		return
+	_guide_distance += world.hero.position.distance_to(_guide_last_position)
+	_guide_last_position = world.hero.position
+	var message: String = _guide.update(delta, {"distance_moved": _guide_distance,
+		"flowers_opened": world.field.flower_count, "level": session.level,
+		"loops": session.loops, "active_uses": _guide_active_uses, "running": true})
+	if not message.is_empty():
+		if _guide.stage == FIRST_NIGHT_GUIDE.Stage.USE_ACTIVE:
+			message += " · " + Settings.key_label(&"flare")
+		ui.post_notice(message)
+
+
+func _use_active() -> void:
+	var previous: float = world.active_left
+	world.use_active()
+	if previous <= 0.0 and world.active_left > 0.0:
+		_guide_active_uses += 1
+
+
+func _on_guide_completed() -> void:
+	Settings.set_first_night_guidance(false)
+
+
+func _recipe_hint(choice: Dictionary) -> String:
+	var id: String = str(choice.id)
+	if str(choice.kind) == "art":
+		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
+		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
+		return "\n觉醒搭配 · " + str(wick.name) + (" ✓" if session.wicks.has(str(wick.id)) else "")
+	if str(choice.kind) == "wick":
+		for art: Dictionary in CONTENT.arts:
+			if str(art.wick) == id:
+				return "\n觉醒搭配 · " + str(art.name) + (" ✓" if session.arts.has(str(art.id)) else "")
+	return ""
+
+
+func _build_description() -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for id: String in session.arts:
+		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
+		parts.append("%s %s %d" % [art.icon,
+			art.awaken if session.awakened.has(id) else art.name, session.arts[id]])
+	return "   ".join(parts)
+
+
+func _wick_description() -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for id: String in session.wicks:
+		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, id)
+		parts.append("%s %d" % [wick.name, session.wicks[id]])
+	return " · ".join(parts) if not parts.is_empty() else "尚未获得"
+
+
+func _save_flower_map() -> void:
+	if page != "result" or session == null:
+		return
+	var image: Image = ui.result_snapshot()
+	if image == null:
+		ui.present_photo_status("没有可保存的花海图")
+		return
+	var path: String = "user://flower_map_%d.png" % session.seed_value
+	var error: Error = image.save_png(path)
+	ui.present_photo_status("花海图已保存：" + ProjectSettings.globalize_path(path) \
+		if error == OK else "花海图保存失败，请检查磁盘权限")

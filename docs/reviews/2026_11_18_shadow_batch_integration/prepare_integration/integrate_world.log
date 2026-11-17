@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[INFO] Operation: scene_batch
+
+[ERROR] Unknown parameter for scene_batch: actions[0].scene_to_instance (did you mean instance_scene_path?). Run: help '{"op":"scene_batch"}' for the accepted keys and an example

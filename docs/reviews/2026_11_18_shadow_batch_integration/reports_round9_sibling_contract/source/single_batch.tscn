@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[sub_resource type="MultiMesh" id="M"]
+resource_local_to_scene = true
+use_colors = true
+[node name="Batch" type="MultiMeshInstance2D"]
+z_index = -1
+z_as_relative = false
+multimesh = SubResource("M")

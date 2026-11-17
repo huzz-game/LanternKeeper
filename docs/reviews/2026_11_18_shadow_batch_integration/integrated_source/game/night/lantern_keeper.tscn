@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/night/lantern_keeper.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/night/night_world.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://ui/night/night_shell.tscn" id="3"]
+[ext_resource type="Script" path="res://game/night/night_world.gd" id="3_vjnwu"]
+[ext_resource type="Theme" path="res://ui/theme/night_theme.tres" id="5_uqnxr"]
+[ext_resource type="Script" path="res://ui/night/night_shell.gd" id="6_gyt14"]
+[ext_resource type="PackedScene" path="res://ui/input_settings/input_settings.tscn" id="7_sjvii"]
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="8_uqnxr"]
+[ext_resource type="Script" path="res://ui/input_settings/input_settings.gd" id="8_xflma"]
+
+[node name="LanternKeeper" type="Node" unique_id=915401511]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="NightWorld" type="Node2D" parent="." unique_id=446395276 instance=ExtResource("2")]
+process_mode = 1
+visible = false
+y_sort_enabled = true
+texture_filter = 4
+script = ExtResource("3_vjnwu")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=545153829]
+
+[node name="NightShell" type="Control" parent="UI" unique_id=182239323 instance=ExtResource("3")]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5_uqnxr")
+script = ExtResource("6_gyt14")
+
+[node name="InputSettings" type="Control" parent="UI" unique_id=46656437 instance=ExtResource("7_sjvii")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_uqnxr")
+script = ExtResource("8_xflma")
+
+[connection signal="choices_requested" from="NightWorld" to="." method="_on_choices_requested"]
+[connection signal="dawn_reached" from="NightWorld" to="." method="_on_dawn_reached"]
+[connection signal="notice_posted" from="NightWorld" to="UI/NightShell" method="post_notice"]
+[connection signal="player_fell" from="NightWorld" to="." method="_on_player_fell"]
+[connection signal="command_requested" from="UI/NightShell" to="." method="_on_command_requested"]
+[connection signal="closed" from="UI/InputSettings" to="." method="_on_input_settings_closed"]

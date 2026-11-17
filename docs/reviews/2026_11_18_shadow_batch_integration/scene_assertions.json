@@ -1,0 +1,64 @@
+{
+  "world": {
+    "ordered_paths": [
+      "./TrailRecorder",
+      "./ShadowBatches",
+      "./EnemyPool",
+      "./LanternHero"
+    ],
+    "indices": [
+      3,
+      16,
+      17,
+      21
+    ],
+    "connections": [
+      {
+        "binds": [],
+        "flags": 2,
+        "method": "_on_flowers_opened",
+        "signal": "flowers_opened",
+        "source": "BloomField",
+        "target": ".",
+        "unbinds": 0
+      },
+      {
+        "binds": [],
+        "flags": 2,
+        "method": "_on_loop_closed",
+        "signal": "loop_closed",
+        "source": "TrailRecorder",
+        "target": ".",
+        "unbinds": 0
+      }
+    ]
+  },
+  "fixture": {
+    "ordered_paths": [
+      "./Trail",
+      "./ShadowBatches",
+      "./EnemyPool",
+      "./Hero"
+    ],
+    "indices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "connections": []
+  },
+  "batch": {
+    "ordered_paths": [
+      "./Batch0",
+      "./Batch1",
+      "./Batch2"
+    ],
+    "indices": [
+      1,
+      2,
+      3
+    ],
+    "connections": []
+  }
+}

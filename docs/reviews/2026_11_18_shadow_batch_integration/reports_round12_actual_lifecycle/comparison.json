@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "scope": "fixed-state pixel equivalence; no performance samples",
+  "command": [
+    "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\wps\\AppData\\Local\\Temp\\lantern_shadow_batch_equivalence_20261118\\source",
+    "--resolution",
+    "1280x720",
+    "--rendering-method",
+    "gl_compatibility",
+    "--rendering-driver",
+    "opengl3_angle",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--debug",
+    "--ignore-error-breaks",
+    "--verbose",
+    "--script",
+    "res://tools/shadow_batch_probe/integration.gd"
+  ],
+  "cases": [
+    {
+      "case": "world_cycle_0",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 921600,
+      "bbox": null
+    },
+    {
+      "case": "world_cycle_9",
+      "different_pixels": 0,
+      "max_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_alpha_reference": 921600,
+      "bbox": null
+    }
+  ]
+}

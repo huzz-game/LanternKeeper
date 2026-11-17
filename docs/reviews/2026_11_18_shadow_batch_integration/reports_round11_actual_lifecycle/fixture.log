@@ -1,0 +1,99 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Accessibility: AccessKit driver loaded.
+Accessibility: window 0 adapter created.
+EGL: EGL_ANGLE_surface_orientation is supported.
+EGL: Using optimal surface orientation: Invert Y
+SDL: Init OK!
+Using "winink" pen tablet driver...
+godot: ENABLING GL DEBUG
+Shader 'CanvasSdfShaderGLES3' SHA256: e33316c379c2b1b42b91c2f5b3e87543c5aa4b49da1b5af2a784c1b37e575eb5
+Shader 'SkeletonShaderGLES3' SHA256: 67362cd90c1e2834408bf3d7f14ca881ceb3d5aff3cf4f249fdca29ee1bb0188
+Shader 'ParticlesShaderGLES3' SHA256: d6d8202394ac1db97fd61161b34076fcf8fa51310cd68be1caa6aae6b767b9c4
+Shader 'ParticlesCopyShaderGLES3' SHA256: 634ebe92929ab3799ba4881c016758678e931be49e4196c3465225eb5b184cd1
+Shader 'CopyShaderGLES3' SHA256: f54799abebf7691fd54c37c81dcfb160f18694d6941810b0558b79beb4a13f9b
+Shader 'CubemapFilterShaderGLES3' SHA256: 5818289b8c04ee67fe7692afdbee95ec476fdb8615fafd410c4ecf4cbe7785ef
+Shader 'GlowShaderGLES3' SHA256: 39ea1192a880a942b5a3eda0a0e2b6044414fac39a30b68575b06e7b08681b4a
+Shader 'PostShaderGLES3' SHA256: 6bf8fbcc856bc3736bee41f3399ed611adf4201e0628245a2a257058434fa793
+Shader 'FeedShaderGLES3' SHA256: 28db2d8219f14e180761ba36fda5890b4417af9b52373c2a6e36568246681a5c
+Shader 'CanvasShaderGLES3' SHA256: 1a6cdbada6b0fc60356877e01054b030dfea226f7af51ef01d4f2f2c7f1edefd
+Shader 'CanvasOcclusionShaderGLES3' SHA256: 666a95ff2e1790fc4d82f0e5e0e6c18fc7bd4471d6d0a004702136fffb55f25c
+Shader 'SceneShaderGLES3' SHA256: 83549781bd42c9b622b579ba60e02532ff6e58bbf408944812a9b84b0be97d74
+Shader 'SkyShaderGLES3' SHA256: 082b9ea8d33c8c1b6fb656655e8e25d91773cbd3ccacb5b8c919909b28a07c91
+Shader 'TexBlitShaderGLES3' SHA256: 86abd733df0894d211b9c047848fc9dd84a05576d5f0252d3a9aba267291842b
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://ui/theme/main_theme.tres remapped: res://ui/theme/main_theme.tres
+Completed load for: 'res://ui/theme/main_theme.tres' remapped 'res://ui/theme/main_theme.tres' at thread -1
+Loading resource: res://default_bus_layout.tres remapped: res://default_bus_layout.tres
+Completed load for: 'res://default_bus_layout.tres' remapped 'res://default_bus_layout.tres' at thread -1
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://tools/shadow_batch_probe/integration.gd remapped: res://tools/shadow_batch_probe/integration.gd
+Loading resource: res://entities/enemies/shadow/animations/frames.tres remapped: res://entities/enemies/shadow/animations/frames.tres
+Loading resource: res://entities/enemies/shadow/animations/move.png remapped: res://entities/enemies/shadow/animations/move.png
+Loading resource: res://.godot/imported/move.png-b531ddf0dc574a44e8f6868f56ad41eb.ctex remapped: res://.godot/imported/move.png-b531ddf0dc574a44e8f6868f56ad41eb.ctex
+Completed load for: 'res://entities/enemies/shadow/animations/move.png' remapped 'res://entities/enemies/shadow/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/shadow/animations/frames.tres' remapped 'res://entities/enemies/shadow/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/bat/animations/frames.tres remapped: res://entities/enemies/bat/animations/frames.tres
+Loading resource: res://entities/enemies/bat/animations/move.png remapped: res://entities/enemies/bat/animations/move.png
+Loading resource: res://.godot/imported/move.png-062a8566c4792cca73ebf85623fa65ea.ctex remapped: res://.godot/imported/move.png-062a8566c4792cca73ebf85623fa65ea.ctex
+Completed load for: 'res://entities/enemies/bat/animations/move.png' remapped 'res://entities/enemies/bat/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/bat/animations/frames.tres' remapped 'res://entities/enemies/bat/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/moth/animations/frames.tres remapped: res://entities/enemies/moth/animations/frames.tres
+Loading resource: res://entities/enemies/moth/animations/move.png remapped: res://entities/enemies/moth/animations/move.png
+Loading resource: res://.godot/imported/move.png-109f0ebaaaa1c73c7bd64819369a38f2.ctex remapped: res://.godot/imported/move.png-109f0ebaaaa1c73c7bd64819369a38f2.ctex
+Completed load for: 'res://entities/enemies/moth/animations/move.png' remapped 'res://entities/enemies/moth/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/moth/animations/frames.tres' remapped 'res://entities/enemies/moth/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/worm/animations/frames.tres remapped: res://entities/enemies/worm/animations/frames.tres
+Loading resource: res://entities/enemies/worm/animations/move.png remapped: res://entities/enemies/worm/animations/move.png
+Loading resource: res://.godot/imported/move.png-0b35639cf9d20ca91b3b5ada2579379d.ctex remapped: res://.godot/imported/move.png-0b35639cf9d20ca91b3b5ada2579379d.ctex
+Completed load for: 'res://entities/enemies/worm/animations/move.png' remapped 'res://entities/enemies/worm/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/worm/animations/frames.tres' remapped 'res://entities/enemies/worm/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/mist/animations/frames.tres remapped: res://entities/enemies/mist/animations/frames.tres
+Loading resource: res://entities/enemies/mist/animations/move.png remapped: res://entities/enemies/mist/animations/move.png
+Loading resource: res://.godot/imported/move.png-94b3eae8086534826f9612be60dc62aa.ctex remapped: res://.godot/imported/move.png-94b3eae8086534826f9612be60dc62aa.ctex
+Completed load for: 'res://entities/enemies/mist/animations/move.png' remapped 'res://entities/enemies/mist/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/mist/animations/frames.tres' remapped 'res://entities/enemies/mist/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/elite/animations/frames.tres remapped: res://entities/enemies/elite/animations/frames.tres
+Loading resource: res://entities/enemies/elite/animations/move.png remapped: res://entities/enemies/elite/animations/move.png
+Loading resource: res://.godot/imported/move.png-9dd608b6e9ee1100ba6a573eb7785f4d.ctex remapped: res://.godot/imported/move.png-9dd608b6e9ee1100ba6a573eb7785f4d.ctex
+Completed load for: 'res://entities/enemies/elite/animations/move.png' remapped 'res://entities/enemies/elite/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/elite/animations/frames.tres' remapped 'res://entities/enemies/elite/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/eye/animations/frames.tres remapped: res://entities/enemies/eye/animations/frames.tres
+Loading resource: res://entities/enemies/eye/animations/blink.png remapped: res://entities/enemies/eye/animations/blink.png
+Loading resource: res://.godot/imported/blink.png-136bab510b2206c31f38ab9e009164c2.ctex remapped: res://.godot/imported/blink.png-136bab510b2206c31f38ab9e009164c2.ctex
+Completed load for: 'res://entities/enemies/eye/animations/blink.png' remapped 'res://entities/enemies/eye/animations/blink.png' at thread -1
+Loading resource: res://entities/enemies/eye/animations/move.png remapped: res://entities/enemies/eye/animations/move.png
+Loading resource: res://.godot/imported/move.png-3c7ca80d9726c88151a4dbc584b3e018.ctex remapped: res://.godot/imported/move.png-3c7ca80d9726c88151a4dbc584b3e018.ctex
+Completed load for: 'res://entities/enemies/eye/animations/move.png' remapped 'res://entities/enemies/eye/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/eye/animations/frames.tres' remapped 'res://entities/enemies/eye/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/witch/animations/frames.tres remapped: res://entities/enemies/witch/animations/frames.tres
+Loading resource: res://entities/enemies/witch/animations/cast.png remapped: res://entities/enemies/witch/animations/cast.png
+Loading resource: res://.godot/imported/cast.png-2006f62392483e16400c6ba1a1c11456.ctex remapped: res://.godot/imported/cast.png-2006f62392483e16400c6ba1a1c11456.ctex
+Completed load for: 'res://entities/enemies/witch/animations/cast.png' remapped 'res://entities/enemies/witch/animations/cast.png' at thread -1
+Loading resource: res://entities/enemies/witch/animations/move.png remapped: res://entities/enemies/witch/animations/move.png
+Loading resource: res://.godot/imported/move.png-c9040b5aeaa0cafe336bc3207d5b9daf.ctex remapped: res://.godot/imported/move.png-c9040b5aeaa0cafe336bc3207d5b9daf.ctex
+Completed load for: 'res://entities/enemies/witch/animations/move.png' remapped 'res://entities/enemies/witch/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/witch/animations/frames.tres' remapped 'res://entities/enemies/witch/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/shield/animations/frames.tres remapped: res://entities/enemies/shield/animations/frames.tres
+Loading resource: res://entities/enemies/shield/animations/move.png remapped: res://entities/enemies/shield/animations/move.png
+Loading resource: res://.godot/imported/move.png-e8c0815b4759203924f6bd3cfba7a727.ctex remapped: res://.godot/imported/move.png-e8c0815b4759203924f6bd3cfba7a727.ctex
+Completed load for: 'res://entities/enemies/shield/animations/move.png' remapped 'res://entities/enemies/shield/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/shield/animations/frames.tres' remapped 'res://entities/enemies/shield/animations/frames.tres' at thread -1
+Loading resource: res://entities/enemies/scissors/animations/frames.tres remapped: res://entities/enemies/scissors/animations/frames.tres
+Loading resource: res://entities/enemies/scissors/animations/move.png remapped: res://entities/enemies/scissors/animations/move.png
+Loading resource: res://.godot/imported/move.png-207d1f42854ac6a75dc39fffbfed9f55.ctex remapped: res://.godot/imported/move.png-207d1f42854ac6a75dc39fffbfed9f55.ctex
+Completed load for: 'res://entities/enemies/scissors/animations/move.png' remapped 'res://entities/enemies/scissors/animations/move.png' at thread -1
+Completed load for: 'res://entities/enemies/scissors/animations/frames.tres' remapped 'res://entities/enemies/scissors/animations/frames.tres' at thread -1
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://entities/enemies/shadows/shadow_enemy.gd:151)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tools/shadow_batch_probe/integration.gd:0)
+ERROR: Failed to load script "res://tools/shadow_batch_probe/integration.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+Completed load for: 'res://tools/shadow_batch_probe/integration.gd' remapped 'res://tools/shadow_batch_probe/integration.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
