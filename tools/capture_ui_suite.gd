@@ -184,7 +184,12 @@ func _collect_controls(node: Node, output: Array[Dictionary]) -> void:
 		elif control is Button:
 			item["text"] = (control as Button).text
 		elif control is RichTextLabel:
-			item["text"] = (control as RichTextLabel).text
+			var rich: RichTextLabel = control as RichTextLabel
+			item["text"] = rich.text
+			item["line_count"] = rich.get_line_count()
+			item["visible_line_count"] = rich.get_visible_line_count()
+			item["content_height"] = rich.get_content_height()
+			item["scroll_active"] = rich.scroll_active
 		output.append(item)
 	for child: Node in node.get_children():
 		_collect_controls(child, output)

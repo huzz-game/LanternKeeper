@@ -4,7 +4,11 @@
   "source_records": [
     "docs/production/main_menu_handoff.md",
     "docs/production/prepare_handoff.md",
-    "docs/production/upgrade_handoff.md"
+    "docs/production/upgrade_handoff.md",
+    "docs/production/reference_options_implementation.md",
+    "ui/menus/reference_options/art/settings_wood_button_source.json",
+    "ui/run_end/reference_result/art/manifest.json",
+    "ui/run_end/reference_result/art/transparency_revision.json"
   ],
   "assets": [
     {
@@ -26,6 +30,34 @@
     {
       "path": "ui/level_up/reference_upgrade/art/upgrade_parts.png",
       "sha256": "70d05d0e601b469bd4123d5055a718fa8a75bfd0d9d4944e479143dfbba8c008"
+    },
+    {
+      "path": "ui/menus/reference_options/art/settings_components.png",
+      "sha256": "a8fc4b46f52e19def72be3e92d8fa2c7838fc4d5231da1d32b8c4873d04c9ee6"
+    },
+    {
+      "path": "ui/menus/reference_options/art/settings_parts.png",
+      "sha256": "b88dba32aba9a8792b783efe286b919122de991becc1db2e4cd27ce33d84d7ac"
+    },
+    {
+      "path": "ui/menus/reference_options/art/settings_parts_revision.png",
+      "sha256": "85f8e077c74bb41773366960ea69dff618f4782e3ae9859aa18716f64205d668"
+    },
+    {
+      "path": "ui/menus/reference_options/art/settings_wood_button.png",
+      "sha256": "aead325b898bd1af9ad14a13a82d5808a9d71e4d3cf1aa9139a4efcff7e76488"
+    },
+    {
+      "path": "ui/run_end/reference_result/art/result_parts.png",
+      "sha256": "aa67614388547ac6a0d7872002f0539bbfdfcbeb8c8c02d42883b7e80af5d7d9"
+    },
+    {
+      "path": "ui/run_end/reference_result/art/slot_outline.png",
+      "sha256": "33696455478037efd87757eb6c23d1e1378a4149c72a5db68992c334e48abaf0"
+    },
+    {
+      "path": "ui/run_end/reference_result/art/stat_icons.png",
+      "sha256": "6d3b18405a12f63cb2e892ce19fd9f519f1b3f265b62880a2c95b2846061b020"
     }
   ]
 }

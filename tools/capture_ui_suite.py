@@ -100,7 +100,8 @@ def main() -> int:
                     # Report text-bearing content, leaving intentional overlaps to review.
                     if control.get("text") and (x < -1 or y < -1 or x + w > width + 1 or y + h > height + 1):
                         capture["layout_findings"].append({"kind": "text_control_offscreen", **control})
-                    if control.get("line_count", 0) > control.get("visible_line_count", 0):
+                    if (not control.get("scroll_active", False)
+                            and control.get("line_count", 0) > control.get("visible_line_count", 0)):
                         capture["layout_findings"].append({"kind": "label_lines_clipped", **control})
                 if not capture["focus_stable"] or not capture["focus"]:
                     raise RuntimeError(f"Missing/unstable focus: {size}/{capture['page']}")

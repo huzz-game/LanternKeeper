@@ -108,6 +108,7 @@ MiniMax H3 阿萤待机动画（16 张生成帧与 1 张输入帧）、两套地
 | `ui/menus/reference_options/art/settings_wood_button.png` | OpenAI imagegen 按批准设置稿生成独立透明空木按钮，替换原图集含留白裁片 | 同目录 `settings_wood_button_source.json` |
 | `ui/common/window_close/window_close.svg` | 项目自行编写的共用金色关闭图标 | 同上；交互依据 `docs/production/ui_navigation_rules.md` |
 | `ui/run_end/reference_result/art/result_parts.png` | OpenAI imagegen 从批准的结算状态参考生成透明生产部件；装备身份仍复用原有图标 | `ui/run_end/reference_result/art/manifest.json` 含参考及输出哈希、原始输出位置、提示词 |
+| `ui/run_end/reference_result/art/stat_icons.png`、`slot_outline.png` | OpenAI imagegen 分离统计图标和透明空框，修复原裁片带不透明底板的问题 | 同目录 `transparency_revision.json`；未替换装备图标 |
 | `stages/meadow/ground_cover/low_leaves_*.png` | OpenAI imagegen 生成两种低矮叶簇；运行图仅作透明边界裁切、等比缩放与图集拼装 | `assets/_source/openai/low_leaves/provenance.json`、`prompts.json` |
 
 这些追加来源不是新的第三方素材包。低矮叶簇来自 imagegen；PixelLab 的土壤、岩石、

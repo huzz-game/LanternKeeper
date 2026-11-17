@@ -469,6 +469,21 @@ def main() -> None:
                 check("standalone", [str(launched_exe), "--headless", "--quit-after", "90",
                                      "--log-file", str(reports / "standalone_engine.log")],
                       structured=False, timeout=60, cwd=standalone_workdir(workspace))
+                # Exercise the packaged project's own driver setting, without a CLI override.
+                # Dummy audio makes this a graphics startup check, not audio certification.
+                check("standalone_rendered", [str(launched_exe), "--audio-driver", "Dummy",
+                                             "--quit-after", "90", "--verbose", "--log-file",
+                                             str(reports / "standalone_rendered_engine.log")],
+                      structured=False, timeout=60, cwd=workspace / "standalone_cwd")
+                rendered_log = (reports / "standalone_rendered_engine.log").read_text(
+                    encoding="utf-8", errors="replace")
+                if "Compatibility - Using Device:" not in rendered_log:
+                    raise RuntimeError("Packaged executable did not report an active graphics device")
+                summary["standalone_rendered"] = {
+                    "driver_argument": None, "audio_driver": "Dummy",
+                    "evidence": "standalone_rendered_engine.log",
+                    "scope": "Packaged executable graphics startup; not a frame-rate or audio pass",
+                }
                 summary["artifacts"]["windows"] = str(binary_zip)
                 summary["artifact_checksums"]["windows"] = fingerprint(binary_zip)
             final_manifest = tree_manifest(snapshot)
