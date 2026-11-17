@@ -1,0 +1,64 @@
+{
+  "parts": [
+    {
+      "part": "top_left",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    },
+    {
+      "part": "top_right",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    },
+    {
+      "part": "bottom_left",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    },
+    {
+      "part": "bottom_right",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    },
+    {
+      "part": "top",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    },
+    {
+      "part": "bottom",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    },
+    {
+      "part": "left",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    },
+    {
+      "part": "right",
+      "rgba_max_delta": 0,
+      "alpha_max_delta": 0,
+      "opaque_rgb_max_delta": 0,
+      "passed": true
+    }
+  ],
+  "filter_max_delta": 0,
+  "passed": true,
+  "reference": "Independent direct RGBA cutouts at 1:1; analytic white-alpha-on-black filtering fixture",
+  "threshold_scope": "Swatch quantization only; full-image visual gate is unchanged"
+}

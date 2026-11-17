@@ -1,0 +1,19 @@
+{
+  "status": "RIM_ONLY_PENDING_ROOT_REVIEW_RIM_SHADOW_REJECTED",
+  "swatch": "PASS all eight full RGBA imported pixels exact, all rendered pair deltas0, filter0",
+  "actual_frame_count": 12,
+  "result_export_count": 12,
+  "geometry_claim_limit": "Original measured outer controls/equipment/data unchanged. New overlay internal runtime geometry was not captured; shadow pixels collapse and invalidate this as a shadow-only A/B.",
+  "root_review": "Rim-only corner form improved, no approval to merge. Rim-shadow rejected.",
+  "runtime_internal_nodes_available": false,
+  "static_cause_evidence": "Nine unintended layout_mode0 nested child overrides; root anchor/offset overrides unchanged. Cause to confirm by runtime probe.",
+  "existing_issues": [
+    "1672 victory blank PhotoStatus focus outline exists in baseline; exact region equality",
+    "1280 save_failed long feedback truncation exists in baseline",
+    "Rim-only visible dark base needs visual review; exterior shadow pixels and loaded shadow/bg settings unchanged",
+    "PhotoButton uses placeholder text glyph; deferred scope"
+  ],
+  "whole_screen_visual_gate": "FAIL",
+  "production_modified": false,
+  "engine_released": true
+}

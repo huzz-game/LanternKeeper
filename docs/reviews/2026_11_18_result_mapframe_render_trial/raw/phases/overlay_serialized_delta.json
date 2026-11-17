@@ -1,0 +1,92 @@
+{
+  "status": "STATIC_DIAGNOSIS_NOT_RUNTIME_RECT_MEASUREMENT",
+  "root_overrides_equal": true,
+  "nodes": [
+    {
+      "node": "FrameDecoration",
+      "rim_only_main_override": {
+        "anchor_right": "1.0",
+        "anchor_bottom": "1.0",
+        "offset_left": "-5.0",
+        "offset_top": "-5.0",
+        "offset_right": "5.0",
+        "offset_bottom": "5.0"
+      },
+      "rim_shadow_main_override": {
+        "anchor_right": "1.0",
+        "anchor_bottom": "1.0",
+        "offset_left": "-5.0",
+        "offset_top": "-5.0",
+        "offset_right": "5.0",
+        "offset_bottom": "5.0"
+      }
+    },
+    {
+      "node": "Shadow",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "visible": "true",
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "TopLeft",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "TopRight",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "BottomLeft",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "BottomRight",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "Top",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "Bottom",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "Left",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    },
+    {
+      "node": "Right",
+      "rim_only_main_override": {},
+      "rim_shadow_main_override": {
+        "layout_mode": "0"
+      }
+    }
+  ],
+  "observed_runtime": "All corner/edge visuals collapse at top-left in rim_shadow framebuffer",
+  "runtime_internal_rects_available": false,
+  "inference": "Nine newly serialized layout_mode=0 overrides are consistent with anchored child layout being reset; requires runtime confirmation."
+}

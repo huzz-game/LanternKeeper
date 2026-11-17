@@ -1,0 +1,166 @@
+{
+  "scope": "Same-state framebuffer differences; not a masked full-reference acceptance comparison",
+  "pairs": [
+    {
+      "phase": "rim_only",
+      "file": "controlled_full_victory_1280.png",
+      "changed_pixels": 15482,
+      "bbox": [
+        61,
+        155,
+        665,
+        533
+      ],
+      "outside_mapframe_control_box_changed_pixels": 0,
+      "outside_mapframe_max_delta": 0,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        61,
+        155,
+        665,
+        533
+      ]
+    },
+    {
+      "phase": "rim_only",
+      "file": "controlled_full_save_failed_1280.png",
+      "changed_pixels": 15482,
+      "bbox": [
+        61,
+        155,
+        665,
+        533
+      ],
+      "outside_mapframe_control_box_changed_pixels": 0,
+      "outside_mapframe_max_delta": 0,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        61,
+        155,
+        665,
+        533
+      ]
+    },
+    {
+      "phase": "rim_only",
+      "file": "controlled_full_victory_1672.png",
+      "changed_pixels": 27095,
+      "bbox": [
+        79,
+        202,
+        869,
+        697
+      ],
+      "outside_mapframe_control_box_changed_pixels": 0,
+      "outside_mapframe_max_delta": 0,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        79,
+        202,
+        869,
+        697
+      ]
+    },
+    {
+      "phase": "rim_only",
+      "file": "controlled_full_save_failed_1672.png",
+      "changed_pixels": 27095,
+      "bbox": [
+        79,
+        202,
+        869,
+        697
+      ],
+      "outside_mapframe_control_box_changed_pixels": 0,
+      "outside_mapframe_max_delta": 0,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        79,
+        202,
+        869,
+        697
+      ]
+    },
+    {
+      "phase": "rim_shadow",
+      "file": "controlled_full_victory_1280.png",
+      "changed_pixels": 11554,
+      "bbox": [
+        58,
+        152,
+        668,
+        536
+      ],
+      "outside_mapframe_control_box_changed_pixels": 5635,
+      "outside_mapframe_max_delta": 126,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        61,
+        155,
+        665,
+        533
+      ]
+    },
+    {
+      "phase": "rim_shadow",
+      "file": "controlled_full_save_failed_1280.png",
+      "changed_pixels": 11554,
+      "bbox": [
+        58,
+        152,
+        668,
+        536
+      ],
+      "outside_mapframe_control_box_changed_pixels": 5635,
+      "outside_mapframe_max_delta": 126,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        61,
+        155,
+        665,
+        533
+      ]
+    },
+    {
+      "phase": "rim_shadow",
+      "file": "controlled_full_victory_1672.png",
+      "changed_pixels": 20957,
+      "bbox": [
+        76,
+        199,
+        873,
+        701
+      ],
+      "outside_mapframe_control_box_changed_pixels": 8057,
+      "outside_mapframe_max_delta": 110,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        79,
+        202,
+        869,
+        697
+      ]
+    },
+    {
+      "phase": "rim_shadow",
+      "file": "controlled_full_save_failed_1672.png",
+      "changed_pixels": 20957,
+      "bbox": [
+        76,
+        199,
+        873,
+        701
+      ],
+      "outside_mapframe_control_box_changed_pixels": 8057,
+      "outside_mapframe_max_delta": 110,
+      "photo_status_with_focus_border_changed_pixels": 0,
+      "frame_pixel_box": [
+        79,
+        202,
+        869,
+        697
+      ]
+    }
+  ],
+  "rim_shadow_rejected": true
+}

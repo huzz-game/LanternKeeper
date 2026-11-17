@@ -1,0 +1,39 @@
+{
+  "status": "failed_stop",
+  "freeze": "8cb77392990709ceeda585b773dd2b895ce1f8a1",
+  "source": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\map_frame_preparation\\retry_b026172f\\source",
+  "steps": [
+    {
+      "name": "lint",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "import",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "inspect_baseline",
+      "exit": 0,
+      "diagnostic_errors": []
+    },
+    {
+      "name": "capture_baseline",
+      "exit": 0,
+      "diagnostic_errors": []
+    }
+  ],
+  "scope": "12 controlled framebuffer images, 2 states x2 sizes x3 phases, not natural play",
+  "swatch_precondition": "passed with unchanged thresholds",
+  "source_hashes": {
+    "ui/run_end/reference_result/reference_result.tscn": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+    "ui/run_end/reference_result/result_flower_map.tscn": "4521424cdd4ec6c083d22f73bf79b5917afe9813adfb491b54d60b9ed9260fbc",
+    "ui/run_end/reference_result/map_display_clip.gdshader": "ae9be7d19066e81177b6901717f19ea1b58e18ca98847105ea110ec1a3c4843f",
+    "ui/run_end/reference_result/map_display_clip.tres": "6e5ab3e5236eb47638842f9ad9337ff5b717caa25f1969190daaf2ff98fb0b44",
+    "ui/run_end/reference_result/test_result_view.gd": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d",
+    "ui/run_end/reference_result/map_display_clip.gdshader.uid": "d11f4a7d05603252248210da61bb022fa9d3eeb7fc4bcd7ad424ba3b5a1ddb68"
+  },
+  "failure": "'gbk' codec can't decode byte 0xae in position 3526: illegal multibyte sequence",
+  "production_owned_unchanged": true
+}

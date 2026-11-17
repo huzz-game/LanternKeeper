@@ -1,0 +1,26 @@
+{
+  "baseline_victory": {
+    "mae": 29.70659543022371,
+    "passed": false
+  },
+  "baseline_save_failed": {
+    "mae": 30.87288540644433,
+    "passed": false
+  },
+  "rim_only_victory": {
+    "mae": 29.597591426881376,
+    "passed": false
+  },
+  "rim_only_save_failed": {
+    "mae": 30.77727361709268,
+    "passed": false
+  },
+  "rim_shadow_victory": {
+    "mae": 29.82700141693234,
+    "passed": false
+  },
+  "rim_shadow_save_failed": {
+    "mae": 31.000297665959895,
+    "passed": false
+  }
+}

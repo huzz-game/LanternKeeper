@@ -1,0 +1,1212 @@
+{
+  "status": "RIM_ONLY_PENDING_ROOT_REVIEW_RIM_SHADOW_REJECTED",
+  "freeze": "8cb77392990709ceeda585b773dd2b895ce1f8a1",
+  "files": [
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/audit.log",
+      "archive": "raw/audit.log",
+      "bytes": 1497,
+      "sha256": "ca1f36fb04e4e3ddd803eae71526522fe644e4406b9b429fc8d30ff72e68efb5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/cache_pixels.log",
+      "archive": "raw/cache_pixels.log",
+      "bytes": 3978,
+      "sha256": "a9ddcba0b439eb526e6210891544c570de9b6c0cb6ffeea1910f05c54cc578cc"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/cache_pixel_check.json",
+      "archive": "raw/cache_pixel_check.json",
+      "bytes": 3976,
+      "sha256": "24276b02a7219ce79932aba93e2f14ef258d9add9a1bd2b066b1365d3ff3825a"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/import.log",
+      "archive": "raw/import.log",
+      "bytes": 3533,
+      "sha256": "dd3ad67d45f489814d0e00d607cb59534500eb7ad78f413ef0bda8a7d1cb42d2"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_bottom_decoded.png",
+      "archive": "raw/imported_bottom_decoded.png",
+      "bytes": 3189,
+      "sha256": "4018f939ab550e0ae0cf8e36eb41833f9385fd980bbbe65fefe1c8724084a264"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_bottom_left_decoded.png",
+      "archive": "raw/imported_bottom_left_decoded.png",
+      "bytes": 8522,
+      "sha256": "f294f0102a99f9c481120ee8adb824234acaf5dd1716e9f6eba0b1b00547a9b2"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_bottom_right_decoded.png",
+      "archive": "raw/imported_bottom_right_decoded.png",
+      "bytes": 8895,
+      "sha256": "ed6b5fe49c86c4b3e4869a529ef14d81fd5c5452da67dcdcc2cfb162dcd31d00"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_left_decoded.png",
+      "archive": "raw/imported_left_decoded.png",
+      "bytes": 5793,
+      "sha256": "e62b0244f7c821cb58c2972acaf5bdd3cedc41568981ca566d9077c96da16cc5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_right_decoded.png",
+      "archive": "raw/imported_right_decoded.png",
+      "bytes": 6045,
+      "sha256": "fdbf301090fdb0349b6489ee5aa1e1fa8c4289414358d1144c6963312e52326b"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_top_decoded.png",
+      "archive": "raw/imported_top_decoded.png",
+      "bytes": 2433,
+      "sha256": "c9215de9dc36727a94e8ffa5d7249f938820427649fe4c7c5b587bdb9fb3e263"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_top_left_decoded.png",
+      "archive": "raw/imported_top_left_decoded.png",
+      "bytes": 8421,
+      "sha256": "13be96a66edb127b4f242c962a1ad37a3d6a7fbac78db44e8b4d5774e2799337"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/imported_top_right_decoded.png",
+      "archive": "raw/imported_top_right_decoded.png",
+      "bytes": 9155,
+      "sha256": "010a2c71be1f41d877f5fc6062e1d1f21ce10485ba10fdaadf70aae7a7c5218b"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/report.json",
+      "archive": "raw/report.json",
+      "bytes": 268930,
+      "sha256": "673e01a16360c2fe0d64bfada1e43f17f11cffa9d661173450bd9cc467e813fa"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/swatch.log",
+      "archive": "raw/swatch.log",
+      "bytes": 293,
+      "sha256": "fa1476210eeaf90c4606278498db505bc067ac736d33ddb70ef5b67b867579c5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/swatch.png",
+      "archive": "raw/swatch.png",
+      "bytes": 30273,
+      "sha256": "c70121bc031967f348a21d1df412cd643cf45447b5b9813c9ce4ba853eb63fb7"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/swatch_audit.json",
+      "archive": "raw/swatch_audit.json",
+      "bytes": 1495,
+      "sha256": "b06cb9da664905548bdab6b9147fddd959149b8fb384e081da57ea907cb9a771"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/apply_rim.json",
+      "archive": "raw/phases/apply_rim.json",
+      "bytes": 1596,
+      "sha256": "03c70f717f443aeecbb30d96a38af9f2910d5cd9c31a8926e0fa158f5e67a555"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/apply_rim.log",
+      "archive": "raw/phases/apply_rim.log",
+      "bytes": 293,
+      "sha256": "ffb05853f5a3d39c68add6a71eb8006a551dbbd89c06252d96d6f52e01d15cda"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/apply_shadow.json",
+      "archive": "raw/phases/apply_shadow.json",
+      "bytes": 1285,
+      "sha256": "0ed849970527b8df79179c08f1100e0794d2016111ad9c7757209ff5c7b6324e"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/apply_shadow.log",
+      "archive": "raw/phases/apply_shadow.log",
+      "bytes": 293,
+      "sha256": "ffb05853f5a3d39c68add6a71eb8006a551dbbd89c06252d96d6f52e01d15cda"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/capture_baseline.log",
+      "archive": "raw/phases/capture_baseline.log",
+      "bytes": 293,
+      "sha256": "fa1476210eeaf90c4606278498db505bc067ac736d33ddb70ef5b67b867579c5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/capture_rim_only.log",
+      "archive": "raw/phases/capture_rim_only.log",
+      "bytes": 293,
+      "sha256": "fa1476210eeaf90c4606278498db505bc067ac736d33ddb70ef5b67b867579c5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/capture_rim_shadow.log",
+      "archive": "raw/phases/capture_rim_shadow.log",
+      "bytes": 293,
+      "sha256": "fa1476210eeaf90c4606278498db505bc067ac736d33ddb70ef5b67b867579c5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/import.log",
+      "archive": "raw/phases/import.log",
+      "bytes": 1087,
+      "sha256": "d41e6300cf6ac491b0a0d10ec7fdc44455cf584b0662d6fb50d14a917682c3a3"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_baseline.json",
+      "archive": "raw/phases/inspect_baseline.json",
+      "bytes": 79,
+      "sha256": "9618963d1144488f210424081d2117d88c8189473b4ceb64f864c7aff4a528c8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_baseline.log",
+      "archive": "raw/phases/inspect_baseline.log",
+      "bytes": 74123,
+      "sha256": "f7d31263cbdba847c1b21c457e48f6ef4d5d697246c8d61e70490dd3cc9ed915"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_rim.json",
+      "archive": "raw/phases/inspect_rim.json",
+      "bytes": 79,
+      "sha256": "9618963d1144488f210424081d2117d88c8189473b4ceb64f864c7aff4a528c8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_rim.log",
+      "archive": "raw/phases/inspect_rim.log",
+      "bytes": 74725,
+      "sha256": "243c054707cb8a46d30c3afd23807508cefc54bdd78187ee7955cd8331b01157"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_rim_resumed.json",
+      "archive": "raw/phases/inspect_rim_resumed.json",
+      "bytes": 79,
+      "sha256": "9618963d1144488f210424081d2117d88c8189473b4ceb64f864c7aff4a528c8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_rim_resumed.log",
+      "archive": "raw/phases/inspect_rim_resumed.log",
+      "bytes": 74725,
+      "sha256": "243c054707cb8a46d30c3afd23807508cefc54bdd78187ee7955cd8331b01157"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_rim_resumed_overlay.json",
+      "archive": "raw/phases/inspect_rim_resumed_overlay.json",
+      "bytes": 92,
+      "sha256": "3006049e7bfc5d8aedc0cc125fc57910161de350d02f582d96c5227576c3015d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_rim_resumed_overlay.log",
+      "archive": "raw/phases/inspect_rim_resumed_overlay.log",
+      "bytes": 6790,
+      "sha256": "d5accf8a3c6ae03a7a7738b143b4fbf890f312013f2bc9d8bb3bf129679a322c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_shadow.json",
+      "archive": "raw/phases/inspect_shadow.json",
+      "bytes": 79,
+      "sha256": "9618963d1144488f210424081d2117d88c8189473b4ceb64f864c7aff4a528c8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_shadow.log",
+      "archive": "raw/phases/inspect_shadow.log",
+      "bytes": 78054,
+      "sha256": "3f45eb278f42625a83e1b9b8536708daf55291d2b64d766e838a1a5bb709bc9a"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_shadow_overlay.json",
+      "archive": "raw/phases/inspect_shadow_overlay.json",
+      "bytes": 92,
+      "sha256": "3006049e7bfc5d8aedc0cc125fc57910161de350d02f582d96c5227576c3015d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/inspect_shadow_overlay.log",
+      "archive": "raw/phases/inspect_shadow_overlay.log",
+      "bytes": 6790,
+      "sha256": "d5accf8a3c6ae03a7a7738b143b4fbf890f312013f2bc9d8bb3bf129679a322c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/lint.log",
+      "archive": "raw/phases/lint.log",
+      "bytes": 867,
+      "sha256": "260ad3d9ac295d2231b05d02cdd01b2dc0c21dcc7b7cbe7383655d328e2c145d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/overlay_serialized_delta.json",
+      "archive": "raw/phases/overlay_serialized_delta.json",
+      "bytes": 2328,
+      "sha256": "55f38d3ed4cefdcab728b66a92e22acc198a4d051ce34fccd806d9817ac406cb"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/pixel_region_audit.json",
+      "archive": "raw/phases/pixel_region_audit.json",
+      "bytes": 3831,
+      "sha256": "e75153524288d49fde598e6b190c966554a715c5ba91f9f730dd603725888d08"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/report.json",
+      "archive": "raw/phases/report.json",
+      "bytes": 5039,
+      "sha256": "f2e72573cfabb32298e456fdc356760866385ec00ca1b3dd3aa36c85a5db6fd1"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/report_failed_gbk.json",
+      "archive": "raw/phases/report_failed_gbk.json",
+      "bytes": 1691,
+      "sha256": "230d3d88806c9176a780c505b0dbb2186eaa0950350765056f41f23035f2e301"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/report_failed_packed_inspect.json",
+      "archive": "raw/phases/report_failed_packed_inspect.json",
+      "bytes": 1951,
+      "sha256": "fac702dceaf8d76b42f2d6ff9101a1200ee441afe1b1d81408d91161445b7da8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/strict_visual_summary.json",
+      "archive": "raw/phases/strict_visual_summary.json",
+      "bytes": 519,
+      "sha256": "d8427a351455f48065af544e6efc85bdca4be9d4b344a1a670899fd879d1cc9c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/visual_review.json",
+      "archive": "raw/phases/visual_review.json",
+      "bytes": 1212,
+      "sha256": "15889e59574a447f6b7d1a1d9c7681bd9facf423f7db1e2779d6c90da5bd6011"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/capture_manifest.json",
+      "archive": "raw/phases/baseline/capture_manifest.json",
+      "bytes": 30010,
+      "sha256": "dd5c23114b48c0d0593a6e426f21afe6f19cb1911c62d94dd6c166b37bb3d91c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/controlled_full_save_failed_1280.png",
+      "archive": "raw/phases/baseline/controlled_full_save_failed_1280.png",
+      "bytes": 1216262,
+      "sha256": "3a5a0aa5b56ca65bc13b880d3efe8506b7c8f82e170ee706058441448f56add9"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/controlled_full_save_failed_1672.png",
+      "archive": "raw/phases/baseline/controlled_full_save_failed_1672.png",
+      "bytes": 1964200,
+      "sha256": "225d213e099f2f7a51a4533005502d457e9865c323a0051d0fe266cdbd1d02f7"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/controlled_full_victory_1280.png",
+      "archive": "raw/phases/baseline/controlled_full_victory_1280.png",
+      "bytes": 1195462,
+      "sha256": "723d8d4711c3ff4a57ca50d48613a3442e9ba45f3986a6e2e0d37be0f14c8035"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/controlled_full_victory_1672.png",
+      "archive": "raw/phases/baseline/controlled_full_victory_1672.png",
+      "bytes": 1923553,
+      "sha256": "3dcf575dfb77c2b6367c0803a33fad8d4c8a2cf81ab4a411cbd3e42e96616099"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/export_save_failed_1280.png",
+      "archive": "raw/phases/baseline/export_save_failed_1280.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/export_save_failed_1672.png",
+      "archive": "raw/phases/baseline/export_save_failed_1672.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/export_victory_1280.png",
+      "archive": "raw/phases/baseline/export_victory_1280.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/export_victory_1672.png",
+      "archive": "raw/phases/baseline/export_victory_1672.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/baseline/source_scene.tscn",
+      "archive": "raw/phases/baseline/source_scene.tscn",
+      "bytes": 47018,
+      "sha256": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_save_failed/coverage_mask.png",
+      "archive": "raw/phases/compare_baseline_save_failed/coverage_mask.png",
+      "bytes": 3496,
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_save_failed/difference.png",
+      "archive": "raw/phases/compare_baseline_save_failed/difference.png",
+      "bytes": 903044,
+      "sha256": "b4ae5b54357f16de2c5ef8d9c365de1f224f2548c06a231d75ac3d54be8a1d11"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_save_failed/heatmap.png",
+      "archive": "raw/phases/compare_baseline_save_failed/heatmap.png",
+      "bytes": 788354,
+      "sha256": "7a373dd7b02effc259db24605edfdcb7ac143fea819b96dfd52476727566b35f"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_save_failed/overlay.png",
+      "archive": "raw/phases/compare_baseline_save_failed/overlay.png",
+      "bytes": 2422101,
+      "sha256": "ba25a2c6840c44441894b1b7e77990f69dc20f0533588dddd2a4d66f831b45fa"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_save_failed/report.json",
+      "archive": "raw/phases/compare_baseline_save_failed/report.json",
+      "bytes": 24244,
+      "sha256": "cda23d7966e4885e526559e4a07ba6ac5b90a3409a7e591ae4a33909534a4888"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_victory/coverage_mask.png",
+      "archive": "raw/phases/compare_baseline_victory/coverage_mask.png",
+      "bytes": 3496,
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_victory/difference.png",
+      "archive": "raw/phases/compare_baseline_victory/difference.png",
+      "bytes": 890548,
+      "sha256": "2146a10711a7eb2a2a0eeff33987b17aa61c6e56e389e553a33df55feac8cf09"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_victory/heatmap.png",
+      "archive": "raw/phases/compare_baseline_victory/heatmap.png",
+      "bytes": 799195,
+      "sha256": "9733c072b180c1b7667650aeace3a0c15d122c18bb90abf8e38f63ddedc4c03e"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_victory/overlay.png",
+      "archive": "raw/phases/compare_baseline_victory/overlay.png",
+      "bytes": 2392707,
+      "sha256": "1e5f7acc40501827379ae691363a50ddbb0e04c635d353503d049c3a36e33814"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_baseline_victory/report.json",
+      "archive": "raw/phases/compare_baseline_victory/report.json",
+      "bytes": 24187,
+      "sha256": "16b0c04ba063b3a9cbaf34a23a24c56128fff32ab2db22088fea35937f3941ee"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_save_failed/coverage_mask.png",
+      "archive": "raw/phases/compare_rim_only_save_failed/coverage_mask.png",
+      "bytes": 3496,
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_save_failed/difference.png",
+      "archive": "raw/phases/compare_rim_only_save_failed/difference.png",
+      "bytes": 902753,
+      "sha256": "416c1e394ac8ff47203448a3a6c29585a1bab65b06e2d16602097abdcbebc76c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_save_failed/heatmap.png",
+      "archive": "raw/phases/compare_rim_only_save_failed/heatmap.png",
+      "bytes": 791117,
+      "sha256": "7c03012f4fb1e98d6f9bac7ee983ce50461e51e114642bd0bf64440fbdfda8e4"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_save_failed/overlay.png",
+      "archive": "raw/phases/compare_rim_only_save_failed/overlay.png",
+      "bytes": 2420430,
+      "sha256": "90b9182e74fb6483a64d8e37caa914e650176956a2a60c8779fd6cd11c4fa748"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_save_failed/report.json",
+      "archive": "raw/phases/compare_rim_only_save_failed/report.json",
+      "bytes": 24238,
+      "sha256": "70950030db12870124b0cb4b8fd4096318a1a84af9414d0465339328a20b316d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_victory/coverage_mask.png",
+      "archive": "raw/phases/compare_rim_only_victory/coverage_mask.png",
+      "bytes": 3496,
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_victory/difference.png",
+      "archive": "raw/phases/compare_rim_only_victory/difference.png",
+      "bytes": 890263,
+      "sha256": "48a79d08ff6124698af4b420f7f37abed4780f7449ac8cc5108335b1fc713073"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_victory/heatmap.png",
+      "archive": "raw/phases/compare_rim_only_victory/heatmap.png",
+      "bytes": 802237,
+      "sha256": "6d14548c0887134491f14586deb232365113747c13fa81023254870bec6a7a29"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_victory/overlay.png",
+      "archive": "raw/phases/compare_rim_only_victory/overlay.png",
+      "bytes": 2391191,
+      "sha256": "7094c5874aa157615273e6a6c395eda43642e07bd125c153f2d4906b915a3fee"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_only_victory/report.json",
+      "archive": "raw/phases/compare_rim_only_victory/report.json",
+      "bytes": 24187,
+      "sha256": "1086d9cd725b5d0136f19810a723bcb736e4072a7a0d2ad9268f4767edf3cc65"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_save_failed/coverage_mask.png",
+      "archive": "raw/phases/compare_rim_shadow_save_failed/coverage_mask.png",
+      "bytes": 3496,
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_save_failed/difference.png",
+      "archive": "raw/phases/compare_rim_shadow_save_failed/difference.png",
+      "bytes": 903035,
+      "sha256": "eeac8d66b14578307638528191b10a3497bb53abc712c1cf56f8b5fd7fa0e947"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_save_failed/heatmap.png",
+      "archive": "raw/phases/compare_rim_shadow_save_failed/heatmap.png",
+      "bytes": 788631,
+      "sha256": "84e9dbede797c4976c1781925a8d343d1d9ab2e2adb1bef8622459f42d18eefd"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_save_failed/overlay.png",
+      "archive": "raw/phases/compare_rim_shadow_save_failed/overlay.png",
+      "bytes": 2422872,
+      "sha256": "c6963ac1247fb1ec6a7b90a3707ef267ee2b543d06d737c90ff9584212ae512e"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_save_failed/report.json",
+      "archive": "raw/phases/compare_rim_shadow_save_failed/report.json",
+      "bytes": 24256,
+      "sha256": "e5b01739dede3cca5f396e3115b44991a01f36e6766e66dcf18143d5a93de621"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_victory/coverage_mask.png",
+      "archive": "raw/phases/compare_rim_shadow_victory/coverage_mask.png",
+      "bytes": 3496,
+      "sha256": "5965687b58801448e27df1f4f93cfe8922fac813ec80eb5630193175e0866175"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_victory/difference.png",
+      "archive": "raw/phases/compare_rim_shadow_victory/difference.png",
+      "bytes": 890708,
+      "sha256": "308ce1b39c6a2479da16116f11547701823cbadfaf3659d2e74cd59f88eeeaf4"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_victory/heatmap.png",
+      "archive": "raw/phases/compare_rim_shadow_victory/heatmap.png",
+      "bytes": 799647,
+      "sha256": "5f69e2eb1270fd427db7773ef5a36ff392e362bdd70d152daff291ac66548c68"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_victory/overlay.png",
+      "archive": "raw/phases/compare_rim_shadow_victory/overlay.png",
+      "bytes": 2393808,
+      "sha256": "e1bedc9a0025a95f299dade2d011aa985fb4689e5ccbb7a0f900aea23523174d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/compare_rim_shadow_victory/report.json",
+      "archive": "raw/phases/compare_rim_shadow_victory/report.json",
+      "bytes": 24205,
+      "sha256": "31f6d8fef22f5e2c7a9b31ae083ab0d7ebab902a4c4de1388aa34008bcf04301"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/capture_manifest.json",
+      "archive": "raw/phases/rim_only/capture_manifest.json",
+      "bytes": 30010,
+      "sha256": "4e84a281086df46d16fe63b2d50fc1946b472b7c03b10bd5ff4d169081d370b6"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/controlled_full_save_failed_1280.png",
+      "archive": "raw/phases/rim_only/controlled_full_save_failed_1280.png",
+      "bytes": 1222093,
+      "sha256": "92c43b01ebc38f802e9d29b6c2817d205d4f2081689f67cd0c503cf114ea93d5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/controlled_full_save_failed_1672.png",
+      "archive": "raw/phases/rim_only/controlled_full_save_failed_1672.png",
+      "bytes": 1972667,
+      "sha256": "319a2c58245729003eebc0d13f51de8d8668546e94c54df09bedd89d6c7209e0"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/controlled_full_victory_1280.png",
+      "archive": "raw/phases/rim_only/controlled_full_victory_1280.png",
+      "bytes": 1201914,
+      "sha256": "306dec6451cf3af162da0d222e736ce15d99b91b8f6b67201b4d0949be27088f"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/controlled_full_victory_1672.png",
+      "archive": "raw/phases/rim_only/controlled_full_victory_1672.png",
+      "bytes": 1932324,
+      "sha256": "952c2c288924fd7bbbda923b49292bbf2dc31c9b00ef308041f38b7478e8c722"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/export_save_failed_1280.png",
+      "archive": "raw/phases/rim_only/export_save_failed_1280.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/export_save_failed_1672.png",
+      "archive": "raw/phases/rim_only/export_save_failed_1672.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/export_victory_1280.png",
+      "archive": "raw/phases/rim_only/export_victory_1280.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/export_victory_1672.png",
+      "archive": "raw/phases/rim_only/export_victory_1672.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_only/source_scene.tscn",
+      "archive": "raw/phases/rim_only/source_scene.tscn",
+      "bytes": 47365,
+      "sha256": "405563badde81bb176feda873e8bdbdd44cd2cfe8b3d5d5054fcb84d8ee260d7"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/capture_manifest.json",
+      "archive": "raw/phases/rim_shadow/capture_manifest.json",
+      "bytes": 30024,
+      "sha256": "8b6ff5f4237df7f4116d6d9f2cd61fac6ec541f5161e25701dc1edcc23f9fbdb"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/controlled_full_save_failed_1280.png",
+      "archive": "raw/phases/rim_shadow/controlled_full_save_failed_1280.png",
+      "bytes": 1218015,
+      "sha256": "ecceb7d9ee1d85ea854605f7f623425032c19ae5364205e489d32d4cf62a2029"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/controlled_full_save_failed_1672.png",
+      "archive": "raw/phases/rim_shadow/controlled_full_save_failed_1672.png",
+      "bytes": 1966856,
+      "sha256": "df731584bff7fb5718efbb30aba27853ec391d265c0cb525bba92cdbdcd88156"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/controlled_full_victory_1280.png",
+      "archive": "raw/phases/rim_shadow/controlled_full_victory_1280.png",
+      "bytes": 1197573,
+      "sha256": "098ec3bc60947c5b4cc05d7d56caf85b62687f68e11a6070177fe6c1a9e0549f"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/controlled_full_victory_1672.png",
+      "archive": "raw/phases/rim_shadow/controlled_full_victory_1672.png",
+      "bytes": 1926902,
+      "sha256": "18f6657bab191da9dc6fc72ac4e5b5e92126e9a90c8cecc6491a80f87bf487e8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/export_save_failed_1280.png",
+      "archive": "raw/phases/rim_shadow/export_save_failed_1280.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/export_save_failed_1672.png",
+      "archive": "raw/phases/rim_shadow/export_save_failed_1672.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/export_victory_1280.png",
+      "archive": "raw/phases/rim_shadow/export_victory_1280.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/export_victory_1672.png",
+      "archive": "raw/phases/rim_shadow/export_victory_1672.png",
+      "bytes": 757193,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/phases/rim_shadow/source_scene.tscn",
+      "archive": "raw/phases/rim_shadow/source_scene.tscn",
+      "bytes": 49817,
+      "sha256": "1474a33d5a75af928484d8d2002832021611924b14744b28448e03bdf1ec398c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_swatch.py",
+      "archive": "scripts/retry_swatch.py",
+      "bytes": 5482,
+      "sha256": "b46efb1a7cc04da1057661a205352aee37fe8cb5ef1f8e12249b8232ebe98903"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/audit_swatch.py",
+      "archive": "scripts/audit_swatch.py",
+      "bytes": 1436,
+      "sha256": "f994bd792a50aa00da9ec9efda450f42f601cb001af8e23fea2254e413fd71bc"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/check_import_pixels.py",
+      "archive": "scripts/check_import_pixels.py",
+      "bytes": 2156,
+      "sha256": "892569cf064d592a08a7af0fd5e5cfc610109b8caf11fcf80edf15bee524d312"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/capture_phases.py",
+      "archive": "scripts/capture_phases.py",
+      "bytes": 10811,
+      "sha256": "ee716aaa2ff1f2d319fef60df6d3d11a17a7994cbdcacee528c978e6fd1c78a1"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/capture_phases_failed_gbk.py",
+      "archive": "scripts/capture_phases_failed_gbk.py",
+      "bytes": 7699,
+      "sha256": "d30e8d3a101b1fa8683fbd0b71389780692366d53a6c5f6fbc16aee451240335"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/capture_phases_failed_packed_inspect.py",
+      "archive": "scripts/capture_phases_failed_packed_inspect.py",
+      "bytes": 8830,
+      "sha256": "dca810d947457d886d2b87efc5f86a1aef35f487058bd23593c5f5397ac8faff"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/capture_frame_phases.gd",
+      "archive": "scripts/capture_frame_phases.gd",
+      "bytes": 11786,
+      "sha256": "9ea54276b63565efca201b668db722698f170a1774993b5857ec2ef82a77c091"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/frame_overlay.tscn",
+      "archive": "scripts/frame_overlay.tscn",
+      "bytes": 4451,
+      "sha256": "ab8f089812797f4ab610b8d6964c57c736ec347c08df0162eea6c326a5fb5a4f"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/capture_frame_phases.gd",
+      "archive": "source_candidate/capture_frame_phases.gd",
+      "bytes": 11786,
+      "sha256": "9ea54276b63565efca201b668db722698f170a1774993b5857ec2ef82a77c091"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/capture_frame_phases.gd.uid",
+      "archive": "source_candidate/capture_frame_phases.gd.uid",
+      "bytes": 20,
+      "sha256": "62a488c43b3f717192f6471d960c25cd93d890b7cb11a963f6f459399c8dc279"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/frame_overlay.tscn",
+      "archive": "source_candidate/frame_overlay.tscn",
+      "bytes": 4451,
+      "sha256": "ab8f089812797f4ab610b8d6964c57c736ec347c08df0162eea6c326a5fb5a4f"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/geometry_coverage.gdshader",
+      "archive": "source_candidate/geometry_coverage.gdshader",
+      "bytes": 1376,
+      "sha256": "6381c6d1e70cefc4109f05f542328a153c23e017c570ea063c0054654ad6ddbf"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/geometry_coverage.gdshader.uid",
+      "archive": "source_candidate/geometry_coverage.gdshader.uid",
+      "bytes": 19,
+      "sha256": "b23cffab0566f0ec6a62a97e9292b131b7ee7624aafc4d8a77b63d18c697dad0"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/swatch.tscn",
+      "archive": "source_candidate/swatch.tscn",
+      "bytes": 7050,
+      "sha256": "18ec83f90bcf6d522b4a0b09771ba25740d5c0a9cdf433dde27994413dac8977"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/swatch_capture.gd",
+      "archive": "source_candidate/swatch_capture.gd",
+      "bytes": 1049,
+      "sha256": "e9fd2c64b33c75165e3420b9311fabbb2634f53da7edfe0bf7522c8ff490fa2a"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/swatch_capture.gd.uid",
+      "archive": "source_candidate/swatch_capture.gd.uid",
+      "bytes": 20,
+      "sha256": "753b149980876e8345c95f39d0e25018c2678ca5cd3c99bb991542d341348ce3"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_coverage.png",
+      "archive": "source_candidate/art/bottom_coverage.png",
+      "bytes": 92,
+      "sha256": "87d3a9beec79b1303a790d29e5158e3561be3801e3f1762a4df01013e9f4a26c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_coverage.png.import",
+      "archive": "source_candidate/art/bottom_coverage.png.import",
+      "bytes": 997,
+      "sha256": "ed8e38de958d6377bb3a4133a5739c76138178539cac4a1f81fbb69ea694e59b"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_cutout.png",
+      "archive": "source_candidate/art/bottom_cutout.png",
+      "bytes": 3189,
+      "sha256": "4018f939ab550e0ae0cf8e36eb41833f9385fd980bbbe65fefe1c8724084a264"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_cutout.png.import",
+      "archive": "source_candidate/art/bottom_cutout.png.import",
+      "bytes": 992,
+      "sha256": "017b54c7e5152b25315287d72a616728ec4c1d33df7e6ef78069e2eb9aac4145"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_left_coverage.png",
+      "archive": "source_candidate/art/bottom_left_coverage.png",
+      "bytes": 397,
+      "sha256": "a3270a35658d90f8850fc6e2e75304623bece9473ac1cf251bfd9f7efa6363a1"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_left_coverage.png.import",
+      "archive": "source_candidate/art/bottom_left_coverage.png.import",
+      "bytes": 1011,
+      "sha256": "9f53ad355356e3568d85bd20e76ee0f4bb4a8fab3ed59e028661f54536983587"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_left_cutout.png",
+      "archive": "source_candidate/art/bottom_left_cutout.png",
+      "bytes": 8522,
+      "sha256": "f294f0102a99f9c481120ee8adb824234acaf5dd1716e9f6eba0b1b00547a9b2"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_left_cutout.png.import",
+      "archive": "source_candidate/art/bottom_left_cutout.png.import",
+      "bytes": 1007,
+      "sha256": "558a3db074340ee959ecacbfd19c470b8394aba175827ff51840f928f3754c89"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_left_rgb.png",
+      "archive": "source_candidate/art/bottom_left_rgb.png",
+      "bytes": 7240,
+      "sha256": "6864e4dfd57f8c92a26ae7c6a93762f3b71e28025e5dd7f2b8b71c02db9e0a8e"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_left_rgb.png.import",
+      "archive": "source_candidate/art/bottom_left_rgb.png.import",
+      "bytes": 997,
+      "sha256": "cc15927aa11d15d3211cb9bbf90867596bbd17a893b9ed2b5cc992f5c725b464"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_rgb.png",
+      "archive": "source_candidate/art/bottom_rgb.png",
+      "bytes": 2727,
+      "sha256": "68b1921b6ed6553bc6d582d74d35a06cd39b315c9b7b5042e9db3257c9abd4d4"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_rgb.png.import",
+      "archive": "source_candidate/art/bottom_rgb.png.import",
+      "bytes": 981,
+      "sha256": "2e861f5ddf7e6693accaf7ab947f9247b569fcd89ddfe5255e0205b79d6e23d8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_right_coverage.png",
+      "archive": "source_candidate/art/bottom_right_coverage.png",
+      "bytes": 437,
+      "sha256": "8df297f1ef92c7b578ddcf69c313c973e583a25e2a1b436cb3a079a3a1d5ffd7"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_right_coverage.png.import",
+      "archive": "source_candidate/art/bottom_right_coverage.png.import",
+      "bytes": 1014,
+      "sha256": "2e7549eec6560feede519d8a3337b68afa75231d4e65dc732ab79db826c0f0a8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_right_cutout.png",
+      "archive": "source_candidate/art/bottom_right_cutout.png",
+      "bytes": 8895,
+      "sha256": "ed6b5fe49c86c4b3e4869a529ef14d81fd5c5452da67dcdcc2cfb162dcd31d00"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_right_cutout.png.import",
+      "archive": "source_candidate/art/bottom_right_cutout.png.import",
+      "bytes": 1010,
+      "sha256": "8c4d3ed2e156dc9ec41f4fabe7160e8e714a35488839a21718695b2b35da17ec"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_right_rgb.png",
+      "archive": "source_candidate/art/bottom_right_rgb.png",
+      "bytes": 7530,
+      "sha256": "8b241705e332e716b51d6221536ac6f9e7c084b7bbc73059876c541c4905142d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/bottom_right_rgb.png.import",
+      "archive": "source_candidate/art/bottom_right_rgb.png.import",
+      "bytes": 1000,
+      "sha256": "04ce0edb9273ea7cb892a3e59ca61c374ea10f37660c781ed790511845454269"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/filter_expected.png",
+      "archive": "source_candidate/art/filter_expected.png",
+      "bytes": 397,
+      "sha256": "aff65877a2f864301083399efa659fe9bfc33b9ff9c2c63de9b31433fafd9434"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/filter_expected.png.import",
+      "archive": "source_candidate/art/filter_expected.png.import",
+      "bytes": 997,
+      "sha256": "82f0648652eb0f4893f981e80fe83238c7fb5b4da29fb1f1a982a9d5d8d8a1bc"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/filter_mask.png",
+      "archive": "source_candidate/art/filter_mask.png",
+      "bytes": 71,
+      "sha256": "dfd412c1e2032fb6bfaf09584ad82d1cb2884d2081c5e124b20c0a8fe56938b8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/filter_mask.png.import",
+      "archive": "source_candidate/art/filter_mask.png.import",
+      "bytes": 985,
+      "sha256": "dce57a32203fbea499086576c713c6253ce9859fe8a443eaa429bad7e0c64c7d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/filter_source.png",
+      "archive": "source_candidate/art/filter_source.png",
+      "bytes": 79,
+      "sha256": "9e50006c70bd2196b8441929e9cd8d12672c21632ce9a0fba22287052ad25b03"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/filter_source.png.import",
+      "archive": "source_candidate/art/filter_source.png.import",
+      "bytes": 991,
+      "sha256": "581c820b1e73ed2625178a213dc9c3dad8720415ea294ea1ae9de5431cc68393"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/left_coverage.png",
+      "archive": "source_candidate/art/left_coverage.png",
+      "bytes": 122,
+      "sha256": "b81defb8b6877cf7a7a00b988d06885e84e7be12d477f042e7e1af676bcccae5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/left_coverage.png.import",
+      "archive": "source_candidate/art/left_coverage.png.import",
+      "bytes": 991,
+      "sha256": "2efdd0455933fb2914eae9e507f50970304e5ea26a5a6413e8adc3935ce9267c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/left_cutout.png",
+      "archive": "source_candidate/art/left_cutout.png",
+      "bytes": 5793,
+      "sha256": "e62b0244f7c821cb58c2972acaf5bdd3cedc41568981ca566d9077c96da16cc5"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/left_cutout.png.import",
+      "archive": "source_candidate/art/left_cutout.png.import",
+      "bytes": 986,
+      "sha256": "f2f899efbd25339eec0454f258288cad053b42749d06d5a14f7a608c703f53f7"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/left_rgb.png",
+      "archive": "source_candidate/art/left_rgb.png",
+      "bytes": 5010,
+      "sha256": "0b5278f28b8be7c8af0417f348f622cd5b7cecdd1e07eb31d63fb2d60238c6bb"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/left_rgb.png.import",
+      "archive": "source_candidate/art/left_rgb.png.import",
+      "bytes": 975,
+      "sha256": "0598450726b44ed3cd1380a10e2ae0a6110591a78ea6fec8d8ff6c89a6d0e279"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/reconstructed_shadow_diagnostic.png",
+      "archive": "source_candidate/art/reconstructed_shadow_diagnostic.png",
+      "bytes": 4934,
+      "sha256": "11b83f93edddaae9409040c2bf25dc3b6445ec49e61c7b3a0c2b33af9b70995e"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/reconstructed_shadow_diagnostic.png.import",
+      "archive": "source_candidate/art/reconstructed_shadow_diagnostic.png.import",
+      "bytes": 1045,
+      "sha256": "c724c7814816e121fcbca6b6a3099853293bb4ae1eeaf31a80f8b18bc6a82adb"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/right_coverage.png",
+      "archive": "source_candidate/art/right_coverage.png",
+      "bytes": 122,
+      "sha256": "326a60289dea55631780df763b4d0c74cee49f668f99d43d620a8137f198cc7a"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/right_coverage.png.import",
+      "archive": "source_candidate/art/right_coverage.png.import",
+      "bytes": 994,
+      "sha256": "bdb0a10bf32dd3dbf2fb8a600c1f6c0a3019ced0d12dcde8fe15611e15131487"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/right_cutout.png",
+      "archive": "source_candidate/art/right_cutout.png",
+      "bytes": 6045,
+      "sha256": "fdbf301090fdb0349b6489ee5aa1e1fa8c4289414358d1144c6963312e52326b"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/right_cutout.png.import",
+      "archive": "source_candidate/art/right_cutout.png.import",
+      "bytes": 989,
+      "sha256": "f6c080de8c17045a2af440fd049983c3803cc9f9ccf36d43eb5e03517d47e823"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/right_rgb.png",
+      "archive": "source_candidate/art/right_rgb.png",
+      "bytes": 5233,
+      "sha256": "f21e7a75967fc7174df2dbb17733d2a3ca5ac53c99a903213ce82b7eed715149"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/right_rgb.png.import",
+      "archive": "source_candidate/art/right_rgb.png.import",
+      "bytes": 979,
+      "sha256": "39ff06ed7ba30e51974e6cc77566e97c61f0a019d216ffdb40c112f8754405f6"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_coverage.png",
+      "archive": "source_candidate/art/top_coverage.png",
+      "bytes": 93,
+      "sha256": "8918a00dbfd8d59eaac4cf0c93405f8ec188e942a0524730b4af9f4dc18ba81c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_coverage.png.import",
+      "archive": "source_candidate/art/top_coverage.png.import",
+      "bytes": 988,
+      "sha256": "6f36fc4e604aba4939a18de314488cf51f07d494ad8b468e85903add934a62b8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_cutout.png",
+      "archive": "source_candidate/art/top_cutout.png",
+      "bytes": 2433,
+      "sha256": "c9215de9dc36727a94e8ffa5d7249f938820427649fe4c7c5b587bdb9fb3e263"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_cutout.png.import",
+      "archive": "source_candidate/art/top_cutout.png.import",
+      "bytes": 982,
+      "sha256": "772e7a9395fc77083dcd06cc8111b2fa02830f9e192914ff6a2840dfecca6f2f"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_left_coverage.png",
+      "archive": "source_candidate/art/top_left_coverage.png",
+      "bytes": 380,
+      "sha256": "df39faef54458970041cec4a6dd05d3ec57d783efe11186d17746ee93b90d78e"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_left_coverage.png.import",
+      "archive": "source_candidate/art/top_left_coverage.png.import",
+      "bytes": 1003,
+      "sha256": "59770ff3577060a7c1f1ce5273c66adcd7aa7b2a5e59f4bd2e1bbb183f4795c4"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_left_cutout.png",
+      "archive": "source_candidate/art/top_left_cutout.png",
+      "bytes": 8421,
+      "sha256": "13be96a66edb127b4f242c962a1ad37a3d6a7fbac78db44e8b4d5774e2799337"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_left_cutout.png.import",
+      "archive": "source_candidate/art/top_left_cutout.png.import",
+      "bytes": 998,
+      "sha256": "de1b384e6515fb80be496f02f2aee7db2f2404e787a41577680ce53e760fd3e7"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_left_rgb.png",
+      "archive": "source_candidate/art/top_left_rgb.png",
+      "bytes": 7155,
+      "sha256": "55ad8654d3823f75fe17a9b67e094727ed2e695f20499f1f0b50357a33f6a831"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_left_rgb.png.import",
+      "archive": "source_candidate/art/top_left_rgb.png.import",
+      "bytes": 988,
+      "sha256": "f181c3f60b9d37874a1a2e462ec7be0e2bb07284ebd5b8aa58188b6dc1d8dbf3"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_rgb.png",
+      "archive": "source_candidate/art/top_rgb.png",
+      "bytes": 2089,
+      "sha256": "cb03026130af17c7812c36f8d7c27bd227d5eb611858b38b2dc25ce413a71a27"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_rgb.png.import",
+      "archive": "source_candidate/art/top_rgb.png.import",
+      "bytes": 973,
+      "sha256": "a198c8cd7ea2e77af270f27f7de79d8f6d86c8745682dcba0b0403176c76d8e9"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_right_coverage.png",
+      "archive": "source_candidate/art/top_right_coverage.png",
+      "bytes": 449,
+      "sha256": "9c81005cb2c7284964a91d6ce8d3e3d288d091168ebe0e9f24d013dab48a1c64"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_right_coverage.png.import",
+      "archive": "source_candidate/art/top_right_coverage.png.import",
+      "bytes": 1006,
+      "sha256": "963c9077c2ee7e8a7250a549d450365a54e8121b0696efeadfb46fc525197dc9"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_right_cutout.png",
+      "archive": "source_candidate/art/top_right_cutout.png",
+      "bytes": 9155,
+      "sha256": "010a2c71be1f41d877f5fc6062e1d1f21ce10485ba10fdaadf70aae7a7c5218b"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_right_cutout.png.import",
+      "archive": "source_candidate/art/top_right_cutout.png.import",
+      "bytes": 1001,
+      "sha256": "e3e02f8954a088f4df3e5ef8c79400d912e46376a709858c2ad4abc936a5606f"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_right_rgb.png",
+      "archive": "source_candidate/art/top_right_rgb.png",
+      "bytes": 7753,
+      "sha256": "3446c5ee69112fdea56a5b791be4dfa4812262d4425c83a1f2e859f8cab85bac"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/art/top_right_rgb.png.import",
+      "archive": "source_candidate/art/top_right_rgb.png.import",
+      "bytes": 991,
+      "sha256": "d58ea844dbc45b7fc8c0329160195e2ea29d5af7afeec83a13222252155ff249"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/bottom.tres",
+      "archive": "source_candidate/materials/bottom.tres",
+      "bytes": 584,
+      "sha256": "01f8818543cfd88886b3260b50b6ad3fdc3fb62348494c24a84d97758e2408aa"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/bottom_left.tres",
+      "archive": "source_candidate/materials/bottom_left.tres",
+      "bytes": 594,
+      "sha256": "3e31ad3ee05a0e8b4d4b6d4a844578f14859dede1bd1a07e5b2bb2cca2305b90"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/bottom_right.tres",
+      "archive": "source_candidate/materials/bottom_right.tres",
+      "bytes": 596,
+      "sha256": "dd6bd08db350f504927d678a7790650450fc0ff22df22af2a773860d52c9acd2"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/filter.tres",
+      "archive": "source_candidate/materials/filter.tres",
+      "bytes": 583,
+      "sha256": "e1f20689cdefe605b69bc7cc4999bf069312d3b23e20620e24bda45f494c31aa"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/left.tres",
+      "archive": "source_candidate/materials/left.tres",
+      "bytes": 580,
+      "sha256": "d2bbd112dc0958360a6b059b08bc8ab27f01b1b5480b4661d26bcfceed550880"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/right.tres",
+      "archive": "source_candidate/materials/right.tres",
+      "bytes": 582,
+      "sha256": "a5b15c45a8bb300c2592ad9fd8164ed182f205c9d9c705ab2a65c84d6aae6092"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/top.tres",
+      "archive": "source_candidate/materials/top.tres",
+      "bytes": 578,
+      "sha256": "00395f227f4554dab314a699176d0478f6abd5053d09fda8bc7b93febc5d5268"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/top_left.tres",
+      "archive": "source_candidate/materials/top_left.tres",
+      "bytes": 588,
+      "sha256": "a42a391aea1c2229d06d17451357f884f69bf153ee738c613e41fd57d92a9300"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/ui/run_end/reference_result/frame_candidate/materials/top_right.tres",
+      "archive": "source_candidate/materials/top_right.tres",
+      "bytes": 590,
+      "sha256": "e80bf2c3084204051414c4c12ede04fcb8a246d2c3456864aab8f36f50e8bfdf"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/bottom_cutout.png-8c708c9c0e72020ff086e3926b06458d.ctex",
+      "archive": "import_cache/bottom_cutout.png-8c708c9c0e72020ff086e3926b06458d.ctex",
+      "bytes": 2514,
+      "sha256": "6fb438ccf487759627b70884b004badf62d1e53b39a914273d9dbfbed44a9a94"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/bottom_left_cutout.png-ea88413dfe1f3fa19459acb503681915.ctex",
+      "archive": "import_cache/bottom_left_cutout.png-ea88413dfe1f3fa19459acb503681915.ctex",
+      "bytes": 6898,
+      "sha256": "3e89c87d51513e29bb749d64a716179623d245313d9762eb82c400a18c3c6006"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/bottom_right_cutout.png-b54e7ae14cd1e30aa88e965a47dc7833.ctex",
+      "archive": "import_cache/bottom_right_cutout.png-b54e7ae14cd1e30aa88e965a47dc7833.ctex",
+      "bytes": 7220,
+      "sha256": "0d4dfdbacf14d58fc857f3b746fbb424b2d0d970ba1d4c5526244ae9b4f8b8fc"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/left_cutout.png-83307c9509b3ee6d242781d7455e6545.ctex",
+      "archive": "import_cache/left_cutout.png-83307c9509b3ee6d242781d7455e6545.ctex",
+      "bytes": 4190,
+      "sha256": "e5100654dd9ad4cb7a0313f42639471333dad05ec3b38f0065202678a3a83293"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/right_cutout.png-beb8d987cec77af493f3c3113262a1a5.ctex",
+      "archive": "import_cache/right_cutout.png-beb8d987cec77af493f3c3113262a1a5.ctex",
+      "bytes": 4544,
+      "sha256": "78c4ebb3820b6415faf061ffcad1d16f39997ceaa395b9e3f21cd9163a8c5280"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/top_cutout.png-dc639685a7246b5dd637cc0fe86c8211.ctex",
+      "archive": "import_cache/top_cutout.png-dc639685a7246b5dd637cc0fe86c8211.ctex",
+      "bytes": 1888,
+      "sha256": "97f28c8040e2ad89e99523899465ca38ac2cb6acbe5723fc40cd6016afe9a91d"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/top_left_cutout.png-1ae86260d2fad64f0d72907112687b5e.ctex",
+      "archive": "import_cache/top_left_cutout.png-1ae86260d2fad64f0d72907112687b5e.ctex",
+      "bytes": 6844,
+      "sha256": "586ea6801b4ed7e9a8050cbaf68375aa80793b0b3be0ce5b914032349191575c"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/retry_b026172f/source/.godot/imported/top_right_cutout.png-e4828d9dfd4c24dcdb192a6992325798.ctex",
+      "archive": "import_cache/top_right_cutout.png-e4828d9dfd4c24dcdb192a6992325798.ctex",
+      "bytes": 7590,
+      "sha256": "84cc3a8802a450e0a9666878d532c9c0b7833d69aaec0defad217011b4dd99e8"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/layout_mode_fix/capture_with_overlay_geometry.gd",
+      "archive": "proposal/capture_with_overlay_geometry.gd",
+      "bytes": 13094,
+      "sha256": "4e88bfc77f1944607e634d74179c978d20b56eb81430dd41f3aa9ac80be3bf98"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/layout_mode_fix/check_overlay_geometry.py",
+      "archive": "proposal/check_overlay_geometry.py",
+      "bytes": 2162,
+      "sha256": "db7b2857568a826b5ed25daa15dec64443d10e0b42a0adbb6c3114e3b85d5c6b"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/layout_mode_fix/frame_overlay.diff",
+      "archive": "proposal/frame_overlay.diff",
+      "bytes": 1839,
+      "sha256": "cb993720f1f19b4dea7f652f20dede6ac174723ae8a76f4f285191202eaacfe6"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/layout_mode_fix/frame_overlay.tscn",
+      "archive": "proposal/frame_overlay.tscn",
+      "bytes": 4725,
+      "sha256": "6ba32065fcbea918671f90a55f0f0f1970043f660b540b97652e86f4498c50c9"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/layout_mode_fix/manifest.json",
+      "archive": "proposal/manifest.json",
+      "bytes": 668,
+      "sha256": "7ad795e31af8fac9a2920f2e8e690c4284aa75a4e4b9398fa77718e35fabdddf"
+    },
+    {
+      "source": "build/result_landscape/map_frame_preparation/layout_mode_fix/plan.md",
+      "archive": "proposal/plan.md",
+      "bytes": 4689,
+      "sha256": "e8ebb8c883876804682c50ece8be2525cf82d5733dd5157aa5f9146a8a0ccb66"
+    },
+    {
+      "source": "build/result_landscape/layout_cca4dee/compare_config.json",
+      "archive": "raw/phases/strict_compare_config.json",
+      "bytes": 229,
+      "sha256": "7f92b56869eaaa4466ab2d774c592d1849e5e2228076ee394763b7851d9f8aa3"
+    }
+  ],
+  "raw_bytes_unchanged": true,
+  "previous_failure_archive": "docs/reviews/2026_11_18_result_mapframe_swatch_failure",
+  "reference_archive": "docs/reviews/2026_11_18_result_layout_cf90342/references",
+  "actual_framebuffer_images": 12,
+  "actual_exports": 12,
+  "proposal_engine_started": false
+}

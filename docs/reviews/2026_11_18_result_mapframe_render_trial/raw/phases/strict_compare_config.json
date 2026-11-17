@@ -1,0 +1,6 @@
+{"regions":[
+ {"name":"map_and_photo","rect":[60,185,820,585]},
+ {"name":"equipment_and_detail","rect":[884,315,730,455]},
+ {"name":"statistics_unchanged","rect":[884,148,730,172]},
+ {"name":"footer","rect":[60,775,1560,130]}
+]}

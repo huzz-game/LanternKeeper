@@ -1,0 +1,72 @@
+--- original/frame_overlay.tscn
++++ candidate/frame_overlay.tscn
+@@ -19,11 +19,13 @@
+ [ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/right.tres" id="RightM"]
+ 
+ [node name="FrameDecoration" type="Control"]
++layout_mode = 1
+ offset_right = 604.0
+ offset_bottom = 378.0
+ mouse_filter = 2
+ 
+ [node name="Shadow" type="TextureRect" parent="."]
++layout_mode = 1
+ visible = false
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+@@ -44,6 +46,7 @@
+ material = ExtResource("TLM")
+ 
+ [node name="TopRight" type="TextureRect" parent="."]
++layout_mode = 1
+ anchor_left = 1.0
+ anchor_right = 1.0
+ offset_left = -45.933014
+@@ -54,6 +57,7 @@
+ material = ExtResource("TRM")
+ 
+ [node name="BottomLeft" type="TextureRect" parent="."]
++layout_mode = 1
+ anchor_top = 1.0
+ anchor_bottom = 1.0
+ offset_top = -45.933014
+@@ -64,6 +68,7 @@
+ material = ExtResource("BLM")
+ 
+ [node name="BottomRight" type="TextureRect" parent="."]
++layout_mode = 1
+ anchor_left = 1.0
+ anchor_top = 1.0
+ anchor_right = 1.0
+@@ -76,6 +81,7 @@
+ material = ExtResource("BRM")
+ 
+ [node name="Top" type="TextureRect" parent="."]
++layout_mode = 1
+ anchor_right = 1.0
+ offset_left = 45.933014
+ offset_right = -45.933014
+@@ -86,6 +92,7 @@
+ material = ExtResource("TopM")
+ 
+ [node name="Bottom" type="TextureRect" parent="."]
++layout_mode = 1
+ anchor_top = 1.0
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+@@ -99,6 +106,7 @@
+ material = ExtResource("BottomM")
+ 
+ [node name="Left" type="TextureRect" parent="."]
++layout_mode = 1
+ anchor_bottom = 1.0
+ offset_top = 45.933014
+ offset_right = 11.483253
+@@ -109,6 +117,7 @@
+ material = ExtResource("LeftM")
+ 
+ [node name="Right" type="TextureRect" parent="."]
++layout_mode = 1
+ anchor_left = 1.0
+ anchor_right = 1.0
+ anchor_bottom = 1.0

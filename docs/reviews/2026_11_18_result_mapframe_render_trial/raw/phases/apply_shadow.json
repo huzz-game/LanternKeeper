@@ -1,0 +1,43 @@
+{
+  "scene_path": "res://ui/run_end/reference_result/reference_result.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Left/MapFrame",
+      "properties": {
+        "theme_override_styles/panel": {
+          "__resource_type": "StyleBoxFlat",
+          "properties": {
+            "content_margin_left": 5.0,
+            "content_margin_top": 5.0,
+            "content_margin_right": 5.0,
+            "content_margin_bottom": 5.0,
+            "bg_color": {
+              "__type": "Color",
+              "r": 0.055,
+              "g": 0.035,
+              "b": 0.1,
+              "a": 1
+            },
+            "border_width_left": 0,
+            "border_width_top": 0,
+            "border_width_right": 0,
+            "border_width_bottom": 0,
+            "corner_radius_top_left": 18,
+            "corner_radius_top_right": 18,
+            "corner_radius_bottom_left": 18,
+            "corner_radius_bottom_right": 18,
+            "shadow_size": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Left/MapFrame/FlowerMap/FrameDecoration/Shadow",
+      "properties": {
+        "visible": true
+      }
+    }
+  ]
+}

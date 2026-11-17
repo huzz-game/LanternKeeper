@@ -1,0 +1,5 @@
+raw/** -text
+scripts/** -text
+source_candidate/** -text
+import_cache/** -text
+proposal/** -text

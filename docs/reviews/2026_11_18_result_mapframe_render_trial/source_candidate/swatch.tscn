@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_left_cutout.png" id="TLC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_left_rgb.png" id="TLR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/top_left.tres" id="TLM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_right_cutout.png" id="TRC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_right_rgb.png" id="TRR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/top_right.tres" id="TRM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_left_cutout.png" id="BLC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_left_rgb.png" id="BLR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/bottom_left.tres" id="BLM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_right_cutout.png" id="BRC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_right_rgb.png" id="BRR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/bottom_right.tres" id="BRM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_cutout.png" id="TC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/top_rgb.png" id="TR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/top.tres" id="TM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_cutout.png" id="BC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/bottom_rgb.png" id="BR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/bottom.tres" id="BM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/left_cutout.png" id="LC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/left_rgb.png" id="LR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/left.tres" id="LM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/right_cutout.png" id="RC"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/right_rgb.png" id="RR"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/right.tres" id="RM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/filter_source.png" id="FS"]
+[ext_resource type="Material" path="res://ui/run_end/reference_result/frame_candidate/materials/filter.tres" id="FM"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/frame_candidate/art/filter_expected.png" id="FE"]
+
+[node name="CoverageSwatch" type="Control"]
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Display" type="SubViewportContainer" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Viewport" type="SubViewport" parent="Display"]
+transparent_bg = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="TLReference" type="TextureRect" parent="Display/Viewport"]
+offset_right = 60.0
+offset_bottom = 60.0
+texture = ExtResource("TLC")
+
+[node name="TLShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 70.0
+offset_right = 130.0
+offset_bottom = 60.0
+texture = ExtResource("TLR")
+material = ExtResource("TLM")
+
+[node name="TRReference" type="TextureRect" parent="Display/Viewport"]
+offset_left = 160.0
+offset_right = 220.0
+offset_bottom = 60.0
+texture = ExtResource("TRC")
+
+[node name="TRShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 230.0
+offset_right = 290.0
+offset_bottom = 60.0
+texture = ExtResource("TRR")
+material = ExtResource("TRM")
+
+[node name="BLReference" type="TextureRect" parent="Display/Viewport"]
+offset_left = 320.0
+offset_right = 380.0
+offset_bottom = 60.0
+texture = ExtResource("BLC")
+
+[node name="BLShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 390.0
+offset_right = 450.0
+offset_bottom = 60.0
+texture = ExtResource("BLR")
+material = ExtResource("BLM")
+
+[node name="BRReference" type="TextureRect" parent="Display/Viewport"]
+offset_left = 480.0
+offset_right = 540.0
+offset_bottom = 60.0
+texture = ExtResource("BRC")
+
+[node name="BRShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 550.0
+offset_right = 610.0
+offset_bottom = 60.0
+texture = ExtResource("BRR")
+material = ExtResource("BRM")
+
+[node name="TopReference" type="TextureRect" parent="Display/Viewport"]
+offset_top = 80.0
+offset_right = 110.0
+offset_bottom = 94.0
+texture = ExtResource("TC")
+
+[node name="TopShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 130.0
+offset_top = 80.0
+offset_right = 240.0
+offset_bottom = 94.0
+texture = ExtResource("TR")
+material = ExtResource("TM")
+
+[node name="BottomReference" type="TextureRect" parent="Display/Viewport"]
+offset_top = 110.0
+offset_right = 120.0
+offset_bottom = 125.0
+texture = ExtResource("BC")
+
+[node name="BottomShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 130.0
+offset_top = 110.0
+offset_right = 250.0
+offset_bottom = 125.0
+texture = ExtResource("BR")
+material = ExtResource("BM")
+
+[node name="LeftReference" type="TextureRect" parent="Display/Viewport"]
+offset_left = 300.0
+offset_top = 80.0
+offset_right = 315.0
+offset_bottom = 320.0
+texture = ExtResource("LC")
+
+[node name="LeftShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 330.0
+offset_top = 80.0
+offset_right = 345.0
+offset_bottom = 320.0
+texture = ExtResource("LR")
+material = ExtResource("LM")
+
+[node name="RightReference" type="TextureRect" parent="Display/Viewport"]
+offset_left = 380.0
+offset_top = 80.0
+offset_right = 395.0
+offset_bottom = 320.0
+texture = ExtResource("RC")
+
+[node name="RightShader" type="TextureRect" parent="Display/Viewport"]
+offset_left = 410.0
+offset_top = 80.0
+offset_right = 425.0
+offset_bottom = 320.0
+texture = ExtResource("RR")
+material = ExtResource("RM")
+
+[node name="FilterBackground" type="ColorRect" parent="Display/Viewport"]
+offset_top = 160.0
+offset_right = 96.0
+offset_bottom = 208.0
+color = Color(0, 0, 0, 1)
+
+[node name="FilterShader" type="TextureRect" parent="Display/Viewport"]
+offset_top = 160.0
+offset_right = 32.0
+offset_bottom = 192.0
+expand_mode = 1
+texture = ExtResource("FS")
+material = ExtResource("FM")
+
+[node name="FilterExpected" type="TextureRect" parent="Display/Viewport"]
+offset_left = 48.0
+offset_top = 160.0
+offset_right = 80.0
+offset_bottom = 192.0
+texture = ExtResource("FE")
