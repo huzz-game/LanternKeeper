@@ -50,3 +50,13 @@ preparation tools. Tools are path-sensitive snapshots; restore under the documen
 `build/world_distribution` location before use, never run against this archive.
 The next visual task should address leaf silhouette/visible scale and connected
 fringe placement explicitly; repeating density noise alone is not justified.
+
+Earlier rejected work remains available outside the production repository:
+
+- `E:/code/huzz-game/LanternKeeper_candidates/2026_11_18_leaf_art_only/readme.md`:
+  alternate A/B textures reduced A alpha coverage by about 25% and did not connect
+  the fringe. Do not repeat that asset replacement as if it were untested.
+- `E:/code/huzz-game/LanternKeeper_candidates/2026_11_18_distribution_d1/engine_review.md`:
+  A-only coarse probability changes had little visual benefit; B was unchanged.
+  The present trial additionally changes row offsets and B probability, and is
+  also rejected. None of these candidates has entered production.
