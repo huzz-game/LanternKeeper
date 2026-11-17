@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/level_up/reference_upgrade/reference_upgrade.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/level_up/reference_upgrade/reference_upgrade_card.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/level_up/reference_upgrade/art/upgrade_parts.png" id="3"]
+[ext_resource type="FontFile" path="res://assets/fonts/noto_sans_sc/noto_sans_sc.ttf" id="4"]
+[ext_resource type="Texture2D" path="res://ui/level_up/reference_upgrade/art/gold.tres" id="5"]
+[ext_resource type="Texture2D" path="res://ui/level_up/reference_upgrade/art/purple.tres" id="6"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/orbit.tres" id="7"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/long_wick.tres" id="8"]
+
+[sub_resource type="AtlasTexture" id="Ribbon"]
+atlas = ExtResource("3")
+region = Rect2(380, 10, 775, 210)
+
+[sub_resource type="AtlasTexture" id="Dice"]
+atlas = ExtResource("3")
+region = Rect2(588, 860, 156, 155)
+
+[sub_resource type="AtlasTexture" id="Skip"]
+atlas = ExtResource("3")
+region = Rect2(789, 860, 160, 155)
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="FontVariation" id="TitleFont"]
+base_font = ExtResource("4")
+variation_embolden = 2.2
+
+[sub_resource type="FontVariation" id="CountFont"]
+base_font = ExtResource("4")
+variation_embolden = 1.4
+
+[node name="ReferenceUpgrade" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.035, 0.11, 0.72)
+
+[node name="Title" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -265.0
+offset_top = 24.0
+offset_right = 265.0
+offset_bottom = 168.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("Ribbon")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Title"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.44, 1)
+theme_override_colors/font_outline_color = Color(0.27, 0.12, 0.025, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = SubResource("TitleFont")
+theme_override_font_sizes/font_size = 58
+text = "升级"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -480.0
+offset_top = 175.0
+offset_right = 480.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="First" parent="Cards" instance=ExtResource("2")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Third")
+focus_neighbor_right = NodePath("../Second")
+focus_neighbor_bottom = NodePath("../../Footer/Reroll")
+
+[node name="Second" parent="Cards" instance=ExtResource("2")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../First")
+focus_neighbor_right = NodePath("../Third")
+focus_neighbor_bottom = NodePath("../../Footer/Reroll")
+
+[node name="Frame" parent="Cards/Second" index="0"]
+texture = ExtResource("5")
+
+[node name="Icon" parent="Cards/Second" index="1"]
+texture = ExtResource("7")
+
+[node name="Name" parent="Cards/Second" index="2"]
+text = "日轮"
+
+[node name="Level" parent="Cards/Second/Details" index="0"]
+text = "觉醒"
+
+[node name="Description" parent="Cards/Second/Details" index="1"]
+text = "灯火绕身旋转，守住身边"
+
+[node name="Recipe" parent="Cards/Second/Details" index="2"]
+text = "觉醒搭配 · 长明芯"
+
+[node name="Badge" parent="Cards/Second" index="4"]
+visible = true
+
+[node name="Third" parent="Cards" instance=ExtResource("2")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Second")
+focus_neighbor_right = NodePath("../First")
+focus_neighbor_bottom = NodePath("../../Footer/Skip")
+
+[node name="Frame" parent="Cards/Third" index="0"]
+texture = ExtResource("6")
+
+[node name="Icon" parent="Cards/Third" index="1"]
+texture = ExtResource("8")
+
+[node name="Name" parent="Cards/Third" index="2"]
+text = "长明芯"
+
+[node name="Description" parent="Cards/Third/Details" index="1"]
+text = "光域 +8%"
+
+[node name="Recipe" parent="Cards/Third/Details" index="2"]
+text = "觉醒搭配 · 环火"
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -103.0
+offset_top = 617.0
+offset_right = 103.0
+offset_bottom = 707.0
+grow_horizontal = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Reroll" type="Button" parent="Footer"]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+tooltip_text = "重抽 · 剩余 1 次"
+mouse_default_cursor_shape = 2
+focus_neighbor_top = NodePath("../../Cards/First")
+focus_neighbor_right = NodePath("../Skip")
+theme_override_colors/icon_hover_color = Color(1.25, 1.25, 1.25, 1)
+theme_override_colors/icon_focus_color = Color(1.25, 1.25, 1.25, 1)
+theme_override_colors/icon_pressed_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_colors/icon_disabled_color = Color(0.4, 0.4, 0.4, 0.6)
+theme_override_constants/icon_max_width = 90
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+icon = SubResource("Dice")
+expand_icon = true
+
+[node name="Count" type="Label" parent="Footer/Reroll"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = -3.0
+offset_right = 89.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.12, 0.03, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("CountFont")
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+
+[node name="Skip" type="Button" parent="Footer"]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+tooltip_text = "跳过本次升级"
+mouse_default_cursor_shape = 2
+focus_neighbor_top = NodePath("../../Cards/Third")
+focus_neighbor_left = NodePath("../Reroll")
+theme_override_colors/icon_hover_color = Color(1.25, 1.25, 1.25, 1)
+theme_override_colors/icon_focus_color = Color(1.25, 1.25, 1.25, 1)
+theme_override_colors/icon_pressed_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_constants/icon_max_width = 90
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+icon = SubResource("Skip")
+expand_icon = true
+
+[connection signal="pressed" from="Cards/First" to="." method="_on_choice_pressed" binds=[0]]
+[connection signal="pressed" from="Cards/Second" to="." method="_on_choice_pressed" binds=[1]]
+[connection signal="pressed" from="Cards/Third" to="." method="_on_choice_pressed" binds=[2]]
+[connection signal="pressed" from="Footer/Reroll" to="." method="_on_reroll_pressed"]
+[connection signal="pressed" from="Footer/Skip" to="." method="_on_skip_pressed"]
+
+[editable path="Cards/Second"]
+[editable path="Cards/Third"]

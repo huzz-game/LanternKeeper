@@ -1,0 +1,13 @@
+{
+  "scene_path": "res://ui/level_up/reference_upgrade/reference_upgrade.tscn",
+  "viewport_size": {"width": 1376, "height": 768},
+  "settle_frames": 8,
+  "steps": [
+    {"type": "dump_tree", "node_path": ".", "label": "reference_upgrade"},
+    {"type": "screenshot", "path": "res://build/reports/reference_upgrade.png", "expect": {"not_blank": true}},
+    {"type": "key", "keycode": 4194321, "pressed": true},
+    {"type": "key", "keycode": 4194321, "pressed": false},
+    {"type": "wait_frames", "frames": 3},
+    {"type": "screenshot", "path": "res://build/reports/reference_upgrade_focus.png", "expect": {"not_blank": true}}
+  ]
+}
