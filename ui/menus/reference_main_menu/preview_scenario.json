@@ -1,0 +1,14 @@
+{
+  "scene_path": "res://ui/menus/reference_main_menu/reference_main_menu.tscn",
+  "viewport_size": {"width": 1376, "height": 768},
+  "settle_frames": 8,
+  "steps": [
+    {"type": "dump_tree", "node_path": ".", "label": "reference_main_menu"},
+    {"type": "ui_report", "node_path": "Actions", "label": "menu_actions", "fail_on": ["any"]},
+    {"type": "screenshot", "path": "res://build/reports/reference_main_menu.png", "expect": {"not_blank": true}},
+    {"type": "key", "keycode": 4194321, "pressed": true},
+    {"type": "key", "keycode": 4194321, "pressed": false},
+    {"type": "wait_frames", "frames": 3},
+    {"type": "screenshot", "path": "res://build/reports/reference_main_menu_focus.png", "expect": {"not_blank": true}}
+  ]
+}
