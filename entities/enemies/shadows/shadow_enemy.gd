@@ -38,7 +38,7 @@ var _rest_scale: float = 1.0
 var _entry_left: float = 0.0
 var _previous_behavior_left: float = 2.0
 var _avoidance_direction: Vector2 = Vector2.ZERO
-var _avoidance_sign: float = 1.0
+var _avoidance_sign: float = 0.0
 var _avoidance_probe_left: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -66,6 +66,7 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	_previous_behavior_left = behavior_left
 	knockback = Vector2.ZERO
 	_avoidance_direction = Vector2.ZERO
+	_avoidance_sign = 0.0
 	_avoidance_probe_left = 0.0
 	destination = pos
 	var frames: SpriteFrames = ANIMATIONS.get(str(data.id), ANIMATIONS["round"]) as SpriteFrames
@@ -125,7 +126,11 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	if _avoidance_direction != Vector2.ZERO:
 		if _avoidance_probe_left <= 0.0:
 			_avoidance_probe_left = 0.2
-			if mover.can_reach(global_position + target - position):
+			# Only require the next local approach to be clear. A distant obstacle,
+			# or a target with a smaller footprint, must not retain this wall's tangent.
+			var diameter: float = (mover.footprint.shape as CircleShape2D).radius * 2.0
+			var distance: float = minf(position.distance_to(target), maxf(speed * 0.2, diameter))
+			if mover.can_reach(global_position + direction * distance):
 				_avoidance_direction = Vector2.ZERO
 		if _avoidance_direction != Vector2.ZERO:
 			direction = _avoidance_direction
@@ -134,7 +139,8 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	mover.force_update_transform()
 	if mover.blocked and speed > 0.0:
 		var tangent: Vector2 = mover.wall_normal.orthogonal()
-		if _avoidance_direction == Vector2.ZERO:
+		# Keep a consistent side when a local approach meets the same wall again.
+		if _avoidance_sign == 0.0:
 			var alignment: float = tangent.dot(position.direction_to(target))
 			_avoidance_sign = signf(alignment) if absf(alignment) > 0.05 \
 				else (1.0 if get_index() % 2 == 0 else -1.0)
@@ -184,6 +190,7 @@ func on_pool_released() -> void:
 	visible = false
 	knockback = Vector2.ZERO
 	_avoidance_direction = Vector2.ZERO
+	_avoidance_sign = 0.0
 	_avoidance_probe_left = 0.0
 	root_left = 0.0
 	slow_factor = 1.0

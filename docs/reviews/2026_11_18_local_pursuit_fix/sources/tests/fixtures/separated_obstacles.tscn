@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/shadows/shadow_enemy.tscn" id="Enemy"]
+
+[sub_resource type="RectangleShape2D" id="NearShape"]
+size = Vector2(180, 4)
+
+[sub_resource type="RectangleShape2D" id="FarShape"]
+size = Vector2(260, 4)
+
+[node name="SeparatedObstacles" type="Node2D"]
+
+[node name="NearWall" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="NearWall"]
+shape = SubResource("NearShape")
+
+[node name="Artwork" type="Polygon2D" parent="NearWall"]
+polygon = PackedVector2Array(-90, -2, 90, -2, 90, 2, -90, 2)
+color = Color(0.4, 0.5, 0.7, 1)
+
+[node name="FarWall" type="StaticBody2D" parent="."]
+position = Vector2(0, 350)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="FarWall"]
+shape = SubResource("FarShape")
+
+[node name="Artwork" type="Polygon2D" parent="FarWall"]
+polygon = PackedVector2Array(-130, -2, 130, -2, 130, 2, -130, 2)
+color = Color(0.4, 0.5, 0.7, 1)
+
+[node name="Enemy" parent="." instance=ExtResource("Enemy")]
+position = Vector2(0, -180)

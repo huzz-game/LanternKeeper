@@ -1,0 +1,338 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/meadow/meadow_scenery.gd" id="1"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/rock_cluster.tscn" id="2_honqb"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/purple_tree.tscn" id="3_vjco4"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/low_rock.tscn" id="4_27gd2"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/pixellab_rock.tscn" id="5_xplwd"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/blue_shrub.tscn" id="6_pr5n4"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/flat_stone_0.tscn" id="7_i3rls"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/flat_stone_3.tscn" id="8_8sfgy"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/flat_stone_1.tscn" id="9_e8lym"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/flat_stone_5.tscn" id="10_ia42r"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/flat_stone_2.tscn" id="11_4lyf0"]
+[ext_resource type="PackedScene" path="res://stages/meadow/props/flat_stone_4.tscn" id="12_531qa"]
+
+[node name="MeadowScenery" type="Node2D" unique_id=1220544261]
+y_sort_enabled = true
+texture_filter = 4
+script = ExtResource("1")
+
+[node name="WestRocks" type="Node2D" parent="." unique_id=1606436784 instance=ExtResource("2_honqb")]
+texture_filter = 2
+position = Vector2(-360, -40)
+
+[node name="EastTree" type="Node2D" parent="." unique_id=619382322 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(445, -60)
+
+[node name="EastRocks" type="Node2D" parent="." unique_id=306504731 instance=ExtResource("2_honqb")]
+texture_filter = 2
+position = Vector2(380, 290)
+
+[node name="NorthRock" type="Node2D" parent="." unique_id=415713652 instance=ExtResource("4_27gd2")]
+texture_filter = 2
+position = Vector2(-260, -420)
+
+[node name="SouthTree" type="Node2D" parent="." unique_id=1799995326 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(-540, 590)
+
+[node name="WestTree" type="Node2D" parent="." unique_id=2062855578 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(-830, -160)
+
+[node name="NorthTree" type="Node2D" parent="." unique_id=1769020936 instance=ExtResource("3_vjco4")]
+texture_filter = 2
+position = Vector2(250, -760)
+
+[node name="FarRock" type="Node2D" parent="." unique_id=1901567517 instance=ExtResource("4_27gd2")]
+texture_filter = 2
+position = Vector2(740, 520)
+
+[node name="PixellabRockA" type="Node2D" parent="." unique_id=1065044896 instance=ExtResource("5_xplwd")]
+texture_filter = 2
+position = Vector2(-260, 410)
+
+[node name="PixellabRockB" type="Node2D" parent="." unique_id=632778954 instance=ExtResource("5_xplwd")]
+texture_filter = 2
+position = Vector2(650, -330)
+
+[node name="PixellabRockC" type="Node2D" parent="." unique_id=1483398 instance=ExtResource("5_xplwd")]
+texture_filter = 2
+position = Vector2(-710, -560)
+
+[node name="Shrub00" type="Node2D" parent="." unique_id=2122057935 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-490, -180)
+
+[node name="Shrub01" type="Node2D" parent="." unique_id=265955533 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-450, -270)
+
+[node name="Shrub02" type="Node2D" parent="." unique_id=443827829 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-210, -360)
+
+[node name="Shrub03" type="Node2D" parent="." unique_id=640560643 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(30, -350)
+
+[node name="Shrub04" type="Node2D" parent="." unique_id=30967134 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(240, -290)
+
+[node name="Shrub05" type="Node2D" parent="." unique_id=187415665 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(540, 210)
+
+[node name="Shrub06" type="Node2D" parent="." unique_id=322937455 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(470, 320)
+
+[node name="Shrub07" type="Node2D" parent="." unique_id=831524190 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-510, 220)
+
+[node name="Shrub08" type="Node2D" parent="." unique_id=1520601444 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-390, 360)
+
+[node name="Shrub09" type="Node2D" parent="." unique_id=1028069406 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-620, 60)
+
+[node name="Shrub10" type="Node2D" parent="." unique_id=101124100 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(620, -130)
+
+[node name="Shrub11" type="Node2D" parent="." unique_id=1568685237 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-640, 400)
+
+[node name="Shrub12" type="Node2D" parent="." unique_id=1406187749 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(180, 560)
+
+[node name="Shrub13" type="Node2D" parent="." unique_id=1406338618 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(450, 600)
+
+[node name="Shrub14" type="Node2D" parent="." unique_id=97765180 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-100, -650)
+
+[node name="Shrub15" type="Node2D" parent="." unique_id=1627784763 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(650, -610)
+
+[node name="Shrub16" type="Node2D" parent="." unique_id=1909548285 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-820, 690)
+
+[node name="AccentShrub0" type="Node2D" parent="." unique_id=722534279 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-330, -100)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub1" type="Node2D" parent="." unique_id=1030287632 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-280, -40)
+scale = Vector2(0.7, 0.7)
+
+[node name="AccentShrub2" type="Node2D" parent="." unique_id=556619951 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-430, 25)
+scale = Vector2(0.8, 0.8)
+
+[node name="AccentShrub3" type="Node2D" parent="." unique_id=243393852 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(390, -60)
+scale = Vector2(0.6, 0.6)
+
+[node name="AccentShrub4" type="Node2D" parent="." unique_id=1880362556 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(490, -90)
+scale = Vector2(0.65, 0.65)
+
+[node name="AccentShrub5" type="Node2D" parent="." unique_id=293930743 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-100, -330)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub6" type="Node2D" parent="." unique_id=245600442 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(120, -330)
+
+[node name="AccentShrub7" type="Node2D" parent="." unique_id=1492879634 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-365, 190)
+scale = Vector2(0.8, 0.8)
+
+[node name="AccentShrub8" type="Node2D" parent="." unique_id=1658106223 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(-290, 300)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub9" type="Node2D" parent="." unique_id=47863088 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(355, 210)
+scale = Vector2(0.9, 0.9)
+
+[node name="AccentShrub10" type="Node2D" parent="." unique_id=1629167766 instance=ExtResource("6_pr5n4")]
+texture_filter = 2
+position = Vector2(430, 210)
+scale = Vector2(0.75, 0.75)
+
+[node name="Path0" type="Node2D" parent="." unique_id=1273181276 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-325, 430)
+scale = Vector2(0.98214287, 1.05)
+
+[node name="Path1" type="Node2D" parent="." unique_id=301506684 instance=ExtResource("8_8sfgy")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-290.2839, 386.99643)
+rotation = 0.038953904
+scale = Vector2(1.090044, 0.9950624)
+
+[node name="Path2" type="Node2D" parent="." unique_id=519258655 instance=ExtResource("9_e8lym")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-255.98688, 339.1103)
+rotation = -0.017700817
+scale = Vector2(0.8731959, 0.91073334)
+
+[node name="Path3" type="Node2D" parent="." unique_id=921839832 instance=ExtResource("10_ia42r")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-222.49069, 300.05252)
+rotation = -0.03091058
+scale = Vector2(0.9842446, 0.92055506)
+
+[node name="Path4" type="Node2D" parent="." unique_id=1252860006 instance=ExtResource("11_4lyf0")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-190.10602, 249.91434)
+rotation = 0.031746715
+scale = Vector2(1.0889677, 1.0101388)
+
+[node name="Path5" type="Node2D" parent="." unique_id=1826632312 instance=ExtResource("12_531qa")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-159.04474, 210.98279)
+rotation = 0.01648474
+scale = Vector2(0.8721809, 1.0482441)
+
+[node name="Path6" type="Node2D" parent="." unique_id=1545898613 instance=ExtResource("9_e8lym")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-129.40115, 162.86845)
+rotation = -0.03923745
+scale = Vector2(0.9863457, 0.97904664)
+
+[node name="Path7" type="Node2D" parent="." unique_id=648937131 instance=ExtResource("8_8sfgy")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-101.14359, 120.15127)
+rotation = 0.0013449219
+scale = Vector2(1.0878612, 0.9039209)
+
+[node name="Path8" type="Node2D" parent="." unique_id=383544817 instance=ExtResource("10_ia42r")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-74.11723, 76.85804)
+rotation = 0.03862631
+scale = Vector2(0.871197, 0.9329262)
+
+[node name="Path9" type="Node2D" parent="." unique_id=588264437 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-48.05786, 29.209236)
+rotation = -0.01889688
+scale = Vector2(0.9884457, 1.0235697)
+
+[node name="Path10" type="Node2D" parent="." unique_id=280073310 instance=ExtResource("12_531qa")]
+z_index = -2
+texture_filter = 2
+position = Vector2(-22.615324, -9.988015)
+rotation = -0.03003949
+scale = Vector2(1.0867248, 1.0430585)
+
+[node name="Path11" type="Node2D" parent="." unique_id=467673311 instance=ExtResource("11_4lyf0")]
+z_index = -2
+texture_filter = 2
+position = Vector2(2.6153238, -60.111317)
+rotation = 0.03254695
+scale = Vector2(0.87024444, 0.9628414)
+
+[node name="Path12" type="Node2D" parent="." unique_id=1293616200 instance=ExtResource("10_ia42r")]
+z_index = -2
+texture_filter = 2
+position = Vector2(28.05786, -98.93029)
+rotation = 0.01525002
+scale = Vector2(0.99054384, 0.9004367)
+
+[node name="Path13" type="Node2D" parent="." unique_id=1560954679 instance=ExtResource("9_e8lym")]
+z_index = -2
+texture_filter = 2
+position = Vector2(54.117237, -147.26308)
+rotation = -0.039476622
+scale = Vector2(1.0855589, 0.94726735)
+
+[node name="Path14" type="Node2D" parent="." unique_id=635321862 instance=ExtResource("12_531qa")]
+z_index = -2
+texture_filter = 2
+position = Vector2(81.14359, -189.69785)
+rotation = 0.002688323
+scale = Vector2(0.86932355, 1.0347264)
+
+[node name="Path15" type="Node2D" parent="." unique_id=716034710 instance=ExtResource("8_8sfgy")]
+z_index = -2
+texture_filter = 2
+position = Vector2(109.40115, -233.28326)
+rotation = 0.038255036
+scale = Vector2(0.99263966, 1.0346861)
+
+[node name="Path16" type="Node2D" parent="." unique_id=1646841487 instance=ExtResource("7_i3rls")]
+z_index = -2
+texture_filter = 2
+position = Vector2(139.04474, -280.68616)
+rotation = -0.020071572
+scale = Vector2(1.0843636, 0.9472055)
+
+[node name="Path17" type="Node2D" parent="." unique_id=448110313 instance=ExtResource("11_4lyf0")]
+z_index = -2
+texture_filter = 2
+position = Vector2(170.10602, -320.03586)
+rotation = -0.02913443
+scale = Vector2(0.86843455, 0.9004439)
+
+[node name="Path18" type="Node2D" parent="." unique_id=575961883 instance=ExtResource("9_e8lym")]
+z_index = -2
+texture_filter = 2
+position = Vector2(202.49069, -370.12943)
+rotation = 0.03331038
+scale = Vector2(0.9947325, 0.96290714)
+
+[node name="Path19" type="Node2D" parent="." unique_id=725096547 instance=ExtResource("10_ia42r")]
+z_index = -2
+texture_filter = 2
+position = Vector2(235.98688, -408.84973)
+rotation = 0.013998055
+scale = Vector2(1.0831395, 1.0430865)
+
+[node name="Path20" type="Node2D" parent="." unique_id=1565725655 instance=ExtResource("8_8sfgy")]
+z_index = -2
+texture_filter = 2
+position = Vector2(270.2839, -457.39066)
+rotation = -0.039671153
+scale = Vector2(0.8675777, 1.0235189)
+
+[node name="Path21" type="Node2D" parent="." unique_id=241357582 instance=ExtResource("12_531qa")]
+z_index = -2
+texture_filter = 2
+position = Vector2(305, -499.54773)
+rotation = 0.004028684
+scale = Vector2(0.99682176, 0.93287104)

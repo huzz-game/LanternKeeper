@@ -1,0 +1,751 @@
+{
+  "scope": "Production local enemy pursuit fix, physics regression and same-policy natural replays; not visual approval.",
+  "input_fingerprint": "0b3acc0323f1c309beaa5630fd4d336efeabe240bdafc6566eb85da71bf8295f",
+  "implementation": [
+    "Bound the existing 0.2-second rejoin sweep by max(speed * 0.2, actual foot diameter), capped at remaining target distance.",
+    "Use the existing WorldMover swept shape and collision mask. Select a stable circumvention side on first contact; reset it in setup and pool release.",
+    "Do not clear avoidance merely because blocked is false. No gameplay speed, radii, collision, bounds, teleport, input policy or balance changes."
+  ],
+  "test_model_correction": {
+    "reason": "is_clear_at includes an extra 0.05 clearance margin and is unsuitable as a zero-overlap assertion. Even a zero-margin geometry query can report tiny single-frame contact overlap from the existing physics solver.",
+    "production_collision_margin": 0.05,
+    "maximum_recorded_contact_depth": 0.00753021240234375,
+    "acceptance": "Use the actual unchanged circle with zero query margin, measure collide_shape point-pair depth, and require it not to exceed the existing 0.05 solver margin. This does not enlarge production collision tolerance.",
+    "maximum_step": 0.755707681179047,
+    "authored_speed_per_step": 0.75,
+    "step_assertion_tolerance": 0.01,
+    "note": "Subpixel displacement above nominal motion includes the unchanged solver contact recovery; speed data remain 45px/s."
+  },
+  "validation": {
+    "final_red": {
+      "ok": false,
+      "counts": {
+        "scripts": 1,
+        "tests": 9,
+        "passed": 5,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    },
+    "frozen_lint": {
+      "ok": true,
+      "counts": {
+        "total": 0,
+        "errors": 0,
+        "warnings": 0,
+        "parse_errors": 0
+      }
+    },
+    "validate": {
+      "ok": true,
+      "counts": {
+        "total": 0,
+        "errors": 0,
+        "parse_errors": 0,
+        "warnings": 0,
+        "info": 0
+      }
+    },
+    "all_tests": {
+      "ok": true,
+      "counts": {
+        "scripts": 17,
+        "tests": 92,
+        "passed": 92,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pending": 0,
+        "risky": 0,
+        "timed_out": 0,
+        "non_test_failures": 0
+      }
+    },
+    "smoke": {
+      "ok": true,
+      "counts": {
+        "scenes": 91,
+        "passed": 91,
+        "failed": 0,
+        "errors": 0,
+        "warnings": 0,
+        "findings": 2
+      }
+    }
+  },
+  "fixture_traces": {
+    "final_red_engine": {
+      "large boss side 0": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-1650.123, -280.0124)",
+        "first_midpoint_x": -1.0,
+        "max_abs_x": 1650.12341308594,
+        "max_extent": 1650.12341308594,
+        "max_step": 0.754921078681946,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 94.0000457763672,
+        "speed_limit": 0.75
+      },
+      "large boss side 1": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(1630.763, 218.6918)",
+        "first_midpoint_x": 0.0,
+        "max_abs_x": 1630.76306152344,
+        "max_extent": 1630.76306152344,
+        "max_step": 0.75482451915741,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 94.0009765625,
+        "speed_limit": 0.75
+      },
+      "large boss side 2": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(732.2957, 1446.247)",
+        "first_midpoint_x": 9.22475147247314,
+        "max_abs_x": 732.295654296875,
+        "max_extent": 1446.24719238281,
+        "max_step": 0.755233407020569,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 170.58821105957,
+        "speed_limit": 0.75
+      },
+      "large boss side 3": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(156.1341, -1709.602)",
+        "first_midpoint_x": -1.0,
+        "max_abs_x": 220.0,
+        "max_extent": 1709.60180664063,
+        "max_step": 0.754796743392944,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 204.626098632813,
+        "speed_limit": 0.75
+      },
+      "two separated walls": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-0.054661, 649.8959)",
+        "first_midpoint_x": 262.169860839844,
+        "max_abs_x": 377.547119140625,
+        "max_extent": 650.559936523438,
+        "max_step": 0.754921138286591,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 0.117600977420807,
+        "speed_limit": 0.75
+      },
+      "thin wall pool cycle 0": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-300.1445, 0.190002)",
+        "first_midpoint_x": 442.051361083984,
+        "max_abs_x": 500.0,
+        "max_extent": 500.0,
+        "max_step": 0.754825234413147,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 0.238704577088356,
+        "speed_limit": 0.75
+      },
+      "thin wall pool cycle 1": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-300.1445, 0.190002)",
+        "first_midpoint_x": 442.051361083984,
+        "max_abs_x": 500.0,
+        "max_extent": 500.0,
+        "max_step": 0.754825234413147,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 0.238704577088356,
+        "speed_limit": 0.75
+      },
+      "real meadow seed 1217": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(1856.269, 820.1555)",
+        "first_midpoint_x": 903.841369628906,
+        "max_abs_x": 2294.45483398438,
+        "max_extent": 2294.45483398438,
+        "max_step": 0.754771947860718,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 411.357635498047,
+        "speed_limit": 0.75
+      },
+      "real meadow seed 1219": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(1849.029, -1416.796)",
+        "first_midpoint_x": 703.629638671875,
+        "max_abs_x": 1849.02856445313,
+        "max_extent": 1849.02856445313,
+        "max_step": 0.755100846290588,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 46.1079597473145,
+        "speed_limit": 0.75
+      }
+    },
+    "all_tests_engine": {
+      "large boss side 0": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-74.48438, 26.99215)",
+        "first_midpoint_x": -1.0,
+        "max_abs_x": 160.795852661133,
+        "max_extent": 220.0,
+        "max_step": 0.754925131797791,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 13.0299587249756,
+        "speed_limit": 0.75
+      },
+      "large boss side 1": {
+        "collision_margin": 0.05,
+        "contact_steps": 1,
+        "end": "(77.46423, -70.21519)",
+        "first_midpoint_x": 0.0,
+        "max_abs_x": 152.658096313477,
+        "max_extent": 180.0,
+        "max_step": 0.755707681179047,
+        "maximum_contact_depth": 0.00753021240234375,
+        "minimum_distance": 11.0899991989136,
+        "speed_limit": 0.75
+      },
+      "large boss side 2": {
+        "collision_margin": 0.05,
+        "contact_steps": 1,
+        "end": "(120.0776, -26.07362)",
+        "first_midpoint_x": -1.0,
+        "max_abs_x": 220.0,
+        "max_extent": 220.0,
+        "max_step": 0.755233407020569,
+        "maximum_contact_depth": 0.00382085121236742,
+        "minimum_distance": 12.9450073242188,
+        "speed_limit": 0.75
+      },
+      "large boss side 3": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-101.2067, -45.47458)",
+        "first_midpoint_x": -1.0,
+        "max_abs_x": 220.0,
+        "max_extent": 220.0,
+        "max_step": 0.754896223545074,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 11.3365440368652,
+        "speed_limit": 0.75
+      },
+      "two separated walls": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-0.002283, 649.9957)",
+        "first_midpoint_x": 91.2233657836914,
+        "max_abs_x": 175.32568359375,
+        "max_extent": 650.661071777344,
+        "max_step": 0.755214750766754,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 0.0048158629797399,
+        "speed_limit": 0.75
+      },
+      "thin wall pool cycle 0": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-299.9355, -0.085)",
+        "first_midpoint_x": -1.0,
+        "max_abs_x": 500.0,
+        "max_extent": 500.0,
+        "max_step": 0.754961907863617,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 0.106673434376717,
+        "speed_limit": 0.75
+      },
+      "thin wall pool cycle 1": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(-299.9355, -0.085)",
+        "first_midpoint_x": -1.0,
+        "max_abs_x": 500.0,
+        "max_extent": 500.0,
+        "max_step": 0.754961907863617,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 0.106673434376717,
+        "speed_limit": 0.75
+      },
+      "real meadow seed 1217": {
+        "collision_margin": 0.05,
+        "contact_steps": 1,
+        "end": "(272.8628, 221.6499)",
+        "first_midpoint_x": 414.921173095703,
+        "max_abs_x": 535.940734863281,
+        "max_extent": 535.940734863281,
+        "max_step": 0.754865169525146,
+        "maximum_contact_depth": 0.00196832465007901,
+        "minimum_distance": 16.0056991577148,
+        "speed_limit": 0.75
+      },
+      "real meadow seed 1219": {
+        "collision_margin": 0.05,
+        "contact_steps": 0,
+        "end": "(239.4905, 274.3501)",
+        "first_midpoint_x": 703.629638671875,
+        "max_abs_x": 703.949890136719,
+        "max_extent": 757.685852050781,
+        "max_step": 0.755100846290588,
+        "maximum_contact_depth": 0.0,
+        "minimum_distance": 12.5313901901245,
+        "speed_limit": 0.75
+      }
+    }
+  },
+  "standalone_scene_check": "All 91 scenes started with fuzz, including both new fixtures, world_obstacles and shadow_enemy. inspect_scene verified exact parent paths and no connections in the new fixtures.",
+  "smoke_info": [
+    "Lantern bolt self-freed after 65 frames.",
+    "Main menu fuzz invoked quit after 21 frames. Full natural application runs are separately recorded."
+  ],
+  "prior_failures_preserved": [
+    "Initial full-target red and local-sweep-only regression failures.",
+    "Zero-margin contact-model failure with exact point pairs.",
+    "Pre-import full-suite failure caused by missing newly added UI image import cache.",
+    "A temporary new test assertion argument error in the first frozen validation; corrected before final red/green.",
+    "The first inspect wrapper expected an ok envelope, but inspect_scene correctly returns a bare scene object; its successful raw output was parsed and paths checked."
+  ],
+  "source_comparison": "Compared with the original QA, gameplay source differences are shadow_enemy.gd plus root commit 51aeefe seeded_rng.gd and wave_spawner.gd (script lifecycle return typing). Full manifests and changed paths are preserved; this is not a source-identical AI-only benchmark.",
+  "replay_policy": {
+    "seeds": [
+      1217,
+      1219
+    ],
+    "characters": [
+      "ah_ying",
+      "xing_chuan"
+    ],
+    "map": "crystal",
+    "depth": 1,
+    "external_wall_limit": 150,
+    "driver_wall_limit": 140,
+    "movement_radius": 105,
+    "profile": "Fresh isolated unlock fixture, not earned progress",
+    "automatic_revives": 0,
+    "input_and_upgrade_policy": "unchanged",
+    "performance": "Headless fixed-60 simulation; no rendered FPS claim"
+  },
+  "replay_summary": {
+    "ok": true,
+    "wall_seconds": 270.608,
+    "runs": [
+      {
+        "seed": 1217,
+        "technical_ok": true,
+        "error": null,
+        "diagnostics": [],
+        "outer_wall_seconds": 130.311,
+        "result": {
+          "seed": 1217,
+          "hero": "ah_ying",
+          "map": "crystal",
+          "depth": 1,
+          "reason": "victory",
+          "time": 403.93,
+          "wall_seconds": 108.125774,
+          "victory": true,
+          "completed": true,
+          "settled": true,
+          "returned_to_menu": true,
+          "revives": 0,
+          "bosses_defeated": 1,
+          "health": 180.0,
+          "fuel": 16.5750000000001,
+          "level": 34,
+          "kills": 2019,
+          "awakened": [
+            "firefly",
+            "prism"
+          ]
+        }
+      },
+      {
+        "seed": 1219,
+        "technical_ok": true,
+        "error": null,
+        "diagnostics": [],
+        "outer_wall_seconds": 137.478,
+        "result": {
+          "seed": 1219,
+          "hero": "xing_chuan",
+          "map": "crystal",
+          "depth": 1,
+          "reason": "victory",
+          "time": 415.27,
+          "wall_seconds": 116.166942,
+          "victory": true,
+          "completed": true,
+          "settled": true,
+          "returned_to_menu": true,
+          "revives": 0,
+          "bosses_defeated": 1,
+          "health": 57.2666666666656,
+          "fuel": 86.8999999999994,
+          "level": 25,
+          "kills": 1234,
+          "awakened": [
+            "star"
+          ]
+        }
+      }
+    ]
+  },
+  "replay_spatial": {
+    "1217": {
+      "result": {
+        "seed": 1217,
+        "hero": "ah_ying",
+        "map": "crystal",
+        "depth": 1,
+        "reason": "victory",
+        "time": 403.93,
+        "wall_seconds": 108.125774,
+        "victory": true,
+        "completed": true,
+        "settled": true,
+        "returned_to_menu": true,
+        "revives": 0,
+        "bosses_defeated": 1,
+        "health": 180.0,
+        "fuel": 16.5750000000001,
+        "level": 34,
+        "kills": 2019,
+        "awakened": [
+          "firefly",
+          "prism"
+        ]
+      },
+      "diagnostics": [],
+      "last_progress": {
+        "bloom": 0.171,
+        "boss_hp": 0.0,
+        "dawn": 0.971,
+        "enemies": 174,
+        "event": "progress",
+        "fuel": 16.1,
+        "health": 180.0,
+        "kills": 1787,
+        "level": 32,
+        "loops": 35,
+        "telemetry": {
+          "alive_enemies_within_effective_radius": 2,
+          "alive_enemy_count": 174,
+          "arts": {
+            "firefly": 5,
+            "prism": 5,
+            "pulse": 5,
+            "thorn": 5
+          },
+          "boss_identity_changed_within_window": true,
+          "boss_instance_id": 0,
+          "boss_net_displacement": null,
+          "boss_position": null,
+          "boss_sampled_path_distance": null,
+          "boss_within_effective_radius": null,
+          "circle_center": [
+            266.248931884766,
+            199.874969482422
+          ],
+          "driver_wall_seconds": 101.035136,
+          "effective_light_radius": 128.112368472125,
+          "enemies_closer_than_boss": null,
+          "hero_blocked_frames": 901,
+          "hero_boss_distance": null,
+          "hero_collision_blocked_now": true,
+          "hero_net_displacement": [
+            0.0,
+            0.0
+          ],
+          "hero_position": [
+            349.772521972656,
+            301.003723144531
+          ],
+          "hero_sampled_path_distance": 0.0,
+          "hero_wall_normal": [
+            0.0,
+            1.0
+          ],
+          "movement_input": [
+            0.0,
+            -0.999999046325684
+          ],
+          "nearest_alive_enemy_distance": 117.401336669922,
+          "sampled_frames": 901,
+          "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+          "wicks": {
+            "bottle": 2,
+            "glass": 1,
+            "hearth": 4,
+            "ribbon": 3
+          },
+          "window_game_seconds": 15.016666666653,
+          "window_wall_seconds": 6.623636
+        },
+        "time": 390.27
+      },
+      "boss_progress": [
+        {
+          "bloom": 0.173,
+          "boss_hp": 5032.0,
+          "dawn": 0.8,
+          "enemies": 134,
+          "event": "progress",
+          "fuel": 55.8,
+          "health": 180.0,
+          "kills": 1649,
+          "level": 31,
+          "loops": 35,
+          "telemetry": {
+            "alive_enemies_within_effective_radius": 0,
+            "alive_enemy_count": 134,
+            "arts": {
+              "firefly": 5,
+              "prism": 5,
+              "pulse": 5,
+              "thorn": 5
+            },
+            "boss_base_speed": 45.0,
+            "boss_collision_blocked_now": false,
+            "boss_identity_changed_within_window": true,
+            "boss_instance_id": 146565763422,
+            "boss_net_displacement": [
+              6.13214111328125,
+              -134.857177734375
+            ],
+            "boss_position": [
+              330.498474121094,
+              724.819213867188
+            ],
+            "boss_root_left": 0.0,
+            "boss_sampled_path_distance": 134.99652826786,
+            "boss_slow_factor": 1.0,
+            "boss_within_effective_radius": false,
+            "circle_center": [
+              266.248931884766,
+              199.874969482422
+            ],
+            "driver_wall_seconds": 94.4115,
+            "effective_light_radius": 169.679429079346,
+            "enemies_closer_than_boss": 15,
+            "hero_blocked_frames": 901,
+            "hero_boss_distance": 424.253509521484,
+            "hero_collision_blocked_now": true,
+            "hero_net_displacement": [
+              0.0,
+              0.0
+            ],
+            "hero_position": [
+              349.772521972656,
+              301.003723144531
+            ],
+            "hero_sampled_path_distance": 0.0,
+            "hero_wall_normal": [
+              0.0,
+              1.0
+            ],
+            "movement_input": [
+              0.0,
+              -0.999999046325684
+            ],
+            "nearest_alive_enemy_distance": 259.002655029297,
+            "sampled_frames": 901,
+            "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+            "wicks": {
+              "bottle": 2,
+              "glass": 1,
+              "hearth": 4,
+              "ribbon": 2
+            },
+            "window_game_seconds": 15.016666666653,
+            "window_wall_seconds": 7.633918
+          },
+          "time": 375.25
+        }
+      ]
+    },
+    "1219": {
+      "result": {
+        "seed": 1219,
+        "hero": "xing_chuan",
+        "map": "crystal",
+        "depth": 1,
+        "reason": "victory",
+        "time": 415.27,
+        "wall_seconds": 116.166942,
+        "victory": true,
+        "completed": true,
+        "settled": true,
+        "returned_to_menu": true,
+        "revives": 0,
+        "bosses_defeated": 1,
+        "health": 57.2666666666656,
+        "fuel": 86.8999999999994,
+        "level": 25,
+        "kills": 1234,
+        "awakened": [
+          "star"
+        ]
+      },
+      "diagnostics": [],
+      "last_progress": {
+        "bloom": 0.196,
+        "boss_hp": 0.0,
+        "dawn": 0.978,
+        "enemies": 180,
+        "event": "progress",
+        "fuel": 81.4,
+        "health": 47.3,
+        "kills": 1197,
+        "level": 25,
+        "loops": 40,
+        "telemetry": {
+          "alive_enemies_within_effective_radius": 3,
+          "alive_enemy_count": 180,
+          "arts": {
+            "orbit": 4,
+            "prism": 5,
+            "pulse": 2,
+            "star": 5
+          },
+          "boss_identity_changed_within_window": true,
+          "boss_instance_id": 0,
+          "boss_net_displacement": null,
+          "boss_position": null,
+          "boss_sampled_path_distance": null,
+          "boss_within_effective_radius": null,
+          "circle_center": [
+            406.108001708984,
+            174.317932128906
+          ],
+          "driver_wall_seconds": 111.20448,
+          "effective_light_radius": 150.626370119035,
+          "enemies_closer_than_boss": null,
+          "hero_blocked_frames": 901,
+          "hero_boss_distance": null,
+          "hero_collision_blocked_now": true,
+          "hero_net_displacement": [
+            20.3802490234375,
+            24.9536437988281
+          ],
+          "hero_position": [
+            475.604949951172,
+            268.200317382813
+          ],
+          "hero_sampled_path_distance": 128.466136116185,
+          "hero_wall_normal": [
+            0.995883941650391,
+            -0.0906372591853142
+          ],
+          "movement_input": [
+            -0.995914340019226,
+            0.0903030410408974
+          ],
+          "nearest_alive_enemy_distance": 102.575172424316,
+          "sampled_frames": 901,
+          "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+          "wicks": {
+            "bell": 1,
+            "chart": 1,
+            "glass": 5,
+            "hearth": 1
+          },
+          "window_game_seconds": 15.016666666653,
+          "window_wall_seconds": 8.051022
+        },
+        "time": 405.28
+      },
+      "boss_progress": [
+        {
+          "bloom": 0.178,
+          "boss_hp": 4166.3970184375,
+          "dawn": 0.8,
+          "enemies": 179,
+          "event": "progress",
+          "fuel": 86.7,
+          "health": 105.0,
+          "kills": 1157,
+          "level": 24,
+          "loops": 40,
+          "telemetry": {
+            "alive_enemies_within_effective_radius": 3,
+            "alive_enemy_count": 179,
+            "arts": {
+              "orbit": 4,
+              "prism": 4,
+              "pulse": 2,
+              "star": 5
+            },
+            "boss_base_speed": 45.0,
+            "boss_collision_blocked_now": false,
+            "boss_identity_changed_within_window": true,
+            "boss_instance_id": 159182230606,
+            "boss_net_displacement": [
+              -211.925750732422,
+              -470.618469238281
+            ],
+            "boss_position": [
+              498.759002685547,
+              280.234008789063
+            ],
+            "boss_root_left": 0.0,
+            "boss_sampled_path_distance": 528.061051279306,
+            "boss_slow_factor": 1.0,
+            "boss_within_effective_radius": true,
+            "circle_center": [
+              406.108001708984,
+              174.317932128906
+            ],
+            "driver_wall_seconds": 103.153458,
+            "effective_light_radius": 153.38832138484,
+            "enemies_closer_than_boss": 0,
+            "hero_blocked_frames": 901,
+            "hero_boss_distance": 57.1252861022949,
+            "hero_collision_blocked_now": true,
+            "hero_net_displacement": [
+              -8.54293823242188,
+              -5.81646728515625
+            ],
+            "hero_position": [
+              455.224700927734,
+              243.246673583984
+            ],
+            "hero_sampled_path_distance": 10.3350419718772,
+            "hero_wall_normal": [
+              0.56272554397583,
+              -0.826643764972687
+            ],
+            "movement_input": [
+              -0.573256134986877,
+              0.819376230239868
+            ],
+            "nearest_alive_enemy_distance": 57.1252861022949,
+            "sampled_frames": 901,
+            "target_count_scope": "alive radius candidates; not per-weapon hits or boss priority",
+            "wicks": {
+              "bell": 1,
+              "chart": 1,
+              "glass": 5,
+              "hearth": 1
+            },
+            "window_game_seconds": 15.016666666653,
+            "window_wall_seconds": 6.939995
+          },
+          "time": 390.27
+        }
+      ]
+    }
+  },
+  "original_results": "Original default three QA and extended four failures/successes remain independent in 2026_11_17_extended_natural_qa and 2026_11_18_spatial_replay. These new runs do not overwrite them.",
+  "limitations": [
+    "Physics fixtures are controlled regression evidence, not natural play or screenshots.",
+    "No visual comparison or commercial visual acceptance is claimed.",
+    "Stable local wall following is not a general navigation/pathfinding guarantee for arbitrary concave maps."
+  ]
+}

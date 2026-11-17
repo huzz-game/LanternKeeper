@@ -99,3 +99,112 @@ func test_spawn_relocation_avoids_scenery_and_radius_is_instance_local() -> void
 	reused.setup(CONTENT.enemies[0], Vector2(-360, 40), 1.0)
 	reused.tick(1.0, Vector2(-360, -180), true, false)
 	assert_true(reused.position.y > -35.0, "Same-frame pool reuse must collide immediately")
+
+
+func test_large_boss_reaches_player_sized_edge_targets_from_four_sides() -> void:
+	var fixture: Node2D = add_scene("res://tests/fixtures/world_obstacles.tscn") as Node2D
+	var enemy: ShadowEnemy = fixture.get_node("Enemy") as ShadowEnemy
+	var hero: LanternHero = fixture.get_node("Hero") as LanternHero
+	await get_tree().physics_frame
+	var origins: Array[Vector2] = [Vector2(0, -220), Vector2(0, 180),
+		Vector2(-220, -20), Vector2(220, -20)]
+	var targets: Array[Vector2] = [Vector2(0, 12), Vector2(0, -71),
+		Vector2(98, -6), Vector2(-97, -28)]
+	for side: int in range(origins.size()):
+		enemy.setup(CONTENT.enemies[7], origins[side], 1.0)
+		assert_almost_eq((enemy.mover.footprint.shape as CircleShape2D).radius, 22.0)
+		assert_true(hero.mover.is_clear_at(targets[side]), "Player footprint fits by the rock")
+		assert_false(enemy.mover.is_clear_at(targets[side]), "Boss cannot occupy player center")
+		var trace: Dictionary = _pursue(enemy, targets[side], 2400)
+		_assert_pursuit(trace, 50.0, 500.0, "large boss side " + str(side))
+
+
+func test_distant_second_wall_does_not_hold_first_wall_tangent() -> void:
+	var fixture: Node2D = add_scene("res://tests/fixtures/separated_obstacles.tscn") as Node2D
+	var enemy: ShadowEnemy = fixture.get_node("Enemy") as ShadowEnemy
+	await get_tree().physics_frame
+	enemy.setup(CONTENT.enemies[7], Vector2(0, -180), 1.0)
+	var trace: Dictionary = _pursue(enemy, Vector2(0, 650), 3000)
+	_assert_pursuit(trace, 50.0, 750.0, "two separated walls")
+	assert_true(float(trace.first_midpoint_x) >= 0.0 and float(trace.first_midpoint_x) < 180.0,
+		"A distant wall must not postpone turning toward the space between walls")
+	assert_true(float(trace.max_abs_x) < 260.0, "Avoid local walls without a map-wide detour")
+
+
+func test_large_boss_thin_wall_and_pool_reuse_preserve_motion_limits() -> void:
+	var fixture: Node2D = add_scene("res://tests/fixtures/world_obstacles.tscn") as Node2D
+	var enemy: ShadowEnemy = fixture.get_node("Enemy") as ShadowEnemy
+	await get_tree().physics_frame
+	var finishes: Array[Vector2] = []
+	for repetition: int in range(2):
+		enemy.setup(CONTENT.enemies[7], Vector2(-500, 0), 1.0)
+		assert_eq(enemy._avoidance_sign, 0.0, "Same-frame setup resets the chosen side")
+		var trace: Dictionary = _pursue(enemy, Vector2(-300, 0), 1500)
+		_assert_pursuit(trace, 50.0, 650.0, "thin wall pool cycle " + str(repetition))
+		finishes.append(enemy.position)
+		enemy.on_pool_released()
+		assert_eq(enemy._avoidance_direction, Vector2.ZERO)
+		assert_almost_eq(enemy._avoidance_sign, 0.0)
+		assert_almost_eq(enemy._avoidance_probe_left, 0.0)
+	assert_almost_eq(finishes[0], finishes[1], 0.001, "Pool reuse is deterministic")
+
+
+func test_large_boss_reaches_real_1217_and_1219_scenery_positions() -> void:
+	var fixture: Node2D = add_scene("res://tests/fixtures/meadow_pursuit.tscn") as Node2D
+	var enemy: ShadowEnemy = fixture.get_node("Enemy") as ShadowEnemy
+	await get_tree().physics_frame
+	# First observed boss positions reconstructed from the archived telemetry reset.
+	var origins: Array[Vector2] = [Vector2(535.64514, -226.45425),
+		Vector2(703.94989, 757.68585)]
+	var targets: Array[Vector2] = [Vector2(349.77252, 301.00372),
+		Vector2(463.76624, 249.06219)]
+	for index: int in range(origins.size()):
+		enemy.setup(CONTENT.enemies[7], origins[index], 1.0)
+		var trace: Dictionary = _pursue(enemy, targets[index], 3600)
+		_assert_pursuit(trace, 50.0, 990.0, "real meadow seed " + str(1217 + index * 2))
+
+
+func _pursue(enemy: ShadowEnemy, target: Vector2, steps: int) -> Dictionary:
+	# Clearance adds a safety margin; penetration must query the actual footprint.
+	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+	query.shape = enemy.mover.footprint.shape
+	query.collision_mask = enemy.mover.collision_mask
+	query.margin = 0.0
+	var trace: Dictionary = {"minimum_distance": enemy.position.distance_to(target),
+		"max_abs_x": absf(enemy.position.x), "max_extent": 0.0,
+		"max_step": 0.0, "speed_limit": float(enemy.data.speed) / 60.0,
+		"contact_steps": 0, "maximum_contact_depth": 0.0,
+		"collision_margin": enemy.mover.collision_margin, "first_midpoint_x": -1.0}
+	trace.max_extent = maxf(absf(enemy.position.x), absf(enemy.position.y))
+	for step: int in range(steps):
+		var previous: Vector2 = enemy.position
+		enemy.tick(1.0 / 60.0, target, true, false)
+		trace.minimum_distance = minf(float(trace.minimum_distance),
+			enemy.position.distance_to(target))
+		trace.max_step = maxf(float(trace.max_step), previous.distance_to(enemy.position))
+		trace.max_abs_x = maxf(float(trace.max_abs_x), absf(enemy.position.x))
+		trace.max_extent = maxf(float(trace.max_extent),
+			maxf(absf(enemy.position.x), absf(enemy.position.y)))
+		query.transform = Transform2D(0.0, enemy.global_position)
+		if not enemy.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+			trace.contact_steps = int(trace.contact_steps) + 1
+			var contacts: PackedVector2Array = (
+				enemy.get_world_2d().direct_space_state.collide_shape(query))
+			for index: int in range(0, contacts.size(), 2):
+				trace.maximum_contact_depth = maxf(float(trace.maximum_contact_depth),
+					contacts[index].distance_to(contacts[index + 1]))
+		if enemy.position.y >= 150.0 and float(trace.first_midpoint_x) < 0.0:
+			trace.first_midpoint_x = absf(enemy.position.x)
+	trace["end"] = enemy.position
+	return trace
+
+
+func _assert_pursuit(trace: Dictionary, attack_distance: float, bound: float,
+		label: String) -> void:
+	print("PURSUIT_TRACE " + label + " " + JSON.stringify(trace))
+	assert_lt(float(trace.minimum_distance), attack_distance, label + " can engage")
+	assert_lt(float(trace.max_extent), bound, label + " stays within local pursuit bounds")
+	assert_true(float(trace.max_step) <= float(trace.speed_limit) + 0.01,
+		label + " never teleports or exceeds its authored speed")
+	assert_true(float(trace.maximum_contact_depth) <= float(trace.collision_margin),
+		label + " never penetrates scenery beyond the existing physics contact margin")

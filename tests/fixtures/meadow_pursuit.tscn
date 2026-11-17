@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stages/meadow/meadow_scenery.tscn" id="Scenery"]
+[ext_resource type="PackedScene" path="res://entities/enemies/shadows/shadow_enemy.tscn" id="Enemy"]
+[ext_resource type="PackedScene" path="res://entities/player/ah_ying/lantern_hero.tscn" id="Hero"]
+
+[node name="MeadowPursuit" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Scenery" parent="." instance=ExtResource("Scenery")]
+
+[node name="Hero" parent="." instance=ExtResource("Hero")]
+position = Vector2(349.77252, 301.00372)
+
+[node name="Enemy" parent="." instance=ExtResource("Enemy")]
+position = Vector2(535.64514, -226.45425)

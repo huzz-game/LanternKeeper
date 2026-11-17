@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/meadow/props/art/rock_cluster.png" id="1_6nii8"]
+
+[node name="RockCluster" type="Node2D" unique_id=1606436784]
+texture_filter = 2
+position = Vector2(640, 500)
+
+[node name="Artwork" type="Sprite2D" parent="." unique_id=220115786]
+scale = Vector2(0.42492917, 0.42492917)
+texture = ExtResource("1_6nii8")
+offset = Vector2(0, -176.5)
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=246219974]
+collision_mask = 0
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Solid" unique_id=1101492514]
+polygon = PackedVector2Array(-86, -28, -50, -60, 38, -60, 85, -28, 87, -6, 40, 1, -61, 1)

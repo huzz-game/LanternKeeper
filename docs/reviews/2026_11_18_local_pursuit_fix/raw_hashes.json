@@ -1,0 +1,218 @@
+{
+  "raw/replay/summary.json": {
+    "bytes": 169804,
+    "sha256": "1dde4ecf703d1abe1829c85b7bdaddf0019f92e48c49efc7c810213faf97a2e0"
+  },
+  "raw/validation/all_tests.log": {
+    "bytes": 38822,
+    "sha256": "6027ff092371e247d483345b7acafe75825bfc73230fde84cf2001a3531f0b00"
+  },
+  "raw/validation/all_tests_engine.log": {
+    "bytes": 88867,
+    "sha256": "ab20b71c57ab9384fa4e7cf3c948ef18daa6427b7c9a86e9021af8422becb67a"
+  },
+  "raw/validation/candidate.log": {
+    "bytes": 45253,
+    "sha256": "e50cb569d93245f5cc713592481024b6ad1e0698dc674b78c984663193824615"
+  },
+  "raw/validation/candidate2.log": {
+    "bytes": 36348,
+    "sha256": "ed7da249dc74ef34a16b6fd80bfe350c1f2eeee2bd7e30e927e962e80ea4f3a5"
+  },
+  "raw/validation/candidate2_engine.log": {
+    "bytes": 23959,
+    "sha256": "00cb69594704d26a46ed01b53f20fe1416280f442130fbf9e1662cbe2c7f8a08"
+  },
+  "raw/validation/candidate_engine.log": {
+    "bytes": 29224,
+    "sha256": "d0fc4ab17e75eac76f2bd389d7667b9b26f549554b1b6c2406d5f2f06711d20d"
+  },
+  "raw/validation/clean_import.log": {
+    "bytes": 34570,
+    "sha256": "96db82046b510a820be0e3291b29299c87ca80ced9f38336a7d63824bed37368"
+  },
+  "raw/validation/contact.log": {
+    "bytes": 36385,
+    "sha256": "0196e14cce11502723db8ee599e1e827605ac8308590d802f1a663665729ac51"
+  },
+  "raw/validation/contact_engine.log": {
+    "bytes": 24192,
+    "sha256": "454f10a179fbe9db236f308c94c8e0cfbb0ddf08a5206fda0717afacfae905af"
+  },
+  "raw/validation/final_red.log": {
+    "bytes": 48376,
+    "sha256": "f2c8943aa0a02f5d4615e609472d538a257ebfd3e02549a5ab12ca70b93642f9"
+  },
+  "raw/validation/final_red_engine.log": {
+    "bytes": 31429,
+    "sha256": "f2f6eff82081e091989023ec236019568e92b573e44203d0a0b6419d8a96165d"
+  },
+  "raw/validation/frozen.json": {
+    "bytes": 274,
+    "sha256": "62d23c4c316024ed958879e14755d82b6e943fac940e408e3b66c7362ebb367f"
+  },
+  "raw/validation/frozen_lint.log": {
+    "bytes": 669,
+    "sha256": "1b7edcc01f500eb56a0da07cb7cdb285f7a72bd2bcaf378a2e048c0197154abb"
+  },
+  "raw/validation/green.log": {
+    "bytes": 165071,
+    "sha256": "f1587ec3b111223398c5d91381ba73ab7caf38b1da036154c1895eec41110540"
+  },
+  "raw/validation/green_engine.log": {
+    "bytes": 604463,
+    "sha256": "b36ff435bb287c976ee5ce8ec4e9874b6ba5e410302d06884e3ed5cdc1ea5b4a"
+  },
+  "raw/validation/initial_final_red.log": {
+    "bytes": 23669,
+    "sha256": "3b5bbefbe89486f58ab17a124b571dbc7fd87565b18e1db659a90e1724b660e5"
+  },
+  "raw/validation/initial_final_red_engine.log": {
+    "bytes": 12923,
+    "sha256": "fae3bc159c77bc8e9c3251bbf2787ba01b75dc0676d9747157affe0cc734d4d8"
+  },
+  "raw/validation/initial_frozen.json": {
+    "bytes": 274,
+    "sha256": "da787a4878d13ab88bfb1f34ed873df76fd852b5e782395320fe37666a01cfb0"
+  },
+  "raw/validation/initial_input_manifest.json": {
+    "bytes": 188415,
+    "sha256": "e3a57faa17bf083a5fc193c1f7bdd85f6c14b9240cbdecf2f6cfc6fc39e3072d"
+  },
+  "raw/validation/input_manifest.json": {
+    "bytes": 188415,
+    "sha256": "863587461ff81cbe51b528169728e708d9e6431580be3a9b10dcaf62540c6c06"
+  },
+  "raw/validation/inspect_meadow_pursuit.log": {
+    "bytes": 1486,
+    "sha256": "e8c5dc7d0005360b6adf6fb33c36b0ceec1465d292060508da94b61894471451"
+  },
+  "raw/validation/inspect_separated_obstacles.log": {
+    "bytes": 2894,
+    "sha256": "37d4b55937aec984fa783044b24fc871334d8eb70aded7476dfb498d6af21716"
+  },
+  "raw/validation/lint.log": {
+    "bytes": 626,
+    "sha256": "ce22b4bcabb2f288c1de2fc2142a9a38a2038bb2050d681c6ebe260c67eedef2"
+  },
+  "raw/validation/original_shadow_enemy.gd.txt": {
+    "bytes": 6994,
+    "sha256": "aeddb552d393679cf207f982bd5d96d68aa6908f61e914ecec3cefc483359a67"
+  },
+  "raw/validation/red.log": {
+    "bytes": 50418,
+    "sha256": "26c2ec016cbe61f1e5679060e56355c3bb4a6d0811b9dbdb4538b3fd9df4831a"
+  },
+  "raw/validation/red_engine.log": {
+    "bytes": 32608,
+    "sha256": "9f8e5814c81504bd03f569d820d872e291701ee514fb27e6f63328ece95422a1"
+  },
+  "raw/validation/run_fixed_replay.py": {
+    "bytes": 6165,
+    "sha256": "919e27bad2ead3cd18949a5eae1aa6c98fdf7b49f3dc1490bb1c066a1806b856"
+  },
+  "raw/validation/smoke.log": {
+    "bytes": 119996,
+    "sha256": "333946c24754768bcc4c839801ca942272cb566d6133cedf1d33160bb8d4508d"
+  },
+  "raw/validation/source_manifest.json": {
+    "bytes": 188586,
+    "sha256": "59ac9783c74d384b2c9c113bb60f5922a65e4e2aa64d8030852134907747c972"
+  },
+  "raw/validation/validate.log": {
+    "bytes": 49845,
+    "sha256": "98604e251ecbcf9257feb19d29e4d4d4be4134a0258e6be21280c63196d5f661"
+  },
+  "raw/validation/verify_frozen.py": {
+    "bytes": 3101,
+    "sha256": "6ef8c0487e5882aefe1cb65ea477b688766390bf120ca1c49acec595b2035835"
+  },
+  "raw/validation/verify_resumed.py": {
+    "bytes": 2730,
+    "sha256": "c53e9104ba4d944c56db6e3c4de9eaeabe9f700665497cd60f9b88e2b16088b5"
+  },
+  "raw/replay/batch_1/driver_check.log": {
+    "bytes": 77,
+    "sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+  },
+  "raw/replay/batch_1/input_manifest.json": {
+    "bytes": 188415,
+    "sha256": "863587461ff81cbe51b528169728e708d9e6431580be3a9b10dcaf62540c6c06"
+  },
+  "raw/replay/batch_1/original_source_comparison.json": {
+    "bytes": 6405,
+    "sha256": "3ed022876efb6dc760602c5f7b4d7b54d9cd0183a974a5e89f5c992e1da84b54"
+  },
+  "raw/replay/batch_1/playtest.json": {
+    "bytes": 150800,
+    "sha256": "11c5536532cd0af3dd12d0b95917760bd2ae094591fc22f2d2a3ca784cab61e6"
+  },
+  "raw/replay/batch_1/seed_1217.log": {
+    "bytes": 162076,
+    "sha256": "e6ac8f7c2f03e80d22b9c217e6bfc8c03f334cd0f17014fa413c1c0d63bf8f86"
+  },
+  "raw/replay/batch_1/seed_1219.log": {
+    "bytes": 163051,
+    "sha256": "8139ea3720af01b622f2498b8c67fa707e015b85ee36b0ddfe3c5bcaec2de2e0"
+  },
+  "raw/replay/batch_1/source_manifest.json": {
+    "bytes": 188586,
+    "sha256": "59ac9783c74d384b2c9c113bb60f5922a65e4e2aa64d8030852134907747c972"
+  },
+  "sources/game/wave_spawner.gd": {
+    "bytes": 6921,
+    "sha256": "b085510064f85c32eb8956b287176ed011f9c6af62c495a4cd9f08ce6fec1294"
+  },
+  "sources/tests/test_world_obstacles.gd": {
+    "bytes": 10979,
+    "sha256": "79ad80326389b4c469ad2d02f70028eac98ecdf996f35026bac5175add58a9f1"
+  },
+  "sources/tools/playtest_nights.gd": {
+    "bytes": 17102,
+    "sha256": "1d036b84257eb7ff294b3a010250cff5c827bf42744e8ae07ab7e2b5e491ba7a"
+  },
+  "sources/tools/playtest_nights.py": {
+    "bytes": 12386,
+    "sha256": "9c08019cec46bac516e8ed582218bf57f874d1b89492b4e36ecaa71e2a68ebc7"
+  },
+  "sources/tools/release_gate.py": {
+    "bytes": 30573,
+    "sha256": "0fc8a8cd913a2ce49ebbc4321c23cb26af85824200903d2ef99b9d2b848861f4"
+  },
+  "sources/tests/fixtures/meadow_pursuit.tscn": {
+    "bytes": 651,
+    "sha256": "1cb47957d2a2075f6bbb638abbcf912acc9f727d9b6dc10a388cb32965f235bd"
+  },
+  "sources/tests/fixtures/separated_obstacles.tscn": {
+    "bytes": 1084,
+    "sha256": "181685ae5f68e06be9f5a122f5326a05aad3a46895d5e6d3be993c764c41c5c2"
+  },
+  "sources/tests/fixtures/world_obstacles.tscn": {
+    "bytes": 1103,
+    "sha256": "295321b43403eaf8d8e3f5e1b2d4c50bb3cd8127db175b5b7a17f60d451bbda4"
+  },
+  "sources/stages/meadow/meadow_scenery.tscn": {
+    "bytes": 12591,
+    "sha256": "4a5a79e2a46238e66f718bf920c157e3bbdb6384255781594762cabd39548826"
+  },
+  "sources/stages/meadow/props/rock_cluster.tscn": {
+    "bytes": 669,
+    "sha256": "a9518e3577ba77e0d5fb28f370a621c00301fea3de23f4db03e8fc277fea048f"
+  },
+  "sources/entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7428,
+    "sha256": "073699dcbdd980526efe45db25586e50ecd2d3cb185020e4906b4d6f6ab7c513"
+  },
+  "sources/core/utils/seeded_rng.gd": {
+    "bytes": 1777,
+    "sha256": "e0eb533c3792ec32199168b7bf2dc8d5e6aa4688d3ba2a566e61364f2d23c945"
+  },
+  "sources/components/world_mover/world_mover.gd": {
+    "bytes": 1927,
+    "sha256": "f2d3919deaeb2d5e862eaf605b9ce61f27c377edf4332826ece0e2e0c162d48b"
+  },
+  "sources/components/world_mover/world_mover.tscn": {
+    "bytes": 471,
+    "sha256": "5e8152a0e5f66e29c30a1bbd1ea4e98a1b58e2972e4ab24c3fd390d45f15e28f"
+  }
+}
