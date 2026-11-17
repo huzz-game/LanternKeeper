@@ -117,3 +117,32 @@ The expanded shared-base cases and real-project repeat are recorded in
 `shared_base_tool_regressions.log` and `inheritance_order_full_check.log`.
 The unsuccessful owner-resource graph ordering probe is retained separately as
 `shared_base_full_check.log`; its 6/2 diagnostics were not accepted or filtered.
+
+
+## Nested instance overrides
+
+Editor instantiation state alone does not preserve hand-authored descendant
+properties when their scene lacks an editable-instance marker. Opening a scene
+now restores the necessary editable provenance only for ancestor instances of
+node paths actually serialized in that host. `configure_node` and
+`configure_control` similarly mark only instance boundaries containing their
+specific target; a direct instance-root edit needs no marker. Sibling instances
+remain unchanged. Tests cover repeated saves, external style references, new
+nested properties, two instance boundaries, layout configuration, and propagation
+of subsequent untouched child defaults.
+
+Diagnostic evidence is under `build/reports/qa_nested_save_diagnosis_20261117/`.
+The original three-case reproduction fails; adding only `[editable path="Child"]`
+makes both nested override cases pass. The third case is separate: Godot 4.7.2
+`PackedScene.pack()` copies an instanced child's local `ViewportTexture` into its
+host even with editor state enabled. All four edit-state modes reproduce it.
+The retained reload probe still resolves the texture against `Map/SubViewport`,
+so this minimal case does not prove a rendering failure. This follow-up does not
+strip texture overrides or claim that local-resource serialization is fixed.
+
+The final combined lifecycle/save suite passes all 16 cases, and project validation
+has no errors or warnings. `viewport_base_change.log` demonstrates a real remaining
+risk: rename the child's viewport and update its own texture path, and an untouched
+host inherits that change, while a previously packed host retains the stale path
+and reports an invalid node path. Existing same-version rendering still works in
+the minimal fixture; subsequent child-default propagation is what fails here.

@@ -40,7 +40,24 @@ func open_existing_scene(scene_path_value: Variant) -> bool:
     if not scene_root:
         utils_script.log_error("Failed to instantiate scene: " + scene_path)
         return false
+    # Hand-authored scenes may contain nested instance overrides without an
+    # editable marker. They load correctly, but pack() otherwise drops them.
+    # Only paths actually serialized by this host require this provenance.
+    var state: SceneState = scene.get_state()
+    for index: int in range(state.get_node_count()):
+        var node: Node = scene_root.get_node_or_null(state.get_node_path(index))
+        if node:
+            _prepare_nested_override(node)
     return true
+
+func _prepare_nested_override(node: Node) -> void:
+    if node == scene_root:
+        return
+    var ancestor: Node = node.get_parent()
+    while ancestor and ancestor != scene_root:
+        if not ancestor.scene_file_path.is_empty():
+            scene_root.set_editable_instance(ancestor, true)
+        ancestor = ancestor.get_parent()
 
 func create_new_scene(scene_path_value: Variant, root_node_type: Variant = "Node2D", root_node_name: Variant = "root") -> bool:
     scene_path = _normalize_res_path(scene_path_value)
@@ -234,6 +251,8 @@ func configure_node(params: Dictionary) -> bool:
     if not node:
         return false
 
+    _prepare_nested_override(node)
+
     if not _apply_common_node_configuration(node, params):
         return false
 
@@ -249,6 +268,8 @@ func configure_control(params: Dictionary) -> bool:
     if not (node is Control):
         utils_script.log_error("Node is not a Control: " + str(params.get("node_path", "root")))
         return false
+
+    _prepare_nested_override(node)
 
     var control := node as Control
 
