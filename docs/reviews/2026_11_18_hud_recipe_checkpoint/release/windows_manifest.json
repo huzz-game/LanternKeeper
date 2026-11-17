@@ -1,0 +1,42 @@
+{
+  "ASSET_SOURCES.md": {
+    "bytes": 14366,
+    "sha256": "d8382719eea6eb3720eeee715ea1adc74fbb9e7a96e0e2a1ec58ecd47bfa4bc3"
+  },
+  "LanternKeeper.exe": {
+    "bytes": 162715024,
+    "sha256": "455e0b9e4ba403210391c4ecd8d0c931492901c98f6cf9a14175ffae63a6e894"
+  },
+  "licenses/godot_mit.txt": {
+    "bytes": 1149,
+    "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+  },
+  "licenses/godot_third_party.txt": {
+    "bytes": 100108,
+    "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
+  },
+  "licenses/lantern_result_serif_ofl.txt": {
+    "bytes": 4350,
+    "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6"
+  },
+  "licenses/lantern_result_serif_readme.md": {
+    "bytes": 1474,
+    "sha256": "2fe1cb6c23e7b4c35072ed2b3a69023bf837562ececeaa3fbee92e183c6b8aee"
+  },
+  "licenses/lantern_result_serif_sources.json": {
+    "bytes": 2862,
+    "sha256": "4419751e825d921b6e03b8dfc9900b87716e5197634e222b2db8be833178541c"
+  },
+  "licenses/noto_sans_sc_ofl.txt": {
+    "bytes": 4388,
+    "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+  },
+  "licenses/pixellab_2026_11_17.md": {
+    "bytes": 1802,
+    "sha256": "7740a51417071234f56f286a5e5309ff68eacd52fd385adaaf05ba0b56ede439"
+  },
+  "README.txt": {
+    "bytes": 169,
+    "sha256": "61cafd7739ba5c98ba6624b4a9c8dac751be758dd208e2dc86aa50c78ded9ecc"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "source_commit": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "original_reports_unchanged": true,
+  "artifacts": {
+    "windows": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\release_reports\\20261118_033820_18652\\LanternKeeper-v0.5.0-windows.zip",
+      "bytes": 91743916,
+      "sha256": "226ba45a5cf571030cbcfc37f24910eadfb22790a0cb819df4cf64d02cf84606"
+    },
+    "source": {
+      "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\release_reports\\20261118_033820_18652\\LanternKeeper-v0.5.0-source.zip",
+      "bytes": 168390883,
+      "sha256": "b55c209dffdc4374322f445dc7fe0532e04d6e61c253d0b4630a31eed1dd9277"
+    }
+  },
+  "original_report": "E:\\code\\huzz-game\\LanternKeeper_candidates\\2026_11_18_integrated_0339\\build\\release_reports\\20261118_033820_18652\\release.json",
+  "report_copy": "E:\\code\\huzz-game\\LanternKeeper\\build\\release_reports\\20261118_033820_18652\\release.json",
+  "ui_report_copy": "E:\\code\\huzz-game\\LanternKeeper\\build\\reports\\ui_suite\\20261118_033831_18968\\report.json"
+}
