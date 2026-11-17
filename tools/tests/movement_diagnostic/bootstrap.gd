@@ -16,10 +16,10 @@ func _run() -> void:
 	var options: Dictionary = decoded as Dictionary if decoded is Dictionary else {}
 	var failures: Array[String] = []
 	var autoloads: Dictionary = {}
-	for name: String in AUTOLOADS:
-		autoloads[name] = get_tree().root.get_node_or_null(NodePath(name)) != null
-		if not bool(autoloads[name]):
-			failures.append("Missing autoload: " + name)
+	for autoload_name: String in AUTOLOADS:
+		autoloads[autoload_name] = get_tree().root.get_node_or_null(NodePath(autoload_name)) != null
+		if not bool(autoloads[autoload_name]):
+			failures.append("Missing autoload: " + autoload_name)
 	if str(options.get("nonce", "")).length() != 32:
 		failures.append("Missing nonce/options")
 	print("MOVEMENT_PREFLIGHT_STARTED ", JSON.stringify({"nonce": options.get("nonce")}))
@@ -44,6 +44,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	result.merge({"ok": failures.is_empty(), "failures": failures,
 		"nonce": options.get("nonce"), "autoloads": autoloads, "audio_drained": drained,
+		"exe_path": OS.get_executable_path(),
 		"exe_sha256": FileAccess.get_sha256(OS.get_executable_path()),
 		"user_data_dir": OS.get_user_data_dir(), "resolution": [
 			get_tree().root.size.x, get_tree().root.size.y],

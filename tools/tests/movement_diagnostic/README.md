@@ -1,7 +1,9 @@
 # Movement diagnostic scheduler
 
-Status: tools implemented; first v1 baseline import exited cleanly but its metadata
-gate fail-stopped on 16 missing PNG import sidecars. No behavior or performance result.
+Status: tools implemented; v1 import correctly stopped on missing PNG metadata;
+v2 imported all three variants but first parse stopped on a bootstrap shadow warning.
+The warning and launcher/runtime identity checks are corrected in the next revision.
+No behavior or performance result.
 This is a separate editor-executable diagnostic, not a release benchmark or art approval.
 The production source and completed six-run release experiment are unchanged.
 
@@ -14,26 +16,37 @@ observer are copied byte-for-byte. The new driver only exists in isolated projec
 ```powershell
 build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/test_scheduler.py
 build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py
-build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --prepare --root E:/m3
+build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --prepare --root E:/m4
 ```
 
 Default invocation prints the schedule and cache-path precheck. `--prepare` requires
 a new root; it copies the already-frozen runtime and fixtures, not unrelated docs or
 another repository snapshot. It pins tools, source manifests, common observer and
-the exact 4.7.2 engine SHA, visual Python executable and Pillow/NumPy versions.
+the exact 4.7.2 console launcher SHA (`c8f0a6…`), actual engine EXE SHA (`ab1824…`),
+visual Python executable and Pillow/NumPy versions. The console launcher delegates
+to the sibling engine EXE; runtime evidence must identify that exact sibling path
+and hash, not mistake the small console wrapper for the running engine.
 Use the existing visual venv shown above; the default embedded Python has no Pillow.
 It does not launch an executable. Each project has its own
 import cache; every execution has new APPDATA/LOCALAPPDATA/TEMP directories. The
 path precheck includes the observed 64-hex shader directory and 40-hex cache file,
 plus a longer shader-class envelope, strictly below 240 characters.
 
+For the explicitly approved bootstrap-only correction, preparation may add
+`--reuse-imports E:/m3`. This verifies all old import evidence, complete production
+and instrumentation source hashes, and locked sidecars before copying each variant's
+cache into its own new directory. Only `diagnostic/bootstrap.gd` may differ; no links
+or shared writable cache are allowed. Cache provenance and initial hashes are retained.
+The three bounded imports still execute; this avoids decoding unchanged textures again,
+not any source, parser, state, or pixel validation gate.
+
 ## Assigned engine window only
 
 ```powershell
 # One stage per invocation; inspect its retained result before the next invocation.
-build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m3 --preflight-next
+build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m4 --preflight-next
 # Only after all 15 preflight stages pass, and a measurement window is assigned:
-build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m3 --measurement-next
+build/visual_venv/Scripts/python.exe tools/tests/movement_diagnostic/run_diagnostic.py --root E:/m4 --measurement-next
 ```
 
 Do not run these while another chat owns the engine window. No command loops,
@@ -55,8 +68,8 @@ Protocol v2 also admits exactly 16 missing MapFrame PNG `.import` files reviewed
 frozen baseline; `source_file`, cache path, destinations and every import parameter
 must match the committed metadata hash, excluding exactly one generated UID line.
 After first import the complete bytes, including UID, are locked. Unknown new files
-remain rejected. The failed v1 workspace `E:/m2` and its evidence are preserved;
-v2 uses the fresh `E:/m3` workspace, not a reset or retry of the failed batch.
+remain rejected. Failed workspaces `E:/m2` and `E:/m3` and their evidence are preserved;
+the corrected revision uses fresh `E:/m4`, not a reset or retry of a failed batch.
 
 The fixture manually advances 600 steps at 1/60 s with automatic callbacks frozen.
 It exercises native swept movement, zero motion, deterministic obstacle pursuit,

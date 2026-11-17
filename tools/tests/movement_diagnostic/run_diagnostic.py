@@ -24,6 +24,8 @@ PREPARED = ROOT / "build/movement_diagnostic_a8857ac"
 SOURCE = "a8857ac897db20b95ee9377b074e51b1d50cb4ab"
 ENGINE_SHA = "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643"
 ENGINE = Path("D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe")
+RUNTIME_ENGINE = ENGINE.with_name("Godot_v4.7.2-stable_win64.exe")
+RUNTIME_SHA = "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424"
 VARIANTS = ("baseline", "count_only", "timed")
 ORDER = ("baseline", "count_only", "timed", "count_only", "timed", "baseline",
          "timed", "baseline", "count_only")
@@ -125,12 +127,59 @@ def validate_generated_import(path: Path, name: str, expected: dict, templates: 
             "Import path/parameters differ from reviewed metadata: " + name)
 
 
-def prepare(root: Path) -> dict:
+def reuse_imports(root: Path, source_root: Path, projects: dict) -> dict:
+    """Copy (never share) validated imports; old failed workspace remains untouched."""
+    source_root = source_root.resolve()
+    require(source_root != root and not source_root.is_symlink() and not source_root.is_junction(),
+            "Reuse requires a distinct physical workspace")
+    old_spec, old_state = read(source_root / "spec.json"), read(source_root / "state.json")
+    require(old_spec["source_commit"] == SOURCE and old_spec["root"] == str(source_root)
+            and sha(source_root / "spec.json") == old_state["spec_sha256"], "Untrusted cache source")
+    require(old_state["measurement_done"] == 0, "Only preflight import caches may be reused")
+    require(all(any(row["stage"] == {"kind": "import", "variant": v, "timeout": 180}
+                    for row in old_state["completed"]) for v in VARIANTS), "Missing validated imports")
+    for row in old_state["completed"]:
+        for name, digest in row["files"].items():
+            require(sha(source_root / row["directory"] / name) == digest, "Changed old import evidence")
+    cache_hashes = {}
+    sidecars = old_state["import_sidecars"]
+    for variant in VARIANTS:
+        old_project = source_root / "p" / SHORT[variant]
+        new_project = root / "p" / SHORT[variant]
+        old_files = inventory(old_project)
+        require(set(old_files) == set(old_spec["projects"][variant]) | set(sidecars[variant]),
+                "Unknown old source file")
+        for name, digest in old_spec["projects"][variant].items():
+            require(old_files[name] == digest, "Old pinned source changed: " + name)
+            if name != "diagnostic/bootstrap.gd":
+                require(projects[variant].get(name) == digest,
+                        "Production/instrumentation source differs for cache reuse: " + name)
+                previous = (old_project / name).stat()
+                os.utime(new_project / name, ns=(previous.st_atime_ns, previous.st_mtime_ns))
+        for name, digest in sidecars[variant].items():
+            require(old_files[name] == digest, "Old imported sidecar changed")
+            shutil.copy2(old_project / name, new_project / name)
+        cache = old_project / ".godot"
+        require(cache.is_dir() and not cache.is_junction() and not cache.is_symlink(), "Missing real cache")
+        files = list(cache.rglob("*"))
+        require(not any(p.is_symlink() or p.is_junction() for p in files), "Linked cache forbidden")
+        cache_hashes[variant] = {p.relative_to(cache).as_posix(): sha(p) for p in files if p.is_file()}
+        shutil.copytree(cache, new_project / ".godot")
+        for name, digest in cache_hashes[variant].items():
+            require(sha(new_project / ".godot" / name) == digest, "Cache copy changed bytes")
+    return {"source_root": str(source_root), "source_spec_sha256": sha(source_root / "spec.json"),
+            "cache_initial_sha256": cache_hashes, "locked_sidecars": sidecars,
+            "allowed_helper_change": "diagnostic/bootstrap.gd", "shared_writable_cache": False}
+
+
+def prepare(root: Path, import_source: Path | None = None) -> dict:
     root = root.resolve()
     require(not root.exists(), "Use a new short root; never overwrite or reuse an earlier batch")
     visual = module(ROOT / "tools/visual_compare.py", "movement_visual_dependency_check")
     path_report = path_precheck(root)
     require(ENGINE.is_file() and sha(ENGINE) == ENGINE_SHA, "Pinned engine bytes differ")
+    require(RUNTIME_ENGINE.is_file() and sha(RUNTIME_ENGINE) == RUNTIME_SHA,
+            "Pinned actual engine bytes differ")
     plan = read(PREPARED / "run_plan.json")
     require(plan["source_commit"] == SOURCE, "Prepared base differs")
     require(tuple(row["variant"] for row in plan["measurement"]) == ORDER, "Nine-run order differs")
@@ -177,14 +226,18 @@ def prepare(root: Path) -> dict:
         (destination / "override.cfg").write_bytes(override(BOOT))
         projects[variant] = inventory(destination)
     spec = {"protocol": PROTOCOL, "source_commit": SOURCE, "engine": str(ENGINE),
-            "engine_sha256": ENGINE_SHA, "pins": pins, "projects": projects,
+            "engine_sha256": ENGINE_SHA, "runtime_engine": str(RUNTIME_ENGINE),
+            "runtime_sha256": RUNTIME_SHA, "pins": pins, "projects": projects,
             "preflight": stages(), "measurement_order": ORDER, "root": str(root),
             "python": str(Path(sys.executable).resolve()),
             "numpy": visual.np.__version__, "pillow": visual.pillow_version,
             "generated_imports": read(HERE / "expected_generated_imports.json")}
+    reused = reuse_imports(root, import_source, projects) if import_source else {}
+    spec["import_cache_provenance"] = reused
     write(root / "spec.json", spec)
     write(root / "state.json", {"spec_sha256": sha(root / "spec.json"), "status": "ready",
-                               "preflight_done": 0, "measurement_done": 0, "completed": []})
+                               "preflight_done": 0, "measurement_done": 0, "completed": [],
+                               "import_sidecars": reused.get("locked_sidecars", {})})
     return {"prepared": str(root), "engine_started": False, "preflight_stages": len(stages()),
             "measurement_samples": 9, "status": "awaiting_assigned_engine_window"}
 
@@ -200,6 +253,8 @@ def verify(root: Path, spec: dict, state: dict) -> None:
     require(spec["preflight"] == stages() and tuple(spec["measurement_order"]) == ORDER,
             "Schedule changed")
     require(sha(ENGINE) == ENGINE_SHA, "Engine changed")
+    require(sha(RUNTIME_ENGINE) == RUNTIME_SHA and spec["runtime_sha256"] == RUNTIME_SHA
+            and spec["runtime_engine"] == str(RUNTIME_ENGINE), "Actual engine changed")
     path_precheck(root)
     for name, digest in spec["pins"].items():
         require(sha(Path(name)) == digest, "Pinned tool/observer changed: " + name)
@@ -283,7 +338,8 @@ def validate_preflight(report: dict, request: dict, log: str) -> None:
     require(report.get("ok") is True and not report.get("failures"), "Preflight failure")
     require(report.get("nonce") == options["nonce"] and report.get("audio_drained") is True,
             "Wrong preflight nonce or undrained audio")
-    require(report.get("exe_sha256") == ENGINE_SHA and report.get("source_commit") == SOURCE,
+    require(report.get("exe_sha256") == RUNTIME_SHA and report.get("source_commit") == SOURCE
+            and Path(report["exe_path"]).resolve() == RUNTIME_ENGINE.resolve(),
             "Wrong engine/source provenance")
     require(Path(report["user_data_dir"]).resolve().is_relative_to(Path(request["user_root"])),
             "User data escaped short isolation")
@@ -355,8 +411,8 @@ def validate_measurement(report: dict, request: dict, log: str) -> None:
     for row in report["population_samples_4hz"]:
         require(row["active_enemies"] == 180 and row["pool"] == POOL, "Pool drift")
     integrity = report["integrity"]
-    require(integrity["exe_sha256"] == ENGINE_SHA
-            and Path(integrity["exe_path"]).resolve() == ENGINE.resolve(), "Wrong actual engine")
+    require(integrity["exe_sha256"] == RUNTIME_SHA
+            and Path(integrity["exe_path"]).resolve() == RUNTIME_ENGINE.resolve(), "Wrong actual engine")
     require(Path(integrity["user_data_dir"]).resolve().is_relative_to(Path(request["user_root"])),
             "User data escaped isolation")
     require(integrity["entry_scene"] == OBSERVER and integrity["current_scene"] == OBSERVER,
@@ -452,7 +508,7 @@ def next_stage(root: Path, measurement: bool) -> dict:
             (project / "override.cfg").write_bytes(override(scene))
             options = {"nonce": uuid.uuid4().hex, "source_commit": SOURCE,
                        "diagnostic_variant": stage["variant"], "mode": stage["kind"], "seed": 1117,
-                       "exe_sha256": ENGINE_SHA, "report_path": str(directory / "report.json"),
+                       "exe_sha256": RUNTIME_SHA, "report_path": str(directory / "report.json"),
                        "image_dir": str(directory), "screenshot_path": str(directory / "sample.png"),
                        "case": "stress_180_fixture", "warmup_seconds": 10, "sample_seconds": 20,
                        "runtime_resource_sha256": {"res://" + name: digest for name, digest in
@@ -522,14 +578,17 @@ def next_stage(root: Path, measurement: bool) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("E:/m3"))
+    parser.add_argument("--root", type=Path, default=Path("E:/m4"))
+    parser.add_argument("--reuse-imports", type=Path,
+                        help="With --prepare only: copy a validated prior import cache after source checks")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--prepare", action="store_true")
     action.add_argument("--preflight-next", action="store_true")
     action.add_argument("--measurement-next", action="store_true")
     args = parser.parse_args()
+    require(not args.reuse_imports or args.prepare, "--reuse-imports requires --prepare")
     if args.prepare:
-        result = prepare(args.root)
+        result = prepare(args.root, args.reuse_imports)
     elif args.preflight_next or args.measurement_next:
         result = next_stage(args.root, args.measurement_next)
     else:

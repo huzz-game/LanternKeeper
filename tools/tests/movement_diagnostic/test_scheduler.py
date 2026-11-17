@@ -26,6 +26,39 @@ def snapshot(mode="count_only"):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_cache_reuse_rejects_changed_production_and_never_shares_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, target = Path(directory) / "old", Path(directory) / "new"
+            source.mkdir()
+            target.mkdir()
+            old_projects, new_projects = {}, {}
+            for variant in runner.VARIANTS:
+                old = source / "p" / runner.SHORT[variant]
+                new = target / "p" / runner.SHORT[variant]
+                for project in (old, new):
+                    (project / "diagnostic").mkdir(parents=True)
+                    (project / "production.gd").write_text("fixed", encoding="utf-8")
+                (old / "diagnostic/bootstrap.gd").write_text("before", encoding="utf-8")
+                (new / "diagnostic/bootstrap.gd").write_text("after", encoding="utf-8")
+                (old / ".godot").mkdir()
+                (old / ".godot/cache.bin").write_bytes(b"cache")
+                old_projects[variant] = runner.inventory(old)
+                new_projects[variant] = runner.inventory(new)
+            runner.write(source / "spec.json", {"source_commit": runner.SOURCE,
+                         "root": str(source.resolve()), "projects": old_projects})
+            runner.write(source / "state.json", {"spec_sha256": runner.sha(source / "spec.json"),
+                         "measurement_done": 0, "import_sidecars": {v: {} for v in runner.VARIANTS},
+                         "completed": [{"stage": {"kind": "import", "variant": v, "timeout": 180},
+                                        "files": {}} for v in runner.VARIANTS]})
+            changed = copy.deepcopy(new_projects)
+            changed["baseline"]["production.gd"] = "different"
+            with self.assertRaisesRegex(ValueError, "Production/instrumentation"):
+                runner.reuse_imports(target, source, changed)
+            result = runner.reuse_imports(target, source, new_projects)
+            self.assertFalse(result["shared_writable_cache"])
+            (target / "p/b/.godot/cache.bin").write_bytes(b"changed copy")
+            self.assertEqual((source / "p/b/.godot/cache.bin").read_bytes(), b"cache")
+
     def test_import_metadata_only_exempts_generated_uid(self):
         name = "ui/example.png.import"
         original = (b'[remap]\nuid="uid://abc"\npath="res://.godot/imported/example.ctex"\n'
@@ -139,7 +172,8 @@ class EvidenceTests(unittest.TestCase):
                                                "render_gpu_ms", "probe_ms")},
                   "end_run_state": {"page": "hud"}, "initial_pool": runner.POOL,
                   "population_samples_4hz": [{"active_enemies": 180, "pool": runner.POOL}],
-                  "integrity": {"exe_sha256": runner.ENGINE_SHA, "exe_path": str(runner.ENGINE),
+                  "integrity": {"exe_sha256": runner.RUNTIME_SHA,
+                                "exe_path": str(runner.RUNTIME_ENGINE),
                                 "user_data_dir": request["user_root"] + "/Godot",
                                 "entry_scene": runner.OBSERVER, "current_scene": runner.OBSERVER,
                                 "runtime_resource_sha256": {},
@@ -161,6 +195,10 @@ class EvidenceTests(unittest.TestCase):
                 altered["raw"]["frame_ms"] = replacement
                 with self.assertRaises(ValueError):
                     runner.validate_measurement(altered, request, log)
+            altered = copy.deepcopy(report)
+            altered["integrity"]["exe_sha256"] = runner.ENGINE_SHA
+            with self.assertRaisesRegex(ValueError, "actual engine"):
+                runner.validate_measurement(altered, request, log)
 
     def test_fixed_state_comparison_preserves_pixel_mismatch_artifacts(self):
         # Real visual_compare, tiny synthetic PNGs: alpha-only changes cannot pass.
