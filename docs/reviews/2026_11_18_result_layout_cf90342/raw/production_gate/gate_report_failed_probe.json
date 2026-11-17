@@ -1,0 +1,105 @@
+{
+  "status": "failed",
+  "production_head": "eecd2ee75bbedc2ad750225a83ad1709d7dffdaa",
+  "source_hashes": {
+    "ui/run_end/reference_result/reference_result.tscn": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+    "ui/run_end/reference_result/result_flower_map.tscn": "4521424cdd4ec6c083d22f73bf79b5917afe9813adfb491b54d60b9ed9260fbc",
+    "ui/run_end/reference_result/map_display_clip.gdshader": "ae9be7d19066e81177b6901717f19ea1b58e18ca98847105ea110ec1a3c4843f",
+    "ui/run_end/reference_result/map_display_clip.tres": "6e5ab3e5236eb47638842f9ad9337ff5b717caa25f1969190daaf2ff98fb0b44",
+    "ui/run_end/reference_result/test_result_view.gd": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d"
+  },
+  "source_base": "cca4dee plus approved local changes; not original cca4dee natural-chain evidence",
+  "steps": [
+    {
+      "step": "lint",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\lint.log"
+    },
+    {
+      "step": "import",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\import.log"
+    },
+    {
+      "step": "validate",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\validate.log"
+    },
+    {
+      "step": "tests",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\tests.log"
+    },
+    {
+      "step": "run",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\run.log"
+    },
+    {
+      "step": "smoke",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\smoke.log"
+    },
+    {
+      "step": "probe",
+      "exit": 4294967295,
+      "diagnostic_errors": [
+        "SCRIPT ERROR: Compile Error: Identifier not found: AudioManager",
+        "ERROR: Failed to load script \"res://game/night/lantern_keeper.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://game/night/night_world.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://entities/player/ah_ying/lantern_hero.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://entities/enemies/shadows/shadow_enemy.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://assets/vfx/bloom_burst.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://ui/night/night_shell.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://ui/menus/reference_options/reference_options.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://ui/touch_controls/night_touch_controls/night_touch_controls.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://ui/touch_controls/virtual_joystick.gd\" with error \"Compilation failed\".",
+        "SCRIPT ERROR: Compile Error: Identifier not found: Settings",
+        "ERROR: Failed to load script \"res://ui/input_settings/input_settings.gd\" with error \"Compilation failed\".",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: In Object of type 'Control': Attempt to connect nonexistent signal 'command_requested' to callable 'Control::_on_page_command_requested'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.",
+        "ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.",
+        "ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'choices_requested' to callable 'Node::_on_choices_requested'.",
+        "ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'dawn_reached' to callable 'Node::_on_dawn_reached'.",
+        "ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'notice_posted' to callable 'Control::post_notice'.",
+        "ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'player_fell' to callable 'Node::_on_player_fell'.",
+        "ERROR: In Object of type 'Control': Attempt to connect nonexistent signal 'command_requested' to callable 'Node::_on_command_requested'.",
+        "ERROR: In Object of type 'Control': Attempt to connect nonexistent signal 'closed' to callable 'Node::_on_input_settings_closed'.",
+        "SCRIPT ERROR: Invalid call. Nonexistent function 'start_run (via call)' in base 'Node'."
+      ],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\probe.log"
+    }
+  ],
+  "committed": false,
+  "failure": "probe failed; diagnostics retained"
+}

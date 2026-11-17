@@ -1,0 +1,147 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)
+
+SCRIPT ERROR: Compile Error: Identifier not found: AudioManager
+   at: GDScript::reload (res://game/night/lantern_keeper.gd:45)
+ERROR: Failed to load script "res://game/night/lantern_keeper.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://game/night/night_world.gd:207)
+ERROR: Failed to load script "res://game/night/night_world.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://entities/player/ah_ying/lantern_hero.gd:54)
+ERROR: Failed to load script "res://entities/player/ah_ying/lantern_hero.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://entities/enemies/shadows/shadow_enemy.gd:157)
+ERROR: Failed to load script "res://entities/enemies/shadows/shadow_enemy.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://assets/vfx/bloom_burst.gd:24)
+ERROR: Failed to load script "res://assets/vfx/bloom_burst.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://ui/night/night_shell.gd:159)
+ERROR: Failed to load script "res://ui/night/night_shell.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://ui/menus/reference_options/reference_options.gd:18)
+ERROR: Failed to load script "res://ui/menus/reference_options/reference_options.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://ui/touch_controls/night_touch_controls/night_touch_controls.gd:121)
+ERROR: Failed to load script "res://ui/touch_controls/night_touch_controls/night_touch_controls.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://ui/touch_controls/virtual_joystick.gd:20)
+ERROR: Failed to load script "res://ui/touch_controls/virtual_joystick.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Compile Error: Identifier not found: Settings
+   at: GDScript::reload (res://ui/input_settings/input_settings.gd:54)
+ERROR: Failed to load script "res://ui/input_settings/input_settings.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: In Object of type 'Control': Attempt to connect nonexistent signal 'command_requested' to callable 'Control::_on_page_command_requested'.
+   at: connect (core/object/object.cpp:1550)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: Cannot connect to 'pressed': the provided callable is not valid: 'Control::_on_binding_pressed'.
+   at: connect (core/object/object.cpp:1529)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'choices_requested' to callable 'Node::_on_choices_requested'.
+   at: connect (core/object/object.cpp:1550)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'dawn_reached' to callable 'Node::_on_dawn_reached'.
+   at: connect (core/object/object.cpp:1550)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'notice_posted' to callable 'Control::post_notice'.
+   at: connect (core/object/object.cpp:1550)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: In Object of type 'Node2D': Attempt to connect nonexistent signal 'player_fell' to callable 'Node::_on_player_fell'.
+   at: connect (core/object/object.cpp:1550)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: In Object of type 'Control': Attempt to connect nonexistent signal 'command_requested' to callable 'Node::_on_command_requested'.
+   at: connect (core/object/object.cpp:1550)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+ERROR: In Object of type 'Control': Attempt to connect nonexistent signal 'closed' to callable 'Node::_on_input_settings_closed'.
+   at: connect (core/object/object.cpp:1550)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:22)
+SCRIPT ERROR: Invalid call. Nonexistent function 'start_run (via call)' in base 'Node'.
+   at: _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:33)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://build/result_landscape/layout_cca4dee/production_probe.gd:33)

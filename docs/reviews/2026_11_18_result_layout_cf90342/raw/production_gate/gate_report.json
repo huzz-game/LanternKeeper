@@ -1,0 +1,64 @@
+{
+  "status": "engine_checks_passed_pending_offline_probe_review",
+  "production_head": "eecd2ee75bbedc2ad750225a83ad1709d7dffdaa",
+  "source_hashes": {
+    "ui/run_end/reference_result/reference_result.tscn": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+    "ui/run_end/reference_result/result_flower_map.tscn": "4521424cdd4ec6c083d22f73bf79b5917afe9813adfb491b54d60b9ed9260fbc",
+    "ui/run_end/reference_result/map_display_clip.gdshader": "ae9be7d19066e81177b6901717f19ea1b58e18ca98847105ea110ec1a3c4843f",
+    "ui/run_end/reference_result/map_display_clip.tres": "6e5ab3e5236eb47638842f9ad9337ff5b717caa25f1969190daaf2ff98fb0b44",
+    "ui/run_end/reference_result/test_result_view.gd": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d"
+  },
+  "source_base": "cca4dee plus approved local changes; not original cca4dee natural-chain evidence",
+  "steps": [
+    {
+      "step": "lint",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\lint.log"
+    },
+    {
+      "step": "import",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\import.log"
+    },
+    {
+      "step": "validate",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\validate.log"
+    },
+    {
+      "step": "tests",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\tests.log"
+    },
+    {
+      "step": "run",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\run.log"
+    },
+    {
+      "step": "smoke",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\smoke.log"
+    },
+    {
+      "step": "probe",
+      "exit": 0,
+      "diagnostic_errors": [],
+      "log": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\probe.log"
+    }
+  ],
+  "committed": false,
+  "historical_failure": "probe_failed_preload.log: early main-scene preload before autoload registration; diagnostic script corrected only",
+  "source_unchanged": true,
+  "generated_shader_uid": {
+    "file": "ui/run_end/reference_result/map_display_clip.gdshader.uid",
+    "text": "uid://1fky8y6v1g5g",
+    "sha256": "d11f4a7d05603252248210da61bb022fa9d3eeb7fc4bcd7ad424ba3b5a1ddb68"
+  }
+}

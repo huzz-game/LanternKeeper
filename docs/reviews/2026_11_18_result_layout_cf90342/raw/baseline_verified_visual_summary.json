@@ -1,0 +1,2621 @@
+{
+  "victory": {
+    "full": {
+      "mae": 32.54699838307003,
+      "rmse": 58.54457360408031,
+      "psnr_db": 12.781070663387046,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 255.0,
+      "exact_equal": false,
+      "changed_pixels": 1546829,
+      "changed_fraction": 0.9831423610228354,
+      "compared_pixels": 1573352,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.4345015895403039,
+        "minimum": -0.9760210147276317,
+        "p05": -0.1545727049250727,
+        "window_size": 7,
+        "valid_windows": 1557710,
+        "total_windows": 1557710,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 139.201171875,
+      "max_tile_changed_fraction": 1.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            1472,
+            416,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 139.201171875,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1504,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 130.72721354166666,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 128.31803385416666,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 118.73763020833333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            384,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 110.41536458333333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1152,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 108.63606770833333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            992,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 104.34993489583333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 102.92122395833333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            416,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 101.2431640625,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            992,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 100.96940104166667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            480,
+            544,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 100.01790364583333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1152,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 95.16341145833333,
+          "changed_fraction": 1.0
+        }
+      ],
+      "failures": [
+        "mae=32.546998 > max_mae=0.25",
+        "rmse=58.544574 > max_rmse=1.0",
+        "changed_fraction=0.98314236 > max_changed_fraction=0.001",
+        "max_tile_mae=139.20117 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+        "ssim=0.43450159 < min_ssim=0.999"
+      ],
+      "passed": false
+    },
+    "regions": [
+      {
+        "mae": 42.788150927663125,
+        "rmse": 67.05015451188832,
+        "psnr_db": 11.6028079489437,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 253.0,
+        "exact_equal": false,
+        "changed_pixels": 479517,
+        "changed_fraction": 0.999618511569731,
+        "compared_pixels": 479700,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.24133011599787577,
+          "minimum": -0.8747055962843663,
+          "p05": -0.15445310332870046,
+          "window_size": 7,
+          "valid_windows": 471306,
+          "total_windows": 471306,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 105.78873697916667,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              320,
+              256,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 105.78873697916667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              352,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 101.58463541666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              384,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 98.1748046875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 97.32161458333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              544,
+              160,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 89.88704427083333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              480,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 88.80794270833333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              320,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 88.08528645833333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 87.88606770833333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              384,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 87.546875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              672,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 85.65690104166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              256,
+              320,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 85.2724609375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              448,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 85.18294270833333,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "map_and_photo",
+        "rect": [
+          60,
+          185,
+          820,
+          585
+        ],
+        "failures": [
+          "mae=42.788151 > max_mae=0.25",
+          "rmse=67.050155 > max_rmse=1.0",
+          "changed_fraction=0.99961851 > max_changed_fraction=0.001",
+          "max_tile_mae=105.78874 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.24133012 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 35.17470821416027,
+        "rmse": 64.76723544737423,
+        "psnr_db": 11.903696411950177,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 331524,
+        "changed_fraction": 0.998115309348186,
+        "compared_pixels": 332150,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.437695009077295,
+          "minimum": -0.8809198828410503,
+          "p05": -0.11026293917519493,
+          "window_size": 7,
+          "valid_windows": 325076,
+          "total_windows": 325076,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 140.15852864583334,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              608,
+              64,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 140.15852864583334,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              256,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 132.36555989583334,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              128,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 130.77311197916666,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 129.92936197916666,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              288,
+              64,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 118.59212239583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 113.3515625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 106.52506510416667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              128,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 105.39192708333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              480,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 99.64615885416667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 99.44368489583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 98.541015625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 95.3955078125,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "equipment_and_detail",
+        "rect": [
+          884,
+          315,
+          730,
+          455
+        ],
+        "failures": [
+          "mae=35.174708 > max_mae=0.25",
+          "rmse=64.767235 > max_rmse=1.0",
+          "changed_fraction=0.99811531 > max_changed_fraction=0.001",
+          "max_tile_mae=140.15853 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.43769501 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 20.742561325262823,
+        "rmse": 47.026345590199384,
+        "psnr_db": 14.68397898662831,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 113837,
+        "changed_fraction": 0.9066342784326219,
+        "compared_pixels": 125560,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.6182825763494847,
+          "minimum": -0.9652834439828302,
+          "p05": -0.1756047332512031,
+          "window_size": 7,
+          "valid_windows": 120184,
+          "total_windows": 120184,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 72.67252604166667,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              608,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 69.83072916666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 63.158528645833336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 59.733072916666664,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              448,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 59.305013020833336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 57.770182291666664,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 41.470377604166664,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 39.59375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              448,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 33.802734375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 26.483072916666668,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              224,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 24.1396484375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              32,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 23.7509765625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              288,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 22.0654296875,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "statistics_unchanged",
+        "rect": [
+          884,
+          148,
+          730,
+          172
+        ],
+        "failures": [
+          "mae=20.742561 > max_mae=0.25",
+          "rmse=47.026346 > max_rmse=1.0",
+          "changed_fraction=0.90663428 > max_changed_fraction=0.001",
+          "max_tile_mae=72.672526 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.61828258 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 35.047960223537146,
+        "rmse": 64.0002384965354,
+        "psnr_db": 12.007171761021269,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 202741,
+        "changed_fraction": 0.9997090729783037,
+        "compared_pixels": 202800,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.5030407265078108,
+          "minimum": -0.9523420687399717,
+          "p05": -0.2741492086085326,
+          "window_size": 7,
+          "valid_windows": 192696,
+          "total_windows": 192696,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 93.72916666666667,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              576,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 93.72916666666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              512,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 93.57291666666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              1472,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 92.640625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              544,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 89.328125,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 88.77604166666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              480,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 88.359375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              32,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 87.23958333333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              960,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 87.22916666666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              864,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 87.22395833333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 87.15104166666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              992,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 87.08333333333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              128,
+              32,
+              2
+            ],
+            "compared_pixels": 64,
+            "mae": 86.96354166666667,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "footer",
+        "rect": [
+          60,
+          775,
+          1560,
+          130
+        ],
+        "failures": [
+          "mae=35.04796 > max_mae=0.25",
+          "rmse=64.000238 > max_rmse=1.0",
+          "changed_fraction=0.99970907 > max_changed_fraction=0.001",
+          "max_tile_mae=93.729167 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.50304073 < min_ssim=0.999"
+        ],
+        "passed": false
+      }
+    ],
+    "passed": false
+  },
+  "save_failed": {
+    "full": {
+      "mae": 33.26064817875042,
+      "rmse": 59.52170145359736,
+      "psnr_db": 12.637296864459252,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 255.0,
+      "exact_equal": false,
+      "changed_pixels": 1548515,
+      "changed_fraction": 0.9842139584784587,
+      "compared_pixels": 1573352,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.41745008693275615,
+        "minimum": -0.9592614909076476,
+        "p05": -0.18326564023908729,
+        "window_size": 7,
+        "valid_windows": 1557710,
+        "total_windows": 1557710,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 136.99609375,
+      "max_tile_changed_fraction": 1.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            1472,
+            416,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 136.99609375,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1504,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 129.98404947916666,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 126.84407552083333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 116.107421875,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            384,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 110.00748697916667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1152,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 105.26822916666667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            992,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 102.08203125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 101.50260416666667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            416,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 100.36067708333333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            480,
+            544,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 97.99934895833333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            992,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 97.869140625,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1504,
+            416,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 95.0419921875,
+          "changed_fraction": 1.0
+        }
+      ],
+      "failures": [
+        "mae=33.260648 > max_mae=0.25",
+        "rmse=59.521701 > max_rmse=1.0",
+        "changed_fraction=0.98421396 > max_changed_fraction=0.001",
+        "max_tile_mae=136.99609 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+        "ssim=0.41745009 < min_ssim=0.999"
+      ],
+      "passed": false
+    },
+    "regions": [
+      {
+        "mae": 43.428968105065664,
+        "rmse": 67.54444209026975,
+        "psnr_db": 11.53901123251229,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 479602,
+        "changed_fraction": 0.9997957056493642,
+        "compared_pixels": 479700,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.23654387723456535,
+          "minimum": -0.9232309690576853,
+          "p05": -0.1627078581232455,
+          "window_size": 7,
+          "valid_windows": 471306,
+          "total_windows": 471306,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 105.61360677083333,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              320,
+              256,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 105.61360677083333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              352,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 100.80403645833333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              384,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 96.70247395833333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 96.1328125,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              320,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 94.56119791666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              384,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 93.75260416666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              480,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 91.11881510416667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              384,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 89.62727864583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              544,
+              160,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 89.33268229166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 88.06510416666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 87.51432291666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              320,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 87.38151041666667,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "map_and_photo",
+        "rect": [
+          60,
+          185,
+          820,
+          585
+        ],
+        "failures": [
+          "mae=43.428968 > max_mae=0.25",
+          "rmse=67.544442 > max_rmse=1.0",
+          "changed_fraction=0.99979571 > max_changed_fraction=0.001",
+          "max_tile_mae=105.61361 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.23654388 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 35.78166691755733,
+        "rmse": 65.4577449131143,
+        "psnr_db": 11.811582821949646,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 253.0,
+        "exact_equal": false,
+        "changed_pixels": 331547,
+        "changed_fraction": 0.9981845551708566,
+        "compared_pixels": 332150,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.4297258570394429,
+          "minimum": -0.8515704665184722,
+          "p05": -0.11246762566152518,
+          "window_size": 7,
+          "valid_windows": 325076,
+          "total_windows": 325076,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 139.62109375,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              608,
+              64,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 139.62109375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              256,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 130.8974609375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 128.11848958333334,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              128,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 128.09602864583334,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              288,
+              64,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 116.31119791666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 113.228515625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 104.4326171875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              128,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 102.67838541666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 96.81477864583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 96.341796875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              480,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 96.23177083333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 94.7451171875,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "equipment_and_detail",
+        "rect": [
+          884,
+          315,
+          730,
+          455
+        ],
+        "failures": [
+          "mae=35.781667 > max_mae=0.25",
+          "rmse=65.457745 > max_rmse=1.0",
+          "changed_fraction=0.99818456 > max_changed_fraction=0.001",
+          "max_tile_mae=139.62109 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.42972586 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 20.514651693745353,
+        "rmse": 46.556459328126515,
+        "psnr_db": 14.771204722546544,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 115235,
+        "changed_fraction": 0.9177683975788468,
+        "compared_pixels": 125560,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.6206526724427347,
+          "minimum": -0.9592614909086621,
+          "p05": -0.17120005600638205,
+          "window_size": 7,
+          "valid_windows": 120184,
+          "total_windows": 120184,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 69.89908854166667,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              96,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 63.033203125,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 59.326822916666664,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 57.334309895833336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 40.034830729166664,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 39.654622395833336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              448,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 33.273763020833336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              256,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 29.971028645833332,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 25.880533854166668,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              32,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 23.079427083333332,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              224,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 22.900390625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              288,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 21.729166666666668,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              128,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 21.665364583333332,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "statistics_unchanged",
+        "rect": [
+          884,
+          148,
+          730,
+          172
+        ],
+        "failures": [
+          "mae=20.514652 > max_mae=0.25",
+          "rmse=46.556459 > max_rmse=1.0",
+          "changed_fraction=0.9177684 > max_changed_fraction=0.001",
+          "max_tile_mae=69.899089 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.62065267 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 41.35319690992768,
+        "rmse": 71.83333087357043,
+        "psnr_db": 11.00428351056513,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 200800,
+        "changed_fraction": 0.9901380670611439,
+        "compared_pixels": 202800,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.34299526773397626,
+          "minimum": -0.9184799518644066,
+          "p05": -0.31544727145095824,
+          "window_size": 7,
+          "valid_windows": 192696,
+          "total_windows": 192696,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 82.470703125,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              672,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 82.470703125,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              544,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 82.30598958333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              736,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 80.62923177083333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 80.28352864583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              448,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 80.11360677083333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 78.45768229166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              1056,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 77.876953125,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              704,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 77.41764322916667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              800,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 76.55208333333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              512,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 75.400390625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              320,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 74.796875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              352,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 74.74674479166667,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "footer",
+        "rect": [
+          60,
+          775,
+          1560,
+          130
+        ],
+        "failures": [
+          "mae=41.353197 > max_mae=0.25",
+          "rmse=71.833331 > max_rmse=1.0",
+          "changed_fraction=0.99013807 > max_changed_fraction=0.001",
+          "max_tile_mae=82.470703 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.34299527 < min_ssim=0.999"
+        ],
+        "passed": false
+      }
+    ],
+    "passed": false
+  },
+  "revive": {
+    "full": {
+      "mae": 33.12053649363482,
+      "rmse": 59.16345436942614,
+      "psnr_db": 12.689733145392628,
+      "psnr_infinite": false,
+      "alpha_mae": 0.0,
+      "max_channel_error": 255.0,
+      "exact_equal": false,
+      "changed_pixels": 1554051,
+      "changed_fraction": 0.9877325608001261,
+      "compared_pixels": 1573352,
+      "coverage": 1.0,
+      "ssim": {
+        "mean": 0.41817631476975164,
+        "minimum": -0.9519113875199711,
+        "p05": -0.18286085135015911,
+        "window_size": 7,
+        "valid_windows": 1557710,
+        "total_windows": 1557710,
+        "method": "uniform local luminance SSIM, population moments, valid windows only"
+      },
+      "max_tile_mae": 133.466796875,
+      "max_tile_changed_fraction": 1.0,
+      "tile_size": 32,
+      "worst_tiles": [
+        {
+          "rect": [
+            1472,
+            416,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 133.466796875,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1504,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 128.14420572916666,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 124.5234375,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 112.96907552083333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            384,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 108.59602864583333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1152,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 102.21158854166667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            992,
+            448,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 100.03678385416667,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            1472,
+            384,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 99.61458333333333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            416,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 99.19270833333333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            480,
+            544,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 95.9033203125,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            992,
+            672,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 95.81966145833333,
+          "changed_fraction": 1.0
+        },
+        {
+          "rect": [
+            416,
+            640,
+            32,
+            32
+          ],
+          "compared_pixels": 1024,
+          "mae": 95.099609375,
+          "changed_fraction": 1.0
+        }
+      ],
+      "failures": [
+        "mae=33.120536 > max_mae=0.25",
+        "rmse=59.163454 > max_rmse=1.0",
+        "changed_fraction=0.98773256 > max_changed_fraction=0.001",
+        "max_tile_mae=133.4668 > max_tile_mae=1.0",
+        "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+        "ssim=0.41817631 < min_ssim=0.999"
+      ],
+      "passed": false
+    },
+    "regions": [
+      {
+        "mae": 43.50573066499896,
+        "rmse": 67.30141488421528,
+        "psnr_db": 11.57031971797428,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 479444,
+        "changed_fraction": 0.9994663331248697,
+        "compared_pixels": 479700,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.23530991966618156,
+          "minimum": -0.9519113875201288,
+          "p05": -0.16254313858842384,
+          "window_size": 7,
+          "valid_windows": 471306,
+          "total_windows": 471306,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 105.09830729166667,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              320,
+              256,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 105.09830729166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              352,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 99.86783854166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              384,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 96.00846354166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 94.71158854166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              320,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 93.232421875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              384,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 90.9326171875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              480,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 88.31412760416667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              544,
+              160,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 87.65983072916667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              480,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 87.54915364583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              384,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 87.2216796875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              352,
+              448,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 86.560546875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              416,
+              512,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 86.39420572916667,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "map_and_photo",
+        "rect": [
+          60,
+          185,
+          820,
+          585
+        ],
+        "failures": [
+          "mae=43.505731 > max_mae=0.25",
+          "rmse=67.301415 > max_rmse=1.0",
+          "changed_fraction=0.99946633 > max_changed_fraction=0.001",
+          "max_tile_mae=105.09831 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.23530992 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 35.72219479150986,
+        "rmse": 65.31847153500321,
+        "psnr_db": 11.830083336523172,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 331666,
+        "changed_fraction": 0.9985428270359777,
+        "compared_pixels": 332150,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.4308540101192177,
+          "minimum": -0.8280044905450779,
+          "p05": -0.11668305192529899,
+          "window_size": 7,
+          "valid_windows": 325076,
+          "total_windows": 325076,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 137.7919921875,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              608,
+              64,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 137.7919921875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              256,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 129.17350260416666,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 126.109375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              128,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 125.19498697916667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              288,
+              64,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 113.060546875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 111.72330729166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 102.03580729166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              128,
+              352,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 100.04134114583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              288,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 94.20084635416667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 94.08919270833333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 93.87727864583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              96,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 93.318359375,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "equipment_and_detail",
+        "rect": [
+          884,
+          315,
+          730,
+          455
+        ],
+        "failures": [
+          "mae=35.722195 > max_mae=0.25",
+          "rmse=65.318472 > max_rmse=1.0",
+          "changed_fraction=0.99854283 > max_changed_fraction=0.001",
+          "max_tile_mae=137.79199 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.43085401 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 20.625063714558777,
+        "rmse": 46.30048215133519,
+        "psnr_db": 14.819093337100156,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 255.0,
+        "exact_equal": false,
+        "changed_pixels": 119317,
+        "changed_fraction": 0.950278751194648,
+        "compared_pixels": 125560,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.6163914846809455,
+          "minimum": -0.9395910664756584,
+          "p05": -0.1535959316832967,
+          "window_size": 7,
+          "valid_windows": 120184,
+          "total_windows": 120184,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 69.75065104166667,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              608,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 69.75065104166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 62.7822265625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 58.0146484375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              448,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 56.917317708333336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              640,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 56.732747395833336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 39.5458984375,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              64,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 39.343424479166664,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              256,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 39.233723958333336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              96,
+              128,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 37.987630208333336,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              256,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 29.624348958333332,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 26.057942708333332,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              224,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 22.464518229166668,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "statistics_unchanged",
+        "rect": [
+          884,
+          148,
+          730,
+          172
+        ],
+        "failures": [
+          "mae=20.625064 > max_mae=0.25",
+          "rmse=46.300482 > max_rmse=1.0",
+          "changed_fraction=0.95027875 > max_changed_fraction=0.001",
+          "max_tile_mae=69.750651 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.61639148 < min_ssim=0.999"
+        ],
+        "passed": false
+      },
+      {
+        "mae": 40.083464825772516,
+        "rmse": 70.47071113269446,
+        "psnr_db": 11.170630527407837,
+        "psnr_infinite": false,
+        "alpha_mae": 0.0,
+        "max_channel_error": 254.0,
+        "exact_equal": false,
+        "changed_pixels": 200077,
+        "changed_fraction": 0.9865729783037476,
+        "compared_pixels": 202800,
+        "coverage": 1.0,
+        "ssim": {
+          "mean": 0.3511716986423767,
+          "minimum": -0.8990668129266491,
+          "p05": -0.3127387373806651,
+          "window_size": 7,
+          "valid_windows": 192696,
+          "total_windows": 192696,
+          "method": "uniform local luminance SSIM, population moments, valid windows only"
+        },
+        "max_tile_mae": 84.10709635416667,
+        "max_tile_changed_fraction": 1.0,
+        "tile_size": 32,
+        "worst_tiles": [
+          {
+            "rect": [
+              512,
+              64,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 84.10709635416667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              704,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 83.89127604166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              768,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 82.27604166666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              736,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 80.0244140625,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              608,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 79.82942708333333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              448,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 79.35774739583333,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              352,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 78.61588541666667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              544,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 77.8203125,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              576,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 77.0498046875,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              320,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 75.91080729166667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              672,
+              0,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 75.67740885416667,
+            "changed_fraction": 1.0
+          },
+          {
+            "rect": [
+              384,
+              32,
+              32,
+              32
+            ],
+            "compared_pixels": 1024,
+            "mae": 75.37239583333333,
+            "changed_fraction": 1.0
+          }
+        ],
+        "name": "footer",
+        "rect": [
+          60,
+          775,
+          1560,
+          130
+        ],
+        "failures": [
+          "mae=40.083465 > max_mae=0.25",
+          "rmse=70.470711 > max_rmse=1.0",
+          "changed_fraction=0.98657298 > max_changed_fraction=0.001",
+          "max_tile_mae=84.107096 > max_tile_mae=1.0",
+          "max_tile_changed_fraction=1 > max_tile_changed_fraction=0.01",
+          "ssim=0.3511717 < min_ssim=0.999"
+        ],
+        "passed": false
+      }
+    ],
+    "passed": false
+  }
+}

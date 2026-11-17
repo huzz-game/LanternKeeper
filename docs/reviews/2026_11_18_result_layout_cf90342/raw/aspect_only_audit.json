@@ -1,0 +1,1314 @@
+{
+  "phase": "aspect_only",
+  "pairs": [
+    {
+      "file": "victory_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 329587,
+      "changed_bbox": [
+        47,
+        112,
+        1230,
+        586
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "save_failed_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 329587,
+      "changed_bbox": [
+        47,
+        112,
+        1230,
+        586
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "revive_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 329587,
+      "changed_bbox": [
+        47,
+        112,
+        1230,
+        586
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "victory_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 568614,
+      "changed_bbox": [
+        61,
+        146,
+        1607,
+        865
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 3581
+    },
+    {
+      "file": "save_failed_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 565033,
+      "changed_bbox": [
+        61,
+        146,
+        1607,
+        766
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "revive_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 565066,
+      "changed_bbox": [
+        61,
+        146,
+        1607,
+        886
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 33
+    },
+    {
+      "file": "controlled_full_victory_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 362385,
+      "changed_bbox": [
+        47,
+        112,
+        1230,
+        586
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\aspect_only/export_victory_1280.png",
+        "size": [
+          776,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        776,
+        480
+      ],
+      "export_sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_save_failed_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 364860,
+      "changed_bbox": [
+        47,
+        112,
+        1230,
+        586
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\aspect_only/export_save_failed_1280.png",
+        "size": [
+          776,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        776,
+        480
+      ],
+      "export_sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_revive_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 364860,
+      "changed_bbox": [
+        47,
+        112,
+        1230,
+        586
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\aspect_only/export_revive_1280.png",
+        "size": [
+          776,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        776,
+        480
+      ],
+      "export_sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_victory_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 630882,
+      "changed_bbox": [
+        61,
+        146,
+        1607,
+        865
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 3581,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\aspect_only/export_victory_1672.png",
+        "size": [
+          776,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        776,
+        480
+      ],
+      "export_sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_save_failed_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 627301,
+      "changed_bbox": [
+        61,
+        146,
+        1607,
+        766
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\aspect_only/export_save_failed_1672.png",
+        "size": [
+          776,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        776,
+        480
+      ],
+      "export_sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_revive_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        776,
+        480
+      ],
+      "world_rect_in_viewport": [
+        148.0,
+        0.0,
+        628.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {
+        "Detail": {
+          "before": [
+            686.0,
+            544.0,
+            544.0,
+            24.0
+          ],
+          "after": [
+            686.0,
+            565.0,
+            544.0,
+            21.0
+          ]
+        },
+        "FlowerMap": {
+          "before": [
+            55.0,
+            168.0,
+            598.0,
+            314.0
+          ],
+          "after": [
+            66.0,
+            160.0,
+            594.0,
+            368.0
+          ]
+        },
+        "MapFrame": {
+          "before": [
+            50.0,
+            163.0,
+            608.0,
+            324.0
+          ],
+          "after": [
+            61.0,
+            155.0,
+            604.0,
+            378.0
+          ]
+        },
+        "Photo": {
+          "before": [
+            236.0,
+            493.0,
+            236.0,
+            47.0
+          ],
+          "after": [
+            258.0,
+            539.0,
+            236.0,
+            47.0
+          ]
+        },
+        "PhotoStatus": {
+          "before": [
+            50.0,
+            546.0,
+            608.0,
+            24.0
+          ],
+          "after": [
+            500.0,
+            542.0,
+            165.0,
+            40.0
+          ]
+        }
+      },
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 627334,
+      "changed_bbox": [
+        61,
+        146,
+        1607,
+        886
+      ],
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 33,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\aspect_only/export_revive_1672.png",
+        "size": [
+          776,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        776,
+        480
+      ],
+      "export_sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448",
+      "feedback_focused": true
+    }
+  ],
+  "source_stable": true
+}

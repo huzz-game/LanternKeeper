@@ -1,0 +1,402 @@
+{
+  "phase": "baseline_verified",
+  "pairs": [
+    {
+      "file": "victory_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "save_failed_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "revive_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "victory_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "save_failed_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "revive_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0
+    },
+    {
+      "file": "controlled_full_victory_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\baseline_verified/export_victory_1280.png",
+        "size": [
+          896,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        896,
+        480
+      ],
+      "export_sha256": "158d1dccc9eeca9e4ce74309153b0d260c1e4835c04a5b4e0cb44538dc9fc985",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_save_failed_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\baseline_verified/export_save_failed_1280.png",
+        "size": [
+          896,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        896,
+        480
+      ],
+      "export_sha256": "158d1dccc9eeca9e4ce74309153b0d260c1e4835c04a5b4e0cb44538dc9fc985",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_revive_1280.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\baseline_verified/export_revive_1280.png",
+        "size": [
+          896,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        896,
+        480
+      ],
+      "export_sha256": "158d1dccc9eeca9e4ce74309153b0d260c1e4835c04a5b4e0cb44538dc9fc985",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_victory_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\baseline_verified/export_victory_1672.png",
+        "size": [
+          896,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        896,
+        480
+      ],
+      "export_sha256": "158d1dccc9eeca9e4ce74309153b0d260c1e4835c04a5b4e0cb44538dc9fc985",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_save_failed_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\baseline_verified/export_save_failed_1672.png",
+        "size": [
+          896,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        896,
+        480
+      ],
+      "export_sha256": "158d1dccc9eeca9e4ce74309153b0d260c1e4835c04a5b4e0cb44538dc9fc985",
+      "feedback_focused": true
+    },
+    {
+      "file": "controlled_full_revive_1672.png",
+      "same_input_progress": true,
+      "actual_progress_matches_input": true,
+      "actual_progress_cells": 4096,
+      "full_world": true,
+      "map_viewport": [
+        896,
+        480
+      ],
+      "world_rect_in_viewport": [
+        208.0,
+        0.0,
+        688.0,
+        480.0
+      ],
+      "same_equipment": true,
+      "geometry_changes": {},
+      "footer_bounds_unchanged": true,
+      "statistics_bounds_unchanged": true,
+      "changed_pixel_count": 0,
+      "changed_bbox": null,
+      "statistics_changed_pixels": 0,
+      "footer_changed_pixels_below_y590": 0,
+      "photo_export": {
+        "error": 0,
+        "method": "real mouse -> action_requested -> view.snapshot -> Image.save_png; isolated capture handler",
+        "path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\baseline_verified/export_revive_1672.png",
+        "size": [
+          896,
+          480
+        ]
+      },
+      "export_exists": true,
+      "export_png_size": [
+        896,
+        480
+      ],
+      "export_sha256": "158d1dccc9eeca9e4ce74309153b0d260c1e4835c04a5b4e0cb44538dc9fc985",
+      "feedback_focused": true
+    }
+  ],
+  "source_stable": true
+}

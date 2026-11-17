@@ -1,0 +1,1 @@
+{"scene_path":"res://ui/run_end/reference_result/result_flower_map.tscn","actions":[{"type":"configure_node","node_path":".","properties":{"material":{"__resource":"res://ui/run_end/reference_result/map_display_clip.tres"}}}]}

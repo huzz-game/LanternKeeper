@@ -1,0 +1,115 @@
+{
+  "status": "plan_only_no_engine_started",
+  "steps": [
+    {
+      "name": "lint",
+      "timeout": 30,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        ".agents/skills/godot/scripts/debug/lint_project.py",
+        ".",
+        "--pretty"
+      ]
+    },
+    {
+      "name": "import",
+      "timeout": 120,
+      "command": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "E:\\code\\huzz-game\\LanternKeeper",
+        "--import"
+      ]
+    },
+    {
+      "name": "validate",
+      "timeout": 110,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        ".agents/skills/godot/scripts/debug/validate_project.py",
+        ".",
+        "--warnings-as-errors",
+        "--timeout",
+        "90"
+      ]
+    },
+    {
+      "name": "tests",
+      "timeout": 90,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        ".agents/skills/godot/scripts/test/run_tests.py",
+        ".",
+        "--framework",
+        "mini",
+        "--tests-dir",
+        "ui/run_end/reference_result",
+        "--strict",
+        "--timeout",
+        "75"
+      ]
+    },
+    {
+      "name": "run",
+      "timeout": 60,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        ".agents/skills/godot/scripts/debug/run_project.py",
+        ".",
+        "res://ui/run_end/reference_result/reference_result.tscn",
+        "--quit-after",
+        "60",
+        "--timeout",
+        "45"
+      ]
+    },
+    {
+      "name": "smoke",
+      "timeout": 60,
+      "command": [
+        "D:\\software\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        ".agents/skills/godot/scripts/debug/smoke_scenes.py",
+        ".",
+        "--scenes",
+        "res://ui/run_end/reference_result/reference_result.tscn",
+        "--seconds",
+        "2",
+        "--fuzz",
+        "--fuzz-mouse",
+        "--warnings-as-errors",
+        "--timeout",
+        "45",
+        "--jobs",
+        "1"
+      ]
+    },
+    {
+      "name": "probe",
+      "timeout": 90,
+      "command": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "E:\\code\\huzz-game\\LanternKeeper",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--resolution",
+        "1280x720",
+        "--script",
+        "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_probe.gd"
+      ]
+    }
+  ]
+}

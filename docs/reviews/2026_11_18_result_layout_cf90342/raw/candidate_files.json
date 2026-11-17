@@ -1,0 +1,31 @@
+{
+  "status": "coordinator_approved_backfilled_not_committed",
+  "files": [
+    {
+      "file": "ui/run_end/reference_result/reference_result.tscn",
+      "sha256": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+      "base_sha256": "1215fd3cd79733a45092319e801b5975ec2887e4d67d0ef9811622c39a6b369c"
+    },
+    {
+      "file": "ui/run_end/reference_result/result_flower_map.tscn",
+      "sha256": "4521424cdd4ec6c083d22f73bf79b5917afe9813adfb491b54d60b9ed9260fbc",
+      "base_sha256": "cbfa7c0e720f32e4646db4b6e194089c5e897ff8f1fac08d093727ea4d7b560d"
+    },
+    {
+      "file": "ui/run_end/reference_result/map_display_clip.gdshader",
+      "sha256": "ae9be7d19066e81177b6901717f19ea1b58e18ca98847105ea110ec1a3c4843f",
+      "base_sha256": null
+    },
+    {
+      "file": "ui/run_end/reference_result/map_display_clip.tres",
+      "sha256": "6e5ab3e5236eb47638842f9ad9337ff5b717caa25f1969190daaf2ff98fb0b44",
+      "base_sha256": null
+    },
+    {
+      "file": "ui/run_end/reference_result/test_result_view.gd",
+      "sha256": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d",
+      "base_sha256": "ac9dde97ae58439753b4fc6cff64d6d74563be8ffbf8411cf2401609bef8afc3"
+    }
+  ],
+  "excluded": "capture instrumentation and disconnected reference_frame_samples are not production candidate files"
+}

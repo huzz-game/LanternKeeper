@@ -1,0 +1,22 @@
+{
+  "status": "plan_only_no_engine_started",
+  "steps": [
+    {
+      "name": "probe",
+      "timeout": 90,
+      "command": [
+        "D:/software/Godot_v4.7.2-stable_win64/Godot_v4.7.2-stable_win64_console.exe",
+        "--path",
+        "E:\\code\\huzz-game\\LanternKeeper",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--resolution",
+        "1280x720",
+        "--script",
+        "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_probe.gd"
+      ]
+    }
+  ]
+}

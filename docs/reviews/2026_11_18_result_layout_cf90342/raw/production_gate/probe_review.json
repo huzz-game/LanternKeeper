@@ -1,0 +1,146 @@
+{
+  "status": "passed_with_existing_visual_limits",
+  "cases": [
+    {
+      "state": "victory",
+      "size": [
+        1280,
+        720
+      ],
+      "data_hash": "a521e9ae0dd489700fd6cd09efe92ad634c52316dbaeb0ea63ab46e78e01e67a",
+      "full_world": true,
+      "geometry_matches_isolated_candidate": true,
+      "export_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\flower_map_424201.png",
+      "export_size": [
+        776,
+        480
+      ],
+      "export_sha256": "78643bf9d44ad6eb65711d41ecb76ddaf631a992a44e494439f941f7223ea294",
+      "arts": [
+        {
+          "id": "firefly",
+          "rank": 1
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        }
+      ],
+      "wicks": [
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        }
+      ]
+    },
+    {
+      "state": "save_failed",
+      "size": [
+        1672,
+        941
+      ],
+      "data_hash": "a521e9ae0dd489700fd6cd09efe92ad634c52316dbaeb0ea63ab46e78e01e67a",
+      "full_world": true,
+      "geometry_matches_isolated_candidate": true,
+      "export_path": "E:\\code\\huzz-game\\LanternKeeper\\build\\result_landscape\\layout_cca4dee\\production_gate\\isolated\\roaming\\Godot\\app_userdata\\Lantern Keeper\\flower_map_424202.png",
+      "export_size": [
+        776,
+        480
+      ],
+      "export_sha256": "78643bf9d44ad6eb65711d41ecb76ddaf631a992a44e494439f941f7223ea294",
+      "arts": [
+        {
+          "id": "firefly",
+          "rank": 1
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        }
+      ],
+      "wicks": [
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        },
+        {
+          "id": "",
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "scripts": 2,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "assertions": 158,
+  "validate_counts": {
+    "total": 0,
+    "errors": 0,
+    "parse_errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "natural_chain": false,
+  "source_distinction": "Current production main controller with new view; forced endings, distinct from original cca4dee QA chain",
+  "visual_gate": "Whole-screen strict comparison remains FAIL; approved local change only",
+  "actual_images_inspected": true,
+  "images_inspected": [
+    "production_victory_photo_feedback_1280.png",
+    "production_save_failed_photo_feedback_1672.png",
+    "production_injected_long_feedback_1672.png",
+    "flower_map_424201.png"
+  ],
+  "review_notes": [
+    "Actual controller feedback and forced-result screenshots reviewed at both resolutions. Map corners and equipment proportions match approved local layout.",
+    "PhotoStatus focus border and shadow remain tightly spaced above Notice; no new visual acceptance granted.",
+    "Injected long feedback is a fixture after successful real PNG export, not evidence of actual PNG save failure.",
+    "Both exported PNG files have identical SHA256; one was visually inspected. Whole-screen strict visual gate remains FAIL."
+  ],
+  "tooltip_path_check": "Canonical absolute Windows paths match; raw strings differ only by slash normalization."
+}

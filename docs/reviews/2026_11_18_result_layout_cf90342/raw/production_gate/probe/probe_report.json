@@ -1,0 +1,320 @@
+{
+	"cases": [
+		{
+			"actual_cells": 4096,
+			"actual_hash": "a521e9ae0dd489700fd6cd09efe92ad634c52316dbaeb0ea63ab46e78e01e67a",
+			"arts": [
+				{
+					"awakened": false,
+					"description": "追踪最近影团，逐级增加萤弹",
+					"id": "firefly",
+					"kind": "art",
+					"name": "萤弹",
+					"rank": 1,
+					"recipe_description": "萤火经验 +10%",
+					"recipe_id": "bottle",
+					"recipe_name": "聚萤瓶"
+				},
+				{
+					"id": "",
+					"kind": "art",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "art",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "art",
+					"rank": 0
+				}
+			],
+			"controller_feedback": "花海图已保存（悬停查看位置）",
+			"controller_tooltip": "E:/code/huzz-game/LanternKeeper/build/result_landscape/layout_cca4dee/production_gate/isolated/roaming/Godot/app_userdata/Lantern Keeper/flower_map_424201.png",
+			"evidence_kind": "Production controller, 60-frame seeded run, forced result ending",
+			"export_exists": true,
+			"export_flow": "Mouse -> static result signal -> NightShell -> controller._save_flower_map",
+			"export_path": "E:/code/huzz-game/LanternKeeper/build/result_landscape/layout_cca4dee/production_gate/isolated/roaming/Godot/app_userdata/Lantern Keeper/flower_map_424201.png",
+			"feedback_file": "production_victory_photo_feedback_1280.png",
+			"feedback_focused": true,
+			"file": "production_victory_1280.png",
+			"geometry": {
+				"Detail": {
+					"focus_mode": 2,
+					"rect": [
+						686.0,
+						565.0,
+						544.0,
+						21.0
+					],
+					"visible": true
+				},
+				"MapFrame": {
+					"focus_mode": 0,
+					"rect": [
+						61.0,
+						155.0,
+						604.0,
+						378.0
+					],
+					"visible": true
+				},
+				"NoticeLayout": {
+					"focus_mode": 0,
+					"rect": [
+						50.0,
+						586.0,
+						1180.0,
+						100.0
+					],
+					"visible": false
+				},
+				"Photo": {
+					"focus_mode": 2,
+					"rect": [
+						258.0,
+						539.0,
+						236.0,
+						47.0
+					],
+					"visible": true
+				},
+				"PhotoStatus": {
+					"focus_mode": 2,
+					"rect": [
+						500.0,
+						542.0,
+						165.0,
+						40.0
+					],
+					"visible": true
+				},
+				"SavedLayout": {
+					"focus_mode": 0,
+					"rect": [
+						50.0,
+						582.0,
+						1180.0,
+						100.0
+					],
+					"visible": true
+				},
+				"Statistics": {
+					"focus_mode": 0,
+					"rect": [
+						686.0,
+						120.0,
+						544.0,
+						120.0
+					],
+					"visible": true
+				}
+			},
+			"input_cells": 4096,
+			"input_hash": "a521e9ae0dd489700fd6cd09efe92ad634c52316dbaeb0ea63ab46e78e01e67a",
+			"map_viewport": [
+				776,
+				480
+			],
+			"page": "result",
+			"saved": true,
+			"seed": 424201,
+			"state": "victory",
+			"viewport": [
+				1280,
+				720
+			],
+			"wicks": [
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				}
+			],
+			"world_fully_inside": true,
+			"world_rect_in_viewport": [
+				148.0,
+				0.0,
+				628.0,
+				480.0
+			]
+		},
+		{
+			"actual_cells": 4096,
+			"actual_hash": "a521e9ae0dd489700fd6cd09efe92ad634c52316dbaeb0ea63ab46e78e01e67a",
+			"arts": [
+				{
+					"awakened": false,
+					"description": "追踪最近影团，逐级增加萤弹",
+					"id": "firefly",
+					"kind": "art",
+					"name": "萤弹",
+					"rank": 1,
+					"recipe_description": "萤火经验 +10%",
+					"recipe_id": "bottle",
+					"recipe_name": "聚萤瓶"
+				},
+				{
+					"id": "",
+					"kind": "art",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "art",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "art",
+					"rank": 0
+				}
+			],
+			"controller_feedback": "花海图已保存（悬停查看位置）",
+			"controller_tooltip": "E:/code/huzz-game/LanternKeeper/build/result_landscape/layout_cca4dee/production_gate/isolated/roaming/Godot/app_userdata/Lantern Keeper/flower_map_424202.png",
+			"evidence_kind": "Production controller, 60-frame seeded run, forced result ending",
+			"export_exists": true,
+			"export_flow": "Mouse -> static result signal -> NightShell -> controller._save_flower_map",
+			"export_path": "E:/code/huzz-game/LanternKeeper/build/result_landscape/layout_cca4dee/production_gate/isolated/roaming/Godot/app_userdata/Lantern Keeper/flower_map_424202.png",
+			"feedback_file": "production_save_failed_photo_feedback_1672.png",
+			"feedback_focused": true,
+			"file": "production_save_failed_1672.png",
+			"geometry": {
+				"Detail": {
+					"focus_mode": 2,
+					"rect": [
+						686.0,
+						565.0,
+						544.0,
+						21.0
+					],
+					"visible": true
+				},
+				"MapFrame": {
+					"focus_mode": 0,
+					"rect": [
+						61.0,
+						155.0,
+						604.0,
+						378.0
+					],
+					"visible": true
+				},
+				"NoticeLayout": {
+					"focus_mode": 0,
+					"rect": [
+						50.0,
+						586.0,
+						1180.0,
+						100.0
+					],
+					"visible": true
+				},
+				"Photo": {
+					"focus_mode": 2,
+					"rect": [
+						258.0,
+						539.0,
+						236.0,
+						47.0
+					],
+					"visible": true
+				},
+				"PhotoStatus": {
+					"focus_mode": 2,
+					"rect": [
+						500.0,
+						542.0,
+						165.0,
+						40.0
+					],
+					"visible": true
+				},
+				"SavedLayout": {
+					"focus_mode": 0,
+					"rect": [
+						50.0,
+						582.0,
+						1180.0,
+						100.0
+					],
+					"visible": false
+				},
+				"Statistics": {
+					"focus_mode": 0,
+					"rect": [
+						686.0,
+						120.0,
+						544.0,
+						120.0
+					],
+					"visible": true
+				}
+			},
+			"input_cells": 4096,
+			"input_hash": "a521e9ae0dd489700fd6cd09efe92ad634c52316dbaeb0ea63ab46e78e01e67a",
+			"long_feedback_fixture": "Injected after successful production-controller PNG save",
+			"map_viewport": [
+				776,
+				480
+			],
+			"page": "result",
+			"saved": false,
+			"seed": 424202,
+			"state": "save_failed",
+			"viewport": [
+				1672,
+				941
+			],
+			"wicks": [
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				},
+				{
+					"id": "",
+					"kind": "wick",
+					"rank": 0
+				}
+			],
+			"world_fully_inside": true,
+			"world_rect_in_viewport": [
+				148.0,
+				0.0,
+				628.0,
+				480.0
+			]
+		}
+	],
+	"not_natural_chain": true,
+	"source": "current production code, isolated user profile",
+	"user_data_dir": "E:/code/huzz-game/LanternKeeper/build/result_landscape/layout_cca4dee/production_gate/isolated/roaming/Godot/app_userdata/Lantern Keeper"
+}

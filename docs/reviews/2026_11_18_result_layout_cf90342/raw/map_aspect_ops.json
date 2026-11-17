@@ -1,0 +1,49 @@
+{
+  "scene_path": "res://ui/run_end/reference_result/result_flower_map.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "SubViewport",
+      "properties": {
+        "size": {
+          "__type": "Vector2i",
+          "x": 776,
+          "y": 480
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "SubViewport/TerrainContext",
+      "properties": {
+        "position": {
+          "__type": "Vector2",
+          "x": 388,
+          "y": 240
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "SubViewport/BloomField",
+      "properties": {
+        "position": {
+          "__type": "Vector2",
+          "x": 388,
+          "y": 240
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "SubViewport/MeadowScenery",
+      "properties": {
+        "position": {
+          "__type": "Vector2",
+          "x": 388,
+          "y": 240
+        }
+      }
+    }
+  ]
+}

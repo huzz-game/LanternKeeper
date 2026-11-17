@@ -1,0 +1,14 @@
+{
+  "commit": "cf90342dcda55ac31405d2ec2dac249f8770974b",
+  "files": [
+    "ui/run_end/reference_result/reference_result.tscn",
+    "ui/run_end/reference_result/result_flower_map.tscn",
+    "ui/run_end/reference_result/map_display_clip.gdshader",
+    "ui/run_end/reference_result/map_display_clip.tres",
+    "ui/run_end/reference_result/test_result_view.gd",
+    "ui/run_end/reference_result/map_display_clip.gdshader.uid"
+  ],
+  "authorization": "Coordinator explicitly authorized exact owned-path commit after necessary production gates; no additional permission required",
+  "whole_screen_visual_pass": false,
+  "local_improvement_approved": true
+}

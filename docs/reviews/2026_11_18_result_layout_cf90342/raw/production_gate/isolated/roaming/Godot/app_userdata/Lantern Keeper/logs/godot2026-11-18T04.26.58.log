@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[SMOKE] scene=res://ui/run_end/reference_result/reference_result.tscn frames=120 fps=60 viewport=1280x720
+[SMOKE] fuzz seed=0 project_actions=7 ui_actions=15 mouse=true
+[SMOKE_INPUT] f6 click 763,498 [WickOne]
+[SMOKE_INPUT] f12 +move_up
+[SMOKE_INPUT] f20 -move_up
+[SMOKE_INPUT] f24 click 558,244
+[SMOKE_INPUT] f30 +move_left
+[SMOKE_INPUT] f36 -move_left
+[SMOKE_INPUT] f36 click 1023,498 [WickThree]
+[SMOKE_INPUT] f42 +flare
+[SMOKE_INPUT] f48 click 893,498 [WickTwo]
+[SMOKE_INPUT] f52 -flare
+[SMOKE_INPUT] f54 +ui_menu
+[SMOKE_INPUT] f59 -ui_menu
+[SMOKE_INPUT] f60 +move_down
+[SMOKE_INPUT] f62 -move_down
+[SMOKE_INPUT] f66 move 980,40
+[SMOKE_INPUT] f72 click 1153,498 [WickFour]
+[SMOKE_INPUT] f78 click 1168,501
+[SMOKE_INPUT] f84 +pause
+[SMOKE_INPUT] f90 click 763,498 [WickOne]
+[SMOKE_INPUT] f93 -pause
+[SMOKE_INPUT] f96 click 1023,498 [WickThree]
+[SMOKE_INPUT] f102 click 1153,498 [WickFour]
+[SMOKE_INPUT] f108 +pause
+[SMOKE_INPUT] f111 -pause
+[SMOKE_INPUT] f114 +move_up
+[SMOKE_INPUT] f118 -move_up
+[SMOKE_INPUT] f120 +move_right
+[SMOKE_INPUT] f120 -move_right
+[SMOKE_RESULT] {"ended":"completed","findings":[],"frames":120,"fuzz":{"event_count":28,"events":["f6 click 763,498 [WickOne]","f12 +move_up","f20 -move_up","f24 click 558,244","f30 +move_left","f36 -move_left","f36 click 1023,498 [WickThree]","f42 +flare","f48 click 893,498 [WickTwo]","f52 -flare","f54 +ui_menu","f59 -ui_menu","f60 +move_down","f62 -move_down","f66 move 980,40","f72 click 1153,498 [WickFour]","f78 click 1168,501","f84 +pause","f90 click 763,498 [WickOne]","f93 -pause","f96 click 1023,498 [WickThree]","f102 click 1153,498 [WickFour]","f108 +pause","f111 -pause","f114 +move_up","f118 -move_up","f120 +move_right","f120 -move_right"],"seed":0},"mode":"fixed_fps","notes":[],"perf":{"frame_ms":{"avg":1.15,"end":0.85,"max":3.3,"min":0.84,"p95":2.88,"samples":120,"start":0.85},"node_count_end":351,"node_count_start":351,"orphan_nodes":0,"samples":22,"static_memory_mb":152.92},"scene":"res://ui/run_end/reference_result/reference_result.tscn","seconds_simulated":2.0,"target_frames":120}

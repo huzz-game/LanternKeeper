@@ -1,0 +1,57 @@
+{
+  "actual_isolated_changes": [
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/approved_result_victory.png",
+      "status": "added",
+      "sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/equipment_bottom.tres",
+      "status": "added",
+      "sha256": "eb7b1060569836d0dfe08b640e016ea6a697a67f27b9a52b28882bd79fd76601"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/equipment_left.tres",
+      "status": "added",
+      "sha256": "0104c2af5c2b52d9b9b3094d1f46b27f031a6ef37f3759350d8fe31b05a1c6fc"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/equipment_right.tres",
+      "status": "added",
+      "sha256": "3d9dd954704566339657779a3fc69e33bbf78b05a49ff63b8efa8d4057398f9c"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/equipment_top.tres",
+      "status": "added",
+      "sha256": "15d55ad83ec47c73b7fb873cb6f99a16b94b0fcb1f16b109520e11ec013cee14"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/manifest.json",
+      "status": "added",
+      "sha256": "01e274878750a8bb27be4bf766e490ce2571b395fb9ee1759fee98aedc6bc9f5"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/map_bottom.tres",
+      "status": "added",
+      "sha256": "124cd3d15b3aedd5c57181043d2f7adc335fc7a0d7e7b6cd0a370a37d320f1a7"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/map_left.tres",
+      "status": "added",
+      "sha256": "3cb8d7ceeac709748eea45126a6abb7a77307497c3cbe3c76b834ec95d7e6969"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/map_right.tres",
+      "status": "added",
+      "sha256": "74f3d53f08565ea5d0b4d60b319643e4cd3ae100682a4ebf252ef2538872e438"
+    },
+    {
+      "file": "ui/run_end/reference_result/art/reference_frame_samples/map_top.tres",
+      "status": "added",
+      "sha256": "d29aab5091fe71d624f85dc3d4c1491ae2513ab15931f68afde08eea74f465c4"
+    }
+  ],
+  "planned_existing_scene_change": "layout_ops.json not applied; requires released engine window",
+  "production_changes": [],
+  "engine_started": false
+}

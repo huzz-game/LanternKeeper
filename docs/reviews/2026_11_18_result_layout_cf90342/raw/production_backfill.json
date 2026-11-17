@@ -1,0 +1,60 @@
+{
+  "status": "coordinator_approved_local_improvement_backfilled_not_committed",
+  "production_head_at_backfill": "364120115c8afbf10a00cd27cbc9d60c5fc0d5be",
+  "freeze_base": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "approval": "Coordinator inspected final victory1280 and feedback-save-failed1672; authorized offline source backfill, no commit.",
+  "before": [
+    {
+      "file": "ui/run_end/reference_result/map_display_clip.gdshader",
+      "existed": false
+    },
+    {
+      "file": "ui/run_end/reference_result/map_display_clip.tres",
+      "existed": false
+    },
+    {
+      "file": "ui/run_end/reference_result/result_flower_map.tscn",
+      "existed": true,
+      "raw_sha256": "cbfa7c0e720f32e4646db4b6e194089c5e897ff8f1fac08d093727ea4d7b560d"
+    },
+    {
+      "file": "ui/run_end/reference_result/reference_result.tscn",
+      "existed": true,
+      "raw_sha256": "1215fd3cd79733a45092319e801b5975ec2887e4d67d0ef9811622c39a6b369c"
+    },
+    {
+      "file": "ui/run_end/reference_result/test_result_view.gd",
+      "existed": true,
+      "raw_sha256": "4f719c892495c0606662e38db08fa705c2ab46555da7ede7f3fa80f98f0fac42"
+    }
+  ],
+  "files": [
+    {
+      "file": "ui/run_end/reference_result/reference_result.tscn",
+      "sha256": "8ae9ddf6e27ac64755a79479c69897e45b7565d9cae3370eb6209d8f7ed34883",
+      "base_sha256": "1215fd3cd79733a45092319e801b5975ec2887e4d67d0ef9811622c39a6b369c"
+    },
+    {
+      "file": "ui/run_end/reference_result/result_flower_map.tscn",
+      "sha256": "4521424cdd4ec6c083d22f73bf79b5917afe9813adfb491b54d60b9ed9260fbc",
+      "base_sha256": "cbfa7c0e720f32e4646db4b6e194089c5e897ff8f1fac08d093727ea4d7b560d"
+    },
+    {
+      "file": "ui/run_end/reference_result/map_display_clip.gdshader",
+      "sha256": "ae9be7d19066e81177b6901717f19ea1b58e18ca98847105ea110ec1a3c4843f",
+      "base_sha256": null
+    },
+    {
+      "file": "ui/run_end/reference_result/map_display_clip.tres",
+      "sha256": "6e5ab3e5236eb47638842f9ad9337ff5b717caa25f1969190daaf2ff98fb0b44",
+      "base_sha256": null
+    },
+    {
+      "file": "ui/run_end/reference_result/test_result_view.gd",
+      "sha256": "d461dc94d6eb3c60ed1d2790eee8b6cb02e1412a9d6c578dc4799acb8b74da1d",
+      "base_sha256": "ac9dde97ae58439753b4fc6cff64d6d74563be8ffbf8411cf2401609bef8afc3"
+    }
+  ],
+  "engine_run_after_backfill": false,
+  "remaining": "Await explicit short engine window for production import/UID generation, validate, scene/input/export verification and then authorized commit."
+}

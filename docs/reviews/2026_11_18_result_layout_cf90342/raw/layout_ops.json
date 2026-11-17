@@ -1,0 +1,388 @@
+{
+  "scene_path": "res://ui/run_end/reference_result/reference_result.tscn",
+  "actions": [
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body",
+      "properties": {
+        "theme_override_constants/separation": 0
+      }
+    },
+    {
+      "type": "add_node",
+      "parent_node_path": "Margin/Frame/Column/Body",
+      "node_name": "LeftPadding",
+      "node_type": "Control",
+      "index": 0,
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 11,
+          "y": 0
+        },
+        "mouse_filter": 2
+      }
+    },
+    {
+      "type": "add_node",
+      "parent_node_path": "Margin/Frame/Column/Body",
+      "node_name": "ColumnGap",
+      "node_type": "Control",
+      "index": 2,
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 21,
+          "y": 0
+        },
+        "mouse_filter": 2
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Left",
+      "properties": {
+        "size_flags_stretch_ratio": 1.1102941176470589
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Left/MapTitle",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 29
+        },
+        "theme_override_font_sizes/font_size": 1
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Left/MapFrame",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 378
+        }
+      }
+    },
+    {
+      "type": "add_node",
+      "parent_node_path": "Margin/Frame/Column/Body/Left",
+      "node_name": "PhotoRow",
+      "node_type": "HBoxContainer",
+      "index": 2,
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 47
+        },
+        "mouse_filter": 2,
+        "theme_override_constants/separation": 6
+      }
+    },
+    {
+      "type": "add_node",
+      "parent_node_path": "Margin/Frame/Column/Body/Left/PhotoRow",
+      "node_name": "Balance",
+      "node_type": "Control",
+      "index": 0,
+      "properties": {
+        "size_flags_horizontal": 3,
+        "size_flags_stretch_ratio": 1.16,
+        "mouse_filter": 2
+      }
+    },
+    {
+      "type": "reparent_node",
+      "node_path": "Margin/Frame/Column/Body/Left/Photo",
+      "new_parent_node_path": "Margin/Frame/Column/Body/Left/PhotoRow",
+      "keep_global_transform": false,
+      "index": 1
+    },
+    {
+      "type": "reparent_node",
+      "node_path": "Margin/Frame/Column/Body/Left/PhotoStatus",
+      "new_parent_node_path": "Margin/Frame/Column/Body/Left/PhotoRow",
+      "keep_global_transform": false,
+      "index": 2
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Left/PhotoRow/Photo",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 236,
+          "y": 47
+        },
+        "size_flags_horizontal": 0,
+        "size_flags_vertical": 4
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Left/PhotoRow/PhotoStatus",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 40
+        },
+        "size_flags_horizontal": 3,
+        "size_flags_vertical": 4,
+        "focus_mode": 2
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Arts",
+      "properties": {
+        "size_flags_horizontal": 4,
+        "theme_override_constants/separation": 6
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Wicks",
+      "properties": {
+        "size_flags_horizontal": 4,
+        "theme_override_constants/separation": 6
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Arts/ArtOne",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 122,
+          "y": 128
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Arts/ArtTwo",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 122,
+          "y": 128
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Arts/ArtThree",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 122,
+          "y": 128
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Arts/ArtFour",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 122,
+          "y": 128
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Wicks/WickOne",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 124,
+          "y": 126
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Wicks/WickTwo",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 124,
+          "y": 126
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Wicks/WickThree",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 124,
+          "y": 126
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Wicks/WickFour",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 124,
+          "y": 126
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/ArtsTitle",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 22
+        },
+        "theme_override_font_sizes/font_size": 1
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/ArtsTitle/Caption",
+      "properties": {
+        "offset_top": -0.5,
+        "offset_bottom": -0.5
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/ArtsTitle/LeftDivider",
+      "properties": {
+        "offset_top": -12.5,
+        "offset_bottom": 11.5
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/ArtsTitle/RightDivider",
+      "properties": {
+        "offset_top": -12.5,
+        "offset_bottom": 11.5
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/WicksTitle",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 29
+        },
+        "theme_override_font_sizes/font_size": 1
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/WicksTitle/Caption",
+      "properties": {
+        "offset_top": 5.0,
+        "offset_bottom": 5.0
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/WicksTitle/LeftDivider",
+      "properties": {
+        "offset_top": -7.0,
+        "offset_bottom": 17.0
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/WicksTitle/RightDivider",
+      "properties": {
+        "offset_top": -7.0,
+        "offset_bottom": 17.0
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Body/Right/Detail",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 21
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Footer",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 84
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Footer/Layer",
+      "properties": {
+        "custom_minimum_size": {
+          "__type": "Vector2",
+          "x": 0,
+          "y": 84
+        }
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Footer/Layer/NoticeLayout",
+      "properties": {
+        "anchor_top": 1.0,
+        "anchor_bottom": 1.0,
+        "offset_top": -96.0,
+        "offset_bottom": 4.0
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Footer/Layer/SavedLayout",
+      "properties": {
+        "anchor_top": 1.0,
+        "anchor_bottom": 1.0,
+        "offset_top": -100.0,
+        "offset_bottom": 0.0
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/Footer/Layer/SavedDivider",
+      "properties": {
+        "anchor_top": 1.0,
+        "anchor_bottom": 1.0,
+        "offset_top": -87.0,
+        "offset_bottom": -83.0
+      }
+    },
+    {
+      "type": "configure_node",
+      "node_path": "Margin/Frame/Column/TitlePlate/Backdrop",
+      "properties": {
+        "grow_horizontal": 1,
+        "grow_vertical": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "status": "offline_unconnected_candidates_not_imported_or_validated",
+  "source": "docs/production/reference/result_victory_landscape_proposal.png",
+  "sha256": "fb1b0989c8f80788ee35f19537bdeacd757bef30175a133eaa1f219d02c585fe",
+  "size": [
+    1672,
+    941
+  ],
+  "mode": "RGB",
+  "original_bytes_unchanged": true,
+  "regions_xywh": {
+    "map_top": [
+      170,
+      201,
+      110,
+      10
+    ],
+    "map_bottom": [
+      180,
+      691,
+      120,
+      10
+    ],
+    "map_left": [
+      79,
+      300,
+      11,
+      240
+    ],
+    "map_right": [
+      859,
+      300,
+      11,
+      240
+    ],
+    "equipment_top": [
+      1125,
+      360,
+      82,
+      10
+    ],
+    "equipment_bottom": [
+      1125,
+      480,
+      82,
+      10
+    ],
+    "equipment_left": [
+      1094,
+      390,
+      11,
+      69
+    ],
+    "equipment_right": [
+      1226,
+      390,
+      13,
+      69
+    ]
+  },
+  "corners_not_created": "Contaminated by map foliage or icon glow; no rectangular corner assets are wired.",
+  "constraints": "No source color editing, no fake center/map/icons/text, no shader yet, original strict full reference remains unchanged."
+}

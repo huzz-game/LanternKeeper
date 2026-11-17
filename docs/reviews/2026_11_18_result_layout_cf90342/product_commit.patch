@@ -1,0 +1,455 @@
+commit cf90342dcda55ac31405d2ec2dac249f8770974b
+Author:     Codex <codex@local.invalid>
+AuthorDate: Wed Nov 18 04:35:23 2026 +0800
+Commit:     Codex <codex@local.invalid>
+CommitDate: Wed Nov 18 04:35:23 2026 +0800
+
+    fix(result): align map and equipment layout
+
+diff --git a/ui/run_end/reference_result/map_display_clip.gdshader b/ui/run_end/reference_result/map_display_clip.gdshader
+new file mode 100644
+index 0000000..a6cf0ea
+--- /dev/null
++++ b/ui/run_end/reference_result/map_display_clip.gdshader
+@@ -0,0 +1,13 @@
++shader_type canvas_item;
++
++// Display-only inner corner clip; the SubViewport export stays rectangular and complete.
++uniform float corner_radius_texels = 17.0;
++
++void fragment() {
++	vec2 extent = vec2(textureSize(TEXTURE, 0));
++	float radius = min(corner_radius_texels, min(extent.x, extent.y) * 0.5);
++	vec2 delta = abs(UV * extent - extent * 0.5) - extent * 0.5 + vec2(radius);
++	float distance_to_corner = length(max(delta, vec2(0.0)))
++		+ min(max(delta.x, delta.y), 0.0) - radius;
++	COLOR.a *= 1.0 - smoothstep(-0.5, 0.5, distance_to_corner);
++}
+diff --git a/ui/run_end/reference_result/map_display_clip.gdshader.uid b/ui/run_end/reference_result/map_display_clip.gdshader.uid
+new file mode 100644
+index 0000000..176f2f4
+--- /dev/null
++++ b/ui/run_end/reference_result/map_display_clip.gdshader.uid
+@@ -0,0 +1 @@
++uid://1fky8y6v1g5g
+diff --git a/ui/run_end/reference_result/map_display_clip.tres b/ui/run_end/reference_result/map_display_clip.tres
+new file mode 100644
+index 0000000..111ec84
+--- /dev/null
++++ b/ui/run_end/reference_result/map_display_clip.tres
+@@ -0,0 +1,7 @@
++[gd_resource type="ShaderMaterial" format=3]
++
++[ext_resource type="Shader" path="res://ui/run_end/reference_result/map_display_clip.gdshader" id="Clip"]
++
++[resource]
++shader = ExtResource("Clip")
++shader_parameter/corner_radius_texels = 17.0
+diff --git a/ui/run_end/reference_result/reference_result.tscn b/ui/run_end/reference_result/reference_result.tscn
+index effa2b8..77e2151 100644
+--- a/ui/run_end/reference_result/reference_result.tscn
++++ b/ui/run_end/reference_result/reference_result.tscn
+@@ -259,18 +259,23 @@ theme_override_styles/separator = SubResource("Line")
+ [node name="Body" type="HBoxContainer" parent="Margin/Frame/Column" unique_id=852727678]
+ layout_mode = 2
+ size_flags_vertical = 3
+-theme_override_constants/separation = 28
++theme_override_constants/separation = 0
++
++[node name="LeftPadding" type="Control" parent="Margin/Frame/Column/Body" unique_id=1362614022]
++custom_minimum_size = Vector2(11, 0)
++layout_mode = 2
++mouse_filter = 2
+ 
+ [node name="Left" type="VBoxContainer" parent="Margin/Frame/Column/Body" unique_id=1994924581]
+ layout_mode = 2
+ size_flags_horizontal = 3
+-size_flags_stretch_ratio = 1.12
++size_flags_stretch_ratio = 1.1102941
+ theme_override_constants/separation = 6
+ 
+ [node name="MapTitle" type="Label" parent="Margin/Frame/Column/Body/Left" unique_id=74762250]
+-custom_minimum_size = Vector2(0, 37)
++custom_minimum_size = Vector2(0, 29)
+ layout_mode = 2
+-theme_override_font_sizes/font_size = 25
++theme_override_font_sizes/font_size = 1
+ horizontal_alignment = 1
+ 
+ [node name="Plaque" type="TextureRect" parent="Margin/Frame/Column/Body/Left/MapTitle" unique_id=1995112804]
+@@ -308,7 +313,7 @@ horizontal_alignment = 1
+ vertical_alignment = 1
+ 
+ [node name="MapFrame" type="PanelContainer" parent="Margin/Frame/Column/Body/Left" unique_id=661583637]
+-custom_minimum_size = Vector2(0, 270)
++custom_minimum_size = Vector2(0, 378)
+ layout_mode = 2
+ size_flags_vertical = 3
+ theme_override_styles/panel = SubResource("Inset")
+@@ -325,21 +330,41 @@ text = "尚无本局花海记录"
+ horizontal_alignment = 1
+ vertical_alignment = 1
+ 
+-[node name="Photo" type="Button" parent="Margin/Frame/Column/Body/Left" unique_id=1586910187]
++[node name="PhotoRow" type="HBoxContainer" parent="Margin/Frame/Column/Body/Left" unique_id=1790210281]
++custom_minimum_size = Vector2(0, 47)
++layout_mode = 2
++mouse_filter = 2
++theme_override_constants/separation = 6
++
++[node name="Balance" type="Control" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1278669344]
++layout_mode = 2
++size_flags_horizontal = 3
++size_flags_stretch_ratio = 1.16
++mouse_filter = 2
++
++[node name="Photo" type="Button" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1586910187]
+ unique_name_in_owner = true
+-custom_minimum_size = Vector2(236, 42)
++custom_minimum_size = Vector2(236, 47)
+ layout_mode = 2
+-size_flags_horizontal = 4
++size_flags_horizontal = 0
++size_flags_vertical = 4
+ text = "▧  保存花海图"
+ 
+-[node name="PhotoStatus" type="RichTextLabel" parent="Margin/Frame/Column/Body/Left" unique_id=1007205122]
++[node name="PhotoStatus" type="RichTextLabel" parent="Margin/Frame/Column/Body/Left/PhotoRow" unique_id=1007205122]
+ unique_name_in_owner = true
+-custom_minimum_size = Vector2(0, 24)
++custom_minimum_size = Vector2(0, 40)
+ layout_mode = 2
++size_flags_horizontal = 3
++size_flags_vertical = 4
+ focus_mode = 2
+ theme_override_font_sizes/normal_font_size = 14
+ text = "图片导出反馈"
+ 
++[node name="ColumnGap" type="Control" parent="Margin/Frame/Column/Body" unique_id=873547575]
++custom_minimum_size = Vector2(21, 0)
++layout_mode = 2
++mouse_filter = 2
++
+ [node name="Right" type="VBoxContainer" parent="Margin/Frame/Column/Body" unique_id=820772422]
+ layout_mode = 2
+ size_flags_horizontal = 3
+@@ -482,9 +507,9 @@ text = "星砂"
+ horizontal_alignment = 1
+ 
+ [node name="ArtsTitle" type="Label" parent="Margin/Frame/Column/Body/Right" unique_id=256384242]
+-custom_minimum_size = Vector2(0, 30)
++custom_minimum_size = Vector2(0, 22)
+ layout_mode = 2
+-theme_override_font_sizes/font_size = 20
++theme_override_font_sizes/font_size = 1
+ horizontal_alignment = 1
+ 
+ [node name="LeftDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/ArtsTitle" unique_id=1044114220]
+@@ -498,9 +523,9 @@ anchor_top = 0.5
+ anchor_right = 0.5
+ anchor_bottom = 0.5
+ offset_left = -254.0
+-offset_top = -16.5
++offset_top = -12.5
+ offset_right = -46.0
+-offset_bottom = 7.5
++offset_bottom = 11.5
+ grow_horizontal = 2
+ grow_vertical = 2
+ mouse_filter = 2
+@@ -518,9 +543,9 @@ anchor_top = 0.5
+ anchor_right = 0.5
+ anchor_bottom = 0.5
+ offset_left = 46.0
+-offset_top = -16.5
++offset_top = -12.5
+ offset_right = 254.0
+-offset_bottom = 7.5
++offset_bottom = 11.5
+ grow_horizontal = 2
+ grow_vertical = 2
+ mouse_filter = 2
+@@ -532,8 +557,8 @@ layout_mode = 1
+ anchors_preset = 15
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+-offset_top = -4.5
+-offset_bottom = -4.5
++offset_top = -0.5
++offset_bottom = -0.5
+ grow_horizontal = 2
+ grow_vertical = 2
+ theme_override_font_sizes/font_size = 23
+@@ -543,10 +568,12 @@ vertical_alignment = 1
+ 
+ [node name="Arts" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right" unique_id=1565174097]
+ layout_mode = 2
+-theme_override_constants/separation = 18
++size_flags_horizontal = 4
++theme_override_constants/separation = 6
+ 
+ [node name="ArtOne" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=663673493 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(122, 128)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_bottom = NodePath("../../Wicks/WickOne")
+@@ -571,6 +598,7 @@ expand_mode = 1
+ 
+ [node name="ArtTwo" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=1928145627 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(122, 128)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_bottom = NodePath("../../Wicks/WickTwo")
+@@ -595,6 +623,7 @@ expand_mode = 1
+ 
+ [node name="ArtThree" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=1173540071 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(122, 128)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_bottom = NodePath("../../Wicks/WickThree")
+@@ -619,6 +648,7 @@ expand_mode = 1
+ 
+ [node name="ArtFour" parent="Margin/Frame/Column/Body/Right/Arts" unique_id=1816344244 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(122, 128)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_bottom = NodePath("../../Wicks/WickFour")
+@@ -642,9 +672,9 @@ texture = ExtResource("7_5w3ct")
+ expand_mode = 1
+ 
+ [node name="WicksTitle" type="Label" parent="Margin/Frame/Column/Body/Right" unique_id=437273762]
+-custom_minimum_size = Vector2(0, 30)
++custom_minimum_size = Vector2(0, 29)
+ layout_mode = 2
+-theme_override_font_sizes/font_size = 20
++theme_override_font_sizes/font_size = 1
+ horizontal_alignment = 1
+ 
+ [node name="LeftDivider" type="TextureRect" parent="Margin/Frame/Column/Body/Right/WicksTitle" unique_id=689973042]
+@@ -658,9 +688,9 @@ anchor_top = 0.5
+ anchor_right = 0.5
+ anchor_bottom = 0.5
+ offset_left = -254.0
+-offset_top = -3.5
++offset_top = -7.0
+ offset_right = -46.0
+-offset_bottom = 20.5
++offset_bottom = 17.0
+ grow_horizontal = 2
+ grow_vertical = 2
+ mouse_filter = 2
+@@ -678,9 +708,9 @@ anchor_top = 0.5
+ anchor_right = 0.5
+ anchor_bottom = 0.5
+ offset_left = 46.0
+-offset_top = -3.5
++offset_top = -7.0
+ offset_right = 254.0
+-offset_bottom = 20.5
++offset_bottom = 17.0
+ grow_horizontal = 2
+ grow_vertical = 2
+ mouse_filter = 2
+@@ -692,8 +722,8 @@ layout_mode = 1
+ anchors_preset = 15
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+-offset_top = 8.5
+-offset_bottom = 8.5
++offset_top = 5.0
++offset_bottom = 5.0
+ grow_horizontal = 2
+ grow_vertical = 2
+ theme_override_font_sizes/font_size = 23
+@@ -703,10 +733,12 @@ vertical_alignment = 1
+ 
+ [node name="Wicks" type="HBoxContainer" parent="Margin/Frame/Column/Body/Right" unique_id=609291382]
+ layout_mode = 2
+-theme_override_constants/separation = 18
++size_flags_horizontal = 4
++theme_override_constants/separation = 6
+ 
+ [node name="WickOne" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=556802622 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(124, 126)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_top = NodePath("../../Arts/ArtOne")
+@@ -736,6 +768,7 @@ expand_mode = 1
+ 
+ [node name="WickTwo" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=2123507143 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(124, 126)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_top = NodePath("../../Arts/ArtTwo")
+@@ -765,6 +798,7 @@ expand_mode = 1
+ 
+ [node name="WickThree" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=483705547 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(124, 126)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_top = NodePath("../../Arts/ArtThree")
+@@ -794,6 +828,7 @@ expand_mode = 1
+ 
+ [node name="WickFour" parent="Margin/Frame/Column/Body/Right/Wicks" unique_id=538934168 instance=ExtResource("Slot")]
+ unique_name_in_owner = true
++custom_minimum_size = Vector2(124, 126)
+ layout_mode = 2
+ size_flags_horizontal = 3
+ focus_neighbor_top = NodePath("../../Arts/ArtFour")
+@@ -823,7 +858,7 @@ expand_mode = 1
+ 
+ [node name="Detail" type="RichTextLabel" parent="Margin/Frame/Column/Body/Right" unique_id=129156026]
+ unique_name_in_owner = true
+-custom_minimum_size = Vector2(0, 24)
++custom_minimum_size = Vector2(0, 21)
+ layout_mode = 2
+ focus_mode = 2
+ theme_override_font_sizes/normal_font_size = 14
+@@ -835,22 +870,23 @@ layout_mode = 2
+ theme_override_styles/separator = SubResource("Line")
+ 
+ [node name="Footer" type="VBoxContainer" parent="Margin/Frame/Column" unique_id=1749266855]
+-custom_minimum_size = Vector2(0, 100)
++custom_minimum_size = Vector2(0, 84)
+ layout_mode = 2
+ theme_override_constants/separation = 0
+ 
+ [node name="Layer" type="Control" parent="Margin/Frame/Column/Footer" unique_id=486029153]
+-custom_minimum_size = Vector2(0, 100)
++custom_minimum_size = Vector2(0, 84)
+ layout_mode = 2
+ mouse_filter = 2
+ 
+ [node name="NoticeLayout" type="VBoxContainer" parent="Margin/Frame/Column/Footer/Layer" unique_id=827827349]
+ unique_name_in_owner = true
+ layout_mode = 1
+-anchors_preset = 15
++anchors_preset = 12
++anchor_top = 1.0
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+-offset_top = 4.0
++offset_top = -96.0
+ offset_bottom = 4.0
+ grow_horizontal = 2
+ grow_vertical = 2
+@@ -1106,9 +1142,11 @@ text = "放弃奖励并返回"
+ unique_name_in_owner = true
+ visible = false
+ layout_mode = 1
+-anchors_preset = 15
++anchors_preset = 12
++anchor_top = 1.0
+ anchor_right = 1.0
+ anchor_bottom = 1.0
++offset_top = -100.0
+ grow_horizontal = 2
+ grow_vertical = 2
+ mouse_filter = 2
+@@ -1221,15 +1259,17 @@ text = "回萤乡"
+ unique_name_in_owner = true
+ visible = false
+ layout_mode = 1
+-anchors_preset = 10
++anchors_preset = 12
++anchor_top = 1.0
+ anchor_right = 1.0
+-offset_top = 13.0
+-offset_bottom = 17.0
++anchor_bottom = 1.0
++offset_top = -87.0
++offset_bottom = -83.0
+ grow_horizontal = 2
+ mouse_filter = 2
+ theme_override_styles/separator = SubResource("StyleBoxLine_slugd")
+ 
+-[connection signal="pressed" from="Margin/Frame/Column/Body/Left/Photo" to="." method="_on_action" binds= ["photo"]]
++[connection signal="pressed" from="Margin/Frame/Column/Body/Left/PhotoRow/Photo" to="." method="_on_action" binds= ["photo"]]
+ [connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtOne" to="." method="_on_detail"]
+ [connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtTwo" to="." method="_on_detail"]
+ [connection signal="detail_requested" from="Margin/Frame/Column/Body/Right/Arts/ArtThree" to="." method="_on_detail"]
+diff --git a/ui/run_end/reference_result/result_flower_map.tscn b/ui/run_end/reference_result/result_flower_map.tscn
+index 42a30f4..3f92592 100644
+--- a/ui/run_end/reference_result/result_flower_map.tscn
++++ b/ui/run_end/reference_result/result_flower_map.tscn
+@@ -1,5 +1,6 @@
+ [gd_scene format=3]
+ 
++[ext_resource type="Material" path="res://ui/run_end/reference_result/map_display_clip.tres" id="1_x55hj"]
+ [ext_resource type="Shader" path="res://assets/shaders/living_meadow.gdshader" id="3_48jy7"]
+ [ext_resource type="Texture2D" path="res://stages/meadow/ground_atlas.png" id="4_x55hj"]
+ [ext_resource type="Texture2D" path="res://stages/meadow/ground_cover/low_leaves_atlas.png" id="5_jr2nf"]
+@@ -13,7 +14,7 @@
+ [sub_resource type="ViewportTexture" id="MapTexture"]
+ viewport_path = NodePath("SubViewport")
+ 
+-[sub_resource type="ShaderMaterial" id="ShaderMaterial_poppd"]
++[sub_resource type="ShaderMaterial" id="ShaderMaterial_jr2nf"]
+ resource_local_to_scene = true
+ shader = ExtResource("3_48jy7")
+ shader_parameter/ground_atlas = ExtResource("4_x55hj")
+@@ -26,6 +27,7 @@ shader_parameter/cave = null
+ shader_parameter/boundary_fade = null
+ 
+ [node name="ResultFlowerMap" type="TextureRect" unique_id=479795335]
++material = ExtResource("1_x55hj")
+ custom_minimum_size = Vector2(220, 220)
+ mouse_filter = 2
+ texture = SubResource("MapTexture")
+@@ -35,23 +37,23 @@ script = ExtResource("Script")
+ 
+ [node name="SubViewport" type="SubViewport" parent="." unique_id=2145806477]
+ handle_input_locally = false
+-size = Vector2i(896, 480)
++size = Vector2i(776, 480)
+ render_target_update_mode = 1
+ 
+ [node name="TerrainContext" parent="SubViewport" unique_id=740935737 instance=ExtResource("Field")]
+ z_index = -3
+-position = Vector2(448, 240)
++position = Vector2(388, 240)
+ scale = Vector2(0.234375, 0.234375)
+ draw_half_extent = Vector2i(34, 34)
+ flower_stride = 7
+ 
+ [node name="Ground" parent="SubViewport/TerrainContext" index="0" unique_id=1160358515]
+-material = SubResource("ShaderMaterial_poppd")
++material = SubResource("ShaderMaterial_jr2nf")
+ polygon = PackedVector2Array(-1920, -1024, 1920, -1024, 1920, 1024, -1920, 1024)
+ 
+ [node name="BloomField" parent="SubViewport" unique_id=549819333 instance=ExtResource("Field")]
+ z_index = -3
+-position = Vector2(448, 240)
++position = Vector2(388, 240)
+ scale = Vector2(0.234375, 0.234375)
+ script = ExtResource("Overview")
+ draw_half_extent = Vector2i(34, 34)
+@@ -60,7 +62,7 @@ flower_base_size = 80.0
+ flower_size_variation = 20.0
+ 
+ [node name="MeadowScenery" parent="SubViewport" unique_id=1220544261 instance=ExtResource("8_3yl7h")]
+-position = Vector2(448, 240)
++position = Vector2(388, 240)
+ scale = Vector2(0.234375, 0.234375)
+ script = ExtResource("9_ckqt3")
+ 
+diff --git a/ui/run_end/reference_result/test_result_view.gd b/ui/run_end/reference_result/test_result_view.gd
+index ec98aeb..da869be 100644
+--- a/ui/run_end/reference_result/test_result_view.gd
++++ b/ui/run_end/reference_result/test_result_view.gd
+@@ -243,7 +243,7 @@ func test_meadow_scenery_preserves_authored_landmarks_and_isolates_world() -> vo
+ 		as ResultMeadowScenery
+ 	assert_true(scenery.visible)
+ 	assert_false(scenery.is_processing())
+-	assert_eq(scenery.light_position, Vector2(448.0, 240.0))
++	assert_eq(scenery.light_position, Vector2(first_viewport.size) * 0.5)
+ 	assert_eq(scenery.light_radius, 56.25)
+ 	var original: Node2D = add_scene("res://stages/meadow/meadow_scenery.tscn") as Node2D
+ 	original.set_process(false)

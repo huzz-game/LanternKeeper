@@ -1,0 +1,374 @@
+[
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "victory_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 215817,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ]
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "save_failed_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 215817,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ]
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "revive_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 215817,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ]
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "victory_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 368376,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ]
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "save_failed_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 368376,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ]
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "revive_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 368376,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ]
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "controlled_full_victory_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 216822,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ],
+    "export_equals_previous_center_776x480": true
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "controlled_full_save_failed_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 216822,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ],
+    "export_equals_previous_center_776x480": true
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "controlled_full_revive_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 216822,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ],
+    "export_equals_previous_center_776x480": true
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "controlled_full_victory_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 370152,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ],
+    "export_equals_previous_center_776x480": true
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "controlled_full_save_failed_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 370152,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ],
+    "export_equals_previous_center_776x480": true
+  },
+  {
+    "prior": "layout_only",
+    "phase": "aspect_only",
+    "file": "controlled_full_revive_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 370152,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ],
+    "export_equals_previous_center_776x480": true
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "victory_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 176,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ]
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "save_failed_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 176,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ]
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "revive_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 176,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ]
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "victory_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 1488,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ]
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "save_failed_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 1488,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ]
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "revive_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 1488,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ]
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "controlled_full_victory_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 176,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ],
+    "export_unchanged": true
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "controlled_full_save_failed_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 176,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ],
+    "export_unchanged": true
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "controlled_full_revive_1280.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 176,
+    "outside_map_pixels": 0,
+    "bbox": [
+      66,
+      160,
+      660,
+      528
+    ],
+    "export_unchanged": true
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "controlled_full_victory_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 1488,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ],
+    "export_unchanged": true
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "controlled_full_save_failed_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 1488,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ],
+    "export_unchanged": true
+  },
+  {
+    "prior": "aspect_only",
+    "phase": "aspect_clipped",
+    "file": "controlled_full_revive_1672.png",
+    "geometry_identical": true,
+    "slots_identical": true,
+    "changed_pixels": 1488,
+    "outside_map_pixels": 0,
+    "bbox": [
+      86,
+      209,
+      862,
+      690
+    ],
+    "export_unchanged": true
+  }
+]

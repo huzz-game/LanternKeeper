@@ -1,0 +1,53 @@
+{
+  "six_exports": [
+    {
+      "file": "export_revive_1280.png",
+      "rgba_equal_old_center_crop": true,
+      "png_bytes_unchanged_by_display_clip": true,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "file": "export_revive_1672.png",
+      "rgba_equal_old_center_crop": true,
+      "png_bytes_unchanged_by_display_clip": true,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "file": "export_save_failed_1280.png",
+      "rgba_equal_old_center_crop": true,
+      "png_bytes_unchanged_by_display_clip": true,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "file": "export_save_failed_1672.png",
+      "rgba_equal_old_center_crop": true,
+      "png_bytes_unchanged_by_display_clip": true,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "file": "export_victory_1280.png",
+      "rgba_equal_old_center_crop": true,
+      "png_bytes_unchanged_by_display_clip": true,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    },
+    {
+      "file": "export_victory_1672.png",
+      "rgba_equal_old_center_crop": true,
+      "png_bytes_unchanged_by_display_clip": true,
+      "sha256": "0581f3b15316daff182096239a3db73666ddcbcf270a63a118f134fea6d03448"
+    }
+  ],
+  "world_rect_in_new_viewport": [
+    148,
+    0,
+    628,
+    480
+  ],
+  "world_cells": 4096,
+  "export_size": [
+    776,
+    480
+  ],
+  "crop_only_side_context_pixels_each": 60,
+  "production_png_sha256": "78643bf9d44ad6eb65711d41ecb76ddaf631a992a44e494439f941f7223ea294"
+}
