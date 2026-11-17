@@ -1,0 +1,26 @@
+{
+  "game/night/night_world.gd": {
+    "bytes": 37083,
+    "sha256": "2dc3b0ad588d12dd2363db81b0c9450d4b60d16357cdaca7db052c31f518315b"
+  },
+  "game/night/night_world.gd.uid": {
+    "bytes": 20,
+    "sha256": "0c239eee7ea2aaa8576bc10d2e16a97197c5387ca20968e4a10f73f5a9cc820c"
+  },
+  "entities/enemies/shadows/shadow_enemy.gd": {
+    "bytes": 7628,
+    "sha256": "6af10fe0f1b76219d6d3ca8da791c352a04d436d105e682dc713a89d1e147af1"
+  },
+  "entities/enemies/shadows/shadow_enemy.gd.uid": {
+    "bytes": 20,
+    "sha256": "b1f65e0f30719174539d9ac054b79f3da4f4e1c922e208f7f7bd5d6d762779b0"
+  },
+  "components/world_mover/world_mover.gd": {
+    "bytes": 2283,
+    "sha256": "5eec93bba81a5d0843968906c041953b860e809462558cd2996dda163add6d09"
+  },
+  "components/world_mover/world_mover.gd.uid": {
+    "bytes": 20,
+    "sha256": "044aa57f0300aeeda01e7976b0477d58b0e1edae638843360f6a17339f85cafa"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "stopped_technical",
+  "phase": "autoload_parse",
+  "checks": [
+    {
+      "name": "import",
+      "seconds": 36.888,
+      "command": [
+        "D:\\software\\Godot_v4.7.2-stable_win64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--debug",
+        "--ignore-error-breaks",
+        "--path",
+        "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_repair_1x4hgne_\\source",
+        "--import"
+      ],
+      "cwd": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_boss_repair_1x4hgne_\\source",
+      "report": {
+        "ok": true
+      }
+    }
+  ],
+  "input_files_verified": 1279,
+  "error": "RuntimeError: Engine error despite successful exit"
+}

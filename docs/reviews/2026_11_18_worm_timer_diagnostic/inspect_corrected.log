@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[INFO] Operation: inspect_scene
+{"base_scene_path":"res://game/night/night_world.tscn","config_hint_count":0,"config_warning_count":0,"config_warnings":[],"connection_count":0,"connections":[],"dependencies":["res://game/night/night_world.tscn","res://tools/tests/worm_diagnostic/counted_field.gd"],"node_count":2,"nodes":[{"groups":[],"index":0,"instance":{"__resource":"res://game/night/night_world.tscn","resource_type":"PackedScene"},"instance_placeholder":"","name":"DiagnosticWorld","owner_path":"","path":".","properties":{},"sibling_index":-1,"type":""},{"groups":[],"index":1,"instance_placeholder":"","name":"BloomField","owner_path":"","path":"./BloomField","properties":{"script":{"__resource":"res://tools/tests/worm_diagnostic/counted_field.gd","resource_type":"GDScript"}},"sibling_index":-1,"type":""}],"scene_path":"res://tools/tests/worm_diagnostic/diagnostic_world.tscn","uid":""}
+

@@ -1,0 +1,13 @@
+{
+  "completed": true,
+  "elapsed_ms": 818,
+  "mode": "code",
+  "ok": true,
+  "result": {
+    "autoload_ready": true,
+    "can_instantiate": true,
+    "loaded": true,
+    "probe_scene_is_null": true
+  },
+  "result_type": "Dictionary"
+}

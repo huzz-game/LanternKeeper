@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/night/night_world.tscn" id="world"]
+[ext_resource type="Script" path="res://tools/tests/worm_diagnostic/counted_field.gd" id="counter"]
+
+[node name="DiagnosticWorld" instance=ExtResource("world")]
+
+[node name="BloomField" parent="."]
+script = ExtResource("counter")

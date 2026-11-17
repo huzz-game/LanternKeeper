@@ -1,0 +1,68 @@
+{
+  "status": "failed_original_expectation_reproduced",
+  "counts": {
+    "scripts": 1,
+    "tests": 1,
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "pending": 0,
+    "risky": 0,
+    "timed_out": 0,
+    "non_test_failures": 0
+  },
+  "orphans": 0,
+  "baseline": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "candidate_base": "0fb6798",
+  "original_inputs_unchanged": 1276,
+  "diagnostic_gameplay_attempts": 1,
+  "final": {
+    "age": 10.0000000000001,
+    "behavior_left": 0.6,
+    "blocked": false,
+    "cell": [
+      36,
+      36
+    ],
+    "distance": 0.250167846679688,
+    "erode_arguments": [],
+    "erode_calls": 0,
+    "field_clock": 0.0,
+    "flower": [
+      144.0,
+      144.0
+    ],
+    "flower_cell": [
+      36,
+      36
+    ],
+    "flower_clear": true,
+    "flower_present": true,
+    "flower_progress": 1.0,
+    "hero": [
+      -700.0,
+      -700.0
+    ],
+    "physics_frame": 8,
+    "position": [
+      144.25016784668,
+      144.0
+    ],
+    "position_clear": true,
+    "process_frame": 0,
+    "step": 601,
+    "target": [
+      144.0,
+      144.0
+    ],
+    "wall_normal": [
+      0.0,
+      0.0
+    ],
+    "worm_in_flower": true
+  },
+  "diagnosis": "Shared behavior_left timer is reset by cave nonboss handling after enemy.tick, before the next worm behavior check; erode never runs despite arrival.",
+  "production_changed": false,
+  "original_assertions_changed": false
+}

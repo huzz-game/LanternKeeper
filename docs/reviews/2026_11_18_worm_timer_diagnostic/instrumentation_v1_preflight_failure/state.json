@@ -1,0 +1,7 @@
+{
+  "status": "diagnostic_failed",
+  "phase": "inspect",
+  "checks": [],
+  "import_cache": "Copied from previously imported unchanged frozen baseline; no new class_name",
+  "error": "RuntimeError: Engine error despite successful exit"
+}

@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "elapsed_ms": 834,
+  "mode": "code",
+  "ok": true,
+  "result": {
+    "autoload_ready": true,
+    "can_instantiate": true,
+    "loaded": true
+  },
+  "result_type": "Dictionary",
+  "warnings": [
+    {
+      "function": "GDScript::reload",
+      "message": "UNUSED_PARAMETER: The parameter \"scene\" is never used in the function \"_godot_skill_run()\". If this is intended, prefix it with an underscore: \"_scene\".",
+      "text": "code:1: UNUSED_PARAMETER: The parameter \"scene\" is never used in the function \"_godot_skill_run()\". If this is intended, prefix it with an underscore: \"_scene\".",
+      "where": "code:1"
+    }
+  ]
+}

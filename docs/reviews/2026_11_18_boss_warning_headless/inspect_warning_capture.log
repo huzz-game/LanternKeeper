@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[INFO] Operation: inspect_scene
+{"base_scene_path":"res://tools/tests/boss_coverage_candidate/obstacle_world.tscn","config_hint_count":0,"config_warning_count":0,"config_warnings":[],"connection_count":0,"connections":[],"dependencies":["res://tools/tests/boss_coverage_candidate/obstacle_world.tscn","res://tools/tests/boss_warning_candidate/warning_capture_world.gd"],"node_count":1,"nodes":[{"groups":[],"index":0,"instance":{"__resource":"res://tools/tests/boss_coverage_candidate/obstacle_world.tscn","resource_type":"PackedScene"},"instance_placeholder":"","name":"WarningCaptureWorld","owner_path":"","path":".","properties":{"script":{"__resource":"res://tools/tests/boss_warning_candidate/warning_capture_world.gd","resource_type":"GDScript"}},"sibling_index":-1,"type":""}],"scene_path":"res://tools/tests/boss_warning_candidate/warning_capture_world.tscn","uid":""}
+

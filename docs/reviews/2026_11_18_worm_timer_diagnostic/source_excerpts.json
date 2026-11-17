@@ -1,0 +1,270 @@
+[
+  {
+    "path": "game/night/night_world.gd",
+    "sha256": "eb11906436b387aeb41c1830155229f2ebe6d9058971f56e9b4690bda906c4de",
+    "lines": [
+      {
+        "line": 338,
+        "text": "\t\tif kind == \"worm\":"
+      },
+      {
+        "line": 339,
+        "text": "\t\t\tif enemy.behavior_left <= 0.0:"
+      },
+      {
+        "line": 340,
+        "text": "\t\t\t\tenemy.destination = field.nearest_flower(enemy.position)"
+      },
+      {
+        "line": 341,
+        "text": "\t\t\t\tif field.is_flower(enemy.position):"
+      },
+      {
+        "line": 342,
+        "text": "\t\t\t\t\tfield.erode(enemy.position, 28.0)"
+      },
+      {
+        "line": 343,
+        "text": "\t\t\t\tenemy.behavior_left = 1.0"
+      },
+      {
+        "line": 344,
+        "text": "\t\t\ttarget = enemy.destination"
+      },
+      {
+        "line": 345,
+        "text": "\t\telif enemy.is_boss():"
+      },
+      {
+        "line": 346,
+        "text": "\t\t\t_tick_boss_cast(enemy, delta)"
+      },
+      {
+        "line": 347,
+        "text": "\t\tenemy.tick(delta, target, lit, field.is_flower(enemy.position))"
+      },
+      {
+        "line": 348,
+        "text": "\t\tif kind == \"witch\" and enemy.hp < enemy.maximum_hp * 0.5:"
+      },
+      {
+        "line": 349,
+        "text": "\t\t\tenemy.sprite.modulate.a = 0.22 if distance > radius * 0.5 else 1.0"
+      },
+      {
+        "line": 350,
+        "text": "\t\tif enemy.is_boss() and field.cave and enemy.root_left <= 0.0:"
+      },
+      {
+        "line": 351,
+        "text": "\t\t\tfor crystal: Node2D in crystals:"
+      },
+      {
+        "line": 352,
+        "text": "\t\t\t\tif crystal.position.distance_to(hero.position) < radius \\"
+      },
+      {
+        "line": 353,
+        "text": "\t\t\t\t\tand absf(enemy.position.y - crystal.position.y) < 30.0 \\"
+      },
+      {
+        "line": 354,
+        "text": "\t\t\t\t\tand enemy.position.x >= crystal.position.x \\"
+      },
+      {
+        "line": 355,
+        "text": "\t\t\t\t\tand enemy.position.x < crystal.position.x + 288.0:"
+      },
+      {
+        "line": 356,
+        "text": "\t\t\t\t\tenemy.root_left = 2.0"
+      },
+      {
+        "line": 357,
+        "text": "\t\t\t\t\tbreak"
+      },
+      {
+        "line": 358,
+        "text": "\t\tif field.cave and enemy.behavior_left <= 0.0 and not enemy.is_boss():"
+      },
+      {
+        "line": 359,
+        "text": "\t\t\tenemy.behavior_left = 0.6"
+      },
+      {
+        "line": 360,
+        "text": "\t\t\tfor crystal: Node2D in crystals:"
+      },
+      {
+        "line": 361,
+        "text": "\t\t\t\tif crystal.position.distance_to(hero.position) < radius \\"
+      },
+      {
+        "line": 362,
+        "text": "\t\t\t\t\tand absf(enemy.position.y - crystal.position.y) < 30.0 \\"
+      },
+      {
+        "line": 363,
+        "text": "\t\t\t\t\tand enemy.position.x >= crystal.position.x \\"
+      },
+      {
+        "line": 364,
+        "text": "\t\t\t\t\tand enemy.position.x < crystal.position.x + 288.0:"
+      },
+      {
+        "line": 365,
+        "text": "\t\t\t\t\tdeal_damage(enemy, 20.0 * session.brightness())"
+      },
+      {
+        "line": 366,
+        "text": "\t\tif not enemy.alive:"
+      }
+    ]
+  },
+  {
+    "path": "entities/enemies/shadows/shadow_enemy.gd",
+    "sha256": "80e1dcf6bcc84b1a5d86dd36acb0b70e1925824c40f800a72ee9b05accd58778",
+    "lines": [
+      {
+        "line": 94,
+        "text": "func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:"
+      },
+      {
+        "line": 95,
+        "text": "\tif not alive:"
+      },
+      {
+        "line": 96,
+        "text": "\t\treturn"
+      },
+      {
+        "line": 97,
+        "text": "\tif behavior_left > _previous_behavior_left + 0.5:"
+      },
+      {
+        "line": 98,
+        "text": "\t\tif str(data.id) == \"eye\":"
+      },
+      {
+        "line": 99,
+        "text": "\t\t\tanimator.trigger(&\"blink\")"
+      },
+      {
+        "line": 100,
+        "text": "\t\telif str(data.id) == \"witch\":"
+      },
+      {
+        "line": 101,
+        "text": "\t\t\tanimator.trigger(&\"cast\")"
+      },
+      {
+        "line": 102,
+        "text": "\tage += delta"
+      },
+      {
+        "line": 103,
+        "text": "\tattack_left -= delta"
+      },
+      {
+        "line": 104,
+        "text": "\tbehavior_left -= delta"
+      },
+      {
+        "line": 105,
+        "text": "\t_previous_behavior_left = behavior_left"
+      },
+      {
+        "line": 106,
+        "text": "\tanimator.advance(delta)"
+      },
+      {
+        "line": 107,
+        "text": "\tflash_left = maxf(0.0, flash_left - delta)"
+      },
+      {
+        "line": 108,
+        "text": "\troot_left = maxf(0.0, root_left - delta)"
+      }
+    ]
+  },
+  {
+    "path": "game/bloom/bloom_field.gd",
+    "sha256": "e2b86af6ccd91d40fe7624eb98185144c1bff1e262e58489fa63846b80b95a6e",
+    "lines": [
+      {
+        "line": 97,
+        "text": "func is_flower(pos: Vector2) -> bool:"
+      },
+      {
+        "line": 98,
+        "text": "\tvar cell: Vector2i = world_cell(pos)"
+      },
+      {
+        "line": 99,
+        "text": "\treturn valid(cell) and progress[cell.y * grid_width + cell.x] >= 1.0"
+      },
+      {
+        "line": 100,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "path": "game/bloom/bloom_field.gd",
+    "sha256": "e2b86af6ccd91d40fe7624eb98185144c1bff1e262e58489fa63846b80b95a6e",
+    "lines": [
+      {
+        "line": 154,
+        "text": "func erode(pos: Vector2, radius: float) -> void:"
+      },
+      {
+        "line": 155,
+        "text": "\tvar low: Vector2i = world_cell(pos - Vector2.ONE * radius).clamp(Vector2i.ZERO,"
+      },
+      {
+        "line": 156,
+        "text": "\t\tVector2i.ONE * (grid_width - 1))"
+      },
+      {
+        "line": 157,
+        "text": "\tvar high: Vector2i = world_cell(pos + Vector2.ONE * radius).clamp(Vector2i.ZERO,"
+      },
+      {
+        "line": 158,
+        "text": "\t\tVector2i.ONE * (grid_width - 1))"
+      },
+      {
+        "line": 159,
+        "text": "\tfor y: int in range(low.y, high.y + 1):"
+      },
+      {
+        "line": 160,
+        "text": "\t\tfor x: int in range(low.x, high.x + 1):"
+      },
+      {
+        "line": 161,
+        "text": "\t\t\tvar index: int = y * grid_width + x"
+      },
+      {
+        "line": 162,
+        "text": "\t\t\tif center(Vector2i(x, y)).distance_squared_to(pos) <= radius * radius:"
+      },
+      {
+        "line": 163,
+        "text": "\t\t\t\tif progress[index] >= 1.0:"
+      },
+      {
+        "line": 164,
+        "text": "\t\t\t\t\tflower_count -= 1"
+      },
+      {
+        "line": 165,
+        "text": "\t\t\t\tprogress[index] = 0.0"
+      },
+      {
+        "line": 166,
+        "text": "\tqueue_redraw()"
+      }
+    ]
+  }
+]

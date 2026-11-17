@@ -1,0 +1,30 @@
+{
+  "snapshot": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_worm_diag_jr0aof1b\\source",
+  "userdata": "C:\\Users\\wps\\AppData\\Local\\Temp\\lk_worm_diag_jr0aof1b\\u",
+  "production_base": "cca4deefa219392ba9c75681fb4ea1a5775775ee",
+  "test_base": "0fb6798",
+  "baseline_failure": "0c2a18e",
+  "seed": 8821,
+  "depth": 8,
+  "map": "crystal",
+  "ticks": 600,
+  "tick_delta": "1/60",
+  "changes": "Instrumentation only: inherited field erode counter and sampled coordinates/timers; original test assertions and loop preserved",
+  "status": "prepared_not_executed",
+  "instrumentation_manifest": {
+    "counted_field.gd": {
+      "bytes": 353,
+      "sha256": "e2ebf08600f68648238b68ad8ba206c507971d6491b32b13e7c410f074247e90"
+    },
+    "diagnostic_world.tscn": {
+      "bytes": 337,
+      "sha256": "e270f84ca40f78551a0fecd0e50fb64d62e8a4d11630b2ed9348fc420018c594"
+    },
+    "test_worm_diagnostic.gd": {
+      "bytes": 3015,
+      "sha256": "593d159960a4cbb6476b2a1ca434b3b18a93ae1673a877c05eb707181fb0673e"
+    }
+  },
+  "instrumentation_revision": 2,
+  "prior_preflight_failure": "instrumentation_v1_preflight_failure: missing @tool on diagnostic subclass; no test ran"
+}
