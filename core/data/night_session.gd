@@ -1,6 +1,6 @@
 class_name NightSession
 extends RefCounted
-## 单局数据与构筑规则（对标无尽狂潮有限牌库、觉醒契机与分段成长），不写入永久存档。
+## 单局数据与构筑规则（1 本命灯技 + 4 主动灯术 + 6 被动有限牌库 + 觉醒契机 + 慢热高爽曲线）。
 
 const MAX_ACTIVE_ARTS: int = 4
 const MAX_SYNERGY_WICKS: int = 6
@@ -35,6 +35,9 @@ var boss_defeated: bool = false
 var bosses_defeated: int = 0
 var settled: bool = false
 var earned: int = 0
+var signature_id: String = ""
+var signature_rank: int = 1
+var signature_awakened: bool = false
 var arts: Dictionary[String, int] = {}
 var wicks: Dictionary[String, int] = {}
 var awakened: Dictionary[String, bool] = {}
@@ -50,10 +53,55 @@ func setup(data: NightContent, hero: String, meta: Dictionary, run_seed: int) ->
 	buildings = meta.duplicate(true)
 	seed_value = run_seed
 	rng.seed = run_seed
-	arts[str(character.art)] = 1
+	signature_id = str(character.get("signature", "sig_ying"))
+	signature_rank = 1
+	signature_awakened = false
+	arts.clear()
+	wicks.clear()
+	awakened.clear()
 	health = max_health()
 	fuel = max_fuel()
 	rerolls = 1 + floori(float(building("clock")) / 3.0)
+
+
+func signature_entry() -> Dictionary:
+	return content.find_entry(content.signatures, signature_id) if content != null else {}
+
+
+func signature_power(sig_rank: int, evolved: bool) -> float:
+	var sig: Dictionary = signature_entry()
+	var base_dmg: float = float(sig.get("damage", 16.0))
+	var power: float = base_dmg * (1.0 + (sig_rank - 1) * content.art_rank_power_gain) \
+		* brightness() * power_multiplier()
+	return power * 1.95 if evolved else power
+
+
+func signature_cooldown(sig_rank: int, evolved: bool) -> float:
+	if signature_id == "sig_ying" and evolved:
+		return 0.16
+	var sig: Dictionary = signature_entry()
+	var base_cd: float = float(sig.get("cooldown", 1.0))
+	var rank_scale: float = maxf(0.68, 1.0 - 0.07 * maxi(0, sig_rank - 1))
+	var evo_scale: float = content.awakened_cooldown_multiplier if evolved else 1.0
+	return base_cd * rank_scale * evo_scale * cooldown_multiplier()
+
+
+func can_awaken_signature() -> bool:
+	if signature_rank < 5 or signature_awakened:
+		return false
+	var sig: Dictionary = signature_entry()
+	if sig.is_empty():
+		return false
+	var paired_wick: String = str(sig.get("wick", ""))
+	if not paired_wick.is_empty() and rank(paired_wick) > 0:
+		return true
+	var owned_tags: Array[String] = active_synergy_tags()
+	var sig_tags: Variant = sig.get("tags", [])
+	if sig_tags is Array:
+		for item: Variant in sig_tags:
+			if owned_tags.has(str(item)):
+				return true
+	return false
 
 
 func building(id: String) -> int:
@@ -126,11 +174,14 @@ func radius() -> float:
 		* scope_mult * (1.0 + building("lamp") * 0.03)
 
 
-func skill_area_multiplier(has_tong_hu_shield: bool = false) -> float:
+func skill_area_multiplier(has_tong_hu_shield: bool = false,
+		has_radiant_shield: bool = false) -> float:
 	var mult: float = 1.0 if str(character.get("id", "")) == "xing_chuan" \
 		else (1.0 + scope_bonus())
 	if str(character.get("id", "")) == "tong_hu" and has_tong_hu_shield:
 		mult *= 1.15
+	if has_radiant_shield:
+		mult *= 1.30
 	return mult
 
 
@@ -270,12 +321,15 @@ func can_awaken_art(art: Dictionary) -> bool:
 
 
 static func xp_required(for_level: int) -> int:
+	if for_level <= 1:
+		return 18
 	if for_level <= 6:
-		return floori(5.0 + 8.0 * for_level + 1.2 * for_level * for_level)
-	if for_level <= 18:
-		var d: float = float(for_level - 6)
-		return floori(96.0 + 28.0 * d + 5.5 * d * d)
-	return floori(1224.0 * pow(1.15, float(for_level - 18)))
+		var d1: float = float(for_level - 1)
+		return floori(18.0 + 22.0 * d1 + 6.0 * d1 * d1)
+	if for_level <= 14:
+		var d2: float = float(for_level - 6)
+		return floori(278.0 + 68.0 * d2 + 14.0 * d2 * d2)
+	return floori(1718.0 * pow(1.22, float(for_level - 14)))
 
 
 func add_xp(amount: int) -> void:
@@ -315,7 +369,8 @@ func weapon_power(art: Dictionary, art_rank: int, evolved: bool) -> float:
 func weapon_cooldown(art: Dictionary, evolved: bool) -> float:
 	if str(art.id) == "firefly" and evolved:
 		return content.river_interval
-	return float(art.cooldown) * cooldown_multiplier()
+	var evo_mult: float = content.awakened_cooldown_multiplier if evolved else 1.0
+	return float(art.cooldown) * evo_mult * cooldown_multiplier()
 
 
 func advance_dawn(delta: float, bonus_ratio: float = 0.0) -> void:
@@ -335,6 +390,15 @@ func choices() -> Array[Dictionary]:
 	var weights: PackedFloat32Array = PackedFloat32Array()
 	var result: Array[Dictionary] = []
 	var owned_tags: Array[String] = active_synergy_tags()
+	if signature_rank < 5:
+		var sig_entry: Dictionary = signature_entry()
+		if not sig_entry.is_empty():
+			var sig_rem: int = 5 - signature_rank
+			var sig_card: Dictionary = sig_entry.duplicate(true)
+			sig_card["kind"] = "signature"
+			sig_card["is_new"] = false
+			pool.append(sig_card)
+			weights.append(1.35 * (0.7 + 0.06 * sig_rem))
 	for art: Dictionary in content.arts:
 		var id: String = str(art.id)
 		var current_rank: int = arts.get(id, 0)
@@ -379,6 +443,12 @@ func choices() -> Array[Dictionary]:
 
 func catalyst_choices() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
+	if can_awaken_signature():
+		var sig: Dictionary = signature_entry().duplicate(true)
+		sig["kind"] = "sig_awaken"
+		sig["is_new"] = false
+		sig["description"] = str(sig.get("awaken_description", sig.get("description", "")))
+		result.append(sig)
 	for art: Dictionary in content.arts:
 		if can_awaken_art(art):
 			var evolution: Dictionary = art.duplicate(true)
@@ -389,6 +459,14 @@ func catalyst_choices() -> Array[Dictionary]:
 	if result.size() < 3:
 		var skill_pool: Array[Dictionary] = []
 		var skill_weights: PackedFloat32Array = PackedFloat32Array()
+		if signature_rank < 5:
+			var sig_up: Dictionary = signature_entry()
+			if not sig_up.is_empty():
+				var scard: Dictionary = sig_up.duplicate(true)
+				scard["kind"] = "signature"
+				scard["is_new"] = false
+				skill_pool.append(scard)
+				skill_weights.append(2.2)
 		for art: Dictionary in content.arts:
 			var id: String = str(art.id)
 			if arts.has(id) and arts[id] < 5:
@@ -470,6 +548,10 @@ func _pick_weighted_index(weights: PackedFloat32Array) -> int:
 func apply_choice(card: Dictionary) -> void:
 	var id: String = str(card.get("id", ""))
 	match str(card.get("kind", "")):
+		"signature":
+			signature_rank = mini(5, signature_rank + 1)
+		"sig_awaken":
+			signature_awakened = true
 		"art":
 			if arts.has(id) or arts.size() < MAX_ACTIVE_ARTS:
 				arts[id] = mini(5, arts.get(id, 0) + 1)

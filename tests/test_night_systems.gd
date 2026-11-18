@@ -215,7 +215,9 @@ func test_long_night_requires_two_bosses() -> void:
 func test_prism_chain_hits_distinct_enemies() -> void:
 	var world: NightWorld = add_scene("res://game/night/night_world.tscn") as NightWorld
 	var model: NightSession = _session("xing_chuan")
+	model.arts["prism"] = 1
 	world.start(model)
+	world._sig_cd_left = 5.0
 	world.set_physics_process(false)
 	var first: ShadowEnemy = world.spawn_enemy(5)
 	var second: ShadowEnemy = world.spawn_enemy(5)

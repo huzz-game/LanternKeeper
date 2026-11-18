@@ -31,15 +31,17 @@ var _was_highlighted: bool = false
 
 func present(data: Dictionary) -> void:
 	var kind: String = str(data.get("kind", "art"))
-	var awakened: bool = kind == "awaken"
+	var awakened: bool = kind in ["awaken", "sig_awaken"]
+	var is_sig: bool = kind == "signature"
 	var effect: Dictionary = data.get("effect", {}) \
 		if data.get("effect") is Dictionary else {}
 	var is_new: bool = bool(data.get("is_new", false)) or bool(effect.get("acquired", false))
 	_frame.texture = GOLD if awakened else JADE if kind == "wick" else AMBER
 	_badge.visible = awakened
-	_new_badge.visible = is_new and not awakened
+	_new_badge.visible = (is_new or is_sig) and not awakened
 	if _new_badge.visible:
-		_new_badge_label.text = "新被动" if kind == "wick" else ("新技能" if kind == "art" else "新")
+		_new_badge_label.text = "主灯" if is_sig \
+			else ("新被动" if kind == "wick" else ("新技能" if kind == "art" else "新"))
 	_name.text = str(data.get("name", data.get("heading", "未知升级")))
 	_description.text = str(data.get("description", data.get("body", "")))
 	_description.visible = false
@@ -47,10 +49,10 @@ func present(data: Dictionary) -> void:
 	_recipe.visible = false
 	var rank: int = int(data.get("level", 0))
 	var level_caption: String = "觉醒" if awakened else ("新获得" if is_new else (
-		"等级 %d" % rank if rank > 0 else "强化"))
+		"本命等级 %d" % rank if is_sig else ("等级 %d" % rank if rank > 0 else "强化")))
 	var marked_rank: int = 5 if awakened else clampi(rank, 0, 5)
 	_level.present(marked_rank)
-	_level.visible = kind in ["art", "awaken"]
+	_level.visible = kind in ["art", "awaken", "signature", "sig_awaken"]
 	_rank_step.visible = not is_new and not awakened and rank >= 2 and kind == "wick"
 	if _rank_step.visible:
 		_rank_step.text = "Lv.%d → Lv.%d" % [rank - 1, rank]

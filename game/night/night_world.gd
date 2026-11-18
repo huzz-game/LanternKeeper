@@ -71,6 +71,12 @@ var _hua_ling_steps: float = 0.0
 var _double_cast_ready: bool = false
 var _passive_pulse_left: float = 0.0
 var _last_hero_pos: Vector2 = Vector2.ZERO
+var _sig_cd_left: float = 0.0
+var _radiant_shield: float = 0.0
+var _radiant_nova_cd: float = 0.0
+var _star_rifts: Array[Dictionary] = []
+var _slash_arcs: Array[Dictionary] = []
+var _iterating_shots: bool = false
 
 @onready var field: BloomField = $BloomField
 @onready var trail: TrailRecorder = $TrailRecorder
@@ -149,6 +155,12 @@ func start(model: NightSession) -> void:
 	_double_cast_ready = false
 	_passive_pulse_left = 0.0
 	_last_hero_pos = hero.position
+	_sig_cd_left = 0.0
+	_radiant_shield = 0.0
+	_radiant_nova_cd = 0.0
+	_star_rifts.clear()
+	_slash_arcs.clear()
+	_iterating_shots = false
 	_shake = 0.0
 	_spawn_left = 0.8
 	_grid_left = 0.0
@@ -184,6 +196,11 @@ func stop() -> void:
 	beacons.clear()
 	leylines.clear()
 	hazards.clear()
+	_star_rifts.clear()
+	_slash_arcs.clear()
+	_radiant_shield = 0.0
+	_radiant_nova_cd = 0.0
+	_iterating_shots = false
 	visible = false
 	_impact_left = 0.0
 	_fog_left = 0.0
@@ -224,15 +241,23 @@ func passive_hud_state() -> Dictionary:
 			cd_max = CONTENT.tong_hu_shield_cooldown
 			summary = ("重构中 %.1fs" % cd_left) if cd_left > 0.0 \
 				else ("当前护盾 %.0f / %.0f" % [_hero_shield, session.tong_hu_max_shield()])
+	var sig_entry: Dictionary = session.signature_entry()
+	var sig_name: String = str(sig_entry.get("awaken", "")) \
+		if session.signature_awakened else str(sig_entry.get("name", "本命灯技"))
+	var sig_power: float = session.signature_power(session.signature_rank,
+		session.signature_awakened)
 	return {"hero_id": hero_id, "name": p_name, "mode": mode,
 		"description": str(session.character.get("passive", "")),
 		"cd_left": cd_left, "cd_max": cd_max, "charge_ratio": charge_ratio,
 		"pulse": _passive_pulse_left > 0.0 or _double_cast_ready,
-		"shield_active": _hero_shield > 0.0, "summary": summary}
+		"shield_active": _hero_shield > 0.0 or _radiant_shield > 0.0,
+		"summary": summary, "sig_id": session.signature_id, "sig_name": sig_name,
+		"sig_rank": session.signature_rank, "sig_awakened": session.signature_awakened,
+		"sig_power": sig_power, "radiant_shield": _radiant_shield}
 
 
 func total_shield() -> float:
-	return _hero_shield + _guard_shield + _barrier_shield
+	return _hero_shield + _guard_shield + _barrier_shield + _radiant_shield
 
 
 func effective_radius() -> float:
@@ -318,6 +343,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _tick_innate_passives_pre_move(delta: float) -> void:
+	_radiant_nova_cd = maxf(0.0, _radiant_nova_cd - delta)
+	if _radiant_shield > 0.0:
+		_radiant_shield = maxf(0.0, _radiant_shield - delta * 3.2)
+	_tick_slash_and_rifts(delta)
 	if session.health_regen() > 0.0 and session.health > 0.0 \
 			and session.health < session.max_health():
 		session.health = minf(session.max_health(), session.health + session.health_regen() * delta)
@@ -342,6 +371,55 @@ func _tick_innate_passives_pre_move(delta: float) -> void:
 			_hero_shield = minf(max_sh, _hero_shield + delta * 1.5)
 
 
+func _tick_slash_and_rifts(delta: float) -> void:
+	for i: int in range(_slash_arcs.size() - 1, -1, -1):
+		_slash_arcs[i]["left"] = float(_slash_arcs[i]["left"]) - delta
+		if float(_slash_arcs[i]["left"]) <= 0.0:
+			_slash_arcs.remove_at(i)
+	for i: int in range(_star_rifts.size() - 1, -1, -1):
+		_star_rifts[i]["left"] = float(_star_rifts[i]["left"]) - delta
+		if float(_star_rifts[i]["left"]) <= 0.0:
+			var r_pos: Vector2 = _star_rifts[i]["position"]
+			var r_rad: float = float(_star_rifts[i]["radius"])
+			var r_dmg: float = float(_star_rifts[i]["damage"])
+			_star_rifts.remove_at(i)
+			destroy_enemy_bolts_in_radius(r_pos, r_rad)
+			area_damage(r_pos, r_rad, r_dmg, "sig_xing")
+			burst(r_pos, r_rad, Color(0.68, 0.94, 1.0, 0.85))
+			AudioManager.play_sfx(&"wpn_prism", 0.08, -3.5)
+
+
+func _grant_radiant_shield(amount: float) -> void:
+	if amount <= 0.0 or session == null:
+		return
+	var cap: float = session.max_health() * 0.85
+	if _radiant_shield + amount >= cap:
+		_radiant_shield = cap
+		_trigger_radiant_counter_nova()
+	else:
+		_radiant_shield += amount
+
+
+func _trigger_radiant_counter_nova() -> void:
+	if _radiant_nova_cd > 0.0 or session == null:
+		return
+	_radiant_nova_cd = 0.35
+	var area_m: float = session.skill_area_multiplier(_hero_shield > 0.0, _radiant_shield > 0.0)
+	var nova_r: float = 165.0 * area_m
+	destroy_enemy_bolts_in_radius(hero.position, nova_r + 16.0)
+	var dmg: float = (18.0 + 3.5 * session.level) * session.brightness() \
+		* session.power_multiplier()
+	area_damage(hero.position, nova_r, dmg, "radiant_nova")
+	_refund_all_active_cooldowns(0.4)
+	burst(hero.position, nova_r, Color(0.72, 0.98, 1.0, 0.8))
+	AudioManager.play_sfx(&"wpn_pulse", 0.06, -2.5)
+
+
+func _refund_all_active_cooldowns(seconds: float) -> void:
+	for aid: String in cooldowns:
+		cooldowns[aid] = maxf(0.0, cooldowns[aid] - seconds)
+
+
 func _tick_hua_ling_steps() -> void:
 	var moved: float = hero.position.distance_to(_last_hero_pos)
 	_last_hero_pos = hero.position
@@ -352,8 +430,9 @@ func _tick_hua_ling_steps() -> void:
 		_hua_ling_steps = 0.0
 		_double_cast_ready = true
 		_passive_pulse_left = 0.6
-		var wave_r: float = 140.0 * session.skill_area_multiplier(false)
+		var wave_r: float = 140.0 * session.skill_area_multiplier(false, _radiant_shield > 0.0)
 		var dmg: float = session.hua_ling_wave_damage()
+		destroy_enemy_bolts_in_radius(hero.position, wave_r)
 		for i: int in range(enemies.size() - 1, -1, -1):
 			if i >= enemies.size():
 				continue
@@ -698,6 +777,10 @@ func _resolve_enemy_cast(enemy: ShadowEnemy) -> void:
 		"dark_pulse":
 			var pulse_r: float = CONTENT.elite_pulse_radius
 			burst(enemy.position, pulse_r, Color(0.55, 0.25, 0.92, 0.7))
+			var aim_dir: Vector2 = enemy.position.direction_to(hero.position)
+			for fan_idx: int in range(-1, 2):
+				_fire_enemy_shot(enemy.position, aim_dir.rotated(fan_idx * 0.28),
+					16.0, CONTENT.abyss_orb_speed, "abyss_orb")
 			if hero.position.distance_squared_to(enemy.position) <= pulse_r * pulse_r:
 				session.fuel = maxf(0.0, session.fuel - 10.0)
 				_apply_hero_damage(12.0)
@@ -716,7 +799,12 @@ func _apply_hero_damage(amount: float) -> void:
 			if t_enemy.alive and t_enemy.position.distance_squared_to(hero.position) <= 13225.0:
 				deal_damage(t_enemy, thorns_dmg, "thorns", false)
 		burst(hero.position, 105.0, Color(0.68, 0.9, 1.0, 0.65))
-	if _guard_shield > 0.0:
+	if remaining > 0.0 and _radiant_shield > 0.0:
+		var absorbed_rad: float = minf(_radiant_shield, remaining)
+		_radiant_shield -= absorbed_rad
+		remaining -= absorbed_rad
+		_trigger_radiant_counter_nova()
+	if remaining > 0.0 and _guard_shield > 0.0:
 		var absorbed_guard: float = minf(_guard_shield, remaining)
 		_guard_shield -= absorbed_guard
 		remaining -= absorbed_guard
@@ -800,6 +888,10 @@ func _resolve_boss_cast(enemy: ShadowEnemy) -> void:
 		_fog_center = enemy.boss_target
 		_fog_has_lamp = enemy.boss_has_secondary
 		_fog_lamp_center = enemy.boss_secondary_target
+	var boss_aim: Vector2 = enemy.position.direction_to(hero.position)
+	for orb_idx: int in range(-2, 3):
+		_fire_enemy_shot(enemy.position, boss_aim.rotated(orb_idx * 0.28),
+			20.0, CONTENT.abyss_orb_speed, "abyss_orb")
 	for index: int in range(enemy.boss_ring_positions.size()):
 		_spawn_boss_ring_slot(enemy.boss_ring_kinds[index], enemy.boss_ring_positions[index])
 	enemy.boss_ring_positions.clear()
@@ -821,13 +913,18 @@ func _tick_beacons_and_leylines(delta: float) -> void:
 			var poly: PackedVector2Array = leylines[i]["polygon"]
 			var dmg: float = float(leylines[i]["damage"])
 			for e_idx: int in range(poly.size()):
-				_damage_segment(poly[e_idx], poly[(e_idx + 1) % poly.size()], 22.0, dmg)
+				var p_a: Vector2 = poly[e_idx]
+				var p_b: Vector2 = poly[(e_idx + 1) % poly.size()]
+				destroy_enemy_bolts_on_segment(p_a, p_b, 26.0)
+				_damage_segment(p_a, p_b, 22.0, dmg)
 		if float(leylines[i]["left"]) <= 0.0:
 			leylines.remove_at(i)
 
 
 func _tick_weapons(delta: float, radius: float) -> void:
-	var area_mult: float = session.skill_area_multiplier(_hero_shield > 0.0)
+	var area_mult: float = session.skill_area_multiplier(_hero_shield > 0.0,
+		_radiant_shield > 0.0)
+	_tick_signature_weapon(delta, radius, area_mult)
 	for id: String in session.arts:
 		cooldowns[id] = cooldowns.get(id, 0.0) - delta
 		if cooldowns[id] > 0.0:
@@ -855,37 +952,167 @@ func _tick_weapons(delta: float, radius: float) -> void:
 		summons[index].pulse -= delta
 		if float(summons[index].pulse) <= 0.0:
 			summons[index].pulse = 1.0
-			area_damage(summons[index].position, 120.0 * area_mult, float(summons[index].damage))
-			burst(summons[index].position, 75.0, Color(1.0, 0.79, 0.38, 0.6))
+			var sum_pos: Vector2 = summons[index].position
+			var sum_rad: float = float(summons[index].get("radius", 120.0)) * area_mult
+			destroy_enemy_bolts_in_radius(sum_pos, sum_rad)
+			area_damage(sum_pos, sum_rad, float(summons[index].damage))
+			burst(sum_pos, sum_rad * 0.65, Color(1.0, 0.79, 0.38, 0.6))
 			if bool(summons[index].get("linked", false)) and index > 0:
-				_damage_segment(summons[index - 1].position, summons[index].position,
-					18.0, float(summons[index].damage))
+				var prev_pos: Vector2 = summons[index - 1].position
+				destroy_enemy_bolts_on_segment(prev_pos, sum_pos, 22.0)
+				_damage_segment(prev_pos, sum_pos, 18.0, float(summons[index].damage))
 			if bool(summons[index].get("tower", false)):
-				var target: ShadowEnemy = nearest_enemy(summons[index].position, 420.0)
+				var target: ShadowEnemy = nearest_enemy(sum_pos, 420.0)
 				if target != null:
-					fire(summons[index].position,
-						(summons[index].position as Vector2).direction_to(target.position),
+					fire(sum_pos, sum_pos.direction_to(target.position),
 						float(summons[index].damage), 470.0, "firefly")
 		if float(summons[index].left) <= 0.0:
 			summons.remove_at(index)
 
 
+func _tick_signature_weapon(delta: float, radius: float, area_mult: float) -> void:
+	if session.signature_id == "":
+		return
+	_sig_cd_left -= delta
+	if _sig_cd_left > 0.0:
+		return
+	var sig: Dictionary = session.signature_entry()
+	if sig.is_empty():
+		return
+	var rank: int = session.signature_rank
+	var evolved: bool = session.signature_awakened
+	var dmg: float = session.signature_power(rank, evolved)
+	if ultimate_left > 0.0 and str(session.character.id) == "ah_ying":
+		dmg *= CONTENT.sun_brightness_multiplier
+	var extra: int = session.extra_projectiles()
+	match session.signature_id:
+		"sig_ying":
+			var y_target: ShadowEnemy = nearest_enemy(hero.position, radius * 1.35)
+			if y_target == null:
+				_sig_cd_left = 0.08
+				return
+			_sig_cd_left = session.signature_cooldown(rank, evolved)
+			AudioManager.play_sfx(&"wpn_firefly", 0.08, -2.0)
+			var y_count: int = (3 + extra) if evolved else ((2 + extra) if rank >= 4 else (1 + extra))
+			var y_spd: float = 660.0 if evolved else float(sig.get("speed", 460.0))
+			var y_dir: Vector2 = hero.position.direction_to(y_target.position)
+			for idx: int in range(y_count):
+				var y_shot: GlimmerShot = fire(hero.position,
+					y_dir.rotated((idx - (y_count - 1) * 0.5) * 0.14), dmg, y_spd, "firefly")
+				if y_shot != null and evolved:
+					y_shot.evolved = true
+					y_shot.apply_evolved_visual()
+		"sig_hua":
+			var fan_r: float = (185.0 if evolved else (128.0 + 8.0 * rank)) * area_mult
+			var h_target: ShadowEnemy = nearest_enemy(hero.position, fan_r * 1.15)
+			if h_target == null and not _has_destructible_bolt_near(hero.position, fan_r):
+				_sig_cd_left = 0.08
+				return
+			_sig_cd_left = session.signature_cooldown(rank, evolved)
+			var h_dir: Vector2 = hero.position.direction_to(h_target.position) \
+				if h_target != null else hero.facing
+			AudioManager.play_sfx(&"wpn_star", 0.07, -2.0)
+			if evolved:
+				destroy_enemy_bolts_in_radius(hero.position, fan_r)
+				var h_hits: int = area_damage(hero.position, fan_r, dmg, "sig_hua")
+				_grant_radiant_shield(maxf(4.0, float(h_hits) * 3.2))
+				_slash_arcs.append({"position": hero.position, "angle": 0.0, "span": TAU,
+					"radius": fan_r, "left": 0.18, "max_left": 0.18,
+					"color": Color(0.68, 1.0, 0.90, 0.85)})
+				for p_idx: int in range(6 + extra):
+					var p_shot: GlimmerShot = fire(hero.position,
+						Vector2.from_angle(p_idx * TAU / float(6 + extra) + session.elapsed),
+						dmg * 0.65, 520.0, "star")
+					if p_shot != null:
+						p_shot.life = 0.34
+						p_shot.evolved = true
+						p_shot.apply_evolved_visual()
+			else:
+				var min_dot: float = 0.24 - 0.03 * float(rank)
+				destroy_enemy_bolts_in_cone(hero.position, h_dir, fan_r, min_dot)
+				_cone_damage(hero.position, h_dir, fan_r, min_dot, dmg, "sig_hua", 95.0)
+				_slash_arcs.append({"position": hero.position, "angle": h_dir.angle(),
+					"span": acos(clampf(min_dot, -1.0, 1.0)) * 2.0, "radius": fan_r,
+					"left": 0.18, "max_left": 0.18, "color": Color(0.68, 1.0, 0.90, 0.85)})
+		"sig_xing":
+			var x_target: ShadowEnemy = nearest_enemy(hero.position, radius * 1.65)
+			if x_target == null:
+				_sig_cd_left = 0.08
+				return
+			_sig_cd_left = session.signature_cooldown(rank, evolved)
+			AudioManager.play_sfx(&"wpn_prism", 0.07, -1.5)
+			var x_dir: Vector2 = hero.position.direction_to(x_target.position)
+			var x_count: int = (3 + extra) if evolved else ((2 + extra) if rank >= 5 else (1 + extra))
+			var x_spd: float = 820.0 if evolved else float(sig.get("speed", 640.0))
+			for idx: int in range(x_count):
+				var x_shot: GlimmerShot = fire(hero.position,
+					x_dir.rotated((idx - (x_count - 1) * 0.5) * 0.10), dmg, x_spd, "sig_xing")
+				if x_shot != null:
+					x_shot.pierce_left = 99 if evolved else (2 + floori(rank / 2.0) + session.pierce_bonus())
+					if evolved:
+						x_shot.evolved = true
+						x_shot.apply_evolved_visual()
+			if evolved:
+				_star_rifts.append({"position": x_target.position, "left": 0.42,
+					"radius": 105.0 * area_mult, "damage": dmg * 0.85})
+		"sig_tong":
+			var slam_r: float = (195.0 if evolved else (132.0 + 9.0 * rank)) * area_mult
+			var t_target: ShadowEnemy = nearest_enemy(hero.position, slam_r * 1.15)
+			if t_target == null and not _has_destructible_bolt_near(hero.position, slam_r):
+				_sig_cd_left = 0.08
+				return
+			_sig_cd_left = session.signature_cooldown(rank, evolved)
+			var t_dir: Vector2 = hero.position.direction_to(t_target.position) \
+				if t_target != null else hero.facing
+			AudioManager.play_sfx(&"wpn_pulse", 0.06, -1.0)
+			if evolved:
+				destroy_enemy_bolts_in_radius(hero.position, slam_r)
+				var t_hits: int = area_damage(hero.position, slam_r, dmg, "sig_tong")
+				for enemy: ShadowEnemy in enemies:
+					if enemy.alive and enemy.position.distance_squared_to(hero.position) <= slam_r * slam_r:
+						enemy.burn_left = maxf(enemy.burn_left, 2.0)
+						if not enemy.is_boss():
+							enemy.knockback += hero.position.direction_to(enemy.position) * 155.0
+				_grant_radiant_shield(maxf(6.0, float(t_hits) * 4.2))
+				_slash_arcs.append({"position": hero.position, "angle": 0.0, "span": TAU,
+					"radius": slam_r, "left": 0.20, "max_left": 0.20,
+					"color": Color(1.0, 0.72, 0.32, 0.85)})
+				burst(hero.position, slam_r * 0.85, Color(1.0, 0.74, 0.34, 0.75))
+			else:
+				destroy_enemy_bolts_in_cone(hero.position, t_dir, slam_r, 0.28)
+				_cone_damage(hero.position, t_dir, slam_r, 0.28, dmg, "sig_tong", 145.0)
+				_slash_arcs.append({"position": hero.position, "angle": t_dir.angle(),
+					"span": acos(0.28) * 2.0, "radius": slam_r,
+					"left": 0.20, "max_left": 0.20, "color": Color(1.0, 0.76, 0.35, 0.88)})
+
+
 func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage: float,
 		radius: float, area_mult: float, cast_idx: int) -> void:
-	var target: ShadowEnemy = nearest_enemy(hero.position, radius * 1.15)
+	var target: ShadowEnemy = nearest_enemy(hero.position, radius * 1.25)
 	var extra: int = session.extra_projectiles()
 	match id:
 		"beacon":
 			var anchor: Vector2 = target.position if target != null else hero.position
-			var spread: float = 128.0 * area_mult
-			var angle: float = float(_beacon_seq) * 2.39996 + cast_idx * 1.1
-			_beacon_seq += 1
-			var stake_pos: Vector2 = (anchor + Vector2.from_angle(angle) * spread).clamp(
-				Vector2.ONE * -960.0, Vector2.ONE * 960.0)
 			AudioManager.play_sfx(&"shoot", 0.06)
-			_launch_beacon_shot(stake_pos, damage, float(art.speed), evolved)
+			if evolved:
+				var star_spread: float = 162.0 * area_mult
+				var base_ang: float = float(_beacon_seq) * 0.62 + cast_idx * 0.5
+				_beacon_seq += 1
+				for s_i: int in range(5):
+					var p_ang: float = base_ang + s_i * TAU / 5.0
+					var p_dest: Vector2 = (anchor + Vector2.from_angle(p_ang) * star_spread).clamp(
+						Vector2.ONE * -960.0, Vector2.ONE * 960.0)
+					_launch_beacon_shot(p_dest, damage, 840.0, true)
+			else:
+				var spread: float = 128.0 * area_mult
+				var angle: float = float(_beacon_seq) * 2.39996 + cast_idx * 1.1
+				_beacon_seq += 1
+				var stake_pos: Vector2 = (anchor + Vector2.from_angle(angle) * spread).clamp(
+					Vector2.ONE * -960.0, Vector2.ONE * 960.0)
+				_launch_beacon_shot(stake_pos, damage, float(art.speed), false)
 		"pulse":
-			var pulse_r: float = radius * area_mult
+			var pulse_r: float = radius * (1.45 if evolved else 0.95) * area_mult
+			destroy_enemy_bolts_in_radius(hero.position, pulse_r)
 			var hit_count: int = area_damage(hero.position, pulse_r, damage, "pulse")
 			for enemy: ShadowEnemy in enemies:
 				if enemy.alive and enemy.position.distance_squared_to(hero.position) <= pulse_r * pulse_r:
@@ -893,58 +1120,105 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 			AudioManager.play_sfx(&"wpn_pulse", 0.05)
 			burst(hero.position, pulse_r, Color(1, 0.83, 0.5, 0.7))
 			if evolved:
+				_detonate_cores_in_radius(hero.position, pulse_r, damage * 0.65)
+				_grant_radiant_shield(maxf(5.0, float(hit_count) * 3.6))
 				burst(hero.position, pulse_r * 0.75, Color(1, 0.94, 0.72))
 				if hit_count >= CONTENT.bell_refill_hits:
 					session.fuel = minf(session.max_fuel(), session.fuel + CONTENT.bell_refill_fuel)
 		"orbit":
 			var orbit_radius: float = _orbit_radius(radius) * area_mult
-			var count: int = CONTENT.sunwheel_count if evolved else 2 + rank + extra
 			var orbit_hits: int = 0
-			for index: int in range(count):
-				var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
-				orbit_hits += area_damage(hero.position + Vector2.from_angle(angle) * orbit_radius,
-					35.0 * area_mult, damage, "orbit")
+			if evolved:
+				var inner_n: int = 4
+				var outer_n: int = 6 + extra
+				for idx_in: int in range(inner_n):
+					var ang_in: float = -session.elapsed * 3.4 + TAU * idx_in / float(inner_n)
+					var pos_in: Vector2 = hero.position + Vector2.from_angle(ang_in) * (orbit_radius * 0.68)
+					destroy_enemy_bolts_in_radius(pos_in, 40.0 * area_mult)
+					orbit_hits += area_damage(pos_in, 40.0 * area_mult, damage, "orbit")
+				for idx_out: int in range(outer_n):
+					var ang_out: float = session.elapsed * 3.2 + TAU * idx_out / float(outer_n)
+					var pos_out: Vector2 = hero.position + Vector2.from_angle(ang_out) * (orbit_radius * 1.18)
+					destroy_enemy_bolts_in_radius(pos_out, 46.0 * area_mult)
+					orbit_hits += area_damage(pos_out, 46.0 * area_mult, damage, "orbit")
+				if orbit_hits > 0:
+					_grant_radiant_shield(float(orbit_hits) * 2.5)
+			else:
+				var count: int = 2 + rank + extra
+				for index: int in range(count):
+					var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
+					var orb_pos: Vector2 = hero.position + Vector2.from_angle(angle) * orbit_radius
+					destroy_enemy_bolts_in_radius(orb_pos, 35.0 * area_mult)
+					orbit_hits += area_damage(orb_pos, 35.0 * area_mult, damage, "orbit")
 			if orbit_hits > 0:
 				AudioManager.play_sfx(&"wpn_pulse", 0.10, -4.5)
 		"thorn":
 			area_damage(hero.position, radius * 0.85 * area_mult, damage, "thorn")
 		"prism":
-			var origin: Vector2 = hero.position
-			var struck: Array[ShadowEnemy] = []
-			for index: int in range(rank + (5 if evolved else 2) + extra):
-				var next: ShadowEnemy = nearest_enemy(origin, radius * area_mult, struck)
-				if next == null:
-					break
-				struck.append(next)
-				var end: Vector2 = next.position
-				var tint: Color = Color.from_hsv(fmod(index * 0.16, 1.0), 0.45, 1.0) \
-					if evolved else Color(0.7, 0.9, 1.0)
-				burst(Vector2.ZERO, 0.0, tint, PackedVector2Array([origin, end]))
-				deal_damage(next, damage * 1.5, "prism")
-				origin = end + Vector2(20, 0)
-			if not struck.is_empty():
+			var chains: int = 3 if evolved else 1
+			var bounces: int = (8 + extra) if evolved else (2 + rank + extra)
+			var search_r: float = radius * (1.38 if evolved else 1.0) * area_mult
+			var any_struck: bool = false
+			var global_seed_struck: Array[ShadowEnemy] = []
+			for c_idx: int in range(chains):
+				var origin: Vector2 = hero.position
+				var struck: Array[ShadowEnemy] = []
+				var first: ShadowEnemy = nearest_enemy(origin, search_r, global_seed_struck)
+				if first == null:
+					first = nearest_enemy(origin, search_r, struck)
+				if first == null:
+					continue
+				global_seed_struck.append(first)
+				var next: ShadowEnemy = first
+				for index: int in range(bounces):
+					if next == null:
+						break
+					struck.append(next)
+					any_struck = true
+					var end: Vector2 = next.position
+					var tint: Color = Color.from_hsv(fmod((index + c_idx * 2) * 0.14, 1.0), 0.48, 1.0) \
+						if evolved else Color(0.7, 0.9, 1.0)
+					destroy_enemy_bolts_on_segment(origin, end, 20.0)
+					burst(Vector2.ZERO, 0.0, tint, PackedVector2Array([origin, end]))
+					deal_damage(next, damage * 1.5, "prism")
+					origin = end + Vector2(16, 0)
+					next = nearest_enemy(origin, search_r, struck)
+			if any_struck:
 				AudioManager.play_sfx(&"wpn_prism", 0.07)
 		"lantern":
-			if summons.size() < 8:
+			var max_sum: int = 10 if evolved else 8
+			if summons.size() < max_sum:
 				AudioManager.play_sfx(&"wpn_beacon_stake", 0.07, -2.5)
-				summons.append({"position": hero.position, "left": 8.0 + rank,
-					"damage": damage, "pulse": 0.0, "linked": evolved, "radius": 95.0})
+				if evolved:
+					for side: float in [-46.0, 46.0]:
+						if summons.size() < max_sum:
+							var offset: Vector2 = hero.facing.orthogonal() * side
+							summons.append({"position": hero.position + offset, "left": 10.0 + rank,
+								"damage": damage, "pulse": 0.0, "linked": true, "radius": 155.0})
+				else:
+					summons.append({"position": hero.position, "left": 8.0 + rank,
+						"damage": damage, "pulse": 0.0, "linked": false, "radius": 115.0})
 		"dandelion":
 			AudioManager.play_sfx(&"shoot", 0.08, -2.5)
-			for index: int in range(1 + floori(rank / 2.0) + extra):
+			var seed_count: int = (2 if evolved else 1) + floori(rank / 2.0) + extra
+			for index: int in range(seed_count):
 				var angle: float = session.rng.randf_range(0.0, TAU)
 				var dir: Vector2 = Vector2.from_angle(angle)
 				if evolved:
-					var outside: ShadowEnemy = _outside_enemy(radius)
+					var outside: ShadowEnemy = _outside_enemy(radius * 0.85)
 					if outside != null:
-						dir = hero.position.direction_to(outside.position)
+						dir = hero.position.direction_to(outside.position).rotated(
+							(index - (seed_count - 1) * 0.5) * 0.22)
 				fire(hero.position, dir, damage, float(art.speed), id)
 		"star":
 			if evolved:
 				AudioManager.play_sfx(&"wpn_star", 0.06)
-				for index: int in range(4 + extra):
-					fire(hero.position, Vector2.from_angle(index * TAU / float(4 + extra)),
-						damage, float(art.speed), id)
+				var wheel_n: int = 8 + extra
+				for index: int in range(wheel_n):
+					var s_shot: GlimmerShot = fire(hero.position,
+						Vector2.from_angle(index * TAU / float(wheel_n)), damage, 540.0, id)
+					if s_shot != null:
+						s_shot.life = 2.6
 			elif target != null:
 				AudioManager.play_sfx(&"wpn_star", 0.06)
 				var star_count: int = 1 + extra
@@ -955,11 +1229,12 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 		_:
 			if target != null:
 				AudioManager.play_sfx(&"wpn_firefly", 0.08)
-				var total: int = 1 + floori(rank / 2.0) + extra
+				var total: int = (6 + extra) if evolved else (1 + floori(rank / 2.0) + extra)
+				var f_spd: float = 680.0 if evolved else float(art.speed)
 				var base_dir: Vector2 = hero.position.direction_to(target.position)
 				for index: int in range(total):
-					fire(hero.position, base_dir.rotated((index - (total - 1) * 0.5) * 0.16),
-						damage, float(art.speed), id)
+					fire(hero.position, base_dir.rotated((index - (total - 1) * 0.5) * 0.14),
+						damage, f_spd, id)
 
 
 func _launch_beacon_shot(dest: Vector2, damage: float, speed: float, evolved: bool) -> void:
@@ -971,6 +1246,8 @@ func _launch_beacon_shot(dest: Vector2, damage: float, speed: float, evolved: bo
 		if hero.position.distance_squared_to(dest) > 1.0 else Vector2.RIGHT
 	shot.setup(hero.position, dir, damage, speed, "beacon")
 	shot.evolved = evolved
+	if evolved:
+		shot.apply_evolved_visual()
 	shot.has_target = true
 	shot.target_pos = dest
 	shots.append(shot)
@@ -984,7 +1261,8 @@ func _plant_beacon(pos: Vector2, damage: float, evolved: bool) -> void:
 	if evolved:
 		area_damage(pos, 68.0, damage * 0.45, "beacon")
 	var art_rank: int = session.arts.get("beacon", 1)
-	var limit: int = session.beacon_limit(art_rank)
+	var limit: int = 5 if session.awakened.has("beacon") \
+		else session.beacon_limit(art_rank)
 	if beacons.size() >= limit:
 		var poly: PackedVector2Array = _ordered_beacon_polygon()
 		var any_evolved: bool = evolved or session.awakened.has("beacon")
@@ -1009,42 +1287,206 @@ func _ordered_beacon_polygon() -> PackedVector2Array:
 	return poly
 
 
-func fire(pos: Vector2, dir: Vector2, damage: float, speed: float, kind: String) -> void:
+func fire(pos: Vector2, dir: Vector2, damage: float, speed: float, kind: String) -> GlimmerShot:
 	var shot: GlimmerShot = _shot_pool.acquire() as GlimmerShot
 	if shot != null:
 		shot.setup(pos, dir, damage, speed, kind)
-		shot.evolved = session.awakened.has(kind)
+		shot.evolved = session.signature_awakened if kind.begins_with("sig_") \
+			else session.awakened.has(kind)
+		if shot.evolved:
+			shot.apply_evolved_visual()
 		shot.pierce_left = session.pierce_bonus() if kind != "star" else 99
 		shots.append(shot)
+	return shot
 
 
-func _fire_enemy_shot(pos: Vector2, dir: Vector2, damage: float, speed: float) -> void:
+func _fire_enemy_shot(pos: Vector2, dir: Vector2, damage: float, speed: float,
+		bolt_kind: String = "shadow_bolt") -> GlimmerShot:
 	var shot: GlimmerShot = _shot_pool.acquire() as GlimmerShot
 	if shot != null:
-		shot.setup(pos, dir, damage, speed, "shadow_bolt")
+		shot.setup(pos, dir, damage, speed, bolt_kind)
 		shots.append(shot)
+	return shot
+
+
+func _has_destructible_bolt_near(center: Vector2, rad: float) -> bool:
+	var r2: float = rad * rad
+	for shot: GlimmerShot in shots:
+		if shot.enemy_shot and shot.destructible and shot.life > 0.0 \
+				and shot.position.distance_squared_to(center) <= r2:
+			return true
+	return false
+
+
+func destroy_enemy_bolts_in_radius(center: Vector2, rad: float) -> int:
+	var r2: float = rad * rad
+	var count: int = 0
+	for i: int in range(shots.size() - 1, -1, -1):
+		var shot: GlimmerShot = shots[i]
+		if shot.enemy_shot and shot.destructible and shot.life > 0.0 \
+				and shot.position.distance_squared_to(center) <= r2:
+			count += 1
+			_shatter_enemy_bolt(i)
+	return count
+
+
+func destroy_enemy_bolts_in_cone(origin: Vector2, dir: Vector2, rad: float,
+		min_dot: float) -> int:
+	var r2: float = rad * rad
+	var count: int = 0
+	for i: int in range(shots.size() - 1, -1, -1):
+		var shot: GlimmerShot = shots[i]
+		if not shot.enemy_shot or not shot.destructible or shot.life <= 0.0:
+			continue
+		var delta_v: Vector2 = shot.position - origin
+		if delta_v.length_squared() <= r2 \
+				and (delta_v.length_squared() < 400.0 or delta_v.normalized().dot(dir) >= min_dot):
+			count += 1
+			_shatter_enemy_bolt(i)
+	return count
+
+
+func destroy_enemy_bolts_on_segment(a: Vector2, b: Vector2, width: float) -> int:
+	var w2: float = width * width
+	var count: int = 0
+	for i: int in range(shots.size() - 1, -1, -1):
+		var shot: GlimmerShot = shots[i]
+		if not shot.enemy_shot or not shot.destructible or shot.life <= 0.0:
+			continue
+		var pt: Vector2 = Geometry2D.get_closest_point_to_segment(shot.position, a, b)
+		if pt.distance_squared_to(shot.position) <= w2:
+			count += 1
+			_shatter_enemy_bolt(i)
+	return count
+
+
+func destroy_enemy_bolts_in_polygon(poly: PackedVector2Array) -> int:
+	if poly.size() < 3:
+		return 0
+	var count: int = 0
+	for i: int in range(shots.size() - 1, -1, -1):
+		var shot: GlimmerShot = shots[i]
+		if not shot.enemy_shot or not shot.destructible or shot.life <= 0.0:
+			continue
+		if Geometry2D.is_point_in_polygon(shot.position, poly):
+			count += 1
+			_shatter_enemy_bolt(i)
+	return count
+
+
+func _shatter_enemy_bolt(idx: int) -> void:
+	var shot: GlimmerShot = shots[idx]
+	shot.life = 0.0
+	burst(shot.position, 18.0, Color(0.88, 0.72, 1.0, 0.65))
+	if not _iterating_shots:
+		shots.remove_at(idx)
+		_shot_pool.release(shot)
+
+
+func _cone_damage(origin: Vector2, dir: Vector2, rad: float, min_dot: float,
+		amount: float, source: String, push: float = 0.0) -> int:
+	var r2: float = rad * rad
+	var hits: int = 0
+	for index: int in range(enemies.size() - 1, -1, -1):
+		if index >= enemies.size():
+			continue
+		var enemy: ShadowEnemy = enemies[index]
+		if not enemy.alive:
+			continue
+		var to_e: Vector2 = enemy.position - origin
+		if to_e.length_squared() <= r2 \
+				and (to_e.length_squared() < 576.0 or to_e.normalized().dot(dir) >= min_dot):
+			hits += 1
+			if push > 0.0 and not enemy.is_boss():
+				enemy.knockback += origin.direction_to(enemy.position) * push
+			deal_damage(enemy, amount, source)
+	return hits
+
+
+func _detonate_cores_in_radius(center: Vector2, rad: float, blast_dmg: float) -> int:
+	var r2: float = rad * rad
+	var popped: int = 0
+	for glimmer: Glimmer in glimmers:
+		if glimmer.is_core and glimmer.position.distance_squared_to(center) <= r2:
+			popped += 1
+			glimmer.magnetized = true
+			burst(glimmer.position, 68.0, Color(1.0, 0.86, 0.45, 0.82))
+			area_damage(glimmer.position, 72.0, blast_dmg, "core_blast")
+	if popped > 0:
+		_refund_all_active_cooldowns(0.35 * float(popped))
+	return popped
+
+
+func _try_empower_shot_from_leylines(shot: GlimmerShot) -> void:
+	var triggered: bool = false
+	for ley: Dictionary in leylines:
+		var poly: PackedVector2Array = ley["polygon"]
+		for e_idx: int in range(poly.size()):
+			var pt: Vector2 = Geometry2D.get_closest_point_to_segment(
+				shot.position, poly[e_idx], poly[(e_idx + 1) % poly.size()])
+			if pt.distance_squared_to(shot.position) <= 576.0:
+				triggered = true
+				break
+		if triggered:
+			break
+	if not triggered:
+		for s_idx: int in range(1, summons.size()):
+			if bool(summons[s_idx].get("linked", false)):
+				var s_pt: Vector2 = Geometry2D.get_closest_point_to_segment(
+					shot.position, summons[s_idx - 1].position, summons[s_idx].position)
+				if s_pt.distance_squared_to(shot.position) <= 576.0:
+					triggered = true
+					break
+	if triggered:
+		shot.empower_from_leyline()
+		burst(shot.position, 24.0, Color(1.0, 0.92, 0.48, 0.7))
+		if session.arts.has("prism"):
+			var z_target: ShadowEnemy = nearest_enemy(shot.position, 220.0)
+			if z_target != null:
+				burst(Vector2.ZERO, 0.0, Color(0.75, 0.96, 1.0),
+					PackedVector2Array([shot.position, z_target.position]))
+				deal_damage(z_target, shot.damage * 0.55, "prism", false)
 
 
 func _tick_shots(delta: float) -> void:
+	_iterating_shots = true
 	for index: int in range(shots.size() - 1, -1, -1):
+		if index >= shots.size():
+			continue
 		var shot: GlimmerShot = shots[index]
+		if shot.life <= 0.0:
+			shots.remove_at(index)
+			_shot_pool.release(shot)
+			continue
 		if shot.kind == "firefly":
-			var target: ShadowEnemy = nearest_enemy(shot.position, 500.0)
+			var target: ShadowEnemy = nearest_enemy(shot.position, 520.0)
 			if target != null:
 				shot.direction = shot.direction.slerp(shot.position.direction_to(target.position),
-					minf(1.0, delta * 6.0)).normalized()
+					minf(1.0, delta * 6.5)).normalized()
 		shot.tick(delta, hero.position)
 		if shot.enemy_shot:
-			if shot.position.distance_squared_to(hero.position) < 484.0:
+			var hero_hit_r2: float = 676.0 if shot.kind == "abyss_orb" else 484.0
+			if shot.life > 0.0 and shot.position.distance_squared_to(hero.position) < hero_hit_r2:
 				shot.life = 0.0
 				_apply_hero_damage(shot.damage)
 				if not running:
+					_iterating_shots = false
 					return
 		elif shot.kind != "beacon":
+			if not shot.empowered:
+				_try_empower_shot_from_leylines(shot)
+			if shot.kind == "star":
+				for b_idx: int in range(shots.size() - 1, -1, -1):
+					var other: GlimmerShot = shots[b_idx]
+					if other.enemy_shot and other.destructible and other.life > 0.0 \
+							and other.position.distance_squared_to(shot.position) <= 1156.0:
+						other.life = 0.0
+						burst(other.position, 18.0, Color(0.88, 0.72, 1.0, 0.65))
+			var hit_r2: float = 1521.0 if shot.evolved else 900.0
 			for n: int in range(enemies.size() - 1, -1, -1):
 				var enemy: ShadowEnemy = enemies[n]
 				if enemy.alive and not shot.hits.has(enemy.get_instance_id()) \
-					and shot.position.distance_squared_to(enemy.position) < 900.0:
+					and shot.position.distance_squared_to(enemy.position) < hit_r2:
 					shot.hits[enemy.get_instance_id()] = true
 					deal_damage(enemy, shot.damage, shot.kind)
 					if shot.kind != "star":
@@ -1063,14 +1505,23 @@ func _tick_shots(delta: float) -> void:
 			if end_kind == "beacon":
 				_plant_beacon(end_pos, end_dmg, end_evolved)
 			elif end_kind == "dandelion":
-				var blast_r: float = (150.0 if end_evolved else 82.0) \
-					* session.skill_area_multiplier(_hero_shield > 0.0)
-				_pull_enemies_toward(end_pos, blast_r * 1.2, 65.0)
+				var blast_r: float = (185.0 if end_evolved else 82.0) \
+					* session.skill_area_multiplier(_hero_shield > 0.0, _radiant_shield > 0.0)
+				_pull_enemies_toward(end_pos, blast_r * (1.35 if end_evolved else 1.2),
+					95.0 if end_evolved else 65.0)
+				destroy_enemy_bolts_in_radius(end_pos, blast_r)
 				area_damage(end_pos, blast_r, end_dmg, "dandelion")
 				AudioManager.play_sfx(&"wpn_dandelion", 0.06)
 				burst(end_pos, blast_r, Color(0.55, 1.0, 0.85))
 				if end_evolved:
-					_spawn_glimmer(end_pos, 8, true)
+					_spawn_glimmer(end_pos + Vector2(-10, 4), 6, true)
+					_spawn_glimmer(end_pos + Vector2(10, -4), 6, true)
+	_iterating_shots = false
+	for c_idx: int in range(shots.size() - 1, -1, -1):
+		var leftover: GlimmerShot = shots[c_idx]
+		if leftover.life <= 0.0:
+			shots.remove_at(c_idx)
+			_shot_pool.release(leftover)
 
 
 func _pull_enemies_toward(center: Vector2, pull_radius: float, pull_distance: float) -> void:
@@ -1091,7 +1542,8 @@ func _tick_glimmers(delta: float, radius: float) -> void:
 			continue
 		if glimmer.tick(delta, hero.position, radius):
 			var was_core: bool = glimmer.is_core
-			var xp_gain: int = glimmer.xp_value * (2 if was_core else 1)
+			var xp_gain: int = maxi(1, roundi(float(glimmer.xp_value) * 1.5)) \
+				if was_core else glimmer.xp_value
 			session.add_xp(xp_gain)
 			var fuel: float = (3.5 if was_core else 1.0)
 			if str(session.character.id) == "ah_ying":
@@ -1105,16 +1557,14 @@ func _tick_glimmers(delta: float, radius: float) -> void:
 			session.fuel = minf(session.max_fuel(), session.fuel + fuel)
 			if was_core:
 				session.charge = minf(CONTENT.ultimate_charge, session.charge + 8.0)
-			AudioManager.play_sfx(&"pickup", 0.08, 0.0 if was_core else -2.5)
 			glimmers.remove_at(index)
 			_glimmer_pool.release(glimmer)
 
 
 func _tick_catalysts(delta: float) -> void:
-	var pull_r: float = 90.0 * session.pickup_magnet_multiplier()
 	for index: int in range(catalysts.size() - 1, -1, -1):
 		var chest: CatalystChest = catalysts[index]
-		if chest.tick(delta, hero.position, pull_r):
+		if chest.tick(delta, hero.position):
 			session.health = minf(session.max_health(), session.health + 20.0)
 			session.fuel = minf(session.max_fuel(), session.fuel + 15.0)
 			session.pending_catalysts += 1
@@ -1173,6 +1623,8 @@ func deal_damage(enemy: ShadowEnemy, amount: float, source: String = "",
 	var multiplier: float = 0.5 if distance > current_radius else 1.0
 	if distance <= current_radius * 0.5:
 		multiplier *= 1.45 if str(session.character.id) == "xing_chuan" else 1.25
+	elif source == "sig_xing":
+		multiplier *= 1.35
 	var refracted: bool = false
 	if allow_refract and str(session.character.id) == "xing_chuan" \
 			and distance > current_radius * 0.5 and distance <= current_radius * 1.2:
@@ -1344,6 +1796,7 @@ func _resolve_polygon_purification(polygon: PackedVector2Array, base_damage: flo
 				shattered += 1
 			deal_damage(enemy, base_damage * (3.0 if enemy.is_boss() else 1.0), "beacon_loop")
 	var cores_popped: int = 0
+	destroy_enemy_bolts_in_polygon(polygon)
 	for glimmer: Glimmer in glimmers:
 		if glimmer.position.distance_squared_to(center) <= vacuum_r * vacuum_r \
 				or Geometry2D.is_point_in_polygon(glimmer.position, polygon):
@@ -1352,11 +1805,10 @@ func _resolve_polygon_purification(polygon: PackedVector2Array, base_damage: flo
 				cores_popped += 1
 				burst(glimmer.position, 64.0, Color(1.0, 0.82, 0.42, 0.8))
 				area_damage(glimmer.position, 68.0, base_damage * 0.55, "core_blast")
-	for chest: CatalystChest in catalysts:
-		if chest.position.distance_squared_to(center) <= vacuum_r * vacuum_r \
-				or Geometry2D.is_point_in_polygon(chest.position, polygon):
-			chest.magnetized = true
+	if cores_popped > 0:
+		_refund_all_active_cooldowns(0.35 * float(cores_popped))
 	if evolved:
+		_grant_radiant_shield(maxf(5.0, float(hits) * 3.8))
 		leylines.append({"polygon": polygon, "left": CONTENT.beacon_leyline_seconds,
 			"tick": 0.25, "damage": base_damage * 0.45})
 	var ring: PackedVector2Array = polygon.duplicate()
@@ -1515,18 +1967,64 @@ func _draw() -> void:
 		var shield_col: Color = Color(1.0, 0.82, 0.42, 0.55) if _hero_shield > 0.0 \
 			else Color(0.55, 0.95, 0.92, 0.55)
 		draw_arc(hero.position + Vector2(0, -18), 34.0, 0.0, TAU, 32, shield_col, 3.0, true)
+	if _radiant_shield > 0.0:
+		var rad_ratio: float = clampf(_radiant_shield / maxf(1.0, session.max_health() * 0.85),
+			0.15, 1.0)
+		draw_arc(hero.position + Vector2(0, -18), 42.0, -PI * 0.5, -PI * 0.5 + TAU * rad_ratio,
+			36, Color(0.76, 1.0, 0.96, 0.78), 3.5, true)
+	for arc: Dictionary in _slash_arcs:
+		var a_pos: Vector2 = arc["position"]
+		var a_ang: float = float(arc["angle"])
+		var a_span: float = float(arc["span"])
+		var a_rad: float = float(arc["radius"])
+		var a_fade: float = clampf(float(arc["left"]) / maxf(0.05, float(arc["max_left"])),
+			0.0, 1.0)
+		var a_col: Color = arc["color"]
+		draw_arc(a_pos, a_rad * (1.0 - 0.12 * (1.0 - a_fade)), a_ang - a_span * 0.5,
+			a_ang + a_span * 0.5, 32, Color(a_col.r, a_col.g, a_col.b, a_col.a * a_fade),
+			10.0 * a_fade + 2.0, true)
+	for rift: Dictionary in _star_rifts:
+		var r_pos: Vector2 = rift["position"]
+		var r_rad: float = float(rift["radius"])
+		var r_prog: float = 1.0 - clampf(float(rift["left"]) / 0.42, 0.0, 1.0)
+		draw_circle(r_pos, r_rad * r_prog, Color(0.55, 0.90, 1.0, 0.18))
+		draw_arc(r_pos, r_rad, 0.0, TAU, 36, Color(0.75, 0.96, 1.0, 0.75), 2.5, true)
 	var draw_radius: float = -1.0
 	if session.arts.has("orbit"):
 		draw_radius = effective_radius()
 		var orbit_r: float = _orbit_radius(draw_radius) \
-			* session.skill_area_multiplier(_hero_shield > 0.0)
-		var count: int = CONTENT.sunwheel_count if session.awakened.has("orbit") \
-			else 2 + session.arts["orbit"] + session.extra_projectiles()
-		for index: int in range(count):
-			var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
-			var pos: Vector2 = hero.position + Vector2.from_angle(angle) * orbit_r
-			draw_circle(pos, 10.0, Color(1, 0.65, 0.25, 0.3))
-			_draw_ability(pos, 1, 32.0)
+			* session.skill_area_multiplier(_hero_shield > 0.0, _radiant_shield > 0.0)
+		if session.awakened.has("orbit"):
+			var inner_n: int = 4
+			var outer_n: int = 6 + session.extra_projectiles()
+			for idx_in: int in range(inner_n):
+				var ang_in: float = -session.elapsed * 3.4 + TAU * idx_in / float(inner_n)
+				var pos_in: Vector2 = hero.position + Vector2.from_angle(ang_in) * (orbit_r * 0.68)
+				draw_circle(pos_in, 12.0, Color(1.0, 0.72, 0.28, 0.35))
+				_draw_ability(pos_in, 1, 34.0)
+			for idx_out: int in range(outer_n):
+				var ang_out: float = session.elapsed * 3.2 + TAU * idx_out / float(outer_n)
+				var pos_out: Vector2 = hero.position + Vector2.from_angle(ang_out) * (orbit_r * 1.18)
+				draw_circle(pos_out, 15.0, Color(1.0, 0.82, 0.32, 0.42))
+				_draw_ability(pos_out, 1, 42.0)
+		else:
+			var count: int = 2 + session.arts["orbit"] + session.extra_projectiles()
+			for index: int in range(count):
+				var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
+				var pos: Vector2 = hero.position + Vector2.from_angle(angle) * orbit_r
+				draw_circle(pos, 10.0, Color(1, 0.65, 0.25, 0.3))
+				_draw_ability(pos, 1, 32.0)
+	for chest: CatalystChest in catalysts:
+		var rel: Vector2 = chest.position - hero.position
+		if absf(rel.x) > 560.0 or absf(rel.y) > 290.0:
+			var c_dir: Vector2 = rel.normalized()
+			var tip: Vector2 = hero.position + Vector2(
+				clampf(rel.x, -565.0, 565.0), clampf(rel.y, -285.0, 285.0))
+			var ortho: Vector2 = c_dir.orthogonal() * 8.0
+			draw_colored_polygon(PackedVector2Array([
+				tip, tip - c_dir * 16.0 + ortho, tip - c_dir * 16.0 - ortho
+			]), Color(1.0, 0.88, 0.38, 0.92))
+			draw_circle(tip - c_dir * 22.0, 5.0, Color(1.0, 0.96, 0.68, 0.85))
 	for index: int in range(summons.size()):
 		var summon: Dictionary = summons[index]
 		draw_circle(summon.position, 30.0, Color(1, 0.75, 0.35, 0.08))

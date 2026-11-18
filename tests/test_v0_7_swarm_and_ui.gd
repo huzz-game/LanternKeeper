@@ -75,12 +75,14 @@ func test_xp_gain_card_and_new_vs_upgrade_a_to_b_formatting() -> void:
 
 func test_finite_deck_zero_probability_at_max_and_no_useless_full_hp_restore() -> void:
 	var model: NightSession = _session()
-	# Fill all 4 weapon slots to Lv.5 -> 0% weapon card probability
+	# Fill signature + all 4 weapon slots to Lv.5 -> 0% weapon card probability
+	model.signature_rank = 5
 	model.arts = {"firefly": 5, "beacon": 5, "orbit": 5, "prism": 5}
 	model.wicks = {"bottle": 2, "armor": 2, "lifesteal": 1, "barrier": 1, "regen": 1, "haste": 3}
 	for roll_idx: int in range(30):
 		for c: Dictionary in model.choices():
 			assert_ne(str(c.kind), "art", "Maxed 4xLv.5 weapons have strictly 0% probability")
+			assert_ne(str(c.kind), "signature", "Maxed Lv.5 signature has strictly 0% probability")
 			assert_ne(str(c.kind), "awaken", "Normal level-up never offers awakenings")
 			if str(c.kind) == "wick":
 				assert_true(model.wicks.has(str(c.id)), "Full 6 passive slots block unowned passives")
@@ -132,19 +134,19 @@ func test_timeline_elites_drop_catalysts_and_catalyst_fallback_rules() -> void:
 	assert_eq(world.catalysts.size(), 0)
 	assert_eq(model.pending_catalysts, 1)
 
-	# Since player has only 1 weapon at Lv.1 (< 4 slots, no Lv.5), catalyst offers owned + random new skills
+	# Since player starts with Lv.1 signature + 0/4 active slots, catalyst offers signature + random new skills
 	var cat_early: Array[Dictionary] = model.catalyst_choices()
 	assert_eq(cat_early.size(), 3)
-	var saw_owned_firefly: bool = false
+	var saw_owned_sig: bool = false
 	var saw_new_art: bool = false
 	for cc: Dictionary in cat_early:
-		assert_eq(str(cc.kind), "art")
-		if str(cc.id) == "firefly":
-			saw_owned_firefly = true
+		assert_true(str(cc.kind) in ["art", "signature"])
+		if str(cc.kind) == "signature":
+			saw_owned_sig = true
 			assert_false(bool(cc.is_new))
 		elif bool(cc.is_new):
 			saw_new_art = true
-	assert_true(saw_owned_firefly or saw_new_art)
+	assert_true(saw_owned_sig and saw_new_art)
 
 	# Once a weapon reaches Lv.5 + matching passive, catalyst prioritizes Awakening!
 	model.arts["firefly"] = 5

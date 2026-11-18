@@ -9,6 +9,9 @@ static func build(source: NightSession, choice: Dictionary) -> Dictionary:
 	after.arts = source.arts.duplicate()
 	after.wicks = source.wicks.duplicate()
 	after.awakened = source.awakened.duplicate()
+	after.signature_id = source.signature_id
+	after.signature_rank = source.signature_rank
+	after.signature_awakened = source.signature_awakened
 	after.character = source.character.duplicate(true)
 	after.health = source.health
 	after.fuel = source.fuel
@@ -26,7 +29,17 @@ static func build(source: NightSession, choice: Dictionary) -> Dictionary:
 	var scope: String = ""
 	var acquired: bool = (kind == "art" and not source.arts.has(id)) \
 		or (kind == "wick" and source.rank(id) <= 0)
-	if kind == "art" or kind == "awaken":
+	if kind == "signature" or kind == "sig_awaken":
+		var before_sig_r: int = source.signature_rank
+		var after_sig_r: int = after.signature_rank
+		primary = _metric("power", "威力",
+			source.signature_power(before_sig_r, source.signature_awakened),
+			after.signature_power(after_sig_r, after.signature_awakened))
+		secondary = _metric("cooldown", "间隔",
+			source.signature_cooldown(before_sig_r, source.signature_awakened),
+			after.signature_cooldown(after_sig_r, after.signature_awakened), "秒")
+		scope = "角色专属【本命灯技】属性成长。"
+	elif kind == "art" or kind == "awaken":
 		var art: Dictionary = source.content.find_entry(source.content.arts, id)
 		var before_rank: int = source.arts.get(id, 1)
 		var after_rank: int = after.arts.get(id, 1)

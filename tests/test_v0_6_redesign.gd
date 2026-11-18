@@ -15,6 +15,7 @@ func _world(hero: String = "ah_ying", seed_val: int = 1606) -> NightWorld:
 
 func test_beacon_weapon_auto_closes_shatters_shield_detonates_cores_and_refunds_cd() -> void:
 	var world: NightWorld = _world("hua_ling")
+	world.session.arts["beacon"] = 1
 	assert_eq(world.session.arts.get("beacon", 0), 1)
 	world.session.arts["pulse"] = 1
 	world.cooldowns["pulse"] = 2.0
@@ -128,14 +129,15 @@ func test_hud_dawn_gauge_radial_cd_rich_tooltip_and_flower_free_ground() -> void
 	assert_false(app.world.field.flowers_enabled, "Combat ground disables flower clutter")
 	assert_false(app.ui.bloom_badge.visible, "Old flower percentage badge is hidden")
 	app.session.dawn = 0.68
+	app.session.arts["firefly"] = 1
 	app.session.wicks["pull"] = 1
 	app.world.cooldowns["firefly"] = 0.5
 	app.world.cooldown_durations["firefly"] = 0.8
 	app._hud_left = 0.0
 	app._process(0.1)
 	assert_eq(app.ui.dawn_percent.text, "68%")
-	assert_true(app.ui._slots[0]._cd_text.visible)
-	assert_eq(app.ui._slots[0]._cd_text.text, "0.5")
+	assert_false(app.ui._slots[0]._cd_text.visible)
+	assert_almost_eq(app.ui._slots[0].cooldown_ratio, 0.0)
 	assert_true(app.ui._tag_pins[0].visible)
 
 	# Hovering Dawn gauge opens RichTooltipPanel with structured meter & milestone

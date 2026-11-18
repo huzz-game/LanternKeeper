@@ -244,11 +244,19 @@ func _on_passive_hover_changed(hovered: bool, slot: Control) -> void:
 	var hero_id: String = str(pstate.get("hero_id", "ah_ying"))
 	var local_rect: Rect2 = Rect2(slot.global_position - $HUD/ReferenceLayout.global_position,
 		slot.size)
+	var sig_name: String = str(pstate.get("sig_name", ""))
+	var sig_rank: int = int(pstate.get("sig_rank", 1))
+	var sig_awk: bool = bool(pstate.get("sig_awakened", false))
+	var sig_pwr: float = float(pstate.get("sig_power", 0.0))
+	var p_title: String = "%s · %s" % [sig_name, str(pstate.get("name", "角色天赋"))] \
+		if not sig_name.is_empty() else str(pstate.get("name", "角色天赋"))
+	var sig_row_val: String = "%s · 伤害 %.0f" \
+		% ["✦ 已觉醒" if sig_awk else ("Lv.%d/5" % sig_rank), sig_pwr]
 	var payload: Dictionary = {
 		"icon": NightIcons.hero_passive_texture(hero_id),
-		"title": str(pstate.get("name", "角色天赋")),
-		"row1": {"key": "等级成长", "value": "Lv.%d 自动强化" % int(_last_hud.get("level", 1))},
-		"row2": {"key": "当前效果", "value": str(pstate.get("summary", ""))},
+		"title": p_title,
+		"row1": {"key": "本命灯技", "value": sig_row_val},
+		"row2": {"key": "天生天赋", "value": str(pstate.get("summary", ""))},
 	}
 	if float(pstate.get("charge_ratio", 0.0)) > 0.0:
 		payload["meter_label"] = "蓄力"

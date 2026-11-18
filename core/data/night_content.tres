@@ -21,6 +21,7 @@ characters = Array[Dictionary]([{
 "passive_mode": "proc",
 "passive_name": "拾光余烬",
 "radius": 200.0,
+"signature": "sig_ying",
 "speed": 180.0,
 "subtitle": "提灯学徒",
 "ultimate": "小太阳"
@@ -36,6 +37,7 @@ characters = Array[Dictionary]([{
 "passive_mode": "charge",
 "passive_name": "步步生辉",
 "radius": 190.0,
+"signature": "sig_hua",
 "speed": 188.0,
 "subtitle": "流光织女",
 "ultimate": "万象星阵"
@@ -51,6 +53,7 @@ characters = Array[Dictionary]([{
 "passive_mode": "aura",
 "passive_name": "星界折射",
 "radius": 160.0,
+"signature": "sig_xing",
 "speed": 175.0,
 "subtitle": "观星少年",
 "ultimate": "流星夜"
@@ -66,14 +69,68 @@ characters = Array[Dictionary]([{
 "passive_mode": "shield_cd",
 "passive_name": "蒸汽壁垒",
 "radius": 200.0,
+"signature": "sig_tong",
 "speed": 165.0,
 "subtitle": "蒸汽灯傀",
 "ultimate": "灯塔"
 }])
+signatures = Array[Dictionary]([{
+"awaken": "万萤归宗",
+"awaken_description": "本命超武：化为三联不间断倾泻的金色萤火洪流，击败额外凝结经验",
+"cooldown": 0.92,
+"damage": 14.0,
+"description": "本命主灯：连发轻灵追踪萤火点杀近处影团",
+"hero_id": "ah_ying",
+"icon": "✦",
+"id": "sig_ying",
+"name": "流萤点星",
+"speed": 500.0,
+"tags": ["split", "burn"],
+"wick": "burn"
+}, {
+"awaken": "千瓣流光",
+"awaken_description": "本命超武：绽放 360° 环身双层花瓣旋刃风暴，切碎虚影弹并叠流光护盾",
+"cooldown": 1.15,
+"damage": 20.0,
+"description": "本命主灯：朝前方挥洒扇形流光刃，可直接切碎虚影轻弹",
+"hero_id": "hua_ling",
+"icon": "❀",
+"id": "sig_hua",
+"name": "折光扇舞",
+"speed": 0.0,
+"tags": ["scope", "haste"],
+"wick": "scope"
+}, {
+"awaken": "破晓星枪",
+"awaken_description": "本命超武：三矢齐发贯穿全场，并在中央路径留下延迟爆裂的星痕",
+"cooldown": 1.32,
+"damage": 26.0,
+"description": "本命主灯：射出超远直线贯穿星矢，对光圈外围目标高额暴击",
+"hero_id": "xing_chuan",
+"icon": "➸",
+"id": "sig_xing",
+"name": "观星贯矢",
+"speed": 760.0,
+"tags": ["scope", "split"],
+"wick": "split"
+}, {
+"awaken": "锻火轰鸣",
+"awaken_description": "本命超武：轰出环形熔岩震地冲击波，震碎虚影弹并按命中叠加流光护盾",
+"cooldown": 1.38,
+"damage": 28.0,
+"description": "本命主灯：朝前方轰出沉重蒸汽火浪击退影团并震碎虚影轻弹",
+"hero_id": "tong_hu",
+"icon": "⚒",
+"id": "sig_tong",
+"name": "熔炉重击",
+"speed": 0.0,
+"tags": ["guard", "scope"],
+"wick": "guard"
+}])
 arts = Array[Dictionary]([{
 "awaken": "天罗星阵",
-"awaken_description": "定位桩落地脉冲伤敌，成圈后留下持续灼烧的金色星轨连线",
-"cooldown": 1.45,
+"awaken_description": "五桩高速齐射瞬间闭合巨型星阵，留金色火墙、破盾并叠加流光护盾",
+"cooldown": 3.1,
 "damage": 32.0,
 "description": "投射定位桩，满数自动连线成圈净化、引爆残核并破盾",
 "icon": "△",
@@ -84,8 +141,8 @@ arts = Array[Dictionary]([{
 "wick": "pull"
 }, {
 "awaken": "萤河",
-"awaken_description": "高频追踪萤弹，威力提升；萤弹击败影团时额外获得萤火经验",
-"cooldown": 0.8,
+"awaken_description": "三联高频金色追踪萤河倾泻，穿界增幅并额外获得萤火经验",
+"cooldown": 2.2,
 "damage": 13.0,
 "description": "追踪最近影团，逐级增加萤弹",
 "icon": "✦",
@@ -96,10 +153,10 @@ arts = Array[Dictionary]([{
 "wick": "burn"
 }, {
 "awaken": "日轮",
-"awaken_description": "六枚灯火绕身旋转，轨道随时间向内外伸缩，威力提升",
-"cooldown": 0.65,
+"awaken_description": "十枚双层逆向烈阳火轮大范围护体，切碎虚影轻弹并命中叠加流光护盾",
+"cooldown": 1.8,
 "damage": 15.0,
-"description": "灯火绕身旋转，守住身边",
+"description": "灯火绕身旋转，守住身边并切碎近身虚影轻弹",
 "icon": "◎",
 "id": "orbit",
 "name": "环火",
@@ -108,10 +165,10 @@ arts = Array[Dictionary]([{
 "wick": "guard"
 }, {
 "awaken": "晨钟",
-"awaken_description": "光波威力提升；一次命中至少五个影团时回复灯火",
-"cooldown": 2.8,
+"awaken_description": "巨型双重晨钟光波荡平虚影弹、引爆残核缩减全技能 CD 并叠加流光护盾",
+"cooldown": 4.2,
 "damage": 22.0,
-"description": "光波扩散，击退范围内影团并打断蓄力",
+"description": "光波扩散，击退影团、打断蓄力并震碎虚影轻弹",
 "icon": "◉",
 "id": "pulse",
 "name": "光脉",
@@ -120,10 +177,10 @@ arts = Array[Dictionary]([{
 "wick": "haste"
 }, {
 "awaken": "天轮",
-"awaken_description": "同时向四方发射贯穿回旋星，折返时可再次命中，威力提升",
-"cooldown": 1.8,
+"awaken_description": "八向高速巨型贯日星轮环身公转后折返，沿途切碎虚影弹并穿界增幅",
+"cooldown": 3.0,
 "damage": 17.0,
-"description": "贯穿影团，飞到远处后折返",
+"description": "贯穿影团并切碎虚影轻弹，飞到远处后折返",
 "icon": "★",
 "id": "star",
 "name": "回旋星",
@@ -132,10 +189,10 @@ arts = Array[Dictionary]([{
 "wick": "split"
 }, {
 "awaken": "虹棱",
-"awaken_description": "彩虹光线在更多影团之间连续折射，威力提升",
-"cooldown": 1.6,
+"awaken_description": "三束并发粗壮彩虹激光，最高十次连锁折射横扫半屏",
+"cooldown": 2.8,
 "damage": 23.0,
-"description": "光线在影团之间折射",
+"description": "光线在影团之间连续折射",
 "icon": "◇",
 "id": "prism",
 "name": "光棱",
@@ -144,10 +201,10 @@ arts = Array[Dictionary]([{
 "wick": "scope"
 }, {
 "awaken": "灯会",
-"awaken_description": "灯笼持续脉冲攻击，相邻灯笼之间的连线也能伤敌，威力提升",
-"cooldown": 5.0,
+"awaken_description": "双生大灯笼广域脉冲，连线灼敌并大幅增幅穿过的友方投射物",
+"cooldown": 5.8,
 "damage": 16.0,
-"description": "布置驻场灯笼，脉冲伤敌",
+"description": "布置驻场灯笼，持续脉冲伤敌",
 "icon": "♧",
 "id": "lantern",
 "name": "灯笼哨",
@@ -156,8 +213,8 @@ arts = Array[Dictionary]([{
 "wick": "haste"
 }, {
 "awaken": "风之絮",
-"awaken_description": "优先朝光域外影团发射；落地牵引与爆破范围扩大，威力提升",
-"cooldown": 2.1,
+"awaken_description": "巨型风暴星絮黑洞聚拢半屏影团爆破，每次必凝结两枚高能残核",
+"cooldown": 3.6,
 "damage": 24.0,
 "description": "飘向暗处，落地聚怪爆破并引燃残核",
 "icon": "✺",

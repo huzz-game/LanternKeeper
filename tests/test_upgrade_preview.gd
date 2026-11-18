@@ -17,6 +17,7 @@ func _choice(entries: Array[Dictionary], id: String, kind: String) -> Dictionary
 
 func test_preview_preserves_session_rng_and_reports_actual_rank_change() -> void:
 	var model: NightSession = _model()
+	model.arts["firefly"] = 1
 	model.pending_levels = 2
 	var rng_state: int = model.rng.state
 	var choice: Dictionary = _choice(CONTENT.arts, "firefly", "art")
@@ -68,16 +69,17 @@ func test_awaken_preview_matches_real_shot_and_keeps_temporary_bonus_separate() 
 	world.start(model)
 	var enemy: ShadowEnemy = world.spawn_enemy(0)
 	enemy.position = Vector2(80, 0)
+	world._sig_cd_left = 5.0
 	world._tick_weapons(0.01, 200.0)
 	assert_gt(world.shots.size(), 0)
-	assert_almost_eq(world.shots[0].damage, preview.primary.after)
+	assert_almost_eq(world.shots.back().damage, preview.primary.after)
 	assert_almost_eq(world.cooldowns.firefly, preview.secondary.after)
 	var old_shots: int = world.shots.size()
 	world.ultimate_left = 1.0
 	world.cooldowns.clear()
 	world._tick_weapons(0.01, 200.0)
 	assert_gt(world.shots.size(), old_shots)
-	assert_almost_eq(world.shots[old_shots].damage,
+	assert_almost_eq(world.shots.back().damage,
 		float(preview.primary.after) * CONTENT.sun_brightness_multiplier)
 
 

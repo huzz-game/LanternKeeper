@@ -15,10 +15,15 @@ width = 3.0
 default_color = Color(1, 0.78, 0.4, 0.35)
 antialiased = true
 
+[node name="OuterRing" type="Polygon2D" parent="."]
+visible = false
+color = Color(1, 0.28, 0.16, 0.92)
+polygon = PackedVector2Array(0, -13, 9, -9, 13, 0, 9, 9, 0, 13, -9, 9, -13, 0, -9, -9)
+
 [node name="Sprite" type="Polygon2D" parent="." unique_id=1465288426]
 visible = false
 color = Color(1, 0.85, 0.5, 1)
-polygon = PackedVector2Array(0, -7, 2, -2, 7, 0, 2, 2, 0, 7, -2, 2, -7, 0, -2, -2)
+polygon = PackedVector2Array(0, -8, 4, -3, 8, 0, 4, 3, 0, 8, -3, 2, -6, 0, -3, -2)
 
 [node name="Art" type="Sprite2D" parent="." unique_id=279857098]
 texture_filter = 2

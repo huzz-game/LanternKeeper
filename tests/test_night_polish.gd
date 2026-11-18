@@ -97,10 +97,12 @@ func test_morning_bell_requires_five_hits_and_star_has_four_directions() -> void
 	assert_almost_eq(model.fuel, 35.0)
 	model.arts = {"star": 5}
 	model.awakened = {"star": true}
+	world.shots.clear()
+	world._sig_cd_left = 9.0
 	world._tick_weapons(0.01, 200.0)
-	assert_eq(world.shots.size(), 4)
-	assert_almost_eq(world.shots[0].direction.dot(world.shots[1].direction), 0.0)
-	assert_almost_eq(world.shots[0].direction.dot(world.shots[2].direction), -1.0)
+	assert_eq(world.shots.size(), 8)
+	assert_almost_eq(world.shots[0].direction.dot(world.shots[2].direction), 0.0)
+	assert_almost_eq(world.shots[0].direction.dot(world.shots[4].direction), -1.0)
 
 
 func test_global_flower_expansion_and_triangle_coverage() -> void:

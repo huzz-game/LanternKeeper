@@ -3,6 +3,10 @@ extends RefCounted
 ## Shared atlas resources, no runtime texture allocation in HUD updates.
 
 const ARTS: Dictionary[String, Texture2D] = {
+	"sig_ying": preload("res://assets/vfx/icons/bottle.tres"),
+	"sig_hua": preload("res://assets/vfx/icons/wind.tres"),
+	"sig_xing": preload("res://assets/vfx/icons/chart.tres"),
+	"sig_tong": preload("res://assets/vfx/icons/hearth.tres"),
 	"beacon": preload("res://assets/vfx/icons/beacon.tres"),
 	"firefly": preload("res://assets/vfx/icons/firefly.tres"),
 	"orbit": preload("res://assets/vfx/icons/orbit.tres"),

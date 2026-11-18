@@ -267,8 +267,9 @@ func _on_command_requested(action: String, value: String) -> void:
 			if page == "upgrade" and index >= 0 and index < _choices.size():
 				var picked_kind: String = str(_choices[index].kind)
 				session.apply_choice(_choices[index])
-				if picked_kind == "awaken":
-					ui.post_notice("灯术觉醒 · " + str(_choices[index].awaken))
+				if picked_kind in ["awaken", "sig_awaken"]:
+					var prefix: String = "本命觉醒 · " if picked_kind == "sig_awaken" else "灯术觉醒 · "
+					ui.post_notice(prefix + str(_choices[index].awaken))
 					world.burst(world.hero.position, 260.0, Color(1.0, 0.85, 0.5))
 					world.hero.cast_feedback()
 					AudioManager.play_sfx(&"awaken", 0.02)
@@ -500,8 +501,10 @@ func _on_choices_requested(from_reroll: bool = false) -> void:
 		var kind: String = str(choice.kind)
 		var label: String = str(choice.name)
 		var next_rank: int = 0
-		if kind == "awaken":
+		if kind in ["awaken", "sig_awaken"]:
 			label = str(choice.awaken)
+		elif kind == "signature":
+			next_rank = session.signature_rank + 1
 		elif kind == "art" or kind == "wick":
 			var rank: int = session.arts.get(str(choice.id), 0) if kind == "art" \
 				else session.rank(str(choice.id))
@@ -560,13 +563,24 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 
 
 func _present_result() -> void:
+	var result_arts: Array[Dictionary] = []
+	var sig_entry: Dictionary = session.signature_entry()
+	if not sig_entry.is_empty():
+		var sig_awk: bool = session.signature_awakened
+		result_arts.append({"id": session.signature_id, "kind": "signature",
+			"rank": session.signature_rank,
+			"name": str(sig_entry.awaken) if sig_awk else str(sig_entry.name),
+			"description": str(sig_entry.get("awaken_description", sig_entry.description)) \
+				if sig_awk else str(sig_entry.description),
+			"awakened": sig_awk, "recipe_id": "", "recipe_name": "", "recipe_description": ""})
+	result_arts.append_array(_equipment_entries(session.arts, "art"))
 	ui.present_result({"victory": _last_victory, "elapsed": session.elapsed,
 		"bloom_ratio": session.dawn, "kills": session.kills,
 		"reward": session.reward(_last_victory), "saved": session.settled,
 		"can_revive": _result_can_revive, "save_error": NightProfile.last_error,
 		"can_discard_unsaved": not _result_can_revive and not session.settled,
 		"progress": world.field.progress, "cave": world.field.cave,
-		"arts": _equipment_entries(session.arts, "art"),
+		"arts": result_arts,
 		"wicks": _equipment_entries(session.wicks, "wick")})
 
 
@@ -624,6 +638,11 @@ func _on_guide_completed() -> void:
 
 func _build_description() -> String:
 	var parts: PackedStringArray = PackedStringArray()
+	var sig_entry: Dictionary = session.signature_entry()
+	if not sig_entry.is_empty():
+		parts.append("[主灯] %s %d" % [
+			sig_entry.awaken if session.signature_awakened else sig_entry.name,
+			session.signature_rank])
 	for id: String in session.arts:
 		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
 		parts.append("%s %s %d" % [art.icon,

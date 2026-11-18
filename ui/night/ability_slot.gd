@@ -1,12 +1,13 @@
 class_name NightAbilitySlot
 extends PanelContainer
-## Four fixed HUD slots display active weapon build data & radial CD sweep; never mutates the run.
+## Four fixed HUD slots display active weapon build icons & rank pips cleanly without CD sweep masks.
 
 signal hover_changed(hovered: bool, slot: Control, item_id: String)
 
 var current_id: String = ""
 var current_rank: int = 0
 var current_awakened: bool = false
+var cooldown_ratio: float = 0.0
 
 @onready var icon: TextureRect = $VBox/Icon
 @onready var ranks: Label = $VBox/Ranks
@@ -14,23 +15,20 @@ var current_awakened: bool = false
 @onready var _cd_text: Label = $VBox/Icon/CooldownText
 
 
-func present(id: String, rank: int, awakened: bool, cd_left: float = 0.0,
-		cd_max: float = 0.0) -> void:
+func present(id: String, rank: int, awakened: bool, _cd_left: float = 0.0,
+		_cd_max: float = 0.0) -> void:
 	current_id = id
 	current_rank = rank
 	current_awakened = awakened
 	var empty: bool = id.is_empty()
 	icon.texture = null if empty else NightIcons.texture_for(id)
 	ranks.text = "○".repeat(5) if empty else ("●".repeat(rank) + "○".repeat(5 - rank))
-	modulate = Color(1.0, 0.91, 0.68) if awakened else Color.WHITE
-	var ratio: float = clampf(cd_left / cd_max, 0.0, 1.0) if (not empty and cd_max > 0.05) else 0.0
+	modulate = Color(1.0, 0.93, 0.72) if awakened else Color.WHITE
 	var mat: ShaderMaterial = _sweep.material as ShaderMaterial
 	if mat != null:
-		mat.set_shader_parameter("cooldown_ratio", ratio if cd_left > 0.04 else 0.0)
-		mat.set_shader_parameter("pulse_glow", 0.55 if awakened else 0.0)
-	_cd_text.visible = not empty and cd_left >= 0.15 and cd_max >= 0.45
-	if _cd_text.visible:
-		_cd_text.text = "%.1f" % cd_left
+		mat.set_shader_parameter("cooldown_ratio", 0.0)
+		mat.set_shader_parameter("pulse_glow", 0.45 if awakened else 0.0)
+	_cd_text.visible = false
 	visible = true
 
 
