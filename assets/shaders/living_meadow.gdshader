@@ -16,6 +16,12 @@ float scatter_hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
+float sample_bloom(vec2 sample_uv) {
+	float inside_mask = step(0.0, sample_uv.x) * step(sample_uv.x, 1.0)
+		* step(0.0, sample_uv.y) * step(sample_uv.y, 1.0);
+	return texture(bloom_mask, sample_uv).r * inside_mask;
+}
+
 vec4 ground_leaf_sample(vec2 point, float variant) {
 	float cell_size = mix(48.0, 64.0, variant);
 	vec2 patch = floor(point / cell_size);
@@ -46,10 +52,11 @@ void vertex() {
 void fragment() {
 	vec2 p = ground_position;
 	vec2 uv = (p + world_size * 0.5) / world_size;
+	float inside_grid = step(abs(p.x), world_size * 0.5) * step(abs(p.y), world_size * 0.5);
 	float grain = sin(p.x * 0.071 + sin(p.y * 0.053) * 2.0)
 		* sin(p.y * 0.063 + cos(p.x * 0.039));
 	vec2 warp = vec2(sin(p.y * 0.043), cos(p.x * 0.051)) * 0.003;
-	float growth = texture(bloom_mask, uv + warp).r;
+	float growth = sample_bloom(uv + warp) * inside_grid;
 	float meadow = smoothstep(0.2, 0.85, growth + grain * 0.055);
 	vec2 tile = fract(p / 512.0) * 0.496 + vec2(0.002, cave * 0.5 + 0.002);
 	vec3 source = texture(ground_atlas, tile).rgb;
@@ -92,10 +99,11 @@ void fragment() {
 		* mix(1.0, 0.4, meadow);
 	if (cave < 0.5) {
 		vec2 edge_step = vec2(36.0 / world_size, 0.0);
-		float nearby = max(growth, texture(bloom_mask, uv + edge_step).r);
-		nearby = max(nearby, texture(bloom_mask, uv - edge_step).r);
-		nearby = max(nearby, texture(bloom_mask, uv + edge_step.yx).r);
-		nearby = max(nearby, texture(bloom_mask, uv - edge_step.yx).r);
+		float nearby = max(growth, sample_bloom(uv + edge_step));
+		nearby = max(nearby, sample_bloom(uv - edge_step));
+		nearby = max(nearby, sample_bloom(uv + edge_step.yx));
+		nearby = max(nearby, sample_bloom(uv - edge_step.yx));
+		nearby *= inside_grid;
 		float leaf_bed = smoothstep(0.08, 0.85, nearby);
 		vec3 leaf_tint = mix(vec3(0.50, 0.62, 0.72), vec3(1.03, 0.98, 0.72), light);
 		vec4 sparse = ground_leaf_sample(p, 0.0);

@@ -90,7 +90,7 @@ class ReleaseGateTests(unittest.TestCase):
 
         def mutate(path):
             data = read_bytes(path)
-            if path == second:
+            if path == second.resolve():
                 first.write_text("changed", encoding="utf-8")
             return data
 
@@ -104,7 +104,7 @@ class ReleaseGateTests(unittest.TestCase):
 
         def mutate(path):
             data = read_bytes(path)
-            if path == trigger:
+            if path == trigger.resolve():
                 self.write("autoloads/late.gd")
             return data
 

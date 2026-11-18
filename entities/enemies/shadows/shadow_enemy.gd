@@ -89,6 +89,7 @@ func setup(entry: Dictionary, pos: Vector2, multiplier: float) -> void:
 	sprite.set_instance_shader_parameter("flash_amount", 0.0)
 	sprite.set_instance_shader_parameter("edge_light", 0.0)
 	visible = true
+	queue_redraw()
 
 
 static func collision_radius_for(entry: Dictionary) -> float:
@@ -115,6 +116,7 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	animator.advance(delta)
 	flash_left = maxf(0.0, flash_left - delta)
 	root_left = maxf(0.0, root_left - delta)
+	var had_entry: bool = _entry_left > 0.0
 	_entry_left = maxf(0.0, _entry_left - delta)
 	if lit and not _was_lit:
 		_entry_left = 0.55
@@ -145,7 +147,6 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 			direction = _avoidance_direction
 	position += mover.resolve_motion(direction * speed * delta
 		+ knockback * delta)
-	mover.force_update_transform()
 	if mover.blocked and speed > 0.0:
 		var tangent: Vector2 = mover.wall_normal.orthogonal()
 		# Keep a consistent side when a local approach meets the same wall again.
@@ -164,7 +165,8 @@ func tick(delta: float, target: Vector2, lit: bool, flower: bool) -> void:
 	sprite.scale = Vector2(1.0 + squash, 1.0 - squash) * _rest_scale * pop
 	sprite.set_instance_shader_parameter("flash_amount",
 		flash_left / 0.09 * (0.18 if Settings.reduce_flashing else 0.85))
-	queue_redraw()
+	if _entry_left > 0.0 or had_entry:
+		queue_redraw()
 
 
 func _draw() -> void:

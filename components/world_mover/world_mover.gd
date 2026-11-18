@@ -32,7 +32,6 @@ func resolve_motion(motion: Vector2) -> Vector2:
 			break
 	var resolved: Vector2 = global_position - origin
 	global_position = origin
-	force_update_transform()
 	return resolved
 
 

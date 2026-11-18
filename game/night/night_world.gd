@@ -677,10 +677,11 @@ func deal_damage(enemy: ShadowEnemy, amount: float, source: String = "") -> void
 	if not enemy.alive:
 		return
 	var distance: float = enemy.position.distance_to(hero.position)
-	if str(enemy.data.id) == "shield" and distance > effective_radius() * 0.5:
+	var current_radius: float = effective_radius()
+	if str(enemy.data.id) == "shield" and distance > current_radius * 0.5:
 		return
-	var multiplier: float = 0.5 if distance > effective_radius() else 1.0
-	if distance <= effective_radius() * 0.5:
+	var multiplier: float = 0.5 if distance > current_radius else 1.0
+	if distance <= current_radius * 0.5:
 		multiplier *= 1.45 if str(session.character.id) == "xing_chuan" else 1.25
 	if field.is_flower(enemy.position):
 		multiplier *= 1.15
@@ -853,12 +854,15 @@ func _draw() -> void:
 	for enemy: ShadowEnemy in enemies:
 		if enemy.alive and enemy.boss_windup_left > 0.0:
 			_draw_boss_warning(enemy)
+	var draw_radius: float = -1.0
 	if session.arts.has("orbit"):
+		draw_radius = effective_radius()
+		var orbit_r: float = _orbit_radius(draw_radius)
 		var count: int = CONTENT.sunwheel_count if session.awakened.has("orbit") \
 			else 2 + session.arts["orbit"]
 		for index: int in range(count):
 			var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
-			var pos: Vector2 = hero.position + Vector2.from_angle(angle) * _orbit_radius(effective_radius())
+			var pos: Vector2 = hero.position + Vector2.from_angle(angle) * orbit_r
 			draw_circle(pos, 10.0, Color(1, 0.65, 0.25, 0.3))
 			_draw_ability(pos, 0, 32.0)
 	for index: int in range(summons.size()):
@@ -869,8 +873,10 @@ func _draw() -> void:
 		if bool(summon.get("linked", false)) and index > 0:
 			draw_line(summons[index - 1].position, summon.position, Color(1, 0.82, 0.4, 0.6), 3.0, true)
 	if field.cave:
+		if draw_radius < 0.0:
+			draw_radius = effective_radius()
 		for crystal: Node2D in crystals:
-			if crystal.position.distance_to(hero.position) < effective_radius():
+			if crystal.position.distance_to(hero.position) < draw_radius:
 				draw_line(crystal.position, crystal.position + Vector2.RIGHT * 288.0,
 					Color(0.55, 0.85, 1.0, 0.4), 8.0, true)
 

@@ -17,6 +17,7 @@ shader_parameter/lamp_position = null
 shader_parameter/lamp_radius = null
 shader_parameter/world_size = null
 shader_parameter/cave = null
+shader_parameter/boundary_fade = null
 
 [node name="BloomField" type="Node2D" unique_id=113227929]
 texture_filter = 4
@@ -28,4 +29,4 @@ flower_size_variation = 22.0
 [node name="Ground" type="Polygon2D" parent="." unique_id=1160358515]
 z_index = -1
 material = SubResource("ShaderMaterial_lbqsv")
-polygon = PackedVector2Array(-1024, -1024, 1024, -1024, 1024, 1024, -1024, 1024)
+polygon = PackedVector2Array(-1160, -1160, 1160, -1160, 1160, 1160, -1160, 1160)
