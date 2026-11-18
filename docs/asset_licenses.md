@@ -222,3 +222,30 @@ PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.p
 | `res://assets/audio/sfx/{wpn_firefly,wpn_beacon_stake,wpn_beacon_loop,wpn_pulse,wpn_star,wpn_prism,wpn_dandelion,hit,shield_break,player_hurt}.wav` | `a1a023a8-c4b3-40a5-8ebf-a609c894beef`（辅以 UI 泛音层叠） | 从合批战斗音轨离线瞬态裁剪：萤弹、灯桩落点、灯桩成圈净化、光脉冲击、回旋星破空、光棱折射、星絮爆散、怪物受击、破盾碎裂与角色受击 |
 
 Steam 商店问卷与发行说明中统一纳入预生成 AI 音乐/音效披露范围。
+
+### 2026-11-18 萤乡与书屋横版 UI 生产资产追加
+
+- `docs/production/reference/village_v0_6_target.jpg`（SHA-256 `d00f46aac448340d8dbafb35d8f0d0f24844a1a8c95c7fbed83d207fc2d97bf2`）、
+  `docs/production/reference/codex_v0_6_target.jpg`（SHA-256 `8efc46801f1efd63e5d730ec81a915f280ed29a49e4c41ab6ba7e831a1847cb4`）：
+  经用户审阅批准的萤乡与书屋 16:9 横版界面目标稿（内置 `image-generator` 生成）。
+- `ui/menus/reference_village/art/{village_shell_clean.png,building_illustrations.png}`、
+  `ui/menus/reference_codex/art/{codex_book_clean.png,tactical_inset.png}`：
+  基于上述批准目标稿生成的无字透明胡桃木外框、8 座建筑微缩插画图集与对开皮质书册图集，完整提示词与 SHA-256 记录见各自目录下的 `art/manifest.json`。
+
+### 2026-11-18 PixelLab AI 原声器乐全量重制音频库（替换全部旧版代码合成音与低采样压缩音）
+
+由已订阅的 **PixelLab MCP（Tier 2: Pixel Artisan，`create_music` + `make_music_loop`，48kHz 双声道原声器乐 AI 模型）** 全新生成，**0 代码合成**（彻底废止并替换原 `make_sfx.py` 波形合成音与 `flowers_at_dawn.json` 代码合成曲），原始 48kHz 母带归档于 `assets/_source/pixellab/audio_2026_11_18/`（含 `manifest.json` 逐文件切片区间与 SHA-256），工程内统一采用 `44,100 Hz` 16-bit 无损 PCM（`compress/mode=0`）导入：
+
+| 工程内路径 | PixelLab 曲目/母带 ID | 器乐编制与用途 |
+|---|---|---|
+| `res://assets/audio/music/bgm_menu.wav` | `1abf2576-5040-4c30-8fe0-03d559bcc9bc` | 86 BPM 钢片琴 + 音乐会竖琴 + 温暖独奏大提琴（主菜单无缝循环 `30.93s → 81.73s`） |
+| `res://assets/audio/music/bgm_village.wav` | `71429a3e-eab7-4b4c-852b-45e71e657b27` | 96 BPM 尼龙木吉他 + 木笛 + 原声贝斯（萤乡/书屋/整备页无缝循环 `35.29s → 96.46s`） |
+| `res://assets/audio/music/bgm_meadow.wav` | `3e39c371-4887-48c5-bd05-4a0a2ad0222e` | 124 BPM 弦乐拨奏 + 木制马林巴 + 长笛小提琴（萤火草坡战斗无缝循环 `38.59s → 109.43s`） |
+| `res://assets/audio/music/bgm_crystal.wav` | `8aa09da1-d6eb-41d5-853f-cbc19d211815` | 128 BPM 琉璃马林巴 + 钢片琴 + 大提琴圆号（晶石洞战斗无缝循环 `38.94s → 94.31s`） |
+| `res://assets/audio/music/bgm_boss.wav` | `c5e40cba-f90b-4887-9774-af0ed3638960` | 144 BPM 急促断奏弦乐群 + 交响战鼓 + 低音铜管（夜魇首领战无缝循环 `35.88s → 94.65s`） |
+| `res://assets/audio/music/{flowers_at_dawn,sanctuary_theme,abyss_battle_theme}.wav` | `1abf2576` / `71429a3e` / `c5e40cba` 循环段母带 | 黎明花海终章曲、营地备用曲与深渊暗潮战斗曲（44.1kHz 双声道无损 PCM 循环） |
+| `res://assets/audio/sfx/{ui_hover,ui_click,card_reroll,hit,player_hurt}.wav` | `5ed85edf-2fdb-4166-b5b1-b1322f0729b5` (`stinger_wood_1`) | 干声录音棚胡桃木/竹筹/低频木鼓单音母带无损裁剪：悬停轻拂、按钮叩击、重抽洗牌、怪物受击、角色受创 |
+| `res://assets/audio/sfx/{wpn_beacon_stake,shoot,shield_break}.wav` | `d3b88960-d959-4f5e-a305-efcb519866a6` (`stinger_wood_2`) | 干声原声木槌与木质拨弦单音母带无损裁剪：灯桩落定、温暖拨弦发射、护盾震碎 |
+| `res://assets/audio/sfx/{card_select,level_up,awaken}.wav` | `ec6f51ef-5f71-4333-acf3-a440c1789a5e` / `6348abfe-b73f-4125-afa8-4be7e9287d13` (`stinger_harp_1/2`) | 干声音乐会竖琴与钢片琴单音/琶音母带无损裁剪：选卡确认、角色与建筑升级、五级超武觉醒 |
+| `res://assets/audio/sfx/{pickup,wpn_firefly,wpn_beacon_loop,wpn_pulse,wpn_star,wpn_prism,wpn_dandelion}.wav` | `b3eb2576-8b75-4d32-80f0-da16d9725fe0` / `e7bece66-006a-4472-89c2-e531cb6a4cdf` (`stinger_crystal_1/2`) | 干声琉璃钟琴与水晶风铃单音母带无损裁剪：点亮地图路灯（注：经验微光拾取已完全静音）、萤弹、灯桩成圈、光脉、回旋星、光棱、星絮 |
+| `res://assets/audio/sfx/{boss_alert,flare}.wav` | `9c406a21-5672-4479-bd80-d8f70329bd9b` / `3e0a8938-ebce-4230-8671-cdcaaa4edf9b` (`stinger_horn_1/2`) | 干声交响圆号与低音提琴共鸣母带无损裁剪：夜魇降临预警号角、主动灯术/大招爆燃共鸣 |

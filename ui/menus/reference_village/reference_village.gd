@@ -246,6 +246,7 @@ func _on_card_activated(building_id: String, was_selected: bool) -> void:
 	if building_id.is_empty():
 		return
 	if not was_selected or _selected_id != building_id:
+		AudioManager.play_sfx(&"ui_click", 0.03)
 		select_building(building_id)
 		return
 	var entry: Dictionary = _find_entry(building_id)
@@ -258,6 +259,8 @@ func _on_card_activated(building_id: String, was_selected: bool) -> void:
 
 
 func _on_card_focused(building_id: String) -> void:
+	if not building_id.is_empty() and _selected_id != building_id:
+		AudioManager.play_sfx(&"ui_hover", 0.05)
 	select_building(building_id)
 
 

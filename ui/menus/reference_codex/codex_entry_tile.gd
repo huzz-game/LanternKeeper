@@ -54,6 +54,7 @@ func set_selected(selected: bool) -> void:
 
 func _on_pressed() -> void:
 	if not entry_id.is_empty():
+		AudioManager.play_sfx(&"ui_click", 0.03)
 		tile_selected.emit(entry_id)
 
 

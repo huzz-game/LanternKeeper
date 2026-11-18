@@ -114,7 +114,7 @@ func _on_stage_2_pressed() -> void:
 
 func _on_difficulty_button_pressed() -> void:
 	GameState.selected_difficulty_tier = (GameState.selected_difficulty_tier % 3) + 1
-	AudioManager.play_sfx(&"pickup")
+	AudioManager.play_sfx(&"ui_click")
 	SaveService.save_game()
 	_refresh_ui()
 

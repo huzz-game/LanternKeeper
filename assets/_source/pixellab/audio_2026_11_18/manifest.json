@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-18",
+  "generator": "PixelLab MCP (create_music + make_music_loop, 48kHz stereo AI audio, zero code synthesis)",
+  "bgm": [
+    {
+      "file": "bgm_menu.wav",
+      "duration_s": 81.73,
+      "loop_begin_sample": 1363927,
+      "loop_end_sample": 3604393,
+      "sha256": "1d0b8300277c5b92080ee5abc8a6dae4b1fb4dbce7beaa541c888530fbc3f861"
+    },
+    {
+      "file": "bgm_village.wav",
+      "duration_s": 96.46,
+      "loop_begin_sample": 1556571,
+      "loop_end_sample": 4253906,
+      "sha256": "e3efdca692dc855d695f8b7b780d380cb6dd67e77e73f241b14568b468f6a89e"
+    },
+    {
+      "file": "bgm_meadow.wav",
+      "duration_s": 109.43,
+      "loop_begin_sample": 1701903,
+      "loop_end_sample": 4825827,
+      "sha256": "6b0fea49b937022394f08ca5a979cd82f417e42e4cac52cb5e383f19b06374c6"
+    },
+    {
+      "file": "bgm_crystal.wav",
+      "duration_s": 94.31,
+      "loop_begin_sample": 1717253,
+      "loop_end_sample": 4158886,
+      "sha256": "5c2629914f8eee78f0e286c89d5b705645ca7a6deb75a636b67e4287ef201493"
+    },
+    {
+      "file": "bgm_boss.wav",
+      "duration_s": 94.64,
+      "loop_begin_sample": 1582054,
+      "loop_end_sample": 4173802,
+      "sha256": "7a5d5ff64b78e5b6e61f60a8129b556090bedb5c945026f361b70b94f9d1c57d"
+    },
+    {
+      "file": "flowers_at_dawn.wav",
+      "duration_s": 50.8,
+      "loop_begin_sample": 0,
+      "loop_end_sample": 2240424,
+      "sha256": "01c0505865fd3ac397e4a59a321a860ec957b8da09c5428cf91d2ee3f5e7e886"
+    },
+    {
+      "file": "sanctuary_theme.wav",
+      "duration_s": 61.17,
+      "loop_begin_sample": 0,
+      "loop_end_sample": 2697441,
+      "sha256": "6efe21c708e9efa1d04d997a0e67b38ddf0e5e516e74cabd6a1dcfd4f66f98ec"
+    },
+    {
+      "file": "abyss_battle_theme.wav",
+      "duration_s": 55.37,
+      "loop_begin_sample": 0,
+      "loop_end_sample": 2441632,
+      "sha256": "27f062e4d2a9f1cb5f9fff514e5989a3f94a74cfc74125f42491a8c49992b7ad"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "ui_hover.wav",
+      "source_reel": "stinger_wood_1.mp3",
+      "slice_s": [
+        0.426,
+        0.545
+      ],
+      "duration_s": 0.119,
+      "sha256": "f7c28aa991fb32d9e14f4b8c46ffffa5d5f3481652a8e2f01ce498cbdc54630f"
+    },
+    {
+      "file": "ui_click.wav",
+      "source_reel": "stinger_wood_1.mp3",
+      "slice_s": [
+        0.088,
+        0.236
+      ],
+      "duration_s": 0.148,
+      "sha256": "a85fa042d4f7ea781a5e9f8f2b93ee1f29aaa63dff378a28fbcc027478409f14"
+    },
+    {
+      "file": "card_select.wav",
+      "source_reel": "stinger_harp_1.mp3",
+      "slice_s": [
+        0.115,
+        0.63
+      ],
+      "duration_s": 0.515,
+      "sha256": "e160d526a52d39300822170272374fd5f9fc6dadf17818fb5447421f7decf557"
+    },
+    {
+      "file": "card_reroll.wav",
+      "source_reel": "stinger_wood_1.mp3",
+      "slice_s": [
+        1.17,
+        1.59
+      ],
+      "duration_s": 0.42,
+      "sha256": "188b9180630da9074e2abccdaa322cd87c5f5c12b8cb62ccfd19b07c54824415"
+    },
+    {
+      "file": "level_up.wav",
+      "source_reel": "stinger_harp_2.mp3",
+      "slice_s": [
+        0.16,
+        1.26
+      ],
+      "duration_s": 1.1,
+      "sha256": "50c6c1437aabfa020ba80aaf8e8d0a1e698f4eecbe373ed8a0fd1e440ece8f2c"
+    },
+    {
+      "file": "awaken.wav",
+      "source_reel": "stinger_harp_1.mp3",
+      "slice_s": [
+        2.18,
+        3.88
+      ],
+      "duration_s": 1.7,
+      "sha256": "abc5f065722dad39233724d437204f6dc679a5a91fb90c6cd8660f7ec751a6b2"
+    },
+    {
+      "file": "pickup.wav",
+      "source_reel": "stinger_crystal_1.mp3",
+      "slice_s": [
+        0.285,
+        0.68
+      ],
+      "duration_s": 0.395,
+      "sha256": "761347e7635bfcc3e68146d8c99429f1575ecee9b20a7066b3bb84ad7624d161"
+    },
+    {
+      "file": "wpn_firefly.wav",
+      "source_reel": "stinger_crystal_2.mp3",
+      "slice_s": [
+        0.124,
+        0.4
+      ],
+      "duration_s": 0.276,
+      "sha256": "01b1c8f7c5aee6809652f990673fcd5b1e7b83267b75d878304894a0f56447b8"
+    },
+    {
+      "file": "wpn_beacon_stake.wav",
+      "source_reel": "stinger_wood_2.mp3",
+      "slice_s": [
+        1.172,
+        1.385
+      ],
+      "duration_s": 0.213,
+      "sha256": "88764855a52e9691f73d9cc204687de4cc99b12d08616ce9c9cf2828f20a1845"
+    },
+    {
+      "file": "wpn_beacon_loop.wav",
+      "source_reel": "stinger_crystal_2.mp3",
+      "slice_s": [
+        3.48,
+        4.65
+      ],
+      "duration_s": 1.17,
+      "sha256": "d059d9f82d50e883383533f22e980908405d446f2bd04a1572ae534b2c21631d"
+    },
+    {
+      "file": "wpn_pulse.wav",
+      "source_reel": "stinger_crystal_1.mp3",
+      "slice_s": [
+        8.08,
+        8.95
+      ],
+      "duration_s": 0.87,
+      "sha256": "a618f953024df857eeb5a5d872bc86f5eb3538ba4141ae5c70e419a2c4e27d61"
+    },
+    {
+      "file": "wpn_star.wav",
+      "source_reel": "stinger_crystal_2.mp3",
+      "slice_s": [
+        1.98,
+        2.48
+      ],
+      "duration_s": 0.5,
+      "sha256": "60b132064604d4e115a6a79977221c0107eb8da456b42bfe6dc42ddd0c26a4c0"
+    },
+    {
+      "file": "wpn_prism.wav",
+      "source_reel": "stinger_crystal_1.mp3",
+      "slice_s": [
+        1.98,
+        2.58
+      ],
+      "duration_s": 0.6,
+      "sha256": "068cc21b81ec8d037cca2b87bb030f08a0e4343847a3eccf22d99aab16e552ba"
+    },
+    {
+      "file": "wpn_dandelion.wav",
+      "source_reel": "stinger_crystal_2.mp3",
+      "slice_s": [
+        7.0,
+        7.64
+      ],
+      "duration_s": 0.64,
+      "sha256": "47d0190a8a91dab24b45821abc8b094882f1871bb7ea0142ac24c6b586a00789"
+    },
+    {
+      "file": "shoot.wav",
+      "source_reel": "stinger_wood_2.mp3",
+      "slice_s": [
+        1.695,
+        1.915
+      ],
+      "duration_s": 0.22,
+      "sha256": "3880450b4e77bbc62b567d3348539d8f43ea350626d021d84ab619e48ba4d1ba"
+    },
+    {
+      "file": "flare.wav",
+      "source_reel": "stinger_horn_2.mp3",
+      "slice_s": [
+        7.08,
+        8.35
+      ],
+      "duration_s": 1.27,
+      "sha256": "9dc9350a6f13f61ccf4264f24bce91539d7c95b80a19119aa948c82119f97cd4"
+    },
+    {
+      "file": "boss_alert.wav",
+      "source_reel": "stinger_horn_1.mp3",
+      "slice_s": [
+        2.36,
+        4.46
+      ],
+      "duration_s": 2.1,
+      "sha256": "b5f9074defc6f9804904d9f88fc760aec3a00514fec92860b6a23b37a5dc5acd"
+    },
+    {
+      "file": "hit.wav",
+      "source_reel": "stinger_wood_1.mp3",
+      "slice_s": [
+        1.688,
+        1.855
+      ],
+      "duration_s": 0.167,
+      "sha256": "7d327c7502df6bffb8ec7c2a46924f2e541e5c30819c2a539fdb5aef4dcf4ac7"
+    },
+    {
+      "file": "shield_break.wav",
+      "source_reel": "stinger_wood_2.mp3",
+      "slice_s": [
+        3.727,
+        4.26
+      ],
+      "duration_s": 0.533,
+      "sha256": "bf9043de5498cf98675fab333f56d2cf9d38c61558f5194be5b0102c5a11f9bf"
+    },
+    {
+      "file": "player_hurt.wav",
+      "source_reel": "stinger_wood_1.mp3",
+      "slice_s": [
+        14.842,
+        15.31
+      ],
+      "duration_s": 0.468,
+      "sha256": "d925fd9e485451c111b1b768ae6cf1473101d9856bf30f0b4358ae6e42dcac86"
+    }
+  ]
+}

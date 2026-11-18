@@ -450,6 +450,7 @@ func _tick_lamps() -> void:
 			session.fuel = minf(session.max_fuel(), session.fuel + 30.0)
 			session.charge = minf(CONTENT.ultimate_charge,
 				session.charge + 25.0 * (1.0 + session.building("observatory") * 0.03))
+			AudioManager.play_sfx(&"pickup", 0.03)
 			burst(lamp.position, 160.0, Color(1, 0.8, 0.4))
 			notice_posted.emit("街灯亮起 · 灯火 +30")
 		elif lamp.lit and hero.position.distance_squared_to(lamp.position) <= 16900.0:

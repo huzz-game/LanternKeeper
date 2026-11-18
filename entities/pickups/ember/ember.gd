@@ -68,7 +68,6 @@ func _collect() -> void:
 	set_physics_process(false)
 	if _target != null and _target.has_method(&"collect_ember"):
 		_target.call(&"collect_ember", xp_value, fuel_value)
-	AudioManager.play_sfx(&"pickup")
 	set_deferred(&"monitorable", false)
 	if _collision_shape != null:
 		_collision_shape.set_deferred(&"disabled", true)

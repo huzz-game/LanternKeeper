@@ -114,7 +114,7 @@ func _on_fullscreen_check_toggled(toggled_on: bool) -> void:
 
 
 func _on_back_button_pressed() -> void:
-	AudioManager.play_sfx(&"pickup")
+	AudioManager.play_sfx(&"ui_click")
 	if is_overlay:
 		visible = false
 		closed.emit()

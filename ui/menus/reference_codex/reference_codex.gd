@@ -406,10 +406,14 @@ func _build_summary_text() -> String:
 
 
 func _on_tile_selected(entry_id: String) -> void:
+	if not entry_id.is_empty() and str(_selected_by_tab.get(_current_tab, "")) != entry_id:
+		AudioManager.play_sfx(&"ui_hover", 0.04)
 	select_entry(entry_id)
 
 
 func _on_tab_pressed(tab_index: int) -> void:
+	if _current_tab != tab_index:
+		AudioManager.play_sfx(&"ui_click", 0.03)
 	select_tab(tab_index)
 
 

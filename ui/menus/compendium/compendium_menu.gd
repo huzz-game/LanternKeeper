@@ -72,17 +72,17 @@ func _show_tab(tab_idx: int) -> void:
 
 
 func _on_recipes_tab_pressed() -> void:
-	AudioManager.play_sfx(&"pickup")
+	AudioManager.play_sfx(&"ui_click")
 	_show_tab(0)
 
 
 func _on_bestiary_tab_pressed() -> void:
-	AudioManager.play_sfx(&"pickup")
+	AudioManager.play_sfx(&"ui_click")
 	_show_tab(1)
 
 
 func _on_achievements_tab_pressed() -> void:
-	AudioManager.play_sfx(&"pickup")
+	AudioManager.play_sfx(&"ui_click")
 	_show_tab(2)
 
 
