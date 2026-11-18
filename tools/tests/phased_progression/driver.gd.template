@@ -1,0 +1,45 @@
+extends "res://tools/tests/crystal_progression/crystal_driver.gd"
+## OFFLINE DRAFT: materialize only in a new frozen QA snapshot and engine-validate.
+## For meadow, change ONLY extends to res://tools/tests/progression/progression_driver.gd.
+## All movement, RNG, upgrades, outcome determination and settlement remain inherited.
+
+var _phase_attempt_id: String = ""
+var _phase_finish_sent: bool = false
+
+
+func _start() -> void:
+	_phase_attempt_id = OS.get_environment("LK_PHASE_ATTEMPT_ID")
+	var arguments: PackedStringArray = OS.get_cmdline_user_args()
+	var parsed: Variant = JSON.parse_string(arguments[0]) if arguments.size() == 1 else null
+	if _phase_attempt_id.is_empty() or not parsed is Dictionary:
+		_reject_configuration("invalid_phase_configuration")
+		return
+	var options: Dictionary = parsed
+	if bool(options.get("readback_only", false)):
+		_reject_configuration("readback_requires_original_driver")
+		return
+	super._start()
+
+
+func _event(kind: String, values: Dictionary) -> void:
+	if kind == "started":
+		_phase_event("ready", {"game_started_usec": _started_usec,
+			"gameplay_limit_usec": int(_wall_limit * 1000000.0)})
+	super._event(kind, values)
+
+
+func _finish(reason: String, completed: bool) -> void:
+	if _finished or _phase_finish_sent:
+		return
+	_phase_finish_sent = true
+	_phase_event("finished", {"reason": reason, "completed": completed})
+	await super._finish(reason, completed)
+
+
+func _phase_event(kind: String, values: Dictionary) -> void:
+	var record: Dictionary = values.duplicate()
+	record["protocol"] = "lantern_phased_watchdog_v1"
+	record["attempt_id"] = _phase_attempt_id
+	record["event"] = kind
+	record["engine_usec"] = Time.get_ticks_usec()
+	print("LK_PHASE " + JSON.stringify(record))
