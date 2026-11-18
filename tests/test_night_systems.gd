@@ -59,12 +59,15 @@ func test_dawn_requires_boss_and_is_frame_rate_independent() -> void:
 
 func test_card_slots_caps_and_evolution_guarantee() -> void:
 	var model: NightSession = _session()
-	model.arts = {"firefly": 5, "pulse": 5, "orbit": 5, "thorn": 5}
-	model.wicks = {"bottle": 5, "bell": 5, "long_wick": 5, "shears": 5}
+	model.arts = {"firefly": 5, "pulse": 5, "orbit": 5, "beacon": 5}
+	model.wicks = {"burn": 3, "haste": 3, "guard": 3, "pull": 3}
 	var cards: Array[Dictionary] = model.choices()
 	assert_eq(str(cards[0].kind), "awaken")
-	model.apply_choice(cards[0])
-	assert_true(model.awakened.has(str(cards[0].id)))
+	for step: int in range(4):
+		var next_cards: Array[Dictionary] = model.choices()
+		assert_eq(str(next_cards[0].kind), "awaken")
+		model.apply_choice(next_cards[0])
+		assert_true(model.awakened.has(str(next_cards[0].id)))
 	for card: Dictionary in model.choices():
 		assert_true(str(card.kind) != "art")
 		assert_true(str(card.kind) != "wick")

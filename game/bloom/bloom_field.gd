@@ -12,6 +12,7 @@ const FLOWER_FRAMES: Array[int] = [0, 1, 4, 5, 0, 1, 4, 5, 2, 3, 6]
 @export var cell_size: float = 32.0
 @export var cave: bool = false
 @export var flower_texture: Texture2D
+@export var flowers_enabled: bool = false
 @export var draw_half_extent: Vector2i = Vector2i(24, 15)
 @export var flower_stride: int = 1
 @export var flower_base_size: float = 42.0
@@ -272,7 +273,7 @@ func _cache_flower_metadata() -> void:
 
 
 func _draw() -> void:
-	if flower_texture == null:
+	if not flowers_enabled or flower_texture == null:
 		return
 	var origin: Vector2i = world_cell(view_center)
 	var frame_size: Vector2 = flower_texture.get_size() / Vector2(4.0, 2.0)

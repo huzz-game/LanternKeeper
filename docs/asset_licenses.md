@@ -196,3 +196,12 @@ PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.p
   五个资源文件、四态双尺寸输入/导出验证及所有失败链路见
   [Photo 最终候选](reviews/2026_11_18_result_photo_final_candidate/README.md)。
   按既有预生成 AI 内容规则披露。本次只接受 Photo 局部修正；完整页面严格原稿比较仍未通过。
+
+
+### 2026-11-18 v0.6 战斗 HUD 底座、平级升级卡框、灯桩结界图标与流派小徽章
+
+- `docs/production/reference/combat_v0_6_target.jpg`、`docs/production/reference/upgrade_v0_6_target.jpg`：
+  经用户审阅确认的 v0.6 战斗界面与升级选卡 16:9 预期目标稿（AI 预生成静态参考图；原 `combat_target.png` 及其哈希在同目录完整保留）。
+- `ui/night/art/hud_v0_6.png`、`ui/common/rich_tooltip/art/tooltip_frame.png`、
+  `ui/level_up/reference_upgrade/art/card_frames_v0_6.png`、`assets/vfx/icons/beacon.png`、
+  `assets/vfx/synergy_badges.png`：基于用户确认的 v0.6 视觉方向由内置 `image-generator` 预生成静态图像并经离线扣图与既有 `reference_hud.png` 顶部经验条/暂停钮/右下技能钮合成；不含任何第三方受版权保护素材，Steam 发行时统一纳入预生成 AI 图像内容披露范围。

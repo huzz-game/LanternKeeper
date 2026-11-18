@@ -3,7 +3,7 @@ shader_type canvas_item;
 
 uniform float focus_amount : hint_range(0.0, 1.0, 0.01) = 0.0;
 uniform vec4 focus_color : source_color = vec4(1.0, 0.86, 0.4, 1.0);
-uniform vec2 frame_size = vec2(300.0, 440.0);
+uniform vec2 frame_size = vec2(276.0, 390.0);
 
 varying vec2 card_position;
 varying vec4 canvas_tint;

@@ -36,7 +36,7 @@ extends Resource
 @export var active_cooldowns: Dictionary[String, float] = {
 	"ah_ying": 8.0, "hua_ling": 7.0, "xing_chuan": 9.0, "tong_hu": 6.0}
 @export var ultimate_durations: Dictionary[String, float] = {
-	"ah_ying": 6.0, "hua_ling": 1.0, "xing_chuan": 8.0, "tong_hu": 15.0}
+	"ah_ying": 6.0, "hua_ling": 1.5, "xing_chuan": 8.0, "tong_hu": 15.0}
 @export var flare_boost_seconds: float = 3.0
 @export var flare_radius_multiplier: float = 1.3
 @export var sun_brightness_multiplier: float = 1.5
@@ -50,12 +50,32 @@ extends Resource
 @export var bell_refill_fuel: float = 5.0
 @export var river_interval: float = 0.12
 @export var sunwheel_count: int = 6
-@export var art_rank_power_gain: float = 0.0
-@export var awakened_power_multiplier: float = 1.0
-@export var ribbon_power_gain: float = 0.0
-@export var bell_cooldown_reduction: float = 0.0
-@export var bottle_experience_gain: float = 0.0
+@export var art_rank_power_gain: float = 0.35
+@export var awakened_power_multiplier: float = 1.8
+@export var ribbon_power_gain: float = 0.1
+@export var bell_cooldown_reduction: float = 0.06
+@export var bottle_experience_gain: float = 0.1
 @export var constellation_fraction: float = 0.6
+@export var beacon_base_limit: int = 3
+@export var beacon_lifetime: float = 12.0
+@export var beacon_leyline_seconds: float = 3.0
+@export var beacon_cooldown_refund: float = 0.6
+@export var shadow_core_lifetime: float = 9.0
+@export var shadow_core_vacuum_radius: float = 180.0
+@export var moth_windup_seconds: float = 0.45
+@export var moth_dash_seconds: float = 0.38
+@export var moth_dash_speed: float = 420.0
+@export var bat_shot_interval: float = 2.6
+@export var bat_shot_speed: float = 230.0
+@export var hazard_windup_seconds: float = 0.75
+@export var hazard_duration: float = 3.5
+@export var hazard_radius: float = 68.0
+@export var shield_front_multiplier: float = 0.25
+@export var shield_cleave_windup: float = 0.65
+@export var elite_pulse_windup: float = 0.9
+@export var elite_pulse_radius: float = 150.0
+@export var tong_hu_shield_cooldown: float = 10.0
+@export var hua_ling_step_distance: float = 260.0
 @export var characters: Array[Dictionary] = []
 @export var arts: Array[Dictionary] = []
 @export var wicks: Array[Dictionary] = []

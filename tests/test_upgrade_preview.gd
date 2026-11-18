@@ -3,9 +3,9 @@ extends "res://tests/test_case.gd"
 const CONTENT: NightContent = preload("res://core/data/night_content.tres")
 
 
-func _model() -> NightSession:
+func _model(hero: String = "ah_ying") -> NightSession:
 	var model: NightSession = NightSession.new()
-	model.setup(CONTENT, "ah_ying", {}, 7157)
+	model.setup(CONTENT, hero, {}, 7157)
 	return model
 
 
@@ -32,25 +32,25 @@ func test_preview_preserves_session_rng_and_reports_actual_rank_change() -> void
 	assert_almost_eq(preview.primary.before, 26.65)
 	assert_almost_eq(preview.primary.after, 31.2)
 	assert_lt(float(preview.primary.after) / float(preview.primary.before), 1.35)
-	preview = NightUpgradePreview.build(model, _choice(CONTENT.arts, "star", "art"))
+	preview = NightUpgradePreview.build(model, _choice(CONTENT.arts, "beacon", "art"))
 	assert_true(preview.acquired)
 	assert_almost_eq(preview.primary.before, 0.0)
-	assert_almost_eq(preview.primary.after, 17.0)
+	assert_almost_eq(preview.primary.after, 32.0)
+	assert_almost_eq(preview.secondary.after, 3.0)
 
 
-func test_every_existing_rank_retains_previous_power_and_cooldown() -> void:
+func test_every_existing_rank_retains_power_and_haste_scaling() -> void:
 	var model: NightSession = _model()
-	model.wicks = {"ribbon": 3, "glass": 2, "bell": 4}
+	model.wicks = {"split": 2, "haste": 1}
 	model.lens = "focus"
 	for art: Dictionary in CONTENT.arts:
 		for rank: int in range(1, 6):
-			var original: float = float(art.damage) * (1.0 + (rank - 1) * 0.35) \
-				* model.brightness() * 1.3
-			assert_almost_eq(model.weapon_power(art, rank, false), original)
-			assert_almost_eq(model.weapon_power(art, rank, true), original * 1.8)
-		assert_almost_eq(model.weapon_cooldown(art, false), float(art.cooldown) * 0.76)
-		assert_almost_eq(model.weapon_cooldown(art, true), CONTENT.river_interval \
-			if str(art.id) == "firefly" else float(art.cooldown) * 0.76)
+			var expected: float = float(art.damage) * (1.0 + (rank - 1) * 0.35) \
+				* model.brightness() * model.power_multiplier()
+			assert_almost_eq(model.weapon_power(art, rank, false), expected)
+			assert_almost_eq(model.weapon_power(art, rank, true), expected * 1.8)
+		assert_almost_eq(model.weapon_cooldown(art, false),
+			float(art.cooldown) * model.cooldown_multiplier())
 
 
 func test_awaken_preview_matches_real_shot_and_keeps_temporary_bonus_separate() -> void:
@@ -81,23 +81,27 @@ func test_awaken_preview_matches_real_shot_and_keeps_temporary_bonus_separate() 
 		float(preview.primary.after) * CONTENT.sun_brightness_multiplier)
 
 
-func test_wicks_lens_and_capped_restore_use_model_values_without_mutation() -> void:
+func test_synergy_wicks_and_capped_restore_use_model_values_without_mutation() -> void:
 	var model: NightSession = _model()
-	var expected: Dictionary[String, float] = {"long_wick": 216.0, "glass": 110.0,
-		"oil": 115.0, "bottle": 110.0, "bell": 94.0, "chart": 5.4,
-		"shears": 112.0, "wind": 190.8, "ribbon": 110.0, "hearth": 120.0}
+	var expected: Dictionary[String, float] = {
+		"split": 1.0,
+		"burn": 20.0,
+		"pull": 125.0,
+		"scope": 118.0,
+		"haste": 12.0,
+		"guard": 12.0,
+	}
 	for wick: Dictionary in CONTENT.wicks:
-		var choice: Dictionary = wick.duplicate()
+		var choice: Dictionary = wick.duplicate(true)
 		choice.kind = "wick"
 		var preview: Dictionary = NightUpgradePreview.build(model, choice)
 		assert_almost_eq(preview.primary.after, expected[str(wick.id)], 0.001)
 	assert_true(model.wicks.is_empty())
-	model.lens = "focus"
-	var lens: Dictionary = NightUpgradePreview.build(model, {"kind": "lens", "id": "wide"})
-	assert_almost_eq(lens.primary.before, 160.0)
-	assert_almost_eq(lens.primary.after, 260.0)
-	assert_almost_eq(lens.secondary.before, 140.0)
-	assert_almost_eq(lens.secondary.after, 85.0)
+	var xing: NightSession = _model("xing_chuan")
+	var xing_scope: Dictionary = NightUpgradePreview.build(xing, _choice(CONTENT.wicks, "scope", "wick"))
+	assert_eq(str(xing_scope.primary.label), "转化暴伤")
+	assert_almost_eq(xing_scope.primary.before, 160.0)
+	assert_almost_eq(xing_scope.primary.after, 187.0)
 	model.health = 93.0
 	model.fuel = 89.0
 	var heal: Dictionary = NightUpgradePreview.build(model, {"kind": "restore", "id": "heal"})
@@ -113,19 +117,13 @@ func test_preview_copies_low_fuel_hero_depth_buildings_and_full_slot_choices() -
 		model.setup(CONTENT, hero, {"lamp": 3, "glass": 2, "workshop": 2}, 7175)
 		model.depth = 8
 		model.fuel = 20.0
-		model.lens = "focus"
-		var radius: Dictionary = NightUpgradePreview.build(model,
-			_choice(CONTENT.wicks, "long_wick", "wick"))
-		assert_almost_eq(radius.primary.before, model.radius())
-		model.apply_choice(_choice(CONTENT.wicks, "long_wick", "wick"))
-		assert_almost_eq(radius.primary.after, model.radius())
-		model.wicks = {"chart": 3, "bottle": 1, "bell": 2, "glass": 2}
-		model.arts = {"firefly": 5, "prism": 4, "star": 2, "orbit": 3}
-		var trail: Dictionary = NightUpgradePreview.build(model,
-			_choice(CONTENT.wicks, "chart", "wick"))
-		assert_almost_eq(trail.primary.before, 5.9 + (1.5 if hero == "tong_hu" else 0.0))
-		model.apply_choice(_choice(CONTENT.wicks, "chart", "wick"))
-		assert_almost_eq(trail.primary.after, model.trail_duration())
+		model.wicks = {"split": 1, "burn": 1, "pull": 2, "haste": 1}
+		model.arts = {"beacon": 4, "firefly": 4, "star": 2, "orbit": 3}
+		var pull_preview: Dictionary = NightUpgradePreview.build(model,
+			_choice(CONTENT.wicks, "pull", "wick"))
+		assert_almost_eq(pull_preview.primary.before, (1.0 + model.pull_bonus()) * 100.0)
+		model.apply_choice(_choice(CONTENT.wicks, "pull", "wick"))
+		assert_almost_eq(pull_preview.primary.after, (1.0 + model.pull_bonus()) * 100.0)
 		var choices: Array[Dictionary] = model.choices()
 		var state: int = model.rng.state
 		for choice: Dictionary in choices:

@@ -67,30 +67,82 @@ func _process(delta: float) -> void:
 	_hud_left -= delta
 	if _hud_left > 0.0:
 		return
-	_hud_left = 0.1
+	_hud_left = 0.08
 	var minutes: int = floori(session.elapsed / 60.0)
 	var seconds: int = int(session.elapsed) % 60
+	var elapsed_text: String = "%02d:%02d" % [minutes, seconds]
 	var build: String = _build_description()
-	ui.update_hud({"health": session.health, "max_health": session.max_health(),
-		"level": session.level, "bloom_ratio": world.field.ratio(),
+	var hero_id: String = str(session.character.id)
+	var full_active_cd: float = CONTENT.active_cooldowns[hero_id] * session.cooldown_multiplier()
+	ui.update_hud({
+		"health": session.health,
+		"max_health": session.max_health(),
+		"shield": world._hero_shield + world._guard_shield,
+		"radius": world.effective_radius(),
+		"level": session.level,
+		"bloom_ratio": session.dawn,
+		"elapsed_text": elapsed_text,
 		"active_left": world.active_left,
-		"active_cooldown": CONTENT.active_cooldowns[str(session.character.id)],
+		"active_cooldown": full_active_cd,
+		"active_name": str(session.character.active),
+		"active_cost": CONTENT.active_costs[hero_id],
+		"ultimate_name": str(session.character.ultimate),
 		"charge_fraction": session.charge / CONTENT.ultimate_charge,
-		"fuel": session.fuel, "max_fuel": session.max_fuel(), "xp": session.xp,
-		"xp_required": NightSession.xp_required(session.level), "dawn": session.dawn,
-		"stats": "Lv.%d     花开 %d%%     %02d:%02d     净化 %d" \
-			% [session.level, roundi(world.field.ratio() * 100), minutes, seconds, session.kills],
-		"build": build, "arts": session.arts, "awakened": session.awakened,
+		"fuel": session.fuel,
+		"max_fuel": session.max_fuel(),
+		"xp": session.xp,
+		"xp_required": NightSession.xp_required(session.level),
+		"dawn": session.dawn,
+		"stats": "Lv.%d     黎明 %d%%     %s     净化 %d" \
+			% [session.level, roundi(session.dawn * 100.0), elapsed_text, session.kills],
+		"build": build,
+		"arts": session.arts,
+		"awakened": session.awakened,
+		"weapon_cd_left": world.cooldowns,
+		"weapon_cd_max": world.cooldown_durations,
+		"passive_state": world.passive_hud_state(),
+		"synergy_tags": session.active_synergy_tags(),
+		"art_tooltips": _build_art_tooltips(),
 		"skill": "%s  %s" % [str(session.character.active),
 			Settings.key_label(&"flare") + " / X" if world.active_left <= 0.0 \
 			else "%.1fs" % world.active_left],
 		"skill_ready": page == "hud" and world.active_left <= 0.0 \
-			and session.fuel >= CONTENT.active_costs[str(session.character.id)],
+			and session.fuel >= CONTENT.active_costs[hero_id],
 		"ultimate": "%s  %s" % [str(session.character.ultimate),
 			Settings.key_label(&"ultimate") + " / Y" if session.charge >= CONTENT.ultimate_charge \
 			else "%d%%" % roundi(session.charge / CONTENT.ultimate_charge * 100)],
 		"ultimate_ready": page == "hud" and session.charge >= CONTENT.ultimate_charge,
-		"boss_hp": world.boss_hp, "boss_max": world.boss_max, "boss_name": world.boss_name})
+		"boss_hp": world.boss_hp,
+		"boss_max": world.boss_max,
+		"boss_name": world.boss_name,
+	})
+
+
+func _build_art_tooltips() -> Dictionary:
+	var tooltips: Dictionary = {}
+	for id: String in session.arts:
+		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
+		if art.is_empty():
+			continue
+		var rank: int = session.arts[id]
+		var evolved: bool = session.awakened.has(id)
+		var power: float = session.weapon_power(art, rank, evolved)
+		var cd_val: float = session.weapon_cooldown(art, evolved)
+		var title_text: String = str(art.awaken) if evolved else str(art.name)
+		var payload: Dictionary = {
+			"icon": NightIcons.texture_for(id),
+			"title": title_text,
+			"tags": art.get("tags", []),
+			"meter_label": "等级",
+			"meter_ratio": 1.0 if evolved else float(rank) / 5.0,
+			"meter_text": "觉醒" if evolved else "%d / 5" % rank,
+			"row1": {"key": "伤害", "value": "%.0f" % power},
+			"row2": {"key": "冷却", "value": "%.2fs" % cd_val if cd_val < 0.5 else "%.1fs" % cd_val},
+		}
+		if id == "beacon":
+			payload["row2"] = {"key": "定位桩数", "value": "%d 枚成圈" % session.beacon_limit(rank)}
+		tooltips[id] = payload
+	return tooltips
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -289,7 +341,7 @@ func _show_menu() -> void:
 
 func _refresh_profile() -> void:
 	ui.present_profile(NightProfile.stardust, NightProfile.shards)
-	ui.status.text = "灯守 · v0.5.0  |  键盘 / 手柄移动 · %s 灯术 · %s 大招" \
+	ui.status.text = "灯守 · v0.6.0  |  键盘 / 手柄移动 · %s 灯术 · %s 大招" \
 		% [Settings.key_label(&"flare"), Settings.key_label(&"ultimate")] \
 		if NightProfile.last_error.is_empty() else NightProfile.last_error
 
@@ -329,22 +381,22 @@ func _show_shop() -> void:
 
 func _show_codex() -> void:
 	page = "codex"
-	var text: String = "[color=#ffd27a]星座[/color]\n黎明 %d 次 · 圈光 %d 次 · 花海纪录 %d%%\n\n" \
-		% [NightProfile.wins, NightProfile.total_loops, roundi(NightProfile.best_bloom * 100)]
-	for map_entry: Dictionary in CONTENT.maps:
-		var record: float = NightProfile.best_bloom_ratio_per_map.get(str(map_entry.id), 0.0)
-		text += "%s · 花海纪录 %d%%\n" % [map_entry.name, roundi(record * 100)]
-	text += "\n"
+	var text: String = "[color=#ffd27a]守夜纪事[/color]\n迎来黎明 %d 次 · 结界成圈 %d 次\n\n" \
+		% [NightProfile.wins, NightProfile.total_loops]
 	for art: Dictionary in CONTENT.arts:
-		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
 		var discovered: bool = NightProfile.discoveries.has(str(art.id) + "_awaken")
-		text += "[color=#ffd27a]%s %s[/color]  %s\n" % [art.icon, art.name, art.description]
-		text += "    %s 五级 + %s → %s  %s\n\n" \
-			% [art.name, wick.name, art.awaken, "✦ 已觉醒" if discovered else "待点亮"]
-	text += "\n[color=#ffd27a]旅途提示[/color]\n光照开花，花地回复灯火。"
-	text += "\n让光迹闭合成圈，圈内开花并净化影团。"
-	text += "\n灯术满五级，持有对应灯芯，下次升级就有机会觉醒。"
-	text += "\n夜魇出现时黎明暂停；圈住夜魇，净化伤害提升。"
+		var tag_names: PackedStringArray = PackedStringArray()
+		var raw_tags: Variant = art.get("tags", [])
+		if raw_tags is Array:
+			for t: Variant in raw_tags:
+				tag_names.append(NightIcons.tag_label(str(t)))
+		text += "[color=#ffd27a]%s %s[/color]  [%s]  %s\n" \
+			% [art.icon, art.name, " · ".join(tag_names), art.description]
+		text += "    五级觉醒 → %s  %s\n\n" \
+			% [art.awaken, "✦ 已觉醒" if discovered else "待点亮"]
+	text += "\n[color=#ffd27a]守夜要诀[/color]\n左上角显示黎明进度（80% 夜魇降临，100% 迎来黎明）。"
+	text += "\n《灯桩结界》投射定位桩，落满上限后自动连线成圈，引爆残核并震碎护盾。"
+	text += "\n主动灯术满五级且持有匹配流派印记时，下次升级即可觉醒。"
 	ui.codex.text = text
 	ui.show_page("codex")
 
@@ -357,21 +409,11 @@ func _equipment_entries(owned: Dictionary, kind: String) -> Array[Dictionary]:
 		if source.is_empty():
 			continue
 		var awakened: bool = kind == "art" and session != null and session.awakened.has(id)
-		var recipe: Dictionary = {}
-		if kind == "art":
-			recipe = CONTENT.find_entry(CONTENT.wicks, str(source.get("wick", "")))
-		else:
-			for art: Dictionary in CONTENT.arts:
-				if str(art.get("wick", "")) == id:
-					recipe = art
-					break
 		result.append({"id": id, "kind": kind, "rank": int(owned[id]),
 			"name": str(source.awaken) if awakened else str(source.name),
 			"description": str(source.get("awaken_description", source.description)) \
 				if awakened else str(source.description),
-			"awakened": awakened, "recipe_id": str(recipe.get("id", "")),
-			"recipe_name": str(recipe.get("name", "")),
-			"recipe_description": str(recipe.get("description", ""))})
+			"awakened": awakened, "recipe_id": "", "recipe_name": "", "recipe_description": ""})
 	return result
 
 
@@ -383,8 +425,8 @@ func _pause() -> void:
 	world.running = false
 	get_tree().paused = true
 	page = "pause"
-	ui.pause_info.text = "光域 %.0f   亮度 %d%%   光迹 %.1fs\n\n%s\n\n灯芯 %s\n种子 %d" \
-		% [session.radius(), roundi(session.brightness() * 100), session.trail_duration(),
+	ui.pause_info.text = "光域 %.0f   亮度 %d%%   结界成圈 %d\n\n%s\n\n流派 %s\n种子 %d" \
+		% [session.radius(), roundi(session.brightness() * 100), session.loops,
 			_build_description(), _wick_description(), session.seed_value]
 	ui.show_page("pause", true)
 
@@ -414,13 +456,22 @@ func _on_choices_requested() -> void:
 			var rank: int = session.arts.get(str(choice.id), 0) if kind == "art" \
 				else session.rank(str(choice.id))
 			next_rank = rank + 1
-		cards.append({"art_id": str(choice.id), "name": label, "level": next_rank,
-			"description": str(choice.description), "kind": kind,
+		cards.append({
+			"art_id": str(choice.id),
+			"name": label,
+			"level": next_rank,
+			"description": str(choice.description),
+			"kind": kind,
+			"tags": choice.get("tags", []),
 			"effect": NightUpgradePreview.build(session, choice),
-			"recipe_data": _recipe_data(choice),
-			"recipe": _recipe_hint(choice).strip_edges()})
+		})
 	ui.show_page("upgrade", true)
-	ui.present_choices(cards, session.rerolls)
+	ui.present_choices(cards, session.rerolls, {
+		"passive_state": world.passive_hud_state(),
+		"arts": session.arts,
+		"awakened": session.awakened,
+		"synergy_tags": session.active_synergy_tags(),
+	})
 
 
 func _continue_after_choice() -> void:
@@ -443,7 +494,7 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 	get_tree().paused = true
 	page = "result"
 	_last_victory = victory
-	session.max_bloom = maxf(session.max_bloom, world.field.ratio())
+	session.max_bloom = maxf(session.max_bloom, session.dawn)
 	_result_can_revive = not victory and allow_revive and session.revives < 1
 	if not _result_can_revive:
 		NightProfile.settle(session, victory)
@@ -454,7 +505,7 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 
 func _present_result() -> void:
 	ui.present_result({"victory": _last_victory, "elapsed": session.elapsed,
-		"bloom_ratio": session.max_bloom, "kills": session.kills,
+		"bloom_ratio": session.dawn, "kills": session.kills,
 		"reward": session.reward(_last_victory), "saved": session.settled,
 		"can_revive": _result_can_revive, "save_error": NightProfile.last_error,
 		"can_discard_unsaved": not _result_can_revive and not session.settled,
@@ -496,7 +547,7 @@ func _update_guide(delta: float) -> void:
 	_guide_distance += world.hero.position.distance_to(_guide_last_position)
 	_guide_last_position = world.hero.position
 	var message: String = _guide.update(delta, {"distance_moved": _guide_distance,
-		"flowers_opened": world.field.flower_count, "level": session.level,
+		"flowers_opened": session.kills, "level": session.level,
 		"loops": session.loops, "active_uses": _guide_active_uses, "running": true})
 	if not message.is_empty():
 		if _guide.stage == FIRST_NIGHT_GUIDE.Stage.USE_ACTIVE:
@@ -515,28 +566,6 @@ func _on_guide_completed() -> void:
 	Settings.set_first_night_guidance(false)
 
 
-func _recipe_hint(choice: Dictionary) -> String:
-	var recipe: Dictionary = _recipe_data(choice)
-	if recipe.is_empty():
-		return ""
-	return "\n觉醒搭配 · " + str(recipe.name) + (" ✓" if bool(recipe.owned) else "")
-
-
-func _recipe_data(choice: Dictionary) -> Dictionary:
-	var id: String = str(choice.id)
-	if str(choice.kind) == "art":
-		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
-		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, str(art.wick))
-		return {"id": str(wick.id), "name": str(wick.name),
-			"owned": session.wicks.has(str(wick.id))}
-	if str(choice.kind) == "wick":
-		for art: Dictionary in CONTENT.arts:
-			if str(art.wick) == id:
-				return {"id": str(art.id), "name": str(art.name),
-					"owned": session.arts.has(str(art.id))}
-	return {}
-
-
 func _build_description() -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	for id: String in session.arts:
@@ -550,7 +579,8 @@ func _wick_description() -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	for id: String in session.wicks:
 		var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, id)
-		parts.append("%s %d" % [wick.name, session.wicks[id]])
+		if not wick.is_empty():
+			parts.append("%s %d" % [wick.name, session.wicks[id]])
 	return " · ".join(parts) if not parts.is_empty() else "尚未获得"
 
 
@@ -559,12 +589,12 @@ func _save_flower_map() -> void:
 		return
 	var image: Image = ui.result_snapshot()
 	if image == null:
-		ui.present_photo_status("没有可保存的花海图")
+		ui.present_photo_status("没有可保存的守夜快照")
 		return
 	var path: String = "user://flower_map_%d.png" % session.seed_value
 	var error: Error = image.save_png(path)
 	if error == OK:
-		ui.present_photo_status("花海图已保存（悬停查看位置）",
+		ui.present_photo_status("守夜图已保存（悬停查看位置）",
 			ProjectSettings.globalize_path(path))
 	else:
-		ui.present_photo_status("花海图保存失败，请检查磁盘权限")
+		ui.present_photo_status("保存失败，请检查磁盘权限")

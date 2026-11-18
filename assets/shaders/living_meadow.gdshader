@@ -10,6 +10,7 @@ uniform float lamp_radius = 200.0;
 uniform float world_size = 2048.0;
 uniform float cave = 0.0;
 uniform float boundary_fade : hint_range(0.0, 1.0) = 1.0;
+uniform float show_bloom_tint : hint_range(0.0, 1.0) = 0.0;
 varying vec2 ground_position;
 
 float scatter_hash(vec2 p) {
@@ -56,7 +57,7 @@ void fragment() {
 	float grain = sin(p.x * 0.071 + sin(p.y * 0.053) * 2.0)
 		* sin(p.y * 0.063 + cos(p.x * 0.039));
 	vec2 warp = vec2(sin(p.y * 0.043), cos(p.x * 0.051)) * 0.003;
-	float growth = sample_bloom(uv + warp) * inside_grid;
+	float growth = sample_bloom(uv + warp) * inside_grid * show_bloom_tint;
 	float meadow = smoothstep(0.2, 0.85, growth + grain * 0.055);
 	vec2 tile = fract(p / 512.0) * 0.496 + vec2(0.002, cave * 0.5 + 0.002);
 	vec3 source = texture(ground_atlas, tile).rgb;

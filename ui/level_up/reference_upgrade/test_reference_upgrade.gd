@@ -6,25 +6,24 @@ const SCENE: String = "res://ui/level_up/reference_upgrade/reference_upgrade.tsc
 func test_real_data_and_intent_are_bound_to_visible_card_index() -> void:
 	var view: Control = add_scene(SCENE) as Control
 	var cards: Array[Dictionary] = [
-		{"id": "firefly", "name": "萤弹", "description": "真实说明", "level": 3,
-			"recipe": "真实配方", "kind": "art",
-			"effect": {"primary": {"label": "威力", "before": 13.0, "after": 17.55}},
-			"recipe_data": {"id": "bottle", "name": "聚萤瓶", "owned": true}},
+		{"id": "beacon", "name": "灯桩结界", "description": "极简说明", "level": 3,
+			"kind": "art", "tags": ["link", "pull"],
+			"effect": {"primary": {"label": "威力", "before": 32.0, "after": 54.4},
+				"secondary": {"label": "定位桩数", "before": 3.0, "after": 4.0}}},
 		{"id": "orbit", "name": "日轮", "description": "真实觉醒", "kind": "awaken",
 			"effect": {"primary": {"label": "威力", "before": 31.2, "after": 56.16},
 				"secondary": {"label": "间隔", "before": 0.8, "after": 0.12, "unit": "秒"}}},
 	]
 	view.fill(cards, 2)
-	assert_eq(view.get_node("Cards/First/Name").text, "萤弹")
-	assert_eq(view.get_node("Cards/First/Details/Description").text, "真实说明")
-	assert_eq(view.get_node("Cards/First/Details/Recipe").text, "真实配方")
+	assert_eq(view.get_node("Cards/First/Name").text, "灯桩结界")
 	assert_false(view.get_node("Cards/First/Details/Description").visible)
 	assert_false(view.get_node("Cards/First/Details/Recipe").visible)
-	assert_eq(view.get_node("Cards/First/Details/Effect/Margin/Row/Value").text, "威力 13→17.6")
-	assert_true(view.get_node("Cards/First/Details/RecipeBadge").visible)
-	assert_eq(view.get_node("Cards/First/Details/RecipeBadge/Icon").texture,
-		NightIcons.texture_for("bottle"))
-	assert_eq(view.get_node("Cards/First/Details/RecipeBadge/Status").text, "✓")
+	assert_false(view.get_node("Cards/First/Details/RecipeBadge").visible)
+	assert_true(view.get_node("Cards/First/TopTags").visible)
+	assert_eq(view.get_node("Cards/First/TopTags/TagOne").texture, NightIcons.tag_texture("link"))
+	assert_eq(view.get_node("Cards/First/TopTags/TagTwo").texture, NightIcons.tag_texture("pull"))
+	assert_eq(view.get_node("Cards/First/Details/Effect/Margin/Row/Value").text,
+		"威力 32→54.4\n定位桩数 3→4")
 	assert_eq(view.get_node("Cards/First/Details/Level").rank, 3)
 	assert_eq(view.get_node("Cards/First/Details/Level/Three").texture,
 		ReferenceUpgradeRank.FILLED)
@@ -36,8 +35,7 @@ func test_real_data_and_intent_are_bound_to_visible_card_index() -> void:
 	assert_eq(view.get_node("Cards/Second/Details/Level/Five").texture,
 		ReferenceUpgradeRank.FILLED)
 	assert_eq(view.get_node("Cards/Second/Details/Effect/Margin/Row/Value").text,
-		"威力 31.2→56.2")
-	assert_string_contains(view.get_node("Cards/Second").tooltip_text, "间隔 0.8→0.12秒")
+		"威力 31.2→56.2\n间隔 0.8→0.12秒")
 	assert_not_null(view.get_node("Cards/First/Icon").texture)
 	assert_true(view.get_node("Cards/Second/Badge").visible)
 	assert_false(view.get_node("Cards/Third").visible)
@@ -56,7 +54,7 @@ func test_real_data_and_intent_are_bound_to_visible_card_index() -> void:
 
 func test_zero_rerolls_skip_hidden_view_and_unavailable_card() -> void:
 	var view: Control = add_scene(SCENE) as Control
-	var cards: Array[Dictionary] = [{"id": "oil", "name": "灯油", "available": false}]
+	var cards: Array[Dictionary] = [{"id": "pull", "name": "引力灯芯", "available": false}]
 	view.fill(cards, 0)
 	watch_signals(view)
 	assert_true(view.get_node("Footer/Reroll").disabled)
@@ -76,17 +74,21 @@ func test_zero_rerolls_skip_hidden_view_and_unavailable_card() -> void:
 
 func test_fill_does_not_pause_game_or_mutate_payload() -> void:
 	var view: Control = add_scene(SCENE) as Control
-	var cards: Array[Dictionary] = [{"id": "long_wick", "name": "长明芯", "kind": "wick"}]
+	var cards: Array[Dictionary] = [{"id": "pull", "name": "引力灯芯",
+		"kind": "wick", "tags": ["pull", "link"]}]
 	var before: Array[Dictionary] = cards.duplicate(true)
 	view.fill(cards, -1)
 	assert_eq(cards, before)
 	assert_false(get_tree().paused)
 	assert_eq(view.process_mode, Node.PROCESS_MODE_ALWAYS)
 	assert_eq(view.get_node("Footer/Reroll/Count").text, "0")
-	assert_true(view.get_node("Cards/First/Frame").texture.resource_path.ends_with("purple.tres"))
-	var lens: Array[Dictionary] = [{"id": "wide", "name": "散光镜", "kind": "lens"}]
-	view.fill(lens, 0)
-	assert_false(view.get_node("Cards/First/Details/Level").visible)
+	assert_true(view.get_node("Cards/First/Frame").texture.resource_path.ends_with("jade.tres"))
+	assert_false(view.get_node("Cards/First/Details/Level").visible,
+		"Synergy passive prism cards do not display 5-pip weapon bars")
+	var art_cards: Array[Dictionary] = [{"id": "beacon", "name": "灯桩结界", "kind": "art"}]
+	view.fill(art_cards, 0)
+	assert_true(view.get_node("Cards/First/Frame").texture.resource_path.ends_with("amber.tres"))
+	assert_true(view.get_node("Cards/First/Details/Level").visible)
 	var restore: Array[Dictionary] = [{"id": "heal", "name": "暖光", "kind": "restore"}]
 	view.fill(restore, 0)
 	assert_eq(view.get_node("Cards/First/Icon").texture, NightIcons.texture_for("hearth"))

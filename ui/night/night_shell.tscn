@@ -15,7 +15,7 @@
 [ext_resource type="StyleBox" path="res://ui/theme/hud_dawn.tres" id="8_esv2l"]
 [ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="9_5g5l6"]
 [ext_resource type="Shader" path="res://assets/shaders/reference_hud.gdshader" id="9_eb0p5"]
-[ext_resource type="Texture2D" path="res://ui/night/art/reference_hud.png" id="10_1jnqj"]
+[ext_resource type="Texture2D" path="res://ui/night/art/hud_v0_6.png" id="10_1jnqj"]
 [ext_resource type="PackedScene" path="res://ui/level_up/reference_upgrade/reference_upgrade.tscn" id="11_5g5l6"]
 [ext_resource type="StyleBox" path="res://ui/theme/empty_style.tres" id="13_qe6wt"]
 [ext_resource type="FontVariation" path="res://ui/night/bloom_badge_font.tres" id="18_10w23"]
@@ -25,6 +25,9 @@
 [ext_resource type="PackedScene" path="res://ui/menus/reference_options/reference_options.tscn" id="22_10w23"]
 [ext_resource type="PackedScene" path="res://ui/touch_controls/night_touch_controls/night_touch_controls.tscn" id="22_n6ggp"]
 [ext_resource type="PackedScene" path="res://ui/run_end/reference_result/reference_result.tscn" id="24_ncnay"]
+[ext_resource type="PackedScene" path="res://ui/night/passive_slot.tscn" id="25_pass"]
+[ext_resource type="PackedScene" path="res://ui/common/rich_tooltip/rich_tooltip.tscn" id="26_tip"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/tag_link.tres" id="27_tag"]
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -104,14 +107,14 @@ Label/constants/shadow_offset_y = 2
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7mbx"]
 resource_local_to_scene = true
 shader = ExtResource("9_eb0p5")
-shader_parameter/health = null
-shader_parameter/fuel = null
-shader_parameter/experience = null
-shader_parameter/dawn = null
-shader_parameter/active_ready = null
-shader_parameter/ultimate_charge = null
+shader_parameter/health = 1.0
+shader_parameter/fuel = 1.0
+shader_parameter/experience = 0.0
+shader_parameter/dawn = 0.0
+shader_parameter/active_ready = 1.0
+shader_parameter/ultimate_charge = 0.0
 
-[node name="NightShell" type="Control" unique_id=1097903763]
+[node name="NightShell" type="Control"]
 texture_filter = 4
 layout_mode = 3
 anchors_preset = 15
@@ -123,7 +126,7 @@ mouse_filter = 2
 theme = ExtResource("2")
 script = ExtResource("1")
 
-[node name="Backdrop" type="TextureRect" parent="." unique_id=150704184]
+[node name="Backdrop" type="TextureRect" parent="."]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -132,16 +135,16 @@ texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Menu" parent="." unique_id=366685525 instance=ExtResource("4_esv2l")]
+[node name="Menu" parent="." instance=ExtResource("4_esv2l")]
 layout_mode = 1
 theme = SubResource("MenuTheme")
 
-[node name="Prepare" parent="." unique_id=1651807750 instance=ExtResource("7_xm04k")]
+[node name="Prepare" parent="." instance=ExtResource("7_xm04k")]
 visible = false
 layout_mode = 1
 theme = SubResource("Theme")
 
-[node name="Currency" type="Label" parent="." unique_id=1756539165]
+[node name="Currency" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_left = 1.0
@@ -153,7 +156,7 @@ offset_bottom = 58.0
 text = "✦ 0    ◇ 0"
 horizontal_alignment = 2
 
-[node name="Status" type="Label" parent="." unique_id=1181582443]
+[node name="Status" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_top = 1.0
@@ -162,16 +165,16 @@ offset_left = 32.0
 offset_top = -42.0
 offset_right = 1230.0
 theme_override_font_sizes/font_size = 15
-text = "灯守 · 让每一夜开花"
+text = "灯守 · 守住灯火迎来黎明"
 
-[node name="HUD" type="Control" parent="." unique_id=1692163395]
+[node name="HUD" type="Control" parent="."]
 visible = false
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Top" type="HBoxContainer" parent="HUD" unique_id=646190958]
+[node name="Top" type="HBoxContainer" parent="HUD"]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -179,17 +182,17 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = -24.0
 
-[node name="Vitals" type="VBoxContainer" parent="HUD/Top" unique_id=1176718896]
+[node name="Vitals" type="VBoxContainer" parent="HUD/Top"]
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="HealthLabel" type="Label" parent="HUD/Top/Vitals" unique_id=1684773594]
+[node name="HealthLabel" type="Label" parent="HUD/Top/Vitals"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "♥  生命"
 
-[node name="HealthBar" type="ProgressBar" parent="HUD/Top/Vitals" unique_id=2097496829]
+[node name="HealthBar" type="ProgressBar" parent="HUD/Top/Vitals"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(210, 22)
 layout_mode = 2
@@ -198,12 +201,12 @@ theme_override_styles/fill = ExtResource("5_eb0p5")
 value = 100.0
 show_percentage = false
 
-[node name="FuelLabel" type="Label" parent="HUD/Top/Vitals" unique_id=109860611]
+[node name="FuelLabel" type="Label" parent="HUD/Top/Vitals"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "✦  灯火"
 
-[node name="FuelBar" type="ProgressBar" parent="HUD/Top/Vitals" unique_id=1387716227]
+[node name="FuelBar" type="ProgressBar" parent="HUD/Top/Vitals"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(210, 22)
 layout_mode = 2
@@ -212,18 +215,18 @@ theme_override_styles/fill = ExtResource("6_1jnqj")
 value = 100.0
 show_percentage = false
 
-[node name="Progress" type="VBoxContainer" parent="HUD/Top" unique_id=634697182]
+[node name="Progress" type="VBoxContainer" parent="HUD/Top"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Stats" type="Label" parent="HUD/Top/Progress" unique_id=1396218052]
+[node name="Stats" type="Label" parent="HUD/Top/Progress"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Lv.1       花开 0%       00:00"
+text = "Lv.1       黎明 0%       00:00"
 horizontal_alignment = 1
 
-[node name="XPBar" type="ProgressBar" parent="HUD/Top/Progress" unique_id=1344007132]
+[node name="XPBar" type="ProgressBar" parent="HUD/Top/Progress"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
@@ -231,7 +234,7 @@ theme_override_styles/background = ExtResource("4_nu8lf")
 theme_override_styles/fill = ExtResource("7_qe6wt")
 show_percentage = false
 
-[node name="DawnBar" type="ProgressBar" parent="HUD/Top/Progress" unique_id=1506551786]
+[node name="DawnBar" type="ProgressBar" parent="HUD/Top/Progress"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
@@ -239,13 +242,13 @@ theme_override_styles/background = ExtResource("4_nu8lf")
 theme_override_styles/fill = ExtResource("8_esv2l")
 show_percentage = false
 
-[node name="DawnCaption" type="Label" parent="HUD/Top/Progress" unique_id=441433946]
+[node name="DawnCaption" type="Label" parent="HUD/Top/Progress"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "☾     花开，让黎明提前     ☀"
+text = "☾     迎来黎明     ☀"
 horizontal_alignment = 1
 
-[node name="Bottom" type="HBoxContainer" parent="HUD" unique_id=367509101]
+[node name="Bottom" type="HBoxContainer" parent="HUD"]
 visible = false
 layout_mode = 0
 anchor_top = 1.0
@@ -256,7 +259,7 @@ offset_top = -134.0
 offset_right = -24.0
 offset_bottom = -22.0
 
-[node name="BuildLabel" type="Label" parent="HUD/Bottom" unique_id=154235331]
+[node name="BuildLabel" type="Label" parent="HUD/Bottom"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -264,28 +267,30 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "✦ 萤弹  ◆◇◇◇◇"
 
-[node name="Boss" type="VBoxContainer" parent="HUD" unique_id=511464759]
+[node name="Boss" type="VBoxContainer" parent="HUD"]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -260.0
-offset_top = 118.0
+offset_top = 92.0
 offset_right = 260.0
+offset_bottom = 136.0
+mouse_filter = 2
 
-[node name="BossLabel" type="Label" parent="HUD/Boss" unique_id=286136875]
+[node name="BossLabel" type="Label" parent="HUD/Boss"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "夜魇 · 大眼睛"
 horizontal_alignment = 1
 
-[node name="BossBar" type="ProgressBar" parent="HUD/Boss" unique_id=947601308]
+[node name="BossBar" type="ProgressBar" parent="HUD/Boss"]
 unique_name_in_owner = true
 modulate = Color(0.9, 0.5, 1, 1)
 custom_minimum_size = Vector2(520, 12)
 layout_mode = 2
 show_percentage = false
 
-[node name="ReferenceLayout" type="Control" parent="HUD" unique_id=450503232]
+[node name="ReferenceLayout" type="Control" parent="HUD"]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -297,7 +302,7 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="Artwork" type="TextureRect" parent="HUD/ReferenceLayout" unique_id=1313073335]
+[node name="Artwork" type="TextureRect" parent="HUD/ReferenceLayout"]
 material = SubResource("ShaderMaterial_r7mbx")
 layout_mode = 0
 offset_right = 1280.0
@@ -306,37 +311,150 @@ mouse_filter = 2
 texture = ExtResource("10_1jnqj")
 expand_mode = 1
 
-[node name="BuildSlots" type="HBoxContainer" parent="HUD/ReferenceLayout" unique_id=1079331063]
+[node name="DawnPercent" type="Label" parent="HUD/ReferenceLayout"]
 layout_mode = 0
-offset_left = 30.0
-offset_top = 613.0
-offset_right = 317.0
-offset_bottom = 695.0
+offset_left = 117.0
+offset_top = 40.0
+offset_right = 371.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 0.97, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0.08, 0.04, 0.02, 0.85)
+theme_override_colors/font_outline_color = Color(0.18, 0.09, 0.03, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("18_10w23")
+theme_override_font_sizes/font_size = 24
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DawnHover" type="Control" parent="HUD/ReferenceLayout"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 382.0
+offset_bottom = 114.0
+mouse_filter = 1
+
+[node name="PassiveSlot" parent="HUD/ReferenceLayout" instance=ExtResource("25_pass")]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 566.0
+offset_right = 409.0
+offset_bottom = 650.0
+
+[node name="BuildSlots" type="HBoxContainer" parent="HUD/ReferenceLayout"]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 576.0
+offset_right = 821.0
+offset_bottom = 660.0
 size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_constants/separation = 13
+theme_override_constants/separation = 26
 
-[node name="Slot1" parent="HUD/ReferenceLayout/BuildSlots" unique_id=741024201 instance=ExtResource("4_tuxy6")]
-custom_minimum_size = Vector2(62, 82)
+[node name="Slot1" parent="HUD/ReferenceLayout/BuildSlots" instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(63, 82)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
 
-[node name="Slot2" parent="HUD/ReferenceLayout/BuildSlots" unique_id=142015003 instance=ExtResource("4_tuxy6")]
-custom_minimum_size = Vector2(62, 82)
+[node name="Slot2" parent="HUD/ReferenceLayout/BuildSlots" instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(63, 82)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
 
-[node name="Slot3" parent="HUD/ReferenceLayout/BuildSlots" unique_id=335874425 instance=ExtResource("4_tuxy6")]
-custom_minimum_size = Vector2(62, 82)
+[node name="Slot3" parent="HUD/ReferenceLayout/BuildSlots" instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(63, 82)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
 
-[node name="Slot4" parent="HUD/ReferenceLayout/BuildSlots" unique_id=767477446 instance=ExtResource("4_tuxy6")]
-custom_minimum_size = Vector2(62, 82)
+[node name="Slot4" parent="HUD/ReferenceLayout/BuildSlots" instance=ExtResource("4_tuxy6")]
+custom_minimum_size = Vector2(63, 82)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("13_qe6wt")
 
-[node name="SkillButton" type="Button" parent="HUD/ReferenceLayout" unique_id=720638199]
+[node name="SynergyPins" type="HBoxContainer" parent="HUD/ReferenceLayout"]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 532.0
+offset_right = 852.0
+offset_bottom = 560.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="Pin1" type="TextureRect" parent="HUD/ReferenceLayout/SynergyPins"]
+visible = false
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 1
+texture = ExtResource("27_tag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pin2" type="TextureRect" parent="HUD/ReferenceLayout/SynergyPins"]
+visible = false
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 1
+texture = ExtResource("27_tag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pin3" type="TextureRect" parent="HUD/ReferenceLayout/SynergyPins"]
+visible = false
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 1
+texture = ExtResource("27_tag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pin4" type="TextureRect" parent="HUD/ReferenceLayout/SynergyPins"]
+visible = false
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 1
+texture = ExtResource("27_tag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pin5" type="TextureRect" parent="HUD/ReferenceLayout/SynergyPins"]
+visible = false
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 1
+texture = ExtResource("27_tag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pin6" type="TextureRect" parent="HUD/ReferenceLayout/SynergyPins"]
+visible = false
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 1
+texture = ExtResource("27_tag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthHover" type="Control" parent="HUD/ReferenceLayout"]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 665.0
+offset_right = 647.0
+offset_bottom = 706.0
+mouse_filter = 1
+
+[node name="FuelHover" type="Control" parent="HUD/ReferenceLayout"]
+layout_mode = 0
+offset_left = 670.0
+offset_top = 665.0
+offset_right = 830.0
+offset_bottom = 706.0
+mouse_filter = 1
+
+[node name="SkillButton" type="Button" parent="HUD/ReferenceLayout"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1030.0
@@ -352,7 +470,7 @@ theme_override_styles/disabled = ExtResource("13_qe6wt")
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="UltimateButton" type="Button" parent="HUD/ReferenceLayout" unique_id=1926459444]
+[node name="UltimateButton" type="Button" parent="HUD/ReferenceLayout"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1190.0
@@ -368,7 +486,7 @@ theme_override_styles/disabled = ExtResource("13_qe6wt")
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="PauseButton" type="Button" parent="HUD/ReferenceLayout" unique_id=1385352163]
+[node name="PauseButton" type="Button" parent="HUD/ReferenceLayout"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1204.0
@@ -381,7 +499,7 @@ theme_override_styles/pressed = ExtResource("13_qe6wt")
 theme_override_styles/hover = ExtResource("13_qe6wt")
 theme_override_styles/disabled = ExtResource("13_qe6wt")
 
-[node name="LevelBadge" type="Label" parent="HUD/ReferenceLayout" unique_id=1824603695]
+[node name="LevelBadge" type="Label" parent="HUD/ReferenceLayout"]
 layout_mode = 0
 offset_left = 619.0
 offset_top = 25.0
@@ -392,25 +510,21 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BloomBadge" type="Label" parent="HUD/ReferenceLayout" unique_id=165007046]
+[node name="BloomBadge" type="Label" parent="HUD/ReferenceLayout"]
+visible = false
 layout_mode = 0
 offset_left = 1107.0
 offset_top = 53.0
 offset_right = 1184.0
 offset_bottom = 89.0
-theme_override_colors/font_color = Color(1, 0.96, 0.8, 1)
-theme_override_colors/font_shadow_color = Color(0.12, 0.055, 0.025, 0.75)
-theme_override_colors/font_outline_color = Color(0.22, 0.1, 0.035, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 1
+mouse_filter = 2
 theme_override_fonts/font = ExtResource("18_10w23")
 theme_override_font_sizes/font_size = 27
 text = "0%"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ActiveKey" type="Label" parent="HUD/ReferenceLayout" unique_id=1296734473]
+[node name="ActiveKey" type="Label" parent="HUD/ReferenceLayout"]
 layout_mode = 0
 offset_left = 1080.0
 offset_top = 669.0
@@ -421,7 +535,7 @@ text = "Space"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UltimateKey" type="Label" parent="HUD/ReferenceLayout" unique_id=284119350]
+[node name="UltimateKey" type="Label" parent="HUD/ReferenceLayout"]
 layout_mode = 0
 offset_left = 1210.0
 offset_top = 660.0
@@ -432,7 +546,7 @@ text = "Q"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ActiveCooldown" type="Label" parent="HUD/ReferenceLayout" unique_id=65811795]
+[node name="ActiveCooldown" type="Label" parent="HUD/ReferenceLayout"]
 layout_mode = 0
 offset_left = 1084.0
 offset_top = 627.0
@@ -442,16 +556,21 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TouchActions" parent="HUD/ReferenceLayout" unique_id=1088257545 instance=ExtResource("21_r7mbx")]
+[node name="TouchActions" parent="HUD/ReferenceLayout" instance=ExtResource("21_r7mbx")]
 
-[node name="NightTouchControls" parent="HUD" unique_id=1805616073 instance=ExtResource("22_n6ggp")]
+[node name="RichTooltip" parent="HUD/ReferenceLayout" instance=ExtResource("26_tip")]
+visible = false
+z_index = 20
+layout_mode = 0
+
+[node name="NightTouchControls" parent="HUD" instance=ExtResource("22_n6ggp")]
 anchors_preset = 0
 offset_top = -360.0
 offset_bottom = -200.0
 force_show = false
 gameplay_enabled = false
 
-[node name="Shop" type="PanelContainer" parent="." unique_id=1549085822]
+[node name="Shop" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -464,31 +583,31 @@ offset_right = 580.0
 offset_bottom = 290.0
 theme = ExtResource("21_10w23")
 
-[node name="VBox" type="VBoxContainer" parent="Shop" unique_id=690128430]
+[node name="VBox" type="VBoxContainer" parent="Shop"]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Shop/VBox" unique_id=912325739]
+[node name="Header" type="HBoxContainer" parent="Shop/VBox"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Shop/VBox/Header" unique_id=694592516]
+[node name="Title" type="Label" parent="Shop/VBox/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
 text = "萤 乡  ·  再点亮一扇窗"
 
-[node name="ShopBack" parent="Shop/VBox/Header" unique_id=611409725 instance=ExtResource("21_5g5l6")]
+[node name="ShopBack" parent="Shop/VBox/Header" instance=ExtResource("21_5g5l6")]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "关闭萤乡建设"
 accessibility_name = "关闭萤乡建设"
 
-[node name="ShopCards" type="GridContainer" parent="Shop/VBox" unique_id=1715130863]
+[node name="ShopCards" type="GridContainer" parent="Shop/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 columns = 4
 
-[node name="Book" type="PanelContainer" parent="." unique_id=1708520788]
+[node name="Book" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -501,40 +620,40 @@ offset_right = 490.0
 offset_bottom = 280.0
 theme = ExtResource("21_10w23")
 
-[node name="VBox" type="VBoxContainer" parent="Book" unique_id=432452883]
+[node name="VBox" type="VBoxContainer" parent="Book"]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Book/VBox" unique_id=1963161506]
+[node name="Header" type="HBoxContainer" parent="Book/VBox"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Book/VBox/Header" unique_id=1965922862]
+[node name="Title" type="Label" parent="Book/VBox/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
 text = "书 屋  ·  夜里的发现"
 
-[node name="BookBack" parent="Book/VBox/Header" unique_id=1143101317 instance=ExtResource("21_5g5l6")]
+[node name="BookBack" parent="Book/VBox/Header" instance=ExtResource("21_5g5l6")]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "关闭书屋"
 accessibility_name = "关闭书屋"
 
-[node name="Codex" type="RichTextLabel" parent="Book/VBox" unique_id=1989952217]
+[node name="Codex" type="RichTextLabel" parent="Book/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
 text = "点亮第一夜，记录你的发现。"
 
-[node name="Options" parent="." unique_id=1997655575 instance=ExtResource("22_10w23")]
+[node name="Options" parent="." instance=ExtResource("22_10w23")]
 visible = false
 layout_mode = 1
 
-[node name="Upgrade" parent="." unique_id=1872214988 instance=ExtResource("11_5g5l6")]
+[node name="Upgrade" parent="." instance=ExtResource("11_5g5l6")]
 visible = false
 layout_mode = 1
 
-[node name="Pause" type="PanelContainer" parent="." unique_id=708790840]
+[node name="Pause" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -547,50 +666,50 @@ offset_right = 320.0
 offset_bottom = 250.0
 theme = ExtResource("21_10w23")
 
-[node name="VBox" type="VBoxContainer" parent="Pause" unique_id=1682333145]
+[node name="VBox" type="VBoxContainer" parent="Pause"]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Pause/VBox" unique_id=172580178]
+[node name="Header" type="HBoxContainer" parent="Pause/VBox"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Pause/VBox/Header" unique_id=805825948]
+[node name="Title" type="Label" parent="Pause/VBox/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 36
 text = "歇一会儿"
 
-[node name="Close" parent="Pause/VBox/Header" unique_id=1532986371 instance=ExtResource("21_5g5l6")]
+[node name="Close" parent="Pause/VBox/Header" instance=ExtResource("21_5g5l6")]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "关闭暂停，继续这一夜"
 accessibility_name = "关闭暂停，继续这一夜"
 
-[node name="PauseInfo" type="Label" parent="Pause/VBox" unique_id=1869907559]
+[node name="PauseInfo" type="Label" parent="Pause/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "光域 · 亮度 · 光迹"
+text = "光域 · 亮度 · 灯桩"
 autowrap_mode = 2
 
-[node name="ResumeButton" type="Button" parent="Pause/VBox" unique_id=420059310]
+[node name="ResumeButton" type="Button" parent="Pause/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "继续这一夜"
 
-[node name="SettingsButton" type="Button" parent="Pause/VBox" unique_id=1791546777]
+[node name="SettingsButton" type="Button" parent="Pause/VBox"]
 layout_mode = 2
 text = "设置"
 
-[node name="EndButton" type="Button" parent="Pause/VBox" unique_id=657927188]
+[node name="EndButton" type="Button" parent="Pause/VBox"]
 layout_mode = 2
 text = "结束并结算"
 
-[node name="Result" parent="." unique_id=94400425 instance=ExtResource("24_ncnay")]
+[node name="Result" parent="." instance=ExtResource("24_ncnay")]
 visible = false
 layout_mode = 1
 
-[node name="Notice" type="Label" parent="." unique_id=1640298006]
+[node name="Notice" type="Label" parent="."]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -599,15 +718,15 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -530.0
-offset_top = -176.0
+offset_top = -205.0
 offset_right = 530.0
-offset_bottom = -142.0
+offset_bottom = -171.0
 theme_override_colors/font_color = Color(1, 0.87, 0.55, 1)
 theme_override_font_sizes/font_size = 18
-text = "让夜晚开花"
+text = "守住灯火，迎来黎明"
 horizontal_alignment = 1
 
-[node name="CardFlight" type="TextureRect" parent="." unique_id=1861510224]
+[node name="CardFlight" type="TextureRect" parent="."]
 visible = false
 layout_mode = 0
 offset_right = 64.0
@@ -618,7 +737,34 @@ stretch_mode = 5
 
 [connection signal="command_requested" from="Menu" to="." method="_on_page_command_requested"]
 [connection signal="command_requested" from="Prepare" to="." method="_on_page_command_requested"]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/DawnHover" to="." method="_on_hud_hover" binds= [true, "dawn"]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/DawnHover" to="." method="_on_hud_hover" binds= [false, "dawn"]]
+[connection signal="hover_changed" from="HUD/ReferenceLayout/PassiveSlot" to="." method="_on_passive_hover_changed"]
+[connection signal="hover_changed" from="HUD/ReferenceLayout/BuildSlots/Slot1" to="." method="_on_slot_hover_changed"]
+[connection signal="hover_changed" from="HUD/ReferenceLayout/BuildSlots/Slot2" to="." method="_on_slot_hover_changed"]
+[connection signal="hover_changed" from="HUD/ReferenceLayout/BuildSlots/Slot3" to="." method="_on_slot_hover_changed"]
+[connection signal="hover_changed" from="HUD/ReferenceLayout/BuildSlots/Slot4" to="." method="_on_slot_hover_changed"]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/SynergyPins/Pin1" to="." method="_on_tag_pin_hover" binds= [true, 0]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/SynergyPins/Pin1" to="." method="_on_tag_pin_hover" binds= [false, 0]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/SynergyPins/Pin2" to="." method="_on_tag_pin_hover" binds= [true, 1]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/SynergyPins/Pin2" to="." method="_on_tag_pin_hover" binds= [false, 1]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/SynergyPins/Pin3" to="." method="_on_tag_pin_hover" binds= [true, 2]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/SynergyPins/Pin3" to="." method="_on_tag_pin_hover" binds= [false, 2]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/SynergyPins/Pin4" to="." method="_on_tag_pin_hover" binds= [true, 3]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/SynergyPins/Pin4" to="." method="_on_tag_pin_hover" binds= [false, 3]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/SynergyPins/Pin5" to="." method="_on_tag_pin_hover" binds= [true, 4]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/SynergyPins/Pin5" to="." method="_on_tag_pin_hover" binds= [false, 4]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/SynergyPins/Pin6" to="." method="_on_tag_pin_hover" binds= [true, 5]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/SynergyPins/Pin6" to="." method="_on_tag_pin_hover" binds= [false, 5]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/HealthHover" to="." method="_on_hud_hover" binds= [true, "health"]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/HealthHover" to="." method="_on_hud_hover" binds= [false, "health"]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/FuelHover" to="." method="_on_hud_hover" binds= [true, "fuel"]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/FuelHover" to="." method="_on_hud_hover" binds= [false, "fuel"]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/SkillButton" to="." method="_on_hud_hover" binds= [true, "skill"]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/SkillButton" to="." method="_on_hud_hover" binds= [false, "skill"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/SkillButton" to="." method="_on_pressed" binds= ["active"]]
+[connection signal="mouse_entered" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_hud_hover" binds= [true, "ultimate"]]
+[connection signal="mouse_exited" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_hud_hover" binds= [false, "ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
 [connection signal="pressed" from="Shop/VBox/Header/ShopBack" to="." method="_on_pressed" binds= ["menu"]]

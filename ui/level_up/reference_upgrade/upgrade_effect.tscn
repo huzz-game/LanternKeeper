@@ -4,19 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/firefly.tres" id="2"]
 [ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="3"]
 
-[sub_resource type="StyleBoxFlat" id="Tag"]
-bg_color = Color(0.31, 0.18, 0.09, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.5, 0.3, 0.13, 1)
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_color = Color(0.19, 0.08, 0.03, 0.25)
-shadow_size = 2
+[sub_resource type="StyleBoxEmpty" id="Tag"]
 
 [node name="UpgradeEffect" type="PanelContainer" unique_id=1562729185]
 custom_minimum_size = Vector2(0, 30)
@@ -51,11 +39,10 @@ stretch_mode = 5
 
 [node name="Value" type="Label" parent="Margin/Row" unique_id=1973750068]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.94, 0.73, 1)
-theme_override_colors/font_outline_color = Color(0.15, 0.06, 0.02, 1)
-theme_override_constants/outline_size = 2
+theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
+theme_override_constants/line_spacing = 2
 theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 text = "威力 13→17.6"
 horizontal_alignment = 1
 vertical_alignment = 1

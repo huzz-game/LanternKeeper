@@ -17,24 +17,28 @@ characters = Array[Dictionary]([{
 "health": 100.0,
 "id": "ah_ying",
 "name": "阿萤",
-"passive": "萤火回复提升 50%",
+"passive": "击败概率爆出高能残核；拾取火种回复灯火并弹射火花",
+"passive_mode": "proc",
+"passive_name": "拾光余烬",
 "radius": 200.0,
 "speed": 180.0,
 "subtitle": "提灯学徒",
 "ultimate": "小太阳"
 }, {
-"active": "种子弹",
-"art": "thorn",
+"active": "流光跃",
+"art": "beacon",
 "brightness": 1.0,
 "cost": 8,
 "health": 90.0,
 "id": "hua_ling",
 "name": "花铃",
-"passive": "开花速度提升 40%",
+"passive": "移动积攒流光，蓄满释放护身光波并使下次武器连发",
+"passive_mode": "charge",
+"passive_name": "步步生辉",
 "radius": 190.0,
-"speed": 185.0,
-"subtitle": "小花匠",
-"ultimate": "千花"
+"speed": 188.0,
+"subtitle": "流光织女",
+"ultimate": "万象星阵"
 }, {
 "active": "星束",
 "art": "prism",
@@ -43,7 +47,9 @@ characters = Array[Dictionary]([{
 "health": 85.0,
 "id": "xing_chuan",
 "name": "星川",
-"passive": "近距离光照额外增伤",
+"passive": "外圈暴击折射星芒；溢出的范围加成转化为暴击伤害",
+"passive_mode": "aura",
+"passive_name": "星界折射",
 "radius": 160.0,
 "speed": 175.0,
 "subtitle": "观星少年",
@@ -56,13 +62,27 @@ characters = Array[Dictionary]([{
 "health": 140.0,
 "id": "tong_hu",
 "name": "铜壶",
-"passive": "光迹延长 1.5 秒",
+"passive": "常驻蒸汽护盾且技能范围提升；破盾震晕周围暗影并重构",
+"passive_mode": "shield_cd",
+"passive_name": "蒸汽壁垒",
 "radius": 200.0,
 "speed": 165.0,
 "subtitle": "蒸汽灯傀",
 "ultimate": "灯塔"
 }])
 arts = Array[Dictionary]([{
+"awaken": "天罗星阵",
+"awaken_description": "定位桩落地脉冲伤敌，成圈后留下持续灼烧的金色星轨连线",
+"cooldown": 1.45,
+"damage": 32.0,
+"description": "投射定位桩，满数自动连线成圈净化、引爆残核并破盾",
+"icon": "△",
+"id": "beacon",
+"name": "灯桩结界",
+"speed": 520.0,
+"tags": ["link", "pull"],
+"wick": "pull"
+}, {
 "awaken": "萤河",
 "awaken_description": "高频追踪萤弹，威力提升；萤弹击败影团时额外获得萤火经验",
 "cooldown": 0.8,
@@ -72,7 +92,8 @@ arts = Array[Dictionary]([{
 "id": "firefly",
 "name": "萤弹",
 "speed": 470.0,
-"wick": "bottle"
+"tags": ["split", "burn"],
+"wick": "burn"
 }, {
 "awaken": "日轮",
 "awaken_description": "六枚灯火绕身旋转，轨道随时间向内外伸缩，威力提升",
@@ -83,18 +104,20 @@ arts = Array[Dictionary]([{
 "id": "orbit",
 "name": "环火",
 "speed": 0.0,
-"wick": "long_wick"
+"tags": ["guard", "scope"],
+"wick": "guard"
 }, {
 "awaken": "晨钟",
 "awaken_description": "光波威力提升；一次命中至少五个影团时回复灯火",
 "cooldown": 2.8,
 "damage": 22.0,
-"description": "光波扩散，击退范围内影团",
+"description": "光波扩散，击退范围内影团并打断蓄力",
 "icon": "◉",
 "id": "pulse",
 "name": "光脉",
 "speed": 0.0,
-"wick": "bell"
+"tags": ["haste", "guard"],
+"wick": "haste"
 }, {
 "awaken": "天轮",
 "awaken_description": "同时向四方发射贯穿回旋星，折返时可再次命中，威力提升",
@@ -105,7 +128,8 @@ arts = Array[Dictionary]([{
 "id": "star",
 "name": "回旋星",
 "speed": 330.0,
-"wick": "chart"
+"tags": ["split", "scope"],
+"wick": "split"
 }, {
 "awaken": "虹棱",
 "awaken_description": "彩虹光线在更多影团之间连续折射，威力提升",
@@ -116,111 +140,87 @@ arts = Array[Dictionary]([{
 "id": "prism",
 "name": "光棱",
 "speed": 850.0,
-"wick": "glass"
-}, {
-"awaken": "荆棘园",
-"awaken_description": "强化花地伤害，使花地上的影团减速，并对啃花虫造成重创",
-"cooldown": 1.2,
-"damage": 18.0,
-"description": "花地上的影团持续受到伤害",
-"icon": "❀",
-"id": "thorn",
-"name": "花刺",
-"speed": 0.0,
-"wick": "shears"
+"tags": ["scope", "burn"],
+"wick": "scope"
 }, {
 "awaken": "灯会",
-"awaken_description": "灯笼持续开花并攻击，相邻灯笼之间的连线也能伤敌，威力提升",
+"awaken_description": "灯笼持续脉冲攻击，相邻灯笼之间的连线也能伤敌，威力提升",
 "cooldown": 5.0,
 "damage": 16.0,
-"description": "留下临时灯笼，开花并攻击",
+"description": "布置驻场灯笼，脉冲伤敌",
 "icon": "♧",
 "id": "lantern",
 "name": "灯笼哨",
 "speed": 0.0,
-"wick": "ribbon"
+"tags": ["link", "haste"],
+"wick": "haste"
 }, {
 "awaken": "风之絮",
-"awaken_description": "优先朝光域外影团发射；消散时的开花与伤害范围扩大，威力提升",
+"awaken_description": "优先朝光域外影团发射；落地牵引与爆破范围扩大，威力提升",
 "cooldown": 2.1,
 "damage": 24.0,
-"description": "飘向暗处，落地伤敌并开花",
+"description": "飘向暗处，落地聚怪爆破并引燃残核",
 "icon": "✺",
 "id": "dandelion",
-"name": "蒲公英",
-"speed": 220.0,
-"wick": "wind"
+"name": "星絮",
+"speed": 240.0,
+"tags": ["pull", "burn"],
+"wick": "pull"
 }])
 wicks = Array[Dictionary]([{
-"description": "光域 +8%",
-"icon": "◯",
-"id": "long_wick",
-"name": "长明芯",
-"stat": "radius",
-"value": 0.08
+"description": "投射数量与定位桩上限提升",
+"icon": "🎯",
+"id": "split",
+"max_rank": 3,
+"name": "分裂棱镜",
+"stat": "split",
+"tags": ["split", "scope"],
+"value": 1.0
 }, {
-"description": "亮度 +10%",
-"icon": "✧",
-"id": "glass",
-"name": "琉璃罩",
-"stat": "brightness",
-"value": 0.1
+"description": "命中概率灼烧暗影，击败必留高能残核",
+"icon": "🔥",
+"id": "burn",
+"max_rank": 3,
+"name": "炽焰火种",
+"stat": "burn",
+"tags": ["burn", "link"],
+"value": 0.2
 }, {
-"description": "灯火上限 +15，消耗降低",
-"icon": "◒",
-"id": "oil",
-"name": "油壶",
-"stat": "fuel",
-"value": 15.0
+"description": "命中牵引聚拢影团，结界吸附范围扩大",
+"icon": "🧲",
+"id": "pull",
+"max_rank": 3,
+"name": "引力灯芯",
+"stat": "pull",
+"tags": ["pull", "link"],
+"value": 0.25
 }, {
-"description": "萤火经验 +10%",
-"icon": "✦",
-"id": "bottle",
-"name": "聚萤瓶",
-"stat": "xp",
-"value": 0.1
+"description": "技能与结界范围扩大，弹体穿透 +1",
+"icon": "🔭",
+"id": "scope",
+"max_rank": 3,
+"name": "聚光透镜",
+"stat": "scope",
+"tags": ["scope", "burn"],
+"value": 0.18
 }, {
-"description": "灯术冷却 -6%",
-"icon": "♧",
-"id": "bell",
-"name": "铜铃",
-"stat": "cooldown",
-"value": 0.06
-}, {
-"description": "光迹持续 +0.4 秒",
-"icon": "〰",
-"id": "chart",
-"name": "星图",
-"stat": "trail",
-"value": 0.4
-}, {
-"description": "开花速度 +12%",
-"icon": "❀",
-"id": "shears",
-"name": "园丁剪",
-"stat": "bloom",
+"description": "技能急速提升，施法概率返还半数冷却",
+"icon": "⚡",
+"id": "haste",
+"max_rank": 3,
+"name": "律动发条",
+"stat": "haste",
+"tags": ["haste", "split"],
 "value": 0.12
 }, {
-"description": "移动速度 +6%",
-"icon": "➤",
-"id": "wind",
-"name": "风铃",
-"stat": "speed",
-"value": 0.06
-}, {
-"description": "灯术威力 +10%",
-"icon": "∞",
-"id": "ribbon",
-"name": "红绳",
-"stat": "power",
-"value": 0.1
-}, {
-"description": "生命上限 +20，花地回复生命",
-"icon": "♥",
-"id": "hearth",
-"name": "暖炉",
-"stat": "health",
-"value": 20.0
+"description": "成圈或放主动技获得护罩与短暂加速",
+"icon": "🛡️",
+"id": "guard",
+"max_rank": 3,
+"name": "护身余晖",
+"stat": "guard",
+"tags": ["guard", "haste"],
+"value": 12.0
 }])
 enemies = Array[Dictionary]([{
 "damage": 8.0,
@@ -243,20 +243,20 @@ enemies = Array[Dictionary]([{
 }, {
 "damage": 0.0,
 "frame": 2.0,
-"health": 10.0,
+"health": 12.0,
 "id": "moth",
 "name": "扑灯蛾",
 "size": 44.0,
 "speed": 140.0,
 "xp": 5.0
 }, {
-"damage": 5.0,
+"damage": 6.0,
 "frame": 3.0,
 "health": 35.0,
 "id": "worm",
-"name": "啃花虫",
+"name": "蚀影虫",
 "size": 56.0,
-"speed": 50.0,
+"speed": 52.0,
 "xp": 8.0
 }, {
 "damage": 12.0,
@@ -341,10 +341,10 @@ buildings = Array[Dictionary]([{
 "name": "医馆"
 }, {
 "cost": 30,
-"description": "开花速度 +3%",
+"description": "结界威力 +4%",
 "id": "flower",
 "max": 10,
-"name": "花房"
+"name": "星标司"
 }, {
 "cost": 40,
 "description": "大招充能 +3%",
@@ -353,7 +353,7 @@ buildings = Array[Dictionary]([{
 "name": "观星台"
 }, {
 "cost": 40,
-"description": "光迹延长 0.1 秒",
+"description": "定位桩持续 +0.2 秒",
 "id": "workshop",
 "max": 10,
 "name": "工坊"
@@ -366,7 +366,7 @@ buildings = Array[Dictionary]([{
 }])
 maps = Array[Dictionary]([{
 "boss": "eye",
-"description": "点亮街灯，让花海迎来黎明",
+"description": "点亮街灯，驱散黑夜迎来黎明",
 "id": "meadow",
 "name": "萤火草坡",
 "tile": 0

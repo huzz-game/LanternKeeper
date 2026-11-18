@@ -1,6 +1,8 @@
 extends "res://tests/test_case.gd"
 ## Regression gates for persistence feedback and the settings integration.
 
+const CONTENT: NightContent = preload("res://core/data/night_content.tres")
+
 var _profile_before: Dictionary = {}
 var _readonly_before: bool = false
 var _error_before: String = ""
@@ -95,12 +97,13 @@ func test_recipes_are_available_before_first_discovery() -> void:
 	app._show_codex()
 	assert_true(app.ui.codex.text.contains("萤河"))
 	assert_true(app.ui.codex.text.contains("五级"))
+	assert_true(app.ui.codex.text.contains("灯桩结界"))
 	app.start_run(5138)
-	var hint: String = app._recipe_hint({"kind": "art", "id": "firefly"})
-	assert_true(hint.contains("觉醒搭配"))
-	assert_false(hint.contains("✓"))
-	app.session.wicks["bottle"] = 1
-	assert_true(app._recipe_hint({"kind": "art", "id": "firefly"}).contains("✓"))
+	var firefly: Dictionary = CONTENT.find_entry(CONTENT.arts, "firefly")
+	app.session.arts["firefly"] = 5
+	assert_false(app.session.can_awaken_art(firefly))
+	app.session.wicks["burn"] = 1
+	assert_true(app.session.can_awaken_art(firefly))
 
 
 func test_guidance_only_counts_successful_casts_and_can_be_disabled() -> void:
@@ -221,21 +224,19 @@ func test_equipment_view_preserves_identity_and_actual_awakened_description() ->
 	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
 	app.start_run(3619)
 	app.session.arts.assign({"firefly": 5})
-	app.session.wicks.assign({"bottle": 2, "hearth": 1})
+	app.session.wicks.assign({"burn": 2, "pull": 1})
 	app.session.awakened.assign({"firefly": true})
 	var arts: Array[Dictionary] = app._equipment_entries(app.session.arts, "art")
 	var wicks: Array[Dictionary] = app._equipment_entries(app.session.wicks, "wick")
 	assert_eq(arts[0].id, "firefly")
 	assert_eq(arts[0].name, "萤河")
 	assert_eq(arts[0].rank, 5)
-	assert_eq(arts[0].recipe_id, "bottle")
 	assert_true(arts[0].awakened)
 	assert_true(str(arts[0].description).contains("经验"))
-	assert_eq(wicks[0].id, "bottle")
+	assert_eq(wicks[0].id, "burn")
 	assert_eq(wicks[0].rank, 2)
-	assert_eq(wicks[0].recipe_id, "firefly")
 	assert_false(wicks[0].awakened)
-	assert_eq(wicks[1].recipe_id, "")
+	assert_eq(wicks[1].id, "pull")
 	assert_ne(NightIcons.texture_for(arts[0].id), NightIcons.texture_for(wicks[0].id))
 
 

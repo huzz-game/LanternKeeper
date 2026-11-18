@@ -111,17 +111,17 @@ func _post(message: String) -> String:
 func _message(reminder: bool) -> String:
 	match stage:
 		Stage.MOVE_AND_BLOOM:
-			return "走动照亮草地，等脚下开花" if not reminder else "灯光会让草地开花，试着走几步"
+			return "移动提灯照亮暗夜，自动锁定影团" if not reminder else "在光域内击败影团可掉落萤火"
 		Stage.COLLECT_AND_LEVEL:
-			return "靠近萤火自动收集，升到 2 级" if not reminder else "净化影团，再靠近留下的萤火"
+			return "靠近萤火自动收集，升到 2 级选择强化" if not reminder else "收集萤火与残核提升等级"
 		Stage.CLOSE_LOOP:
-			return "走一个小圈，回到仍亮着的光迹" if not reminder \
-				else "绕出一小片空地再闭合；别只沿原路折返"
+			return "装备《灯桩结界》可自动投射定位桩连线成圈" if not reminder \
+				else "落满定位桩即可自动闭合结界，引爆残核并震碎护盾"
 		Stage.LOOP_SUCCEEDED:
-			return "圈光成功！圈内开花、净化影团，还能补充灯火"
+			return "结界成圈成功！净化暗影、震碎护盾并回复灯火"
 		Stage.USE_ACTIVE:
-			return "试试主动灯术，释放后会消耗灯火并冷却" if not reminder \
-				else "灯火充足且冷却结束时，使用主动灯术"
+			return "试试角色主动技，释放后会消耗灯火并进入冷却" if not reminder \
+				else "灯火充足且冷却结束时，按下主动技突围"
 		Stage.COMPLETED:
-			return "你已经学会守灯了 · 让这一夜开满花"
+			return "你已经掌握守灯要领 · 击败夜魇迎来黎明"
 	return ""

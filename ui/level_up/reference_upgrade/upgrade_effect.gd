@@ -9,7 +9,7 @@ extends PanelContainer
 func present(data: Dictionary, icon: Texture2D, fallback: String,
 		show_secondary: bool = false) -> void:
 	_icon.texture = icon
-	_icon.visible = icon != null
+	_icon.visible = false
 	var primary: Dictionary = data.get("primary", {})
 	_value.text = _format_metric(primary, bool(data.get("acquired", false))) \
 		if not primary.is_empty() else fallback

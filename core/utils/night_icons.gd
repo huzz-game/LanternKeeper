@@ -3,6 +3,21 @@ extends RefCounted
 ## Shared atlas resources, no runtime texture allocation in HUD updates.
 
 const ARTS: Dictionary[String, Texture2D] = {
+	"beacon": preload("res://assets/vfx/icons/beacon.tres"),
+	"firefly": preload("res://assets/vfx/icons/firefly.tres"),
+	"orbit": preload("res://assets/vfx/icons/orbit.tres"),
+	"pulse": preload("res://assets/vfx/icons/pulse.tres"),
+	"star": preload("res://assets/vfx/icons/star.tres"),
+	"prism": preload("res://assets/vfx/icons/prism.tres"),
+	"thorn": preload("res://assets/vfx/icons/thorn.tres"),
+	"lantern": preload("res://assets/vfx/icons/lantern.tres"),
+	"dandelion": preload("res://assets/vfx/icons/dandelion.tres"),
+	"split": preload("res://assets/vfx/icons/shears.tres"),
+	"burn": preload("res://assets/vfx/icons/hearth.tres"),
+	"pull": preload("res://assets/vfx/icons/oil.tres"),
+	"scope": preload("res://assets/vfx/icons/glass.tres"),
+	"haste": preload("res://assets/vfx/icons/bell.tres"),
+	"guard": preload("res://assets/vfx/icons/long_wick.tres"),
 	"long_wick": preload("res://assets/vfx/icons/long_wick.tres"),
 	"glass": preload("res://assets/vfx/icons/glass.tres"),
 	"oil": preload("res://assets/vfx/icons/oil.tres"),
@@ -13,23 +28,59 @@ const ARTS: Dictionary[String, Texture2D] = {
 	"wind": preload("res://assets/vfx/icons/wind.tres"),
 	"ribbon": preload("res://assets/vfx/icons/ribbon.tres"),
 	"hearth": preload("res://assets/vfx/icons/hearth.tres"),
-	"firefly": preload("res://assets/vfx/icons/firefly.tres"),
-	"orbit": preload("res://assets/vfx/icons/orbit.tres"),
-	"pulse": preload("res://assets/vfx/icons/pulse.tres"),
-	"star": preload("res://assets/vfx/icons/star.tres"),
-	"prism": preload("res://assets/vfx/icons/prism.tres"),
-	"thorn": preload("res://assets/vfx/icons/thorn.tres"),
-	"lantern": preload("res://assets/vfx/icons/lantern.tres"),
-	"dandelion": preload("res://assets/vfx/icons/dandelion.tres"),
 }
 
-const WICKS: Dictionary[String, String] = {
-	"bottle": "firefly", "long_wick": "orbit", "bell": "pulse", "chart": "star",
-	"glass": "prism", "shears": "thorn", "ribbon": "lantern", "wind": "dandelion",
-	"oil": "lantern", "hearth": "firefly", "wide": "prism", "focus": "prism",
+const TAGS: Dictionary[String, Texture2D] = {
+	"link": preload("res://assets/vfx/icons/tag_link.tres"),
+	"split": preload("res://assets/vfx/icons/tag_split.tres"),
+	"burn": preload("res://assets/vfx/icons/tag_burn.tres"),
+	"pull": preload("res://assets/vfx/icons/tag_pull.tres"),
+	"scope": preload("res://assets/vfx/icons/tag_scope.tres"),
+	"haste": preload("res://assets/vfx/icons/tag_haste.tres"),
+	"guard": preload("res://assets/vfx/icons/tag_guard.tres"),
+}
+
+const TAG_NAMES: Dictionary[String, String] = {
+	"link": "结界",
+	"split": "投射",
+	"burn": "爆燃",
+	"pull": "牵引",
+	"scope": "广域",
+	"haste": "急速",
+	"guard": "守御",
+}
+
+const HERO_PASSIVES: Dictionary[String, Texture2D] = {
+	"ah_ying": preload("res://assets/vfx/icons/bottle.tres"),
+	"hua_ling": preload("res://assets/vfx/icons/wind.tres"),
+	"xing_chuan": preload("res://assets/vfx/icons/chart.tres"),
+	"tong_hu": preload("res://assets/vfx/icons/hearth.tres"),
+}
+
+const FALLBACKS: Dictionary[String, String] = {
+	"wide": "prism",
+	"focus": "prism",
 	"heal": "hearth",
 }
 
 
 static func texture_for(id: String) -> Texture2D:
-	return ARTS.get(id, ARTS.get(WICKS.get(id, id), null))
+	if ARTS.has(id):
+		return ARTS[id]
+	if HERO_PASSIVES.has(id):
+		return HERO_PASSIVES[id]
+	if TAGS.has(id):
+		return TAGS[id]
+	return ARTS.get(FALLBACKS.get(id, id), null)
+
+
+static func tag_texture(tag: String) -> Texture2D:
+	return TAGS.get(tag, null)
+
+
+static func tag_label(tag: String) -> String:
+	return TAG_NAMES.get(tag, tag)
+
+
+static func hero_passive_texture(hero_id: String) -> Texture2D:
+	return HERO_PASSIVES.get(hero_id, ARTS["firefly"])
