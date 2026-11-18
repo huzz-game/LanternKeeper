@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://autoloads/audio_manager.gd" id="1_tr7pb"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/shoot.wav" id="2_sfx"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/sanctuary_theme.wav" id="3_bgm"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bgm_menu.wav" id="3_bgm"]
 
 [node name="AudioManager" type="Node"]
 script = ExtResource("1_tr7pb")
@@ -33,6 +33,30 @@ stream = ExtResource("2_sfx")
 bus = &"SFX"
 
 [node name="SfxPlayer6" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer7" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer8" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer9" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer10" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer11" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfx")
+bus = &"SFX"
+
+[node name="SfxPlayer12" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_sfx")
 bus = &"SFX"
 

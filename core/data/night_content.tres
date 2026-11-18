@@ -8,7 +8,7 @@ art_rank_power_gain = 0.35
 awakened_power_multiplier = 1.8
 ribbon_power_gain = 0.1
 bell_cooldown_reduction = 0.06
-bottle_experience_gain = 0.1
+bottle_experience_gain = 0.18
 characters = Array[Dictionary]([{
 "active": "灯爆",
 "art": "firefly",
@@ -168,10 +168,10 @@ arts = Array[Dictionary]([{
 "wick": "pull"
 }])
 wicks = Array[Dictionary]([{
-"description": "投射数量与定位桩上限提升",
+"description": "投射数量、定位桩上限与总威力提升",
 "icon": "🎯",
 "id": "split",
-"max_rank": 3,
+"max_rank": 5,
 "name": "分裂棱镜",
 "stat": "split",
 "tags": ["split", "scope"],
@@ -180,7 +180,7 @@ wicks = Array[Dictionary]([{
 "description": "命中概率灼烧暗影，击败必留高能残核",
 "icon": "🔥",
 "id": "burn",
-"max_rank": 3,
+"max_rank": 5,
 "name": "炽焰火种",
 "stat": "burn",
 "tags": ["burn", "link"],
@@ -189,16 +189,16 @@ wicks = Array[Dictionary]([{
 "description": "命中牵引聚拢影团，结界吸附范围扩大",
 "icon": "🧲",
 "id": "pull",
-"max_rank": 3,
+"max_rank": 5,
 "name": "引力灯芯",
 "stat": "pull",
 "tags": ["pull", "link"],
 "value": 0.25
 }, {
-"description": "技能与结界范围扩大，弹体穿透 +1",
+"description": "技能与结界范围扩大，弹体穿透提升",
 "icon": "🔭",
 "id": "scope",
-"max_rank": 3,
+"max_rank": 5,
 "name": "聚光透镜",
 "stat": "scope",
 "tags": ["scope", "burn"],
@@ -207,7 +207,7 @@ wicks = Array[Dictionary]([{
 "description": "技能急速提升，施法概率返还半数冷却",
 "icon": "⚡",
 "id": "haste",
-"max_rank": 3,
+"max_rank": 5,
 "name": "律动发条",
 "stat": "haste",
 "tags": ["haste", "split"],
@@ -216,11 +216,56 @@ wicks = Array[Dictionary]([{
 "description": "成圈或放主动技获得护罩与短暂加速",
 "icon": "🛡️",
 "id": "guard",
-"max_rank": 3,
+"max_rank": 5,
 "name": "护身余晖",
 "stat": "guard",
 "tags": ["guard", "haste"],
 "value": 12.0
+}, {
+"description": "经验值获取大幅提升，萤火拾取吸附范围扩大",
+"icon": "⚗️",
+"id": "bottle",
+"max_rank": 5,
+"name": "启明萤瓶",
+"stat": "bottle",
+"tags": ["link", "haste"],
+"value": 0.18
+}, {
+"description": "击败暗影或命中首领时汲取生命",
+"icon": "🎗️",
+"id": "lifesteal",
+"max_rank": 5,
+"name": "汲魂丝带",
+"stat": "lifesteal",
+"tags": ["burn", "split"],
+"value": 1.5
+}, {
+"description": "降低受到的所有伤害并向四周震出晶刺反伤",
+"icon": "💠",
+"id": "armor",
+"max_rank": 5,
+"name": "晶棘护甲",
+"stat": "armor",
+"tags": ["guard", "scope"],
+"value": 0.1
+}, {
+"description": "获得脱离受击后自动充能再生的灵光护盾",
+"icon": "🌀",
+"id": "barrier",
+"max_rank": 5,
+"name": "灵光障壁",
+"stat": "barrier",
+"tags": ["guard", "link"],
+"value": 18.0
+}, {
+"description": "提升最大生命上限并每秒持续回复生命",
+"icon": "🌿",
+"id": "regen",
+"max_rank": 5,
+"name": "晨露生机",
+"stat": "regen",
+"tags": ["guard", "pull"],
+"value": 20.0
 }])
 enemies = Array[Dictionary]([{
 "damage": 8.0,

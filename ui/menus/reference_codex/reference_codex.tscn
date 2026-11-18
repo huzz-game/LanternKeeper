@@ -1,0 +1,1192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/reference_codex/reference_codex.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_codex/art/codex_book_clean.png" id="2_book"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_codex/art/tactical_inset.png" id="3_inset"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="4_font"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_codex/codex_entry_tile.tscn" id="5_tile"]
+[ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="6_close"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/beacon.tres" id="7_beacon"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/tag_link.tres" id="8_tag_link"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/tag_pull.tres" id="9_tag_pull"]
+[ext_resource type="Texture2D" path="res://assets/vfx/icons/bottle.tres" id="10_bottle"]
+[ext_resource type="Texture2D" path="res://ui/menus/village/village.png" id="11_bg"]
+
+[sub_resource type="StyleBoxFlat" id="ChroniclePill"]
+bg_color = Color(0.12, 0.085, 0.22, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.56, 0.3, 0.88)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="TagPillStyle"]
+bg_color = Color(0.22, 0.14, 0.12, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.62, 0.32, 0.92)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxLine" id="PageRule"]
+color = Color(0.78, 0.58, 0.28, 0.52)
+thickness = 1
+
+[sub_resource type="StyleBoxFlat" id="DotLit"]
+bg_color = Color(1, 0.78, 0.24, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.95, 0.68, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(1, 0.68, 0.14, 0.45)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="SynergyMedallion"]
+bg_color = Color(0.28, 0.18, 0.1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.36, 0.96)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="AwakenHaloStyle"]
+bg_color = Color(0.24, 0.17, 0.09, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.46, 0.96)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+shadow_color = Color(1, 0.74, 0.2, 0.52)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StatusPillStyle"]
+bg_color = Color(0.32, 0.21, 0.08, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.84, 0.42, 0.92)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="InsetBorder"]
+bg_color = Color(0.08, 0.06, 0.16, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.74, 0.54, 0.28, 0.88)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="InfoCardStyle"]
+bg_color = Color(0.11, 0.085, 0.22, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.52, 0.28, 0.86)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="TabInactive"]
+bg_color = Color(0.28, 0.17, 0.1, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.66, 0.46, 0.25, 0.92)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="TabHover"]
+bg_color = Color(0.36, 0.22, 0.12, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.66, 0.35, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="TabActive"]
+bg_color = Color(0.84, 0.56, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.58, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+shadow_color = Color(1, 0.66, 0.14, 0.42)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="TabFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.95, 0.66, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="CodexTheme"]
+default_font = ExtResource("4_font")
+default_font_size = 16
+Label/colors/font_color = Color(0.98, 0.93, 0.8, 1)
+Label/colors/font_shadow_color = Color(0.03, 0.015, 0.06, 0.92)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
+HSeparator/styles/separator = SubResource("PageRule")
+
+[node name="ReferenceCodex" type="Control"]
+texture_filter = 4
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("CodexTheme")
+script = ExtResource("1_script")
+
+[node name="OuterBackdrop" type="TextureRect" parent="."]
+self_modulate = Color(0.32, 0.28, 0.44, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BookArt" type="TextureRect" parent="Canvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_book")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderTitle" type="Label" parent="Canvas"]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 12.0
+offset_right = 796.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 0.93, 0.74, 1)
+theme_override_font_sizes/font_size = 24
+text = "书屋 · 夜里的发现"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chronicles" type="HBoxContainer" parent="Canvas"]
+layout_mode = 0
+offset_left = 848.0
+offset_top = 16.0
+offset_right = 1252.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="DawnPill" type="PanelContainer" parent="Canvas/Chronicles"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ChroniclePill")
+
+[node name="DawnLabel" type="Label" parent="Canvas/Chronicles/DawnPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "☼ 黎明 0"
+
+[node name="LoopPill" type="PanelContainer" parent="Canvas/Chronicles"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ChroniclePill")
+
+[node name="LoopLabel" type="Label" parent="Canvas/Chronicles/LoopPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "△ 成圈 0"
+
+[node name="AwakenPill" type="PanelContainer" parent="Canvas/Chronicles"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ChroniclePill")
+
+[node name="AwakenLabel" type="Label" parent="Canvas/Chronicles/AwakenPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "✦ 已觉醒 0/8"
+
+[node name="Close" parent="Canvas" instance=ExtResource("6_close")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1168.0
+offset_top = 80.0
+offset_right = 1216.0
+offset_bottom = 128.0
+focus_neighbor_left = NodePath("../LeftPage/EntriesScroll/EntriesGrid/Tile2")
+focus_neighbor_bottom = NodePath("../TabsRow/TabGuide")
+focus_next = NodePath("../LeftPage/EntriesScroll/EntriesGrid/Tile1")
+focus_previous = NodePath("../TabsRow/TabGuide")
+tooltip_text = "关闭书屋，回到主菜单"
+accessibility_name = "关闭书屋"
+
+[node name="LeftPage" type="Control" parent="Canvas"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 124.0
+offset_right = 544.0
+offset_bottom = 590.0
+mouse_filter = 2
+
+[node name="EntriesScroll" type="ScrollContainer" parent="Canvas/LeftPage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="EntriesGrid" type="GridContainer" parent="Canvas/LeftPage/EntriesScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Tile1" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile2" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile3" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile4" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile5" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile6" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile7" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile8" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+layout_mode = 2
+
+[node name="Tile9" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+visible = false
+layout_mode = 2
+
+[node name="Tile10" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+visible = false
+layout_mode = 2
+
+[node name="Tile11" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+visible = false
+layout_mode = 2
+
+[node name="Tile12" parent="Canvas/LeftPage/EntriesScroll/EntriesGrid" instance=ExtResource("5_tile")]
+visible = false
+layout_mode = 2
+
+[node name="GuideLeftBox" type="VBoxContainer" parent="Canvas/LeftPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="HeroCard1" type="PanelContainer" parent="Canvas/LeftPage/GuideLeftBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="HBox" type="HBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard1"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Canvas/LeftPage/GuideLeftBox/HeroCard1/HBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_bottle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard1/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard1/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+text = "阿萤 · 天生被动【拾光余烬】"
+
+[node name="Desc" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard1/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "击败概率爆出高能残核；拾取火种回复灯火并弹射火花"
+autowrap_mode = 3
+
+[node name="HeroCard2" type="PanelContainer" parent="Canvas/LeftPage/GuideLeftBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="HBox" type="HBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard2"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Canvas/LeftPage/GuideLeftBox/HeroCard2/HBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_bottle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard2/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard2/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+text = "花铃 · 天生被动【步步生辉】"
+
+[node name="Desc" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard2/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "移动积攒流光，蓄满释放护身光波并使下次武器连发"
+autowrap_mode = 3
+
+[node name="HeroCard3" type="PanelContainer" parent="Canvas/LeftPage/GuideLeftBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="HBox" type="HBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard3"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Canvas/LeftPage/GuideLeftBox/HeroCard3/HBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_bottle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard3/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard3/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+text = "星川 · 天生被动【星界折射】"
+
+[node name="Desc" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard3/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "外圈暴击折射星芒；溢出的范围加成转化为暴击伤害"
+autowrap_mode = 3
+
+[node name="HeroCard4" type="PanelContainer" parent="Canvas/LeftPage/GuideLeftBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="HBox" type="HBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard4"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Canvas/LeftPage/GuideLeftBox/HeroCard4/HBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_bottle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="Canvas/LeftPage/GuideLeftBox/HeroCard4/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard4/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+text = "铜壶 · 天生被动【蒸汽壁垒】"
+
+[node name="Desc" type="Label" parent="Canvas/LeftPage/GuideLeftBox/HeroCard4/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "常驻蒸汽护盾且技能范围提升；破盾震晕周围暗影并重构"
+autowrap_mode = 3
+
+[node name="RightPage" type="Control" parent="Canvas"]
+layout_mode = 0
+offset_left = 626.0
+offset_top = 122.0
+offset_right = 1172.0
+offset_bottom = 590.0
+mouse_filter = 2
+
+[node name="DetailView" type="VBoxContainer" parent="Canvas/RightPage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopHero" type="HBoxContainer" parent="Canvas/RightPage/DetailView"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="DetailIcon" type="TextureRect" parent="Canvas/RightPage/DetailView/TopHero"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7_beacon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="Canvas/RightPage/DetailView/TopHero"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="DetailTitle" type="Label" parent="Canvas/RightPage/DetailView/TopHero/TitleBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 28
+text = "灯桩结界"
+
+[node name="BadgesRow" type="HBoxContainer" parent="Canvas/RightPage/DetailView/TopHero/TitleBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TagPill1" type="PanelContainer" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("TagPillStyle")
+
+[node name="HBox" type="HBoxContainer" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow/TagPill1"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="DetailTagIcon1" type="TextureRect" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow/TagPill1/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_tag_link")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DetailTagLabel1" type="Label" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow/TagPill1/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 13
+text = "结界"
+
+[node name="TagPill2" type="PanelContainer" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("TagPillStyle")
+
+[node name="HBox" type="HBoxContainer" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow/TagPill2"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="DetailTagIcon2" type="TextureRect" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow/TagPill2/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_tag_pull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DetailTagLabel2" type="Label" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow/TagPill2/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 13
+text = "牵引"
+
+[node name="RolePill" type="PanelContainer" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("TagPillStyle")
+
+[node name="DetailRoleLabel" type="Label" parent="Canvas/RightPage/DetailView/TopHero/TitleBox/BadgesRow/RolePill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 13
+text = "基础影团"
+
+[node name="DetailDesc" type="Label" parent="Canvas/RightPage/DetailView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 15
+text = "投射定位桩，满数自动连线成圈净化、引爆残核并破盾"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AwakenBox" type="VBoxContainer" parent="Canvas/RightPage/DetailView"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="SectionHeader" type="HBoxContainer" parent="Canvas/RightPage/DetailView/AwakenBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LeftLine" type="HSeparator" parent="Canvas/RightPage/DetailView/AwakenBox/SectionHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="SectionTitle" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox/SectionHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+text = "觉醒方式"
+
+[node name="RightLine" type="HSeparator" parent="Canvas/RightPage/DetailView/AwakenBox/SectionHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="FormulaRow" type="HBoxContainer" parent="Canvas/RightPage/DetailView/AwakenBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="StepBase" type="VBoxContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="FormulaBaseIcon" type="TextureRect" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("7_beacon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DotsRow" type="HBoxContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="D1" type="Panel" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase/DotsRow"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DotLit")
+
+[node name="D2" type="Panel" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase/DotsRow"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DotLit")
+
+[node name="D3" type="Panel" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase/DotsRow"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DotLit")
+
+[node name="D4" type="Panel" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase/DotsRow"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DotLit")
+
+[node name="D5" type="Panel" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase/DotsRow"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DotLit")
+
+[node name="FormulaBaseName" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepBase"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "灯桩结界"
+horizontal_alignment = 1
+
+[node name="PlusSign" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 24
+text = "+"
+
+[node name="StepSynergy" type="VBoxContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow"]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Medallion" type="PanelContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepSynergy"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SynergyMedallion")
+
+[node name="TagsPair" type="HBoxContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepSynergy/Medallion"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="FormulaTagIcon1" type="TextureRect" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepSynergy/Medallion/TagsPair"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_tag_link")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FormulaTagIcon2" type="TextureRect" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepSynergy/Medallion/TagsPair"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_tag_pull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SynergyCaption" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepSynergy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "匹配流派印记"
+horizontal_alignment = 1
+
+[node name="ArrowSign" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 24
+text = "→"
+
+[node name="StepAwaken" type="VBoxContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Halo" type="PanelContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepAwaken"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("AwakenHaloStyle")
+
+[node name="FormulaAwakenIcon" type="TextureRect" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepAwaken/Halo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7_beacon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FormulaAwakenName" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepAwaken"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+text = "天罗星阵"
+horizontal_alignment = 1
+
+[node name="StatusPill" type="PanelContainer" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepAwaken"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StatusPillStyle")
+
+[node name="AwakenStatusLabel" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox/FormulaRow/StepAwaken/StatusPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 12
+text = "✦ 五级觉醒"
+
+[node name="AwakenDescLabel" type="Label" parent="Canvas/RightPage/DetailView/AwakenBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "定位桩落地脉冲伤敌，成圈后留下持续灼烧的金色星轨连线"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="InfoBox" type="PanelContainer" parent="Canvas/RightPage/DetailView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="VBox" type="VBoxContainer" parent="Canvas/RightPage/DetailView/InfoBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="InfoHeading" type="Label" parent="Canvas/RightPage/DetailView/InfoBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 17
+text = "流派详情"
+
+[node name="Rule" type="HSeparator" parent="Canvas/RightPage/DetailView/InfoBox/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InfoBody" type="Label" parent="Canvas/RightPage/DetailView/InfoBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 15
+text = "详情说明"
+autowrap_mode = 3
+
+[node name="InsetFrame" type="PanelContainer" parent="Canvas/RightPage/DetailView"]
+unique_name_in_owner = true
+clip_children = 2
+custom_minimum_size = Vector2(0, 106)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InsetBorder")
+
+[node name="InsetArt" type="TextureRect" parent="Canvas/RightPage/DetailView/InsetFrame"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_inset")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GuideRightView" type="VBoxContainer" parent="Canvas/RightPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="RuleCard1" type="PanelContainer" parent="Canvas/RightPage/GuideRightView"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="VBox" type="VBoxContainer" parent="Canvas/RightPage/GuideRightView/RuleCard1"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Canvas/RightPage/GuideRightView/RuleCard1/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "☼ 黎明通关与夜魇降临节点"
+
+[node name="Body" type="Label" parent="Canvas/RightPage/GuideRightView/RuleCard1/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.91, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "战斗界面左上角实时显示黎明进度：推进至 80% 时夜魇首领降临，击败首领并推进至 100% 即可迎来黎明获胜。"
+autowrap_mode = 3
+
+[node name="RuleCard2" type="PanelContainer" parent="Canvas/RightPage/GuideRightView"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="VBox" type="VBoxContainer" parent="Canvas/RightPage/GuideRightView/RuleCard2"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Canvas/RightPage/GuideRightView/RuleCard2/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "△ 《灯桩结界》成圈四重收益"
+
+[node name="Body" type="Label" parent="Canvas/RightPage/GuideRightView/RuleCard2/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.91, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "定位桩投满上限自动连线成圈：① 高额净化伤害；② 聚拢引爆暗影残核爆双倍经验与灯火；③ 瞬间震碎护盾；④ 缩减其余主动武器冷却。"
+autowrap_mode = 3
+
+[node name="RuleCard3" type="PanelContainer" parent="Canvas/RightPage/GuideRightView"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoCardStyle")
+
+[node name="VBox" type="VBoxContainer" parent="Canvas/RightPage/GuideRightView/RuleCard3"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Canvas/RightPage/GuideRightView/RuleCard3/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "✦ 五级灯术 + 匹配印记 + 【觉醒契机】"
+
+[node name="Body" type="Label" parent="Canvas/RightPage/GuideRightView/RuleCard3/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.91, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "主动灯术升满 5 级且持有匹配流派印记后，击败阶段精英拾取金色【觉醒契机】宝箱即可觉醒超武（未满级时契机宝箱免费强化武器）。"
+autowrap_mode = 3
+
+[node name="TabsRow" type="Control" parent="Canvas"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 608.0
+offset_right = 1280.0
+offset_bottom = 664.0
+mouse_filter = 2
+
+[node name="TabArts" type="Button" parent="Canvas/TabsRow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 100.0
+offset_top = 2.0
+offset_right = 310.0
+offset_bottom = 50.0
+focus_neighbor_top = NodePath("../../LeftPage/EntriesScroll/EntriesGrid/Tile7")
+focus_neighbor_right = NodePath("../TabWicks")
+focus_next = NodePath("../TabWicks")
+focus_previous = NodePath("../../LeftPage/EntriesScroll/EntriesGrid/Tile8")
+focus_mode = 2
+toggle_mode = true
+button_pressed = true
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.09, 0.02, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.18, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("TabInactive")
+theme_override_styles/hover = SubResource("TabHover")
+theme_override_styles/pressed = SubResource("TabActive")
+theme_override_styles/hover_pressed = SubResource("TabActive")
+theme_override_styles/focus = SubResource("TabFocus")
+text = "◈ 主动灯术"
+
+[node name="TabWicks" type="Button" parent="Canvas/TabsRow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 326.0
+offset_top = 2.0
+offset_right = 536.0
+offset_bottom = 50.0
+focus_neighbor_left = NodePath("../TabArts")
+focus_neighbor_top = NodePath("../../LeftPage/EntriesScroll/EntriesGrid/Tile8")
+focus_neighbor_right = NodePath("../TabBestiary")
+focus_next = NodePath("../TabBestiary")
+focus_previous = NodePath("../TabArts")
+focus_mode = 2
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.09, 0.02, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.18, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("TabInactive")
+theme_override_styles/hover = SubResource("TabHover")
+theme_override_styles/pressed = SubResource("TabActive")
+theme_override_styles/hover_pressed = SubResource("TabActive")
+theme_override_styles/focus = SubResource("TabFocus")
+text = "✦ 流派灯芯"
+
+[node name="TabBestiary" type="Button" parent="Canvas/TabsRow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 700.0
+offset_top = 2.0
+offset_right = 910.0
+offset_bottom = 50.0
+focus_neighbor_left = NodePath("../TabWicks")
+focus_neighbor_top = NodePath("../../Close")
+focus_neighbor_right = NodePath("../TabGuide")
+focus_next = NodePath("../TabGuide")
+focus_previous = NodePath("../TabWicks")
+focus_mode = 2
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.09, 0.02, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.18, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("TabInactive")
+theme_override_styles/hover = SubResource("TabHover")
+theme_override_styles/pressed = SubResource("TabActive")
+theme_override_styles/hover_pressed = SubResource("TabActive")
+theme_override_styles/focus = SubResource("TabFocus")
+text = "☾ 暗影生态"
+
+[node name="TabGuide" type="Button" parent="Canvas/TabsRow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 926.0
+offset_top = 2.0
+offset_right = 1136.0
+offset_bottom = 50.0
+focus_neighbor_left = NodePath("../TabBestiary")
+focus_neighbor_top = NodePath("../../Close")
+focus_neighbor_right = NodePath("../../Close")
+focus_next = NodePath("../../Close")
+focus_previous = NodePath("../TabBestiary")
+focus_mode = 2
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.09, 0.02, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.18, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("TabInactive")
+theme_override_styles/hover = SubResource("TabHover")
+theme_override_styles/pressed = SubResource("TabActive")
+theme_override_styles/hover_pressed = SubResource("TabActive")
+theme_override_styles/focus = SubResource("TabFocus")
+text = "❖ 守夜要诀"
+
+[node name="CodexSummary" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+bbcode_enabled = true
+
+[connection signal="pressed" from="Canvas/Close" to="." method="_on_close_pressed"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile1" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile2" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile3" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile4" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile5" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile6" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile7" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile8" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile9" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile10" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile11" to="." method="_on_tile_selected"]
+[connection signal="tile_selected" from="Canvas/LeftPage/EntriesScroll/EntriesGrid/Tile12" to="." method="_on_tile_selected"]
+[connection signal="pressed" from="Canvas/TabsRow/TabArts" to="." method="_on_tab_pressed" binds= [0]]
+[connection signal="pressed" from="Canvas/TabsRow/TabWicks" to="." method="_on_tab_pressed" binds= [1]]
+[connection signal="pressed" from="Canvas/TabsRow/TabBestiary" to="." method="_on_tab_pressed" binds= [2]]
+[connection signal="pressed" from="Canvas/TabsRow/TabGuide" to="." method="_on_tab_pressed" binds= [3]]

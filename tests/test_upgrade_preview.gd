@@ -90,11 +90,17 @@ func test_synergy_wicks_and_capped_restore_use_model_values_without_mutation() -
 		"scope": 118.0,
 		"haste": 12.0,
 		"guard": 12.0,
+		"bottle": 118.0,
+		"lifesteal": 1.5,
+		"armor": 10.0,
+		"barrier": 18.0,
+		"regen": 120.0,
 	}
 	for wick: Dictionary in CONTENT.wicks:
 		var choice: Dictionary = wick.duplicate(true)
 		choice.kind = "wick"
 		var preview: Dictionary = NightUpgradePreview.build(model, choice)
+		assert_true(bool(preview.acquired), str(wick.id))
 		assert_almost_eq(preview.primary.after, expected[str(wick.id)], 0.001)
 	assert_true(model.wicks.is_empty())
 	var xing: NightSession = _model("xing_chuan")
@@ -117,7 +123,7 @@ func test_preview_copies_low_fuel_hero_depth_buildings_and_full_slot_choices() -
 		model.setup(CONTENT, hero, {"lamp": 3, "glass": 2, "workshop": 2}, 7175)
 		model.depth = 8
 		model.fuel = 20.0
-		model.wicks = {"split": 1, "burn": 1, "pull": 2, "haste": 1}
+		model.wicks = {"split": 1, "burn": 1, "pull": 2, "haste": 1, "bottle": 2, "armor": 1}
 		model.arts = {"beacon": 4, "firefly": 4, "star": 2, "orbit": 3}
 		var pull_preview: Dictionary = NightUpgradePreview.build(model,
 			_choice(CONTENT.wicks, "pull", "wick"))
@@ -132,4 +138,4 @@ func test_preview_copies_low_fuel_hero_depth_buildings_and_full_slot_choices() -
 			assert_false(bool(preview.acquired))
 		assert_eq(model.rng.state, state)
 		assert_eq(model.arts.size(), 4)
-		assert_eq(model.wicks.size(), 4)
+		assert_eq(model.wicks.size(), 6)

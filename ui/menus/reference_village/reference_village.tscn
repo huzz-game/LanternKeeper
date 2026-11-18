@@ -1,0 +1,682 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/reference_village/reference_village.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_village/art/village_shell_clean.png" id="2_shell"]
+[ext_resource type="Texture2D" path="res://ui/menus/reference_village/art/building_illustrations.png" id="3_atlas"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="4_font"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_village/village_building_card.tscn" id="5_card"]
+[ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="6_close"]
+[ext_resource type="Texture2D" path="res://ui/menus/village/village.png" id="7_bg"]
+
+[sub_resource type="AtlasTexture" id="DefaultDockArt"]
+atlas = ExtResource("3_atlas")
+region = Rect2(0, 0, 224, 122)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="PillStyle"]
+bg_color = Color(0.11, 0.08, 0.21, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.56, 0.3, 0.9)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="ThumbFrame"]
+bg_color = Color(0.08, 0.055, 0.16, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.56, 0.28, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="PipEmpty"]
+bg_color = Color(0.13, 0.1, 0.24, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.38, 0.32, 0.85)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="PipLit"]
+bg_color = Color(1, 0.78, 0.26, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.95, 0.68, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(1, 0.68, 0.16, 0.55)
+shadow_size = 4
+
+[sub_resource type="StyleBoxLine" id="DockDivider"]
+color = Color(0.76, 0.56, 0.3, 0.55)
+thickness = 1
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="RingBadge"]
+bg_color = Color(0.22, 0.15, 0.12, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.42, 0.95)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="UpgradeNormal"]
+bg_color = Color(0.76, 0.5, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.52, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+shadow_color = Color(1, 0.62, 0.12, 0.38)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="UpgradeHover"]
+bg_color = Color(0.86, 0.58, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.94, 0.68, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+shadow_color = Color(1, 0.72, 0.2, 0.5)
+shadow_size = 7
+
+[sub_resource type="StyleBoxFlat" id="UpgradePressed"]
+bg_color = Color(0.62, 0.39, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.8, 0.45, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="UpgradeDisabled"]
+bg_color = Color(0.28, 0.25, 0.31, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.45, 0.46, 0.85)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="UpgradeFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.95, 0.68, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+shadow_color = Color(1, 0.72, 0.2, 0.35)
+shadow_size = 5
+
+[sub_resource type="Theme" id="VillageTheme"]
+default_font = ExtResource("4_font")
+default_font_size = 18
+Label/colors/font_color = Color(1, 0.93, 0.75, 1)
+Label/colors/font_shadow_color = Color(0.03, 0.015, 0.06, 0.95)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
+VSeparator/styles/separator = SubResource("DockDivider")
+
+[node name="ReferenceVillage" type="Control"]
+texture_filter = 4
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("VillageTheme")
+script = ExtResource("1_script")
+
+[node name="OuterBackdrop" type="TextureRect" parent="."]
+self_modulate = Color(0.32, 0.28, 0.44, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShellArt" type="TextureRect" parent="Canvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_shell")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Canvas"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 56.0
+offset_right = 800.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(1, 0.93, 0.74, 1)
+theme_override_font_sizes/font_size = 26
+text = "萤乡 · 再点亮一扇窗"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Currencies" type="HBoxContainer" parent="Canvas"]
+layout_mode = 0
+offset_left = 874.0
+offset_top = 64.0
+offset_right = 1118.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="StardustPill" type="PanelContainer" parent="Canvas/Currencies"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PillStyle")
+
+[node name="StardustLabel" type="Label" parent="Canvas/Currencies/StardustPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+text = "✦ 0 星砂"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShardPill" type="PanelContainer" parent="Canvas/Currencies"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PillStyle")
+
+[node name="ShardLabel" type="Label" parent="Canvas/Currencies/ShardPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = "◇ 0 灯芯碎片"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" parent="Canvas" instance=ExtResource("6_close")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1122.0
+offset_top = 58.0
+offset_right = 1170.0
+offset_bottom = 106.0
+focus_neighbor_left = NodePath("../CardsGrid/Card4")
+focus_neighbor_bottom = NodePath("../CardsGrid/Card4")
+focus_next = NodePath("../CardsGrid/Card1")
+focus_previous = NodePath("../Dock/UpgradeButton")
+tooltip_text = "关闭萤乡建设，回到主菜单"
+accessibility_name = "关闭萤乡建设"
+
+[node name="CardsGrid" type="GridContainer" parent="Canvas"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 123.0
+offset_top = 120.0
+offset_right = 1158.0
+offset_bottom = 548.0
+theme_override_constants/h_separation = 17
+theme_override_constants/v_separation = 14
+columns = 4
+
+[node name="Card1" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../Close")
+focus_neighbor_top = NodePath("../../Close")
+focus_neighbor_right = NodePath("../Card2")
+focus_neighbor_bottom = NodePath("../Card5")
+focus_next = NodePath("../Card2")
+focus_previous = NodePath("../../Close")
+
+[node name="Card2" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Card1")
+focus_neighbor_top = NodePath("../../Close")
+focus_neighbor_right = NodePath("../Card3")
+focus_neighbor_bottom = NodePath("../Card6")
+focus_next = NodePath("../Card3")
+focus_previous = NodePath("../Card1")
+
+[node name="Card3" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Card2")
+focus_neighbor_top = NodePath("../../Close")
+focus_neighbor_right = NodePath("../Card4")
+focus_neighbor_bottom = NodePath("../Card7")
+focus_next = NodePath("../Card4")
+focus_previous = NodePath("../Card2")
+
+[node name="Card4" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Card3")
+focus_neighbor_top = NodePath("../../Close")
+focus_neighbor_right = NodePath("../../Close")
+focus_neighbor_bottom = NodePath("../Card8")
+focus_next = NodePath("../Card5")
+focus_previous = NodePath("../Card3")
+
+[node name="Card5" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Card4")
+focus_neighbor_top = NodePath("../Card1")
+focus_neighbor_right = NodePath("../Card6")
+focus_neighbor_bottom = NodePath("../../Dock/UpgradeButton")
+focus_next = NodePath("../Card6")
+focus_previous = NodePath("../Card4")
+
+[node name="Card6" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Card5")
+focus_neighbor_top = NodePath("../Card2")
+focus_neighbor_right = NodePath("../Card7")
+focus_neighbor_bottom = NodePath("../../Dock/UpgradeButton")
+focus_next = NodePath("../Card7")
+focus_previous = NodePath("../Card5")
+
+[node name="Card7" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Card6")
+focus_neighbor_top = NodePath("../Card3")
+focus_neighbor_right = NodePath("../Card8")
+focus_neighbor_bottom = NodePath("../../Dock/UpgradeButton")
+focus_next = NodePath("../Card8")
+focus_previous = NodePath("../Card6")
+
+[node name="Card8" parent="Canvas/CardsGrid" instance=ExtResource("5_card")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Card7")
+focus_neighbor_top = NodePath("../Card4")
+focus_neighbor_right = NodePath("../../Dock/UpgradeButton")
+focus_neighbor_bottom = NodePath("../../Dock/UpgradeButton")
+focus_next = NodePath("../../Dock/UpgradeButton")
+focus_previous = NodePath("../Card7")
+
+[node name="Dock" type="HBoxContainer" parent="Canvas"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 582.0
+offset_right = 1156.0
+offset_bottom = 660.0
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ThumbBox" type="PanelContainer" parent="Canvas/Dock"]
+clip_children = 2
+custom_minimum_size = Vector2(108, 66)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ThumbFrame")
+
+[node name="DockArt" type="TextureRect" parent="Canvas/Dock/ThumbBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("DefaultDockArt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TitlePips" type="VBoxContainer" parent="Canvas/Dock"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="DockTitle" type="Label" parent="Canvas/Dock/TitlePips"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.74, 1)
+theme_override_font_sizes/font_size = 21
+text = "灯铺"
+
+[node name="PipsRow" type="HBoxContainer" parent="Canvas/Dock/TitlePips"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Pip1" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip1"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip2" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip3" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip3"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip4" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip4"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip5" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip5"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip6" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip6"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip7" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip7"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip8" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip8"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip9" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip9"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Pip10" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow"]
+custom_minimum_size = Vector2(20, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipEmpty")
+
+[node name="On" type="Panel" parent="Canvas/Dock/TitlePips/PipsRow/Pip10"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PipLit")
+
+[node name="Divider" type="VSeparator" parent="Canvas/Dock"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="PreviewBox" type="HBoxContainer" parent="Canvas/Dock"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RingIcon" type="Panel" parent="Canvas/Dock/PreviewBox"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("RingBadge")
+
+[node name="Glyph" type="Label" parent="Canvas/Dock/PreviewBox/RingIcon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.48, 1)
+theme_override_font_sizes/font_size = 18
+text = "◎"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PreviewLabel" type="Label" parent="Canvas/Dock/PreviewBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 20
+text = "光域加成  +0% → +3%"
+vertical_alignment = 1
+
+[node name="UpgradeButton" type="Button" parent="Canvas/Dock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(226, 52)
+layout_mode = 2
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../../CardsGrid/Card8")
+focus_neighbor_top = NodePath("../../CardsGrid/Card8")
+focus_neighbor_right = NodePath("../../Close")
+focus_neighbor_bottom = NodePath("../../Close")
+focus_next = NodePath("../../Close")
+focus_previous = NodePath("../../CardsGrid/Card8")
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.22, 0.1, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.18, 0.08, 0.01, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.08, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.06, 0.01, 1)
+theme_override_colors/font_disabled_color = Color(0.75, 0.72, 0.76, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("UpgradeNormal")
+theme_override_styles/hover = SubResource("UpgradeHover")
+theme_override_styles/pressed = SubResource("UpgradePressed")
+theme_override_styles/disabled = SubResource("UpgradeDisabled")
+theme_override_styles/focus = SubResource("UpgradeFocus")
+text = "✦ 20 点亮升级"
+
+[connection signal="pressed" from="Canvas/Close" to="." method="_on_close_pressed"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card1" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card1" to="." method="_on_card_focused"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card2" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card2" to="." method="_on_card_focused"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card3" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card3" to="." method="_on_card_focused"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card4" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card4" to="." method="_on_card_focused"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card5" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card5" to="." method="_on_card_focused"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card6" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card6" to="." method="_on_card_focused"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card7" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card7" to="." method="_on_card_focused"]
+[connection signal="building_activated" from="Canvas/CardsGrid/Card8" to="." method="_on_card_activated"]
+[connection signal="building_focused" from="Canvas/CardsGrid/Card8" to="." method="_on_card_focused"]
+[connection signal="pressed" from="Canvas/Dock/UpgradeButton" to="." method="_on_upgrade_pressed"]

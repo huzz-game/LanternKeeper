@@ -1,28 +1,33 @@
-// Small focus brackets in the card's existing corner margin; no texture-wide lift.
+// 贴合卡牌自身雕花边框 Alpha 轮廓的暖金高亮，取代在缩放贴图上错位的 VERTEX 折角。
 shader_type canvas_item;
 
 uniform float focus_amount : hint_range(0.0, 1.0, 0.01) = 0.0;
-uniform vec4 focus_color : source_color = vec4(1.0, 0.86, 0.4, 1.0);
+uniform vec4 focus_color : source_color = vec4(1.0, 0.88, 0.42, 1.0);
 uniform vec2 frame_size = vec2(276.0, 390.0);
 
-varying vec2 card_position;
 varying vec4 canvas_tint;
 
 void vertex() {
-	card_position = VERTEX;
 	canvas_tint = COLOR;
 }
 
 void fragment() {
-	vec2 corner = min(card_position, frame_size - card_position);
-	vec2 horizontal = abs(corner - vec2(16.0, 9.0)) - vec2(7.0, 1.0);
-	vec2 vertical = abs(corner - vec2(9.0, 16.0)) - vec2(1.0, 7.0);
-	float edge = min(max(horizontal.x, horizontal.y), max(vertical.x, vertical.y));
-	float outline = 1.0 - smoothstep(1.0, 2.0, edge);
-	float stroke = 1.0 - smoothstep(-0.5, 0.5, edge);
-	vec3 marker = mix(vec3(0.12, 0.065, 0.025), focus_color.rgb, stroke);
-	float amount = outline * focus_amount * focus_color.a;
-	COLOR.rgb = mix(COLOR.rgb, marker * canvas_tint.rgb, amount);
-	// The existing atlas margin is transparent: give only the marker its own alpha.
-	COLOR.a = max(COLOR.a, amount * canvas_tint.a);
+	vec4 base = texture(TEXTURE, UV);
+	float unused_guard = frame_size.x * 0.0;
+	if (focus_amount > 0.001 && base.a > 0.02) {
+		vec2 step_uv = TEXTURE_PIXEL_SIZE * (5.5 + unused_guard);
+		float a_n = texture(TEXTURE, UV + vec2(0.0, -step_uv.y)).a;
+		float a_s = texture(TEXTURE, UV + vec2(0.0, step_uv.y)).a;
+		float a_e = texture(TEXTURE, UV + vec2(step_uv.x, 0.0)).a;
+		float a_w = texture(TEXTURE, UV + vec2(-step_uv.x, 0.0)).a;
+		float a_ne = texture(TEXTURE, UV + vec2(step_uv.x, -step_uv.y) * 0.707).a;
+		float a_nw = texture(TEXTURE, UV + vec2(-step_uv.x, -step_uv.y) * 0.707).a;
+		float a_se = texture(TEXTURE, UV + vec2(step_uv.x, step_uv.y) * 0.707).a;
+		float a_sw = texture(TEXTURE, UV + vec2(-step_uv.x, step_uv.y) * 0.707).a;
+		float min_neighbor = min(min(min(a_n, a_s), min(a_e, a_w)), min(min(a_ne, a_nw), min(a_se, a_sw)));
+		float rim = smoothstep(0.04, 0.82, base.a - min_neighbor);
+		vec3 lifted = base.rgb * (1.0 + 0.13 * focus_amount);
+		base.rgb = mix(lifted, focus_color.rgb, clamp(rim * 0.85 * focus_amount, 0.0, 0.92));
+	}
+	COLOR = base * canvas_tint;
 }

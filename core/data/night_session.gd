@@ -1,9 +1,9 @@
 class_name NightSession
 extends RefCounted
-## 单局数据与构筑规则，不写入永久存档。
+## 单局数据与构筑规则（对标无尽狂潮有限牌库、觉醒契机与分段成长），不写入永久存档。
 
 const MAX_ACTIVE_ARTS: int = 4
-const MAX_SYNERGY_WICKS: int = 4
+const MAX_SYNERGY_WICKS: int = 6
 
 var content: NightContent
 var character: Dictionary = {}
@@ -20,6 +20,11 @@ var charge: float = 0.0
 var level: int = 1
 var xp: int = 0
 var pending_levels: int = 0
+var pending_catalysts: int = 0
+var opening_catalyst: bool = false
+var pinnacle_power: int = 0
+var pinnacle_haste: int = 0
+var bonus_stardust: int = 0
 var kills: int = 0
 var loops: int = 0
 var max_bloom: float = 0.0
@@ -61,11 +66,47 @@ func rank(id: String) -> int:
 
 func wick_max_rank(id: String) -> int:
 	var entry: Dictionary = content.find_entry(content.wicks, id) if content != null else {}
-	return int(entry.get("max_rank", 3)) if not entry.is_empty() else 5
+	return int(entry.get("max_rank", 5)) if not entry.is_empty() else 5
 
 
 func max_health() -> float:
-	return float(character.get("health", 100.0)) + rank("hearth") * 20.0 + building("clinic") * 6.0
+	return float(character.get("health", 100.0)) \
+		+ (rank("hearth") + rank("regen")) * 20.0 + building("clinic") * 6.0
+
+
+func health_regen() -> float:
+	return 0.8 * rank("regen")
+
+
+func lifesteal_heal() -> float:
+	return 1.5 * rank("lifesteal")
+
+
+func lifesteal_boss_chance() -> float:
+	return minf(0.5, 0.08 * rank("lifesteal"))
+
+
+func armor_reduction() -> float:
+	var r: int = rank("armor")
+	return 0.0 if r <= 0 else minf(0.55, 0.10 + 0.08 * (r - 1))
+
+
+func thorns_damage() -> float:
+	return 18.0 * rank("armor") * brightness()
+
+
+func barrier_max_shield() -> float:
+	var r: int = rank("barrier")
+	return 0.0 if r <= 0 else (18.0 + 14.0 * (r - 1))
+
+
+func barrier_recharge_delay() -> float:
+	var base: float = content.barrier_recharge_delay if content != null else 6.0
+	return maxf(3.5, base - 0.5 * maxi(0, rank("barrier") - 1))
+
+
+func pickup_magnet_multiplier() -> float:
+	return 1.0 + 0.12 * rank("bottle")
 
 
 func max_fuel() -> float:
@@ -119,7 +160,7 @@ func beacon_duration() -> float:
 
 func extra_projectiles() -> int:
 	var r: int = rank("split")
-	return (1 if r >= 1 else 0) + (1 if r >= 3 else 0)
+	return (1 if r >= 1 else 0) + (1 if r >= 3 else 0) + (1 if r >= 5 else 0)
 
 
 func beacon_limit(art_rank: int = 1) -> int:
@@ -128,12 +169,17 @@ func beacon_limit(art_rank: int = 1) -> int:
 
 
 func pierce_bonus() -> int:
-	return 1 if rank("scope") > 0 else 0
+	var r: int = rank("scope")
+	return (1 if r >= 1 else 0) + (1 if r >= 3 else 0) + (1 if r >= 5 else 0)
 
 
 func burn_chance() -> float:
 	var r: int = rank("burn")
-	return 0.0 if r <= 0 else minf(0.5, 0.10 + 0.10 * r)
+	return 0.0 if r <= 0 else minf(0.65, 0.10 + 0.10 * r)
+
+
+func burn_damage_multiplier() -> float:
+	return 1.0 + 0.20 * maxi(0, rank("burn") - 1)
 
 
 func pull_bonus() -> float:
@@ -142,7 +188,8 @@ func pull_bonus() -> float:
 
 func haste_bonus() -> float:
 	var r: int = rank("haste")
-	return 0.0 if r <= 0 else (0.12 + 0.10 * (r - 1))
+	var base_haste: float = 0.0 if r <= 0 else (0.12 + 0.10 * (r - 1))
+	return base_haste + 0.06 * pinnacle_haste
 
 
 func haste_refund_chance() -> float:
@@ -153,6 +200,11 @@ func haste_refund_chance() -> float:
 func guard_shield_amount() -> float:
 	var r: int = rank("guard")
 	return 0.0 if r <= 0 else (12.0 + 8.0 * (r - 1))
+
+
+func guard_speed_duration() -> float:
+	var r: int = rank("guard")
+	return 0.0 if r <= 0 else (2.5 + 0.5 * (r - 1))
 
 
 func ah_ying_proc_chance() -> float:
@@ -177,6 +229,13 @@ func xing_chuan_crit_multiplier() -> float:
 
 func tong_hu_max_shield() -> float:
 	return 25.0 + 5.0 * maxi(0, level - 1)
+
+
+func enemy_health_multiplier(is_boss: bool = false) -> float:
+	var p: float = clampf(dawn / 0.8, 0.0, 1.25)
+	var curve: float = 1.0 + 1.1 * p + 2.7 * p * p
+	var boss_mult: float = 1.55 if is_boss else 1.0
+	return curve * boss_mult * (1.0 + float(depth - 1) * 0.22)
 
 
 func active_synergy_tags() -> Array[String]:
@@ -211,7 +270,12 @@ func can_awaken_art(art: Dictionary) -> bool:
 
 
 static func xp_required(for_level: int) -> int:
-	return floori(5.0 + 8.0 * for_level + 0.6 * for_level * for_level)
+	if for_level <= 6:
+		return floori(5.0 + 8.0 * for_level + 1.2 * for_level * for_level)
+	if for_level <= 18:
+		var d: float = float(for_level - 6)
+		return floori(96.0 + 28.0 * d + 5.5 * d * d)
+	return floori(1224.0 * pow(1.15, float(for_level - 18)))
 
 
 func add_xp(amount: int) -> void:
@@ -223,13 +287,15 @@ func add_xp(amount: int) -> void:
 
 
 func experience_multiplier() -> float:
-	return 1.0 + rank("bottle") * content.bottle_experience_gain
+	var gain: float = content.bottle_experience_gain if content != null else 0.18
+	return 1.0 + rank("bottle") * gain
 
 
 func power_multiplier() -> float:
 	var split_r: int = rank("split")
 	var split_bonus: float = 0.08 * maxi(0, split_r - 1)
-	return 1.0 + rank("ribbon") * content.ribbon_power_gain + split_bonus
+	return 1.0 + rank("ribbon") * content.ribbon_power_gain \
+		+ split_bonus + 0.08 * pinnacle_power
 
 
 func cooldown_multiplier() -> float:
@@ -268,19 +334,17 @@ func choices() -> Array[Dictionary]:
 	var pool: Array[Dictionary] = []
 	var weights: PackedFloat32Array = PackedFloat32Array()
 	var result: Array[Dictionary] = []
-	for art: Dictionary in content.arts:
-		if can_awaken_art(art):
-			var evolution: Dictionary = art.duplicate(true)
-			evolution["kind"] = "awaken"
-			evolution["description"] = str(art.get("awaken_description", art.description))
-			result.append(evolution)
 	var owned_tags: Array[String] = active_synergy_tags()
 	for art: Dictionary in content.arts:
 		var id: String = str(art.id)
-		if arts.get(id, 0) < 5 and (arts.has(id) or arts.size() < MAX_ACTIVE_ARTS):
+		var current_rank: int = arts.get(id, 0)
+		var remaining_cards: int = 5 - current_rank
+		if remaining_cards > 0 and (arts.has(id) or arts.size() < MAX_ACTIVE_ARTS):
 			var card: Dictionary = art.duplicate(true)
 			card["kind"] = "art"
-			var weight: float = 1.45 if arts.has(id) else 1.15
+			card["is_new"] = not arts.has(id)
+			var weight: float = (1.45 if arts.has(id) else 1.10) \
+				* (0.7 + 0.06 * remaining_cards)
 			var art_tags: Variant = art.get("tags", [])
 			if art_tags is Array:
 				for t: Variant in art_tags:
@@ -290,11 +354,14 @@ func choices() -> Array[Dictionary]:
 			weights.append(weight)
 	for wick: Dictionary in content.wicks:
 		var id: String = str(wick.id)
-		var cap: int = int(wick.get("max_rank", 3))
-		if rank(id) < cap and (wicks.has(id) or wicks.size() < MAX_SYNERGY_WICKS):
+		var cap: int = int(wick.get("max_rank", 5))
+		var remaining_cards: int = cap - rank(id)
+		if remaining_cards > 0 and (wicks.has(id) or wicks.size() < MAX_SYNERGY_WICKS):
 			var card: Dictionary = wick.duplicate(true)
 			card["kind"] = "wick"
-			var weight: float = 1.1 if wicks.has(id) else 0.95
+			card["is_new"] = not wicks.has(id)
+			var weight: float = (1.15 if wicks.has(id) else 0.95) \
+				* (0.7 + 0.06 * remaining_cards)
 			for aid: String in arts:
 				var art_entry: Dictionary = content.find_entry(content.arts, aid)
 				if str(art_entry.get("wick", "")) == id:
@@ -306,10 +373,85 @@ func choices() -> Array[Dictionary]:
 		result.append(pool[index])
 		pool.remove_at(index)
 		weights.remove_at(index)
-	if result.size() < 3:
-		result.append({"id": "heal", "name": "暖光", "icon": "♥",
-			"kind": "restore", "tags": ["guard"], "description": "回复 30 生命与灯火"})
+	_append_pinnacle_fallbacks(result)
 	return result.slice(0, 3)
+
+
+func catalyst_choices() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for art: Dictionary in content.arts:
+		if can_awaken_art(art):
+			var evolution: Dictionary = art.duplicate(true)
+			evolution["kind"] = "awaken"
+			evolution["is_new"] = false
+			evolution["description"] = str(art.get("awaken_description", art.description))
+			result.append(evolution)
+	if result.size() < 3:
+		var skill_pool: Array[Dictionary] = []
+		var skill_weights: PackedFloat32Array = PackedFloat32Array()
+		for art: Dictionary in content.arts:
+			var id: String = str(art.id)
+			if arts.has(id) and arts[id] < 5:
+				var card: Dictionary = art.duplicate(true)
+				card["kind"] = "art"
+				card["is_new"] = false
+				skill_pool.append(card)
+				skill_weights.append(2.5)
+			elif not arts.has(id) and arts.size() < MAX_ACTIVE_ARTS:
+				var new_card: Dictionary = art.duplicate(true)
+				new_card["kind"] = "art"
+				new_card["is_new"] = true
+				skill_pool.append(new_card)
+				skill_weights.append(1.1)
+		while result.size() < 3 and not skill_pool.is_empty():
+			var idx: int = _pick_weighted_index(skill_weights)
+			result.append(skill_pool[idx])
+			skill_pool.remove_at(idx)
+			skill_weights.remove_at(idx)
+	if result.size() < 3:
+		var wick_pool: Array[Dictionary] = []
+		var wick_weights: PackedFloat32Array = PackedFloat32Array()
+		for wick: Dictionary in content.wicks:
+			var wid: String = str(wick.id)
+			var cap: int = int(wick.get("max_rank", 5))
+			if rank(wid) < cap and (wicks.has(wid) or wicks.size() < MAX_SYNERGY_WICKS):
+				var wcard: Dictionary = wick.duplicate(true)
+				wcard["kind"] = "wick"
+				wcard["is_new"] = not wicks.has(wid)
+				var w: float = 1.2 if wicks.has(wid) else 0.9
+				for aid: String in arts:
+					if arts[aid] >= 5 and not awakened.has(aid):
+						var a_entry: Dictionary = content.find_entry(content.arts, aid)
+						if str(a_entry.get("wick", "")) == wid:
+							w += 3.0
+				wick_pool.append(wcard)
+				wick_weights.append(w)
+		while result.size() < 3 and not wick_pool.is_empty():
+			var widx: int = _pick_weighted_index(wick_weights)
+			result.append(wick_pool[widx])
+			wick_pool.remove_at(widx)
+			wick_weights.remove_at(widx)
+	_append_pinnacle_fallbacks(result)
+	return result.slice(0, 3)
+
+
+func _append_pinnacle_fallbacks(result: Array[Dictionary]) -> void:
+	if result.size() < 3 and (health < max_health() - 1.0 or fuel < max_fuel() - 5.0):
+		result.append({"id": "heal", "name": "暖光", "icon": "♥",
+			"kind": "restore", "is_new": false, "tags": ["guard"],
+			"description": "回复 35 生命与灯火"})
+	var boons: Array[Dictionary] = [
+		{"id": "boon_power", "name": "余烬增幅", "icon": "✦",
+			"kind": "boon", "is_new": false, "tags": ["burn"], "description": "全伤害 +8%"},
+		{"id": "boon_haste", "name": "星轨提速", "icon": "⚡",
+			"kind": "boon", "is_new": false, "tags": ["haste"], "description": "技能急速 +6%"},
+		{"id": "boon_dust", "name": "凝结星砂", "icon": "★",
+			"kind": "boon", "is_new": false, "tags": ["link"], "description": "本局额外星砂 +12"},
+	]
+	var b_idx: int = 0
+	while result.size() < 3 and b_idx < boons.size():
+		result.append(boons[b_idx])
+		b_idx += 1
 
 
 func _pick_weighted_index(weights: PackedFloat32Array) -> int:
@@ -335,21 +477,34 @@ func apply_choice(card: Dictionary) -> void:
 			var cap: int = wick_max_rank(id)
 			if wicks.has(id) or wicks.size() < MAX_SYNERGY_WICKS:
 				wicks[id] = mini(cap, rank(id) + 1)
-				if id == "hearth":
+				if id in ["hearth", "regen"]:
 					health = minf(max_health(), health + 20.0)
 		"awaken":
 			awakened[id] = true
 		"lens":
 			lens = id
 		"restore":
-			health = minf(max_health(), health + 30.0)
-			fuel = minf(max_fuel(), fuel + 30.0)
-	pending_levels = maxi(0, pending_levels - 1)
+			health = minf(max_health(), health + 35.0)
+			fuel = minf(max_fuel(), fuel + 35.0)
+		"boon":
+			match id:
+				"boon_power":
+					pinnacle_power += 1
+				"boon_haste":
+					pinnacle_haste += 1
+				"boon_dust":
+					bonus_stardust += 12
+	if opening_catalyst:
+		pending_catalysts = maxi(0, pending_catalysts - 1)
+		opening_catalyst = false
+	else:
+		pending_levels = maxi(0, pending_levels - 1)
 
 
 func reward(victory: bool) -> int:
 	var loop_bonus: float = mini(40, loops * 4)
 	var base: float = 10.0 + 0.3 * pow(float(kills), 0.8) + maxf(40.0 * max_bloom, loop_bonus)
 	base += 30.0 if victory else 0.0
-	return maxi(1, roundi(base * (1.0 + 0.2 * (depth - 1)) \
+	var scaled: int = maxi(1, roundi(base * (1.0 + 0.2 * (depth - 1)) \
 		* (2.2 if long_night else 1.0) * (1.0 if victory else maxf(0.15, dawn * 0.6))))
+	return scaled + bonus_stardust

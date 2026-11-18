@@ -15,12 +15,14 @@ var _active_tags: Array[String] = []
 var _last_hud: Dictionary = {}
 var _flight_tween: Tween
 var _active_page: String = "menu"
+var _last_hovered_control: Control = null
+var codex: RichTextLabel
 
 @onready var backdrop: TextureRect = $Backdrop
 @onready var currency: Label = %Currency
 @onready var status: Label = %Status
-@onready var shop_cards: GridContainer = %ShopCards
-@onready var codex: RichTextLabel = %Codex
+@onready var shop_view: ReferenceVillage = $Shop
+@onready var codex_view: ReferenceCodex = $Book
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var fuel_bar: ProgressBar = %FuelBar
 @onready var xp_bar: ProgressBar = %XPBar
@@ -57,6 +59,7 @@ func _ready() -> void:
 		_slots.append(child as NightAbilitySlot)
 	for pin: Node in $HUD/ReferenceLayout/SynergyPins.get_children():
 		_tag_pins.append(pin as TextureRect)
+	codex = codex_view.get_summary_node()
 	_pages = {"menu": $Menu, "prepare": $Prepare, "shop": $Shop,
 		"codex": $Book, "settings": $Options, "hud": $HUD,
 		"upgrade": $Upgrade, "pause": $Pause, "result": $Result}
@@ -67,7 +70,14 @@ func _process(delta: float) -> void:
 	touch_actions.visible = touch_controls.is_visible_in_tree()
 	_notice_left = maxf(0.0, _notice_left - delta)
 	notice.visible = _notice_left > 0.0 and _active_page not in [
-		"upgrade", "pause", "result", "settings"]
+		"upgrade", "pause", "result", "settings", "shop", "codex"]
+	var hovered_ctrl: Control = get_viewport().gui_get_hovered_control()
+	if hovered_ctrl != _last_hovered_control:
+		_last_hovered_control = hovered_ctrl
+		if hovered_ctrl is BaseButton and not (hovered_ctrl as BaseButton).disabled:
+			AudioManager.play_sfx(&"ui_hover", 0.05)
+		elif hovered_ctrl is HSlider and (hovered_ctrl as HSlider).editable:
+			AudioManager.play_sfx(&"ui_hover", 0.05)
 
 
 func show_page(page: String, keep_world: bool = false) -> void:
@@ -75,11 +85,12 @@ func show_page(page: String, keep_world: bool = false) -> void:
 	if rich_tooltip != null:
 		rich_tooltip.dismiss()
 	touch_controls.call("set_gameplay_enabled", page == "hud")
-	if page in ["upgrade", "pause", "result", "settings"]:
+	if page in ["upgrade", "pause", "result", "settings", "shop", "codex"]:
 		notice.hide()
 	for key: String in _pages:
 		_pages[key].visible = key == page or (keep_world and key == "hud" and page != "upgrade")
-	backdrop.visible = not keep_world and page not in ["hud", "menu", "prepare"]
+	backdrop.visible = not keep_world and page not in [
+		"hud", "menu", "prepare", "shop", "codex", "settings", "result"]
 	currency.visible = backdrop.visible
 	status.visible = backdrop.visible
 	match page:
@@ -94,9 +105,9 @@ func show_page(page: String, keep_world: bool = false) -> void:
 		"settings":
 			options_view.call("focus_default")
 		"codex":
-			%BookBack.grab_focus()
+			codex_view.focus_default()
 		"shop":
-			%ShopBack.grab_focus()
+			shop_view.focus_default()
 
 
 func post_notice(text: String) -> void:
@@ -112,6 +123,14 @@ func present_profile(stardust: int, shards: int) -> void:
 
 func present_prepare(data: Dictionary) -> void:
 	$Prepare.call("fill", data)
+
+
+func present_shop(data: Dictionary) -> void:
+	shop_view.fill(data)
+
+
+func present_codex(data: Dictionary) -> void:
+	codex_view.fill(data)
 
 
 func present_choices(cards: Array[Dictionary], rerolls: int,
@@ -207,6 +226,7 @@ func _on_slot_hover_changed(hovered: bool, slot: Control, item_id: String) -> vo
 	var payload: Dictionary = details_map.get(item_id, {}) \
 		if details_map.get(item_id) is Dictionary else {}
 	if not payload.is_empty():
+		AudioManager.play_sfx(&"ui_hover", 0.05)
 		var local_rect: Rect2 = Rect2(slot.global_position - $HUD/ReferenceLayout.global_position,
 			slot.size)
 		rich_tooltip.present_card(local_rect, payload)
@@ -220,6 +240,7 @@ func _on_passive_hover_changed(hovered: bool, slot: Control) -> void:
 		if _last_hud.get("passive_state") is Dictionary else {}
 	if pstate.is_empty():
 		return
+	AudioManager.play_sfx(&"ui_hover", 0.05)
 	var hero_id: String = str(pstate.get("hero_id", "ah_ying"))
 	var local_rect: Rect2 = Rect2(slot.global_position - $HUD/ReferenceLayout.global_position,
 		slot.size)
@@ -246,6 +267,7 @@ func _on_tag_pin_hover(hovered: bool, pin_index: int) -> void:
 	if not hovered or _active_page != "hud" or pin_index < 0 or pin_index >= _active_tags.size():
 		rich_tooltip.dismiss()
 		return
+	AudioManager.play_sfx(&"ui_hover", 0.05)
 	var tag: String = _active_tags[pin_index]
 	var pin: Control = _tag_pins[pin_index]
 	var local_rect: Rect2 = Rect2(pin.global_position - $HUD/ReferenceLayout.global_position,
@@ -262,6 +284,7 @@ func _on_hud_hover(hovered: bool, zone: String) -> void:
 	if not hovered or _active_page != "hud" or _last_hud.is_empty():
 		rich_tooltip.dismiss()
 		return
+	AudioManager.play_sfx(&"ui_hover", 0.05)
 	match zone:
 		"dawn":
 			var dawn_v: float = clampf(float(_last_hud.get("dawn", 0.0)), 0.0, 1.0)

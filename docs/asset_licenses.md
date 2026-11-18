@@ -205,3 +205,20 @@ PixelLab 商用来源复核（2026-11-18）：[官方服务条款](https://www.p
 - `ui/night/art/hud_v0_6.png`、`ui/common/rich_tooltip/art/tooltip_frame.png`、
   `ui/level_up/reference_upgrade/art/card_frames_v0_6.png`、`assets/vfx/icons/beacon.png`、
   `assets/vfx/synergy_badges.png`：基于用户确认的 v0.6 视觉方向由内置 `image-generator` 预生成静态图像并经离线扣图与既有 `reference_hud.png` 顶部经验条/暂停钮/右下技能钮合成；不含任何第三方受版权保护素材，Steam 发行时统一纳入预生成 AI 图像内容披露范围。
+- `ui/common/build_dock/art/build_dock_panel.png`：从项目内已登记的 `ui/night/art/hud_v0_6.png` 底座区域离线裁切并补齐下沿胡桃木包边生成的选卡构筑预览底座切片，未引入外部或新生成素材。
+
+### 2026-11-18 Google Flow Music（Lyria 3.5）分场景 BGM 与合批切片音效库
+
+由用户本人的 **Google Flow Music (`flowmusic.app`, Lyria 3.5 纯器乐模式)** 会话 `0720123e-a7a3-40bb-adb6-1485ec8bd772` 生成，并经离线节拍对齐无缝循环处理与瞬态过零切片生成：
+
+| 工程内路径 | 来源曲目 ID | 规格与用途 |
+|---|---|---|
+| `res://assets/audio/music/bgm_menu.wav` | `0b2a5701-9f26-4168-8c66-cd99cff20672` | 85 BPM 钢片琴/竖琴夜林序曲（主菜单循环 BGM，QOA 压缩） |
+| `res://assets/audio/music/bgm_village.wav` | `b3bbb208-b298-4b65-8cd3-7de67c9a7803` | 96 BPM 木吉他/木笛温暖营地曲（萤乡/整备/图鉴循环 BGM，QOA 压缩） |
+| `res://assets/audio/music/bgm_meadow.wav` | `1141103a-e196-4a50-950c-d519858d024b` | 128 BPM 轻快拨弦奇幻战斗曲（萤火草坡战斗循环 BGM，QOA 压缩） |
+| `res://assets/audio/music/bgm_crystal.wav` | `9f56e558-4578-448a-bb96-8b908d145c19` | 132 BPM 琉璃马林巴地底战斗曲（晶石洞战斗循环 BGM，QOA 压缩） |
+| `res://assets/audio/music/bgm_boss.wav` | `ca99dc69-db7a-4875-988a-76005c7a9843` | 148 BPM 急促弦乐战鼓首领决战曲（夜魇首领战循环 BGM，QOA 压缩） |
+| `res://assets/audio/sfx/{ui_hover,ui_click,card_select,card_reroll,level_up,awaken}.wav` | `ceab6837-0bfa-4908-98fb-632021a21647` | 从合批 UI 音轨离线瞬态检测裁剪：悬停轻拂、按钮点击、选卡清脆定音、木骰重抽、升级琶音、超武觉醒与契机钟鸣 |
+| `res://assets/audio/sfx/{wpn_firefly,wpn_beacon_stake,wpn_beacon_loop,wpn_pulse,wpn_star,wpn_prism,wpn_dandelion,hit,shield_break,player_hurt}.wav` | `a1a023a8-c4b3-40a5-8ebf-a609c894beef`（辅以 UI 泛音层叠） | 从合批战斗音轨离线瞬态裁剪：萤弹、灯桩落点、灯桩成圈净化、光脉冲击、回旋星破空、光棱折射、星絮爆散、怪物受击、破盾碎裂与角色受击 |
+
+Steam 商店问卷与发行说明中统一纳入预生成 AI 音乐/音效披露范围。

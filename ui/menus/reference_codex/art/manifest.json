@@ -1,0 +1,19 @@
+{
+	"date": "2026-11-18",
+	"approved_reference": "res://docs/production/reference/codex_v0_6_target.jpg",
+	"approved_reference_sha256": "8efc46801f1efd63e5d730ec81a915f280ed29a49e4c41ab6ba7e831a1847cb4",
+	"assets": [
+		{
+			"file": "codex_book_clean.png",
+			"size": [1280, 720],
+			"sha256": "c688954803d863eb0f5c04f67bd90713676c72f856a745d9a5bee3c42d502e37",
+			"purpose": "Text-free, widget-free open walnut-wood & brass grimoire shell over floating-village night backdrop"
+		},
+		{
+			"file": "tactical_inset.png",
+			"size": [532, 106],
+			"sha256": "6c6745ed12d2927085c659eea4f99dfc8d5d0f9a6f1de970b7fc3c7faff8c4c2",
+			"purpose": "Text-free cobblestone triangle lantern-barrier battlefield diagram inset"
+		}
+	]
+}

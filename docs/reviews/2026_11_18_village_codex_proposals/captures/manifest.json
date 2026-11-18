@@ -1,0 +1,18 @@
+{
+	"captures": [
+		"village_focused.png",
+		"village_fixture.png",
+		"codex_tab0_arts.png",
+		"codex_tab1_wicks.png",
+		"codex_tab2_bestiary.png",
+		"codex_tab3_guide.png"
+	],
+	"renderer": "gl_compatibility",
+	"scene": "res://game/night/lantern_keeper.tscn",
+	"seed": null,
+	"state": "Menu -> Shop / Codex controlled profile fixture in real integrated LanternKeeper",
+	"viewport": [
+		2940,
+		1846
+	]
+}

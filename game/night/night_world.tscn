@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://entities/pickups/street_lamp/street_lamp.tscn" id="10"]
 [ext_resource type="Texture2D" path="res://stages/meadow/world_props.png" id="11_uqp6j"]
 [ext_resource type="Script" path="res://entities/player/ah_ying/lantern_hero.gd" id="14_xje4w"]
+[ext_resource type="PackedScene" path="res://entities/pickups/catalyst/catalyst_chest.tscn" id="15_cat"]
 
 [node name="NightWorld" type="Node2D" unique_id=383855494]
 y_sort_enabled = true
@@ -113,6 +114,13 @@ script = ExtResource("5")
 scene = ExtResource("8")
 initial_size = 400
 grow = false
+
+[node name="CatalystPool" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("5")
+scene = ExtResource("15_cat")
+initial_size = 16
+grow = true
 
 [node name="ShotPool" type="Node2D" parent="." unique_id=871865557]
 script = ExtResource("5")

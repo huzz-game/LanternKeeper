@@ -1,0 +1,22 @@
+{
+	"date": "2026-11-18",
+	"approved_reference": "res://docs/production/reference/village_v0_6_target.jpg",
+	"approved_reference_sha256": "d00f46aac448340d8dbafb35d8f0d0f24844a1a8c95c7fbed83d207fc2d97bf2",
+	"assets": [
+		{
+			"file": "village_shell_clean.png",
+			"size": [1280, 720],
+			"sha256": "2bac55f4b1d996d0604e3fd942f634c6847bf0eb0b47cec45e18e9518c470c41",
+			"purpose": "Text-free, widget-free walnut-brass outer frame, header plaque, bottom dock shell, and floating-village backdrop"
+		},
+		{
+			"file": "building_illustrations.png",
+			"size": [896, 244],
+			"cell_size": [224, 122],
+			"grid": [4, 2],
+			"order": ["lamp", "glass", "oil", "clinic", "flower", "observatory", "workshop", "clock"],
+			"sha256": "1745f636c9703f91d1674c016781238fdf72efedab0a4f37eabd000369a5f809",
+			"purpose": "Text-free miniature architectural illustrations for the 8 permanent village buildings"
+		}
+	]
+}

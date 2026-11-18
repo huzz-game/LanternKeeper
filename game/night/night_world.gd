@@ -10,12 +10,16 @@ signal notice_posted(text: String)
 const CONTENT: NightContent = preload("res://core/data/night_content.tres")
 const ABILITY_ART: Texture2D = preload("res://assets/vfx/ability_icons.png")
 const BEACON_ICON: Texture2D = preload("res://assets/vfx/icons/beacon.tres")
+const ELITE_DAWN_STEPS: Array[float] = [
+	0.21, 0.27, 0.33, 0.39, 0.45, 0.51, 0.57, 0.63, 0.69, 0.75
+]
 
 var session: NightSession
 var running: bool = false
 var enemies: Array[ShadowEnemy] = []
 var shots: Array[GlimmerShot] = []
 var glimmers: Array[Glimmer] = []
+var catalysts: Array[CatalystChest] = []
 var lamps: Array[StreetLamp] = []
 var crystals: Array[Node2D] = []
 var cooldowns: Dictionary[String, float] = {}
@@ -36,6 +40,7 @@ var _grid_left: float = 0.0
 var _tide_left: float = 90.0
 var _invulnerable_left: float = 0.0
 var _next_elite: float = 0.25
+var _elite_step: int = 0
 var _tide_warned: bool = false
 var _early_worm_spawned: bool = false
 var _shake: float = 0.0
@@ -58,6 +63,10 @@ var _hero_shield: float = 0.0
 var _tong_hu_cd_left: float = 0.0
 var _guard_shield: float = 0.0
 var _guard_speed_left: float = 0.0
+var _barrier_shield: float = 0.0
+var _barrier_cd_left: float = 0.0
+var _barrier_max_seen: float = 0.0
+var _leech_cd_left: float = 0.0
 var _hua_ling_steps: float = 0.0
 var _double_cast_ready: bool = false
 var _passive_pulse_left: float = 0.0
@@ -69,6 +78,7 @@ var _last_hero_pos: Vector2 = Vector2.ZERO
 @onready var _enemy_pool: ObjectPool = $EnemyPool
 @onready var _shot_pool: ObjectPool = $ShotPool
 @onready var _glimmer_pool: ObjectPool = $GlimmerPool
+@onready var _catalyst_pool: ObjectPool = $CatalystPool
 @onready var _burst_pool: ObjectPool = $BurstPool
 @onready var _lamps_root: Node2D = $Lamps
 @onready var _crystals: Node2D = $Crystals
@@ -131,6 +141,10 @@ func start(model: NightSession) -> void:
 		if str(session.character.id) == "tong_hu" else 0.0
 	_guard_shield = 0.0
 	_guard_speed_left = 0.0
+	_barrier_shield = session.barrier_max_shield()
+	_barrier_cd_left = 0.0
+	_barrier_max_seen = _barrier_shield
+	_leech_cd_left = 0.0
 	_hua_ling_steps = 0.0
 	_double_cast_ready = false
 	_passive_pulse_left = 0.0
@@ -139,7 +153,11 @@ func start(model: NightSession) -> void:
 	_spawn_left = 0.8
 	_grid_left = 0.0
 	_tide_left = 70.0 if session.depth >= 3 else CONTENT.tide_interval
-	_next_elite = 0.25
+	_elite_step = 0
+	while _elite_step < ELITE_DAWN_STEPS.size() and session.dawn >= ELITE_DAWN_STEPS[_elite_step]:
+		_elite_step += 1
+	_next_elite = ELITE_DAWN_STEPS[_elite_step] \
+		if _elite_step < ELITE_DAWN_STEPS.size() else 0.85
 	_invulnerable_left = 2.0
 	_tide_warned = false
 	_early_worm_spawned = false
@@ -155,10 +173,13 @@ func stop() -> void:
 		_enemy_pool.release_all()
 		_shot_pool.release_all()
 		_glimmer_pool.release_all()
+		if _catalyst_pool != null:
+			_catalyst_pool.release_all()
 		_burst_pool.release_all()
 	enemies.clear()
 	shots.clear()
 	glimmers.clear()
+	catalysts.clear()
 	summons.clear()
 	beacons.clear()
 	leylines.clear()
@@ -210,6 +231,10 @@ func passive_hud_state() -> Dictionary:
 		"shield_active": _hero_shield > 0.0, "summary": summary}
 
 
+func total_shield() -> float:
+	return _hero_shield + _guard_shield + _barrier_shield
+
+
 func effective_radius() -> float:
 	if session == null:
 		return CONTENT.light_radius
@@ -239,6 +264,7 @@ func _physics_process(delta: float) -> void:
 	_invulnerable_left = maxf(0.0, _invulnerable_left - delta)
 	_guard_speed_left = maxf(0.0, _guard_speed_left - delta)
 	_passive_pulse_left = maxf(0.0, _passive_pulse_left - delta)
+	_leech_cd_left = maxf(0.0, _leech_cd_left - delta)
 	_tick_innate_passives_pre_move(delta)
 	var radius: float = effective_radius()
 	var move_speed: float = session.speed() * (1.25 if _guard_speed_left > 0.0 else 1.0)
@@ -251,8 +277,7 @@ func _physics_process(delta: float) -> void:
 	field.light_radius = radius
 	_scenery.light_position = hero.position
 	_scenery.light_radius = radius
-	var loop_bonus: float = minf(0.25, session.loops * 0.015)
-	session.advance_dawn(delta, loop_bonus)
+	session.advance_dawn(delta, 0.0)
 	var decay: float = CONTENT.fuel_decay * (1.0 - session.rank("oil") * 0.05)
 	if session.depth >= 5:
 		decay *= 1.3
@@ -270,15 +295,20 @@ func _physics_process(delta: float) -> void:
 	_tick_weapons(delta, radius)
 	_tick_character_effects(delta)
 	_tick_shots(delta)
-	_tick_glimmers(delta, radius)
+	_tick_glimmers(delta, radius * session.pickup_magnet_multiplier())
+	_tick_catalysts(delta)
 	_tick_events(delta)
 	_shake = maxf(0.0, _shake - delta * 3.0)
 	hero.camera.offset = Vector2(sin(session.elapsed * 73.0), cos(session.elapsed * 57.0)) \
 		* _shake * _shake * 7.0 * Settings.screen_shake_scale
 	queue_redraw()
-	if session.pending_levels > 0:
+	if session.pending_catalysts > 0 or session.pending_levels > 0:
 		if get_parent() == get_tree().root:
-			session.apply_choice(session.choices()[0])
+			if session.pending_catalysts > 0:
+				session.opening_catalyst = true
+				session.apply_choice(session.catalyst_choices()[0])
+			else:
+				session.apply_choice(session.choices()[0])
 		else:
 			running = false
 			choices_requested.emit()
@@ -288,6 +318,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _tick_innate_passives_pre_move(delta: float) -> void:
+	if session.health_regen() > 0.0 and session.health > 0.0 \
+			and session.health < session.max_health():
+		session.health = minf(session.max_health(), session.health + session.health_regen() * delta)
+	var max_bar: float = session.barrier_max_shield()
+	if max_bar > _barrier_max_seen:
+		_barrier_shield += max_bar - _barrier_max_seen
+		_barrier_max_seen = max_bar
+	if max_bar > 0.0:
+		if _barrier_cd_left > 0.0:
+			_barrier_cd_left = maxf(0.0, _barrier_cd_left - delta)
+		elif _barrier_shield < max_bar:
+			_barrier_shield = minf(max_bar, _barrier_shield + maxf(12.0, max_bar * 0.55) * delta)
 	if str(session.character.id) == "tong_hu":
 		var max_sh: float = session.tong_hu_max_shield()
 		if _tong_hu_cd_left > 0.0:
@@ -361,13 +403,17 @@ func _tick_spawning(delta: float) -> void:
 			var spawned: ShadowEnemy = spawn_enemy(enemy_type)
 			if early_worm and spawned != null and enemy_type == 3:
 				_early_worm_spawned = true
-	if session.dawn >= _next_elite and _next_elite < 0.8:
-		var elite_index: int = 5 if _next_elite < 0.4 else (8 if _next_elite < 0.7 else 9)
-		spawn_enemy(elite_index)
-		if session.depth >= 4:
-			spawn_enemy(5)
-		_next_elite += 0.25
-		notice_posted.emit("暗夜加深 · " + str(CONTENT.enemies[elite_index].name) + "现身")
+	if _elite_step < ELITE_DAWN_STEPS.size() and session.dawn >= ELITE_DAWN_STEPS[_elite_step] \
+			and session.dawn < 0.79:
+		var elite_pool: Array[int] = [5, 8, 9]
+		var elite_index: int = elite_pool[_elite_step % 3]
+		spawn_enemy(elite_index, true)
+		if _elite_step in [4, 8] or session.depth >= 4:
+			spawn_enemy(elite_pool[(_elite_step + 1) % 3], true)
+		_elite_step += 1
+		_next_elite = ELITE_DAWN_STEPS[_elite_step] \
+			if _elite_step < ELITE_DAWN_STEPS.size() else 0.85
+		notice_posted.emit("暗夜加深 · " + str(CONTENT.enemies[elite_index].name) + "携觉醒契机现身")
 	var boss_gate: float = 0.4 if session.long_night and session.bosses_defeated == 0 else 0.8
 	if session.dawn >= boss_gate and not session.boss_spawned:
 		session.boss_spawned = true
@@ -377,6 +423,7 @@ func _tick_spawning(delta: float) -> void:
 			boss_hp = boss.hp
 			boss_name = str(boss.data.name)
 			notice_posted.emit(boss_name + " · 灯桩结界可造成重创")
+			AudioManager.play_bgm(&"boss")
 			AudioManager.play_sfx(&"boss_alert", 0.0)
 
 
@@ -391,7 +438,8 @@ func spawn_enemy(index: int, required: bool = false) -> ShadowEnemy:
 	var angle: float = session.rng.randf_range(0.0, TAU)
 	var pos: Vector2 = hero.position + Vector2.from_angle(angle) * 560.0
 	pos = pos.clamp(Vector2.ONE * -990.0, Vector2.ONE * 990.0)
-	var multiplier: float = _enemy_health_multiplier()
+	var is_boss_entry: bool = bool(CONTENT.enemies[index].get("is_boss", false))
+	var multiplier: float = _enemy_health_multiplier(is_boss_entry)
 	enemy.setup(CONTENT.enemies[index], pos, multiplier)
 	if not _place_enemy(enemy, pos):
 		_enemy_pool.release(enemy)
@@ -400,8 +448,8 @@ func spawn_enemy(index: int, required: bool = false) -> ShadowEnemy:
 	return enemy
 
 
-func _enemy_health_multiplier() -> float:
-	return 1.0 + session.dawn * 0.85 + (session.depth - 1) * 0.14
+func _enemy_health_multiplier(is_boss: bool = false) -> float:
+	return session.enemy_health_multiplier(is_boss) if session != null else 1.0
 
 
 func _place_enemy(enemy: ShadowEnemy, desired: Vector2) -> bool:
@@ -495,7 +543,9 @@ func _tick_enemies(delta: float, radius: float) -> void:
 		if not enemy.alive:
 			continue
 		if apply_burn_tick and enemy.burn_left > 0.0:
-			deal_damage(enemy, (6.0 + 2.5 * session.level) * session.brightness(), "burn", false)
+			var burn_dmg: float = (6.0 + 2.5 * session.level) * session.brightness() \
+				* session.burn_damage_multiplier()
+			deal_damage(enemy, burn_dmg, "burn", false)
 			if not enemy.alive:
 				continue
 		var distance: float = enemy.position.distance_to(hero.position)
@@ -656,17 +706,32 @@ func _resolve_enemy_cast(enemy: ShadowEnemy) -> void:
 func _apply_hero_damage(amount: float) -> void:
 	if _invulnerable_left > 0.0 or amount <= 0.0:
 		return
-	var remaining: float = amount
+	var remaining: float = amount * (1.0 - session.armor_reduction())
+	if session.thorns_damage() > 0.0:
+		var thorns_dmg: float = session.thorns_damage()
+		for t_i: int in range(enemies.size() - 1, -1, -1):
+			if t_i >= enemies.size():
+				continue
+			var t_enemy: ShadowEnemy = enemies[t_i]
+			if t_enemy.alive and t_enemy.position.distance_squared_to(hero.position) <= 13225.0:
+				deal_damage(t_enemy, thorns_dmg, "thorns", false)
+		burst(hero.position, 105.0, Color(0.68, 0.9, 1.0, 0.65))
 	if _guard_shield > 0.0:
 		var absorbed_guard: float = minf(_guard_shield, remaining)
 		_guard_shield -= absorbed_guard
 		remaining -= absorbed_guard
+	if remaining > 0.0 and _barrier_shield > 0.0:
+		var absorbed_bar: float = minf(_barrier_shield, remaining)
+		_barrier_shield -= absorbed_bar
+		remaining -= absorbed_bar
+		_barrier_cd_left = session.barrier_recharge_delay()
 	if remaining > 0.0 and _hero_shield > 0.0:
 		var absorbed_steam: float = minf(_hero_shield, remaining)
 		_hero_shield -= absorbed_steam
 		remaining -= absorbed_steam
 		if _hero_shield <= 0.0 and str(session.character.id) == "tong_hu":
 			_tong_hu_cd_left = CONTENT.tong_hu_shield_cooldown
+			AudioManager.play_sfx(&"shield_break", 0.04)
 			burst(hero.position, 135.0, Color(1.0, 0.82, 0.42, 0.8))
 			for enemy: ShadowEnemy in enemies:
 				if enemy.alive and enemy.position.distance_squared_to(hero.position) <= 18225.0:
@@ -674,12 +739,14 @@ func _apply_hero_damage(amount: float) -> void:
 					enemy.interrupt_cast()
 	_invulnerable_left = 0.7
 	if remaining <= 0.0:
-		AudioManager.play_sfx(&"flare", -4.0)
+		AudioManager.play_sfx(&"wpn_pulse", 0.06, -3.5)
 		return
+	if session.barrier_max_shield() > 0.0:
+		_barrier_cd_left = session.barrier_recharge_delay()
 	session.health = maxf(0.0, session.health - remaining)
 	hero.hurt_feedback()
 	_shake = 0.55
-	AudioManager.play_sfx(&"hit", 0.0)
+	AudioManager.play_sfx(&"player_hurt", 0.04)
 	if session.health <= 0.0:
 		running = false
 		player_fell.emit()
@@ -815,6 +882,7 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 			_beacon_seq += 1
 			var stake_pos: Vector2 = (anchor + Vector2.from_angle(angle) * spread).clamp(
 				Vector2.ONE * -960.0, Vector2.ONE * 960.0)
+			AudioManager.play_sfx(&"shoot", 0.06)
 			_launch_beacon_shot(stake_pos, damage, float(art.speed), evolved)
 		"pulse":
 			var pulse_r: float = radius * area_mult
@@ -822,6 +890,7 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 			for enemy: ShadowEnemy in enemies:
 				if enemy.alive and enemy.position.distance_squared_to(hero.position) <= pulse_r * pulse_r:
 					enemy.interrupt_cast()
+			AudioManager.play_sfx(&"wpn_pulse", 0.05)
 			burst(hero.position, pulse_r, Color(1, 0.83, 0.5, 0.7))
 			if evolved:
 				burst(hero.position, pulse_r * 0.75, Color(1, 0.94, 0.72))
@@ -830,10 +899,13 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 		"orbit":
 			var orbit_radius: float = _orbit_radius(radius) * area_mult
 			var count: int = CONTENT.sunwheel_count if evolved else 2 + rank + extra
+			var orbit_hits: int = 0
 			for index: int in range(count):
 				var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
-				area_damage(hero.position + Vector2.from_angle(angle) * orbit_radius,
+				orbit_hits += area_damage(hero.position + Vector2.from_angle(angle) * orbit_radius,
 					35.0 * area_mult, damage, "orbit")
+			if orbit_hits > 0:
+				AudioManager.play_sfx(&"wpn_pulse", 0.10, -4.5)
 		"thorn":
 			area_damage(hero.position, radius * 0.85 * area_mult, damage, "thorn")
 		"prism":
@@ -850,11 +922,15 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 				burst(Vector2.ZERO, 0.0, tint, PackedVector2Array([origin, end]))
 				deal_damage(next, damage * 1.5, "prism")
 				origin = end + Vector2(20, 0)
+			if not struck.is_empty():
+				AudioManager.play_sfx(&"wpn_prism", 0.07)
 		"lantern":
 			if summons.size() < 8:
+				AudioManager.play_sfx(&"wpn_beacon_stake", 0.07, -2.5)
 				summons.append({"position": hero.position, "left": 8.0 + rank,
 					"damage": damage, "pulse": 0.0, "linked": evolved, "radius": 95.0})
 		"dandelion":
+			AudioManager.play_sfx(&"shoot", 0.08, -2.5)
 			for index: int in range(1 + floori(rank / 2.0) + extra):
 				var angle: float = session.rng.randf_range(0.0, TAU)
 				var dir: Vector2 = Vector2.from_angle(angle)
@@ -865,10 +941,12 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 				fire(hero.position, dir, damage, float(art.speed), id)
 		"star":
 			if evolved:
+				AudioManager.play_sfx(&"wpn_star", 0.06)
 				for index: int in range(4 + extra):
 					fire(hero.position, Vector2.from_angle(index * TAU / float(4 + extra)),
 						damage, float(art.speed), id)
 			elif target != null:
+				AudioManager.play_sfx(&"wpn_star", 0.06)
 				var star_count: int = 1 + extra
 				var base_dir: Vector2 = hero.position.direction_to(target.position)
 				for index: int in range(star_count):
@@ -876,6 +954,7 @@ func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage:
 						damage, float(art.speed), id)
 		_:
 			if target != null:
+				AudioManager.play_sfx(&"wpn_firefly", 0.08)
 				var total: int = 1 + floori(rank / 2.0) + extra
 				var base_dir: Vector2 = hero.position.direction_to(target.position)
 				for index: int in range(total):
@@ -900,6 +979,7 @@ func _launch_beacon_shot(dest: Vector2, damage: float, speed: float, evolved: bo
 func _plant_beacon(pos: Vector2, damage: float, evolved: bool) -> void:
 	beacons.append({"position": pos, "left": session.beacon_duration(),
 		"damage": damage, "evolved": evolved})
+	AudioManager.play_sfx(&"wpn_beacon_stake", 0.05)
 	burst(pos, 46.0, Color(1.0, 0.88, 0.45, 0.75))
 	if evolved:
 		area_damage(pos, 68.0, damage * 0.45, "beacon")
@@ -987,6 +1067,7 @@ func _tick_shots(delta: float) -> void:
 					* session.skill_area_multiplier(_hero_shield > 0.0)
 				_pull_enemies_toward(end_pos, blast_r * 1.2, 65.0)
 				area_damage(end_pos, blast_r, end_dmg, "dandelion")
+				AudioManager.play_sfx(&"wpn_dandelion", 0.06)
 				burst(end_pos, blast_r, Color(0.55, 1.0, 0.85))
 				if end_evolved:
 					_spawn_glimmer(end_pos, 8, true)
@@ -1024,8 +1105,23 @@ func _tick_glimmers(delta: float, radius: float) -> void:
 			session.fuel = minf(session.max_fuel(), session.fuel + fuel)
 			if was_core:
 				session.charge = minf(CONTENT.ultimate_charge, session.charge + 8.0)
+			AudioManager.play_sfx(&"pickup", 0.08, 0.0 if was_core else -2.5)
 			glimmers.remove_at(index)
 			_glimmer_pool.release(glimmer)
+
+
+func _tick_catalysts(delta: float) -> void:
+	var pull_r: float = 90.0 * session.pickup_magnet_multiplier()
+	for index: int in range(catalysts.size() - 1, -1, -1):
+		var chest: CatalystChest = catalysts[index]
+		if chest.tick(delta, hero.position, pull_r):
+			session.health = minf(session.max_health(), session.health + 20.0)
+			session.fuel = minf(session.max_fuel(), session.fuel + 15.0)
+			session.pending_catalysts += 1
+			burst(hero.position, 150.0, Color(1.0, 0.88, 0.45, 0.85))
+			AudioManager.play_sfx(&"awaken", 0.02)
+			catalysts.remove_at(index)
+			_catalyst_pool.release(chest)
 
 
 func _tick_events(delta: float) -> void:
@@ -1093,7 +1189,16 @@ func deal_damage(enemy: ShadowEnemy, amount: float, source: String = "",
 			if not beacons.is_empty() else hero.position
 		enemy.knockback = enemy.position.direction_to(pull_anchor) * (55.0 + 25.0 * session.rank("pull"))
 	var final_damage: float = amount * multiplier
+	var is_elite_or_boss: bool = enemy.is_boss() \
+		or str(enemy.data.id) in ["elite", "shield", "scissors"]
+	if is_elite_or_boss and source not in ["burn", "thorns"] \
+			and _leech_cd_left <= 0.0 and session.lifesteal_boss_chance() > 0.0:
+		if session.rng.randf() < session.lifesteal_boss_chance():
+			session.health = minf(session.max_health(), session.health + session.lifesteal_heal())
+			_leech_cd_left = 0.25
 	var died: bool = enemy.hit(final_damage, hero.position)
+	if source != "burn":
+		AudioManager.play_sfx(&"hit", 0.09)
 	if refracted:
 		var bounce: ShadowEnemy = nearest_enemy(enemy.position, 220.0, [enemy])
 		if bounce != null:
@@ -1116,6 +1221,9 @@ func _kill_enemy(enemy: ShadowEnemy, source: String = "") -> void:
 		dissolve.setup(pos, 26.0, Color(1.0, 0.86, 0.58), _burst_pool,
 			PackedVector2Array(), "dissolve")
 	session.kills += 1
+	if session.lifesteal_heal() > 0.0 and _leech_cd_left <= 0.0:
+		session.health = minf(session.max_health(), session.health + session.lifesteal_heal())
+		_leech_cd_left = 0.25
 	_remove_enemy(enemy)
 	_spawn_glimmer(pos, xp, false)
 	var spawn_core: bool = kind in ["elite", "shield", "scissors"] or session.rank("burn") > 0
@@ -1128,9 +1236,8 @@ func _kill_enemy(enemy: ShadowEnemy, source: String = "") -> void:
 	if spawn_core and source != "moth_impact":
 		_spawn_glimmer(pos + Vector2(10.0, -6.0), maxi(4, xp), true)
 	if kind in ["elite", "shield", "scissors"]:
-		session.add_xp(NightSession.xp_required(session.level))
-		session.health = minf(session.max_health(), session.health + 20.0)
-		notice_posted.emit("宝箱开启 · 获得一次升级")
+		_spawn_catalyst(pos)
+		notice_posted.emit("首领遗落 · 拾取【觉醒契机】进化或强化技能")
 	if kind == "mist":
 		for i: int in range(4):
 			var child: ShadowEnemy = spawn_enemy(0)
@@ -1144,6 +1251,8 @@ func _kill_enemy(enemy: ShadowEnemy, source: String = "") -> void:
 		boss_hp = 0.0
 		if session.boss_defeated:
 			session.dawn = maxf(session.dawn, 0.96)
+		else:
+			AudioManager.play_bgm(&"crystal" if field.cave else &"meadow")
 		_shake = 1.0
 		notice_posted.emit("夜魇散去 · 黎明将至" if session.boss_defeated else "长夜过半 · 继续守灯")
 		burst(pos, 300.0, Color(1, 0.85, 0.6))
@@ -1156,6 +1265,16 @@ func _spawn_glimmer(pos: Vector2, xp: int, as_core: bool) -> void:
 		glimmers.append(glimmer)
 	else:
 		session.add_xp(xp)
+
+
+func _spawn_catalyst(pos: Vector2) -> void:
+	if _catalyst_pool != null:
+		var chest: CatalystChest = _catalyst_pool.acquire() as CatalystChest
+		if chest != null:
+			chest.setup(pos)
+			catalysts.append(chest)
+			return
+	session.pending_catalysts += 1
 
 
 func _remove_enemy(enemy: ShadowEnemy) -> void:
@@ -1233,6 +1352,10 @@ func _resolve_polygon_purification(polygon: PackedVector2Array, base_damage: flo
 				cores_popped += 1
 				burst(glimmer.position, 64.0, Color(1.0, 0.82, 0.42, 0.8))
 				area_damage(glimmer.position, 68.0, base_damage * 0.55, "core_blast")
+	for chest: CatalystChest in catalysts:
+		if chest.position.distance_squared_to(center) <= vacuum_r * vacuum_r \
+				or Geometry2D.is_point_in_polygon(chest.position, polygon):
+			chest.magnetized = true
 	if evolved:
 		leylines.append({"polygon": polygon, "left": CONTENT.beacon_leyline_seconds,
 			"tick": 0.25, "damage": base_damage * 0.45})
@@ -1241,7 +1364,9 @@ func _resolve_polygon_purification(polygon: PackedVector2Array, base_damage: flo
 	burst(Vector2.ZERO, 0.0, Color(1, 0.88, 0.55), ring)
 	_shake = 0.5
 	_impact_left = maxf(_impact_left, 0.06)
-	AudioManager.play_sfx(&"level_up", 0.0)
+	AudioManager.play_sfx(&"wpn_beacon_loop", 0.03)
+	if shattered > 0:
+		AudioManager.play_sfx(&"shield_break", 0.04)
 	if shattered > 0 or cores_popped > 0:
 		notice_posted.emit("灯桩成圈 · 净化 %d  破盾 %d  引爆残核 %d" % [hits, shattered, cores_popped])
 
@@ -1249,7 +1374,7 @@ func _resolve_polygon_purification(polygon: PackedVector2Array, base_damage: flo
 func _grant_guard_buff() -> void:
 	if session.rank("guard") > 0:
 		_guard_shield = maxf(_guard_shield, session.guard_shield_amount())
-		_guard_speed_left = 2.5
+		_guard_speed_left = session.guard_speed_duration()
 
 
 func _on_flowers_opened(count: int) -> void:
@@ -1300,7 +1425,15 @@ func use_active() -> void:
 					enemy.interrupt_cast()
 			burst(hero.position, radius, Color(1, 0.8, 0.35))
 	_shake = 0.5
-	AudioManager.play_sfx(&"flare", 0.0)
+	match id:
+		"hua_ling":
+			AudioManager.play_sfx(&"wpn_dandelion", 0.04)
+		"tong_hu":
+			AudioManager.play_sfx(&"wpn_beacon_stake", 0.04)
+		"xing_chuan":
+			AudioManager.play_sfx(&"wpn_prism", 0.03)
+		_:
+			AudioManager.play_sfx(&"flare", 0.0)
 
 
 func use_ultimate() -> void:
@@ -1326,6 +1459,7 @@ func use_ultimate() -> void:
 			area_damage(hero.position, 320.0, 100.0 * session.brightness(), "ultimate")
 	burst(hero.position, 350.0, Color(1, 0.9, 0.65))
 	_shake = 0.8
+	AudioManager.play_sfx(&"awaken", 0.02)
 	AudioManager.play_sfx(&"flare", 0.0)
 	notice_posted.emit(str(session.character.ultimate))
 
@@ -1377,7 +1511,7 @@ func _draw() -> void:
 			var facing_hero: float = enemy.position.direction_to(hero.position).angle()
 			draw_arc(enemy.position, 34.0, facing_hero - 1.05, facing_hero + 1.05,
 				20, Color(0.78, 0.38, 1.0, 0.85), 5.0, true)
-	if _hero_shield > 0.0 or _guard_shield > 0.0:
+	if total_shield() > 0.0:
 		var shield_col: Color = Color(1.0, 0.82, 0.42, 0.55) if _hero_shield > 0.0 \
 			else Color(0.55, 0.95, 0.92, 0.55)
 		draw_arc(hero.position + Vector2(0, -18), 34.0, 0.0, TAU, 32, shield_col, 3.0, true)

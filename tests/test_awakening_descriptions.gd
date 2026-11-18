@@ -3,7 +3,7 @@ extends "res://tests/test_case.gd"
 const CONTENT: NightContent = preload("res://core/data/night_content.tres")
 
 
-func test_all_eight_awakening_choices_show_the_actual_evolved_description() -> void:
+func test_all_eight_awakening_choices_require_catalyst_and_show_evolved_description() -> void:
 	assert_eq(CONTENT.arts.size(), 8)
 	for art: Dictionary in CONTENT.arts:
 		var description: String = str(art.get("awaken_description", ""))
@@ -14,14 +14,20 @@ func test_all_eight_awakening_choices_show_the_actual_evolved_description() -> v
 		model.arts.clear()
 		model.arts[str(art.id)] = 5
 		model.wicks[str(art.wick)] = 1
-		var choice: Dictionary = model.choices()[0]
+		# Normal XP level-up choices NEVER offer awakenings directly
+		for normal_card: Dictionary in model.choices():
+			assert_ne(str(normal_card.kind), "awaken")
+		# Awakening Catalyst offers the evolved skill card
+		var choice: Dictionary = model.catalyst_choices()[0]
 		assert_eq(choice.kind, "awaken")
 		assert_eq(choice.id, art.id)
 		assert_eq(choice.description, description)
 		assert_eq(CONTENT.find_entry(CONTENT.arts, str(art.id)).description, art.description)
+		model.pending_catalysts = 1
+		model.opening_catalyst = true
 		model.apply_choice(choice)
 		assert_true(model.awakened.has(str(art.id)))
-		for later: Dictionary in model.choices():
+		for later: Dictionary in model.catalyst_choices():
 			assert_ne(str(later.kind), "awaken", "Already awakened art cannot recur")
 
 

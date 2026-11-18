@@ -1,0 +1,83 @@
+{
+  "reference_path": "/Users/huzz/Documents/code/huzz-game/DemoGame/docs/production/reference/village_v0_6_target.jpg",
+  "reference_sha256": "d00f46aac448340d8dbafb35d8f0d0f24844a1a8c95c7fbed83d207fc2d97bf2",
+  "actual_capture": "/Users/huzz/Documents/code/huzz-game/DemoGame/docs/reviews/2026_11_18_village_codex_proposals/captures/village_fixture.png",
+  "transform": "Explicit uniform scale to width 1280 + 42px top/bottom letterbox for 16:10 MacBook fullscreen capture (no auto-crop, no registration, no color adjustment, excluded_fraction=0.0)",
+  "thresholds": {
+    "max_mae": 0.25,
+    "max_rmse": 1.0,
+    "min_ssim": 0.999,
+    "pixel_tolerance": 2,
+    "max_changed_fraction": 0.001
+  },
+  "thresholds_changed_from_default": false,
+  "excluded_fraction": 0.0,
+  "full_viewport": {
+    "rect": [
+      0,
+      0,
+      1280,
+      804
+    ],
+    "mae": 15.20128,
+    "rmse": 33.67882,
+    "ssim_mean": 0.55641,
+    "changed_fraction": 0.79927,
+    "strict_default_gate_passed": false
+  },
+  "active_16x9_stage": {
+    "rect": [
+      0,
+      42,
+      1280,
+      720
+    ],
+    "mae": 15.61477,
+    "rmse": 35.03175,
+    "ssim_mean": 0.5455,
+    "changed_fraction": 0.77585,
+    "strict_default_gate_passed": false
+  },
+  "regions": {
+    "header": {
+      "rect": [
+        90,
+        88,
+        1100,
+        62
+      ],
+      "mae": 15.30288,
+      "rmse": 38.9802,
+      "ssim_mean": 0.68025,
+      "changed_fraction": 0.71468,
+      "strict_default_gate_passed": false
+    },
+    "cards_grid": {
+      "rect": [
+        110,
+        155,
+        1060,
+        445
+      ],
+      "mae": 23.11916,
+      "rmse": 43.00912,
+      "ssim_mean": 0.27295,
+      "changed_fraction": 0.98536,
+      "strict_default_gate_passed": false
+    },
+    "bottom_dock": {
+      "rect": [
+        95,
+        600,
+        1090,
+        120
+      ],
+      "mae": 14.8174,
+      "rmse": 33.60875,
+      "ssim_mean": 0.63235,
+      "changed_fraction": 0.88885,
+      "strict_default_gate_passed": false
+    }
+  },
+  "note": "tools/visual_compare.py requires numpy+Pillow (not installed in system Python 3.14 on this Mac); computed via read-only stdlib PNG RGBA evaluator using identical default strict gates."
+}

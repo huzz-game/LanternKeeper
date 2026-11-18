@@ -1,0 +1,96 @@
+{
+  "reference_path": "/Users/huzz/Documents/code/huzz-game/DemoGame/docs/production/reference/codex_v0_6_target.jpg",
+  "reference_sha256": "8efc46801f1efd63e5d730ec81a915f280ed29a49e4c41ab6ba7e831a1847cb4",
+  "actual_capture": "/Users/huzz/Documents/code/huzz-game/DemoGame/docs/reviews/2026_11_18_village_codex_proposals/captures/codex_tab0_arts.png",
+  "transform": "Explicit uniform scale to width 1280 + 42px top/bottom letterbox for 16:10 MacBook fullscreen capture (no auto-crop, no registration, no color adjustment, excluded_fraction=0.0)",
+  "thresholds": {
+    "max_mae": 0.25,
+    "max_rmse": 1.0,
+    "min_ssim": 0.999,
+    "pixel_tolerance": 2,
+    "max_changed_fraction": 0.001
+  },
+  "thresholds_changed_from_default": false,
+  "excluded_fraction": 0.0,
+  "full_viewport": {
+    "rect": [
+      0,
+      0,
+      1280,
+      804
+    ],
+    "mae": 15.49676,
+    "rmse": 37.59129,
+    "ssim_mean": 0.59429,
+    "changed_fraction": 0.80791,
+    "strict_default_gate_passed": false
+  },
+  "active_16x9_stage": {
+    "rect": [
+      0,
+      42,
+      1280,
+      720
+    ],
+    "mae": 15.93107,
+    "rmse": 39.21476,
+    "ssim_mean": 0.57854,
+    "changed_fraction": 0.7855,
+    "strict_default_gate_passed": false
+  },
+  "regions": {
+    "header_chronicles": {
+      "rect": [
+        380,
+        42,
+        880,
+        65
+      ],
+      "mae": 20.70043,
+      "rmse": 46.76711,
+      "ssim_mean": 0.46381,
+      "changed_fraction": 0.90972,
+      "strict_default_gate_passed": false
+    },
+    "left_page_arts": {
+      "rect": [
+        80,
+        150,
+        480,
+        480
+      ],
+      "mae": 23.23712,
+      "rmse": 49.9384,
+      "ssim_mean": 0.41184,
+      "changed_fraction": 0.9394,
+      "strict_default_gate_passed": false
+    },
+    "right_page_detail": {
+      "rect": [
+        605,
+        145,
+        590,
+        490
+      ],
+      "mae": 18.55735,
+      "rmse": 43.79266,
+      "ssim_mean": 0.48368,
+      "changed_fraction": 0.68587,
+      "strict_default_gate_passed": false
+    },
+    "bottom_tabs": {
+      "rect": [
+        85,
+        640,
+        1070,
+        68
+      ],
+      "mae": 21.50559,
+      "rmse": 41.59757,
+      "ssim_mean": 0.40593,
+      "changed_fraction": 0.9225,
+      "strict_default_gate_passed": false
+    }
+  },
+  "note": "tools/visual_compare.py requires numpy+Pillow (not installed in system Python 3.14 on this Mac); computed via read-only stdlib PNG RGBA evaluator using identical default strict gates."
+}

@@ -1,9 +1,7 @@
 class_name RichTooltipPanel
-extends Control
-## 统一胡桃木黄铜边框的富内容 Hover 容器：支持图标、流派徽章、进度条、双列数值与自定义子节点。
+extends FramedPanel
+## 统一胡桃木黄铜边框的富内容 Hover 容器：继承 FramedPanel，宽高随内容自适应，永不越界。
 
-@onready var _backdrop: NinePatchRect = $Backdrop
-@onready var _content: VBoxContainer = $Margin/Content
 @onready var _icon: TextureRect = $Margin/Content/Header/Icon
 @onready var _title: Label = $Margin/Content/Header/Title
 @onready var _tag_one: TextureRect = $Margin/Content/Header/TagOne
@@ -57,7 +55,7 @@ func present_card(anchor_rect: Rect2, data: Dictionary) -> void:
 		_row_two_key.text = str(r2.get("key", ""))
 		_row_two_val.text = str(r2.get("value", ""))
 	visible = true
-	_place_near(anchor_rect)
+	fit_and_place(anchor_rect)
 
 
 func present_custom(anchor_rect: Rect2, title_text: String, icon_tex: Texture2D,
@@ -75,7 +73,7 @@ func present_custom(anchor_rect: Rect2, title_text: String, icon_tex: Texture2D,
 		_custom_slot.add_child(widget)
 		_custom_slot.visible = true
 	visible = true
-	_place_near(anchor_rect)
+	fit_and_place(anchor_rect)
 
 
 func dismiss() -> void:
@@ -86,18 +84,3 @@ func _clear_custom() -> void:
 	_custom_slot.visible = false
 	for child: Node in _custom_slot.get_children():
 		child.queue_free()
-
-
-func _place_near(anchor_rect: Rect2) -> void:
-	var panel_size: Vector2 = custom_minimum_size
-	if _content != null:
-		panel_size.y = maxf(panel_size.y, _content.get_combined_minimum_size().y + 49.0)
-	size = panel_size
-	var target_x: float = clampf(anchor_rect.get_center().x - panel_size.x * 0.5,
-		16.0, 1280.0 - panel_size.x - 16.0)
-	var above_y: float = anchor_rect.position.y - panel_size.y - 8.0
-	var below_y: float = anchor_rect.end.y + 8.0
-	position = Vector2(target_x, above_y if above_y >= 12.0 else minf(below_y, 708.0 - panel_size.y))
-	if _backdrop != null:
-		_backdrop.pivot_offset = panel_size * 0.5
-		_backdrop.scale = Vector2(1.0, -1.0 if above_y < 12.0 else 1.0)

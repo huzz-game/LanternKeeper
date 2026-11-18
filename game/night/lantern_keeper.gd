@@ -42,7 +42,7 @@ func _ready() -> void:
 	_guide.guide_completed.connect(_on_guide_completed)
 	_refresh_profile()
 	ui.show_page("menu")
-	AudioManager.play_bgm(&"flowers")
+	AudioManager.play_bgm(&"menu")
 	if not NightProfile.last_error.is_empty():
 		ui.status.text = NightProfile.last_error
 
@@ -77,7 +77,7 @@ func _process(delta: float) -> void:
 	ui.update_hud({
 		"health": session.health,
 		"max_health": session.max_health(),
-		"shield": world._hero_shield + world._guard_shield,
+		"shield": world.total_shield(),
 		"radius": world.effective_radius(),
 		"level": session.level,
 		"bloom_ratio": session.dawn,
@@ -168,6 +168,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_command_requested(action: String, value: String) -> void:
+	if action in ["prepare", "menu", "hero", "map", "depth", "mode", "shop", "codex",
+			"resume", "settings", "settings_back", "key_bindings", "flash",
+			"fullscreen", "guidance", "return", "discard_unsaved", "abandon", "photo"]:
+		AudioManager.play_sfx(&"ui_click", 0.03)
+	elif action in ["start", "retry", "revive"]:
+		AudioManager.play_sfx(&"card_select", 0.02)
 	match action:
 		"prepare":
 			_page_openers["prepare"] = get_viewport().gui_get_focus_owner()
@@ -259,24 +265,35 @@ func _on_command_requested(action: String, value: String) -> void:
 		"upgrade":
 			var index: int = int(value)
 			if page == "upgrade" and index >= 0 and index < _choices.size():
+				var picked_kind: String = str(_choices[index].kind)
 				session.apply_choice(_choices[index])
-				if str(_choices[index].kind) == "awaken":
+				if picked_kind == "awaken":
 					ui.post_notice("灯术觉醒 · " + str(_choices[index].awaken))
 					world.burst(world.hero.position, 260.0, Color(1.0, 0.85, 0.5))
 					world.hero.cast_feedback()
-				AudioManager.play_sfx(&"level_up", 0.0)
+					AudioManager.play_sfx(&"awaken", 0.02)
+				else:
+					AudioManager.play_sfx(&"card_select", 0.03)
 				_continue_after_choice()
 		"reroll":
 			if page == "upgrade" and session.rerolls > 0:
 				session.rerolls -= 1
-				_on_choices_requested()
+				AudioManager.play_sfx(&"card_reroll", 0.04)
+				_on_choices_requested(true)
 		"skip":
 			if page == "upgrade":
-				session.pending_levels = maxi(0, session.pending_levels - 1)
+				AudioManager.play_sfx(&"ui_click", 0.03)
+				if session.opening_catalyst:
+					session.pending_catalysts = maxi(0, session.pending_catalysts - 1)
+					session.opening_catalyst = false
+				else:
+					session.pending_levels = maxi(0, session.pending_levels - 1)
 				session.fuel = minf(session.max_fuel(), session.fuel + 10.0)
 				_continue_after_choice()
 		"revive":
 			if page == "result" and _result_can_revive and world.revive():
+				AudioManager.play_bgm(&"boss" if world.boss != null and world.boss.alive \
+					else (&"crystal" if selected_map == "crystal" else &"meadow"))
 				_resume()
 		"return", "retry":
 			if page == "result":
@@ -325,6 +342,8 @@ func start_run(seed_override: int = 0) -> void:
 	session.depth = selected_depth
 	session.long_night = long_night
 	page = "hud"
+	AudioManager.set_bgm_ducked(false)
+	AudioManager.play_bgm(&"crystal" if selected_map == "crystal" else &"meadow")
 	ui.show_page("hud", true)
 	world.start(session)
 	_start_guide()
@@ -335,6 +354,8 @@ func _show_menu() -> void:
 	get_tree().paused = false
 	world.stop()
 	page = "menu"
+	AudioManager.set_bgm_ducked(false)
+	AudioManager.play_bgm(&"menu")
 	ui.show_page("menu")
 	_refresh_profile()
 
@@ -348,6 +369,8 @@ func _refresh_profile() -> void:
 
 func _show_prepare() -> void:
 	page = "prepare"
+	AudioManager.set_bgm_ducked(false)
+	AudioManager.play_bgm(&"village")
 	var cards: Array[Dictionary] = []
 	for entry: Dictionary in CONTENT.characters:
 		var card: Dictionary = entry.duplicate()
@@ -367,20 +390,34 @@ func _show_prepare() -> void:
 
 func _show_shop() -> void:
 	page = "shop"
-	var cards: Array[Dictionary] = []
+	AudioManager.set_bgm_ducked(false)
+	AudioManager.play_bgm(&"village")
+	var buildings_data: Array[Dictionary] = []
 	for entry: Dictionary in CONTENT.buildings:
-		var rank: int = int(NightProfile.buildings.get(str(entry.id), 0))
+		var bid: String = str(entry.id)
+		var rank: int = int(NightProfile.buildings.get(bid, 0))
 		var cost: int = NightProfile.building_cost(entry)
-		var maxed: bool = rank >= int(entry.max)
-		cards.append({"id": entry.id, "heading": "%s  %d/%d" % [entry.name, rank, entry.max],
-			"body": str(entry.description) + "\n" + ("已点亮" if maxed else "✦ %d" % cost),
-			"enabled": not maxed and NightProfile.stardust >= cost and not NightProfile.read_only})
-	ui.populate(ui.shop_cards, cards, "buy")
+		buildings_data.append({
+			"id": bid,
+			"name": str(entry.name),
+			"description": str(entry.description),
+			"rank": rank,
+			"max": int(entry.max),
+			"cost": cost,
+		})
+	ui.present_shop({
+		"stardust": NightProfile.stardust,
+		"shards": NightProfile.shards,
+		"read_only": NightProfile.read_only,
+		"buildings": buildings_data,
+	})
 	ui.show_page("shop")
 
 
 func _show_codex() -> void:
 	page = "codex"
+	AudioManager.set_bgm_ducked(false)
+	AudioManager.play_bgm(&"village")
 	var text: String = "[color=#ffd27a]守夜纪事[/color]\n迎来黎明 %d 次 · 结界成圈 %d 次\n\n" \
 		% [NightProfile.wins, NightProfile.total_loops]
 	for art: Dictionary in CONTENT.arts:
@@ -396,8 +433,13 @@ func _show_codex() -> void:
 			% [art.awaken, "✦ 已觉醒" if discovered else "待点亮"]
 	text += "\n[color=#ffd27a]守夜要诀[/color]\n左上角显示黎明进度（80% 夜魇降临，100% 迎来黎明）。"
 	text += "\n《灯桩结界》投射定位桩，落满上限后自动连线成圈，引爆残核并震碎护盾。"
-	text += "\n主动灯术满五级且持有匹配流派印记时，下次升级即可觉醒。"
-	ui.codex.text = text
+	text += "\n主动灯术满五级且持有匹配流派印记后，拾取阶段首领遗落的【觉醒契机】即可觉醒。"
+	ui.present_codex({
+		"wins": NightProfile.wins,
+		"total_loops": NightProfile.total_loops,
+		"discoveries": NightProfile.discoveries,
+		"summary_text": text,
+	})
 	ui.show_page("codex")
 
 
@@ -422,9 +464,11 @@ func _pause() -> void:
 		return
 	if page == "hud":
 		_pause_opener = get_viewport().gui_get_focus_owner()
+		AudioManager.play_sfx(&"ui_click", 0.03)
 	world.running = false
 	get_tree().paused = true
 	page = "pause"
+	AudioManager.set_bgm_ducked(true)
 	ui.pause_info.text = "光域 %.0f   亮度 %d%%   结界成圈 %d\n\n%s\n\n流派 %s\n种子 %d" \
 		% [session.radius(), roundi(session.brightness() * 100), session.loops,
 			_build_description(), _wick_description(), session.seed_value]
@@ -433,17 +477,23 @@ func _pause() -> void:
 
 func _resume() -> void:
 	page = "hud"
+	AudioManager.set_bgm_ducked(false)
 	ui.show_page("hud", true)
 	get_tree().paused = false
 	world.running = true
 	_restore_focus(_pause_opener)
 
 
-func _on_choices_requested() -> void:
+func _on_choices_requested(from_reroll: bool = false) -> void:
 	get_tree().paused = true
 	world.running = false
 	page = "upgrade"
-	_choices = session.choices()
+	AudioManager.set_bgm_ducked(true)
+	var is_catalyst: bool = session.pending_catalysts > 0
+	if not from_reroll:
+		AudioManager.play_sfx(&"awaken" if is_catalyst else &"level_up", 0.02)
+	session.opening_catalyst = is_catalyst
+	_choices = session.catalyst_choices() if is_catalyst else session.choices()
 	var cards: Array[Dictionary] = []
 	for index: int in range(_choices.size()):
 		var choice: Dictionary = _choices[index]
@@ -462,11 +512,13 @@ func _on_choices_requested() -> void:
 			"level": next_rank,
 			"description": str(choice.description),
 			"kind": kind,
+			"is_new": bool(choice.get("is_new", false)),
 			"tags": choice.get("tags", []),
 			"effect": NightUpgradePreview.build(session, choice),
 		})
 	ui.show_page("upgrade", true)
 	ui.present_choices(cards, session.rerolls, {
+		"catalyst": is_catalyst,
 		"passive_state": world.passive_hud_state(),
 		"arts": session.arts,
 		"awakened": session.awakened,
@@ -475,7 +527,7 @@ func _on_choices_requested() -> void:
 
 
 func _continue_after_choice() -> void:
-	if session.pending_levels > 0:
+	if session.pending_catalysts > 0 or session.pending_levels > 0:
 		_on_choices_requested()
 	else:
 		_resume()
@@ -493,6 +545,10 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 	world.running = false
 	get_tree().paused = true
 	page = "result"
+	AudioManager.set_bgm_ducked(false)
+	AudioManager.play_bgm(&"village" if victory else &"menu")
+	if victory:
+		AudioManager.play_sfx(&"awaken", 0.0)
 	_last_victory = victory
 	session.max_bloom = maxf(session.max_bloom, session.dawn)
 	_result_can_revive = not victory and allow_revive and session.revives < 1

@@ -111,19 +111,41 @@ content_margin_right = 18.0
 content_margin_bottom = 12.0
 modulate_color = Color(0.8, 0.72, 0.6, 1)
 
-[sub_resource type="StyleBoxFlat" id="Focus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.9, 0.5, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
-corner_radius_bottom_right = 10
-shadow_color = Color(1, 0.67, 0.2, 0.2)
-shadow_size = 3
+[sub_resource type="StyleBoxTexture" id="WoodFocus"]
+texture = SubResource("WoodTexture")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+modulate_color = Color(1.24, 1.16, 0.94, 1)
+
+[sub_resource type="StyleBoxTexture" id="GoldFocus"]
+texture = SubResource("GoldTexture")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+modulate_color = Color(1.22, 1.15, 0.92, 1)
+
+[sub_resource type="StyleBoxTexture" id="CardFocus"]
+texture = SubResource("PanelTexture")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 42.0
+content_margin_left = 26.0
+content_margin_top = 32.0
+content_margin_right = 26.0
+content_margin_bottom = 32.0
+modulate_color = Color(1.22, 1.15, 0.96, 1)
 
 [sub_resource type="StyleBoxFlat" id="Track"]
 bg_color = Color(0.055, 0.06, 0.12, 1)
@@ -175,7 +197,7 @@ Button/styles/hover = SubResource("Hover")
 Button/styles/pressed = SubResource("Pressed")
 Button/styles/hover_pressed = SubResource("Pressed")
 Button/styles/disabled = SubResource("Disabled")
-Button/styles/focus = SubResource("Focus")
+Button/styles/focus = SubResource("WoodFocus")
 CheckButton/colors/font_color = Color(0.19, 0.085, 0.025, 1)
 CheckButton/colors/font_hover_color = Color(0.13, 0.05, 0.015, 1)
 CheckButton/colors/font_pressed_color = Color(1, 0.94, 0.73, 1)
@@ -184,7 +206,7 @@ CheckButton/styles/hover = SubResource("Hover")
 CheckButton/styles/pressed = SubResource("Pressed")
 CheckButton/styles/hover_pressed = SubResource("Pressed")
 CheckButton/styles/disabled = SubResource("Disabled")
-CheckButton/styles/focus = SubResource("Focus")
+CheckButton/styles/focus = SubResource("WoodFocus")
 GridContainer/constants/h_separation = 16
 GridContainer/constants/v_separation = 16
 HBoxContainer/constants/separation = 16
@@ -214,6 +236,7 @@ PrimaryButton/styles/normal = SubResource("Gold")
 PrimaryButton/styles/hover = SubResource("GoldHover")
 PrimaryButton/styles/pressed = SubResource("GoldPressed")
 PrimaryButton/styles/hover_pressed = SubResource("GoldPressed")
+PrimaryButton/styles/focus = SubResource("GoldFocus")
 DialogTitle/base_type = &"Label"
 DialogTitle/font_sizes/font_size = 30
 DialogTitle/colors/font_color = Color(1, 0.86, 0.48, 1)
@@ -221,6 +244,7 @@ DialogCard/base_type = &"Button"
 DialogCard/styles/normal = SubResource("Panel")
 DialogCard/styles/hover = SubResource("CardHover")
 DialogCard/styles/pressed = SubResource("CardHover")
+DialogCard/styles/focus = SubResource("CardFocus")
 DialogCard/colors/font_color = Color(1, 0.94, 0.78, 1)
 DialogCard/colors/font_hover_color = Color(1, 0.96, 0.85, 1)
 DialogCard/colors/font_focus_color = Color(1, 0.94, 0.78, 1)

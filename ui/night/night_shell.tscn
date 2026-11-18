@@ -28,6 +28,8 @@
 [ext_resource type="PackedScene" path="res://ui/night/passive_slot.tscn" id="25_pass"]
 [ext_resource type="PackedScene" path="res://ui/common/rich_tooltip/rich_tooltip.tscn" id="26_tip"]
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/tag_link.tres" id="27_tag"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_village/reference_village.tscn" id="28_village"]
+[ext_resource type="PackedScene" path="res://ui/menus/reference_codex/reference_codex.tscn" id="29_codex"]
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -570,80 +572,13 @@ offset_bottom = -200.0
 force_show = false
 gameplay_enabled = false
 
-[node name="Shop" type="PanelContainer" parent="."]
+[node name="Shop" parent="." instance=ExtResource("28_village")]
 visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -580.0
-offset_top = -280.0
-offset_right = 580.0
-offset_bottom = 290.0
-theme = ExtResource("21_10w23")
+layout_mode = 1
 
-[node name="VBox" type="VBoxContainer" parent="Shop"]
-layout_mode = 2
-
-[node name="Header" type="HBoxContainer" parent="Shop/VBox"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Shop/VBox/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 32
-text = "萤 乡  ·  再点亮一扇窗"
-
-[node name="ShopBack" parent="Shop/VBox/Header" instance=ExtResource("21_5g5l6")]
-unique_name_in_owner = true
-layout_mode = 2
-tooltip_text = "关闭萤乡建设"
-accessibility_name = "关闭萤乡建设"
-
-[node name="ShopCards" type="GridContainer" parent="Shop/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-columns = 4
-
-[node name="Book" type="PanelContainer" parent="."]
+[node name="Book" parent="." instance=ExtResource("29_codex")]
 visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -490.0
-offset_top = -275.0
-offset_right = 490.0
-offset_bottom = 280.0
-theme = ExtResource("21_10w23")
-
-[node name="VBox" type="VBoxContainer" parent="Book"]
-layout_mode = 2
-
-[node name="Header" type="HBoxContainer" parent="Book/VBox"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Book/VBox/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 32
-text = "书 屋  ·  夜里的发现"
-
-[node name="BookBack" parent="Book/VBox/Header" instance=ExtResource("21_5g5l6")]
-unique_name_in_owner = true
-layout_mode = 2
-tooltip_text = "关闭书屋"
-accessibility_name = "关闭书屋"
-
-[node name="Codex" type="RichTextLabel" parent="Book/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-bbcode_enabled = true
-text = "点亮第一夜，记录你的发现。"
+layout_mode = 1
 
 [node name="Options" parent="." instance=ExtResource("22_10w23")]
 visible = false
@@ -660,14 +595,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -250.0
-offset_right = 320.0
-offset_bottom = 250.0
+offset_left = -330.0
+offset_top = -275.0
+offset_right = 330.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("21_10w23")
 
 [node name="VBox" type="VBoxContainer" parent="Pause"]
 layout_mode = 2
+theme_override_constants/separation = 12
 
 [node name="Header" type="HBoxContainer" parent="Pause/VBox"]
 layout_mode = 2
@@ -675,7 +613,7 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Pause/VBox/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 34
 text = "歇一会儿"
 
 [node name="Close" parent="Pause/VBox/Header" instance=ExtResource("21_5g5l6")]
@@ -684,10 +622,17 @@ layout_mode = 2
 tooltip_text = "关闭暂停，继续这一夜"
 accessibility_name = "关闭暂停，继续这一夜"
 
-[node name="PauseInfo" type="Label" parent="Pause/VBox"]
-unique_name_in_owner = true
+[node name="InfoScroll" type="ScrollContainer" parent="Pause/VBox"]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PauseInfo" type="Label" parent="Pause/VBox/InfoScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
 text = "光域 · 亮度 · 灯桩"
 autowrap_mode = 2
 
@@ -767,8 +712,8 @@ stretch_mode = 5
 [connection signal="mouse_exited" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_hud_hover" binds= [false, "ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
-[connection signal="pressed" from="Shop/VBox/Header/ShopBack" to="." method="_on_pressed" binds= ["menu"]]
-[connection signal="pressed" from="Book/VBox/Header/BookBack" to="." method="_on_pressed" binds= ["menu"]]
+[connection signal="command_requested" from="Shop" to="." method="_on_page_command_requested"]
+[connection signal="command_requested" from="Book" to="." method="_on_page_command_requested"]
 [connection signal="command_requested" from="Options" to="." method="_on_page_command_requested"]
 [connection signal="command_requested" from="Upgrade" to="." method="_on_page_command_requested"]
 [connection signal="pressed" from="Pause/VBox/Header/Close" to="." method="_on_pressed" binds= ["resume"]]
