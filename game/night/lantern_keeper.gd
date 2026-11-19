@@ -3,6 +3,7 @@ extends Node
 
 const CONTENT: NightContent = preload("res://core/data/night_content.tres")
 const FIRST_NIGHT_GUIDE: Script = preload("res://core/data/first_night_guide.gd")
+const DEBUG_SPEED_STEPS: Array[float] = [1.0, 1.5, 2.0, 3.0]
 
 @export var pause_on_focus_loss: bool = true
 
@@ -27,6 +28,7 @@ var _guide_distance: float = 0.0
 var _guide_active_uses: int = 0
 var _quitting: bool = false
 var _auto_accept_quit_before: bool = true
+var _debug_speed_index: int = 0
 
 @onready var world: NightWorld = $NightWorld
 @onready var ui: NightShell = $UI/NightShell
@@ -68,6 +70,12 @@ func _process(delta: float) -> void:
 	if _hud_left > 0.0:
 		return
 	_hud_left = 0.08
+	_push_hud()
+
+
+func _push_hud() -> void:
+	if session == null:
+		return
 	var minutes: int = floori(session.elapsed / 60.0)
 	var seconds: int = int(session.elapsed) % 60
 	var elapsed_text: String = "%02d:%02d" % [minutes, seconds]
@@ -165,6 +173,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif page == "hud" and event.is_action_pressed(&"ultimate"):
 		world.use_ultimate()
 		get_viewport().set_input_as_handled()
+	elif OS.is_debug_build() and page == "hud" and event is InputEventKey:
+		var key_ev: InputEventKey = event as InputEventKey
+		if key_ev.pressed and not key_ev.echo:
+			if key_ev.keycode == KEY_F2:
+				_on_debug_command_requested("speed_cycle", {})
+				get_viewport().set_input_as_handled()
+			elif key_ev.keycode == KEY_F3:
+				ui.debug_dock.toggle_collapsed()
+				get_viewport().set_input_as_handled()
 
 
 func _on_command_requested(action: String, value: String) -> void:
@@ -322,6 +339,128 @@ func _on_command_requested(action: String, value: String) -> void:
 	_refresh_profile()
 
 
+func _on_debug_command_requested(action: String, payload: Dictionary) -> void:
+	if not OS.is_debug_build() or session == null or page != "hud":
+		return
+	match action:
+		"speed_cycle":
+			_debug_speed_index = (_debug_speed_index + 1) % DEBUG_SPEED_STEPS.size()
+			var scale: float = DEBUG_SPEED_STEPS[_debug_speed_index]
+			world.time_scale = scale
+			ui.debug_dock.set_speed_scale(scale)
+			var label: String = "%.1fx" % scale if not is_equal_approx(scale, roundf(scale)) \
+				else "%dx" % roundi(scale)
+			ui.post_notice("开发倍速 · " + label)
+		"level_up":
+			var needed: int = maxi(1, NightSession.xp_required(session.level) - session.xp)
+			session.add_xp(needed)
+			_hud_left = 0.0
+			if session.pending_levels > 0:
+				_on_choices_requested()
+		"spawn_chest":
+			world.spawn_debug_catalyst()
+			ui.post_notice("调试 · 已在身前掉落【觉醒契机】宝箱")
+		"spawn_enemies":
+			var idx: int = int(payload.get("enemy_index", 0))
+			var cnt: int = clampi(int(payload.get("count", 5)), 1, 50)
+			var spawned: int = world.spawn_debug_enemies(idx, cnt)
+			var ename: String = str(CONTENT.enemies[idx].get("name", "影团")) \
+				if idx >= 0 and idx < CONTENT.enemies.size() else "影团"
+			ui.post_notice("调试 · 已刷出 %d 只 %s" % [spawned, ename])
+		"grant_skill", "max_skill":
+			_apply_debug_skill_grant(str(payload.get("kind", "")), str(payload.get("id", "")),
+				action == "max_skill")
+			_hud_left = 0.0
+			_push_hud()
+		"dawn_jump":
+			var step: float = float(payload.get("step", 0.15))
+			session.dawn = minf(0.99, session.dawn + step)
+			_hud_left = 0.0
+			_push_hud()
+			ui.post_notice("调试 · 黎明推进至 %d%%" % roundi(session.dawn * 100.0))
+		"refill_hero":
+			session.health = session.max_health()
+			session.fuel = session.max_fuel()
+			session.charge = CONTENT.ultimate_charge
+			world._invulnerable_left = 1.5
+			_hud_left = 0.0
+			_push_hud()
+			ui.post_notice("调试 · 已恢复满生命、灯火与大招充能")
+
+
+func _apply_debug_skill_grant(kind: String, id: String, to_max: bool) -> void:
+	match kind:
+		"signature":
+			var sig: Dictionary = session.signature_entry()
+			if to_max:
+				if session.signature_rank < 5:
+					session.signature_rank = 5
+					ui.post_notice("调试 · 本命【%s】已升满 Lv.5" % str(sig.get("name", "")))
+				else:
+					session.signature_awakened = true
+					world.burst(world.hero.position, 240.0, Color(1.0, 0.86, 0.45))
+					AudioManager.play_sfx(&"awaken", 0.02)
+					ui.post_notice("调试 · 本命已觉醒【%s】" % str(sig.get("awaken", "")))
+			else:
+				if session.signature_rank < 5:
+					session.signature_rank += 1
+					ui.post_notice("调试 · 本命【%s】Lv.%d" % [str(sig.get("name", "")),
+						session.signature_rank])
+				elif not session.signature_awakened:
+					session.signature_awakened = true
+					world.burst(world.hero.position, 240.0, Color(1.0, 0.86, 0.45))
+					AudioManager.play_sfx(&"awaken", 0.02)
+					ui.post_notice("调试 · 本命已觉醒【%s】" % str(sig.get("awaken", "")))
+		"art":
+			var art: Dictionary = CONTENT.find_entry(CONTENT.arts, id)
+			if art.is_empty():
+				return
+			var replaced: String = ""
+			if not session.arts.has(id) and session.arts.size() >= NightSession.MAX_ACTIVE_ARTS:
+				var keys: Array = session.arts.keys()
+				var drop_id: String = str(keys.back())
+				session.arts.erase(drop_id)
+				session.awakened.erase(drop_id)
+				world.cooldowns.erase(drop_id)
+				replaced = "（替换第 4 槽）"
+			var cur_r: int = session.arts.get(id, 0)
+			if to_max:
+				if cur_r < 5:
+					session.arts[id] = 5
+					ui.post_notice("调试 · 【%s】已升满 Lv.5%s" % [str(art.name), replaced])
+				else:
+					session.awakened[id] = true
+					world.burst(world.hero.position, 240.0, Color(1.0, 0.86, 0.45))
+					AudioManager.play_sfx(&"awaken", 0.02)
+					ui.post_notice("调试 · 已觉醒【%s】" % str(art.awaken))
+			else:
+				if cur_r < 5:
+					session.arts[id] = cur_r + 1
+					ui.post_notice("调试 · 获取【%s】Lv.%d%s" % [str(art.name),
+						session.arts[id], replaced])
+				elif not session.awakened.has(id):
+					session.awakened[id] = true
+					world.burst(world.hero.position, 240.0, Color(1.0, 0.86, 0.45))
+					AudioManager.play_sfx(&"awaken", 0.02)
+					ui.post_notice("调试 · 已觉醒【%s】" % str(art.awaken))
+		"wick":
+			var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, id)
+			if wick.is_empty():
+				return
+			var replaced_w: String = ""
+			if not session.wicks.has(id) and session.wicks.size() >= NightSession.MAX_SYNERGY_WICKS:
+				var wkeys: Array = session.wicks.keys()
+				session.wicks.erase(str(wkeys.back()))
+				replaced_w = "（替换末槽）"
+			var cap: int = session.wick_max_rank(id)
+			var cur_w: int = session.rank(id)
+			session.wicks[id] = cap if to_max else mini(cap, cur_w + 1)
+			if id in ["hearth", "regen"]:
+				session.health = minf(session.max_health(), session.health + 20.0)
+			ui.post_notice("调试 · 被动【%s】Lv.%d%s" % [str(wick.name),
+				session.wicks[id], replaced_w])
+
+
 func _request_quit() -> void:
 	if _quitting:
 		return
@@ -347,6 +486,10 @@ func start_run(seed_override: int = 0) -> void:
 	AudioManager.play_bgm(&"crystal" if selected_map == "crystal" else &"meadow")
 	ui.show_page("hud", true)
 	world.start(session)
+	var run_scale: float = DEBUG_SPEED_STEPS[_debug_speed_index] if OS.is_debug_build() else 1.0
+	world.time_scale = run_scale
+	ui.debug_dock.configure_for_hero(selected_hero)
+	ui.debug_dock.set_speed_scale(run_scale)
 	_start_guide()
 	_hud_left = 0.0
 

@@ -10,12 +10,14 @@ signal notice_posted(text: String)
 const CONTENT: NightContent = preload("res://core/data/night_content.tres")
 const ABILITY_ART: Texture2D = preload("res://assets/vfx/ability_icons.png")
 const BEACON_ICON: Texture2D = preload("res://assets/vfx/icons/beacon.tres")
+const GLOW_TEX: Texture2D = preload("res://assets/shaders/vfx_soft_glow.tres")
 const ELITE_DAWN_STEPS: Array[float] = [
 	0.21, 0.27, 0.33, 0.39, 0.45, 0.51, 0.57, 0.63, 0.69, 0.75
 ]
 
 var session: NightSession
 var running: bool = false
+var time_scale: float = 1.0
 var enemies: Array[ShadowEnemy] = []
 var shots: Array[GlimmerShot] = []
 var glimmers: Array[Glimmer] = []
@@ -80,8 +82,10 @@ var _iterating_shots: bool = false
 var _ah_ying_cast_stacks: int = 0
 var _xing_chuan_crit_stacks: int = 0
 var _hua_ling_haste_left: float = 0.0
+var _pending_telegraphs: Array[Dictionary] = []
 
 @onready var field: BloomField = $BloomField
+@onready var _world_vfx: WorldVfxLayer = $WorldVfxLayer
 @onready var trail: TrailRecorder = $TrailRecorder
 @onready var hero: LanternHero = $LanternHero
 @onready var _enemy_pool: ObjectPool = $EnemyPool
@@ -216,7 +220,11 @@ func stop() -> void:
 	_fog_tick = 0.0
 	_fog_has_lamp = false
 	eclipse_left = 0.0
+	if _world_vfx != null:
+		_world_vfx.clear_all()
 	if hero != null:
+		hero.set_shield_visual(false)
+		hero.set_sun_aura(false)
 		hero.camera.offset = Vector2.ZERO
 
 
@@ -289,6 +297,18 @@ func effective_radius() -> float:
 func _physics_process(delta: float) -> void:
 	if not running or session == null or get_tree().paused:
 		return
+	var speed_mult: float = clampf(time_scale, 0.25, 4.0)
+	if speed_mult <= 1.001:
+		_step_simulation(delta)
+		return
+	var remaining: float = delta * speed_mult
+	while remaining > 0.0001 and running and not get_tree().paused:
+		var sub: float = minf(remaining, 1.0 / 60.0)
+		remaining -= sub
+		_step_simulation(sub)
+
+
+func _step_simulation(delta: float) -> void:
 	if _impact_left > 0.0:
 		_impact_left = maxf(0.0, _impact_left - delta)
 		return
@@ -338,6 +358,7 @@ func _physics_process(delta: float) -> void:
 	_shake = maxf(0.0, _shake - delta * 3.0)
 	hero.camera.offset = Vector2(sin(session.elapsed * 73.0), cos(session.elapsed * 57.0)) \
 		* _shake * _shake * 7.0 * Settings.screen_shake_scale
+	_sync_world_vfx()
 	queue_redraw()
 	if session.pending_catalysts > 0 or session.pending_levels > 0:
 		if get_parent() == get_tree().root:
@@ -581,6 +602,42 @@ func _tick_spawning(delta: float) -> void:
 			notice_posted.emit(boss_name + " · 灯桩结界可造成重创")
 			AudioManager.play_bgm(&"boss")
 			AudioManager.play_sfx(&"boss_alert", 0.0)
+
+
+func spawn_debug_catalyst() -> void:
+	if session == null or hero == null:
+		return
+	var offset_dir: Vector2 = hero.facing.normalized() \
+		if hero.facing.length_squared() > 0.01 else Vector2.RIGHT
+	var pos: Vector2 = (hero.position + offset_dir * 72.0).clamp(
+		Vector2.ONE * -920.0, Vector2.ONE * 920.0)
+	_spawn_catalyst(pos)
+	burst(pos, 72.0, Color(1.0, 0.88, 0.42, 0.8))
+
+
+func spawn_debug_enemies(enemy_index: int, count: int) -> int:
+	if session == null or enemy_index < 0 or enemy_index >= CONTENT.enemies.size():
+		return 0
+	var is_boss_kind: bool = bool(CONTENT.enemies[enemy_index].get("is_boss", false))
+	var clamped: int = clampi(count, 1, 50)
+	var spawned_count: int = 0
+	for idx: int in range(clamped):
+		var enemy: ShadowEnemy = spawn_enemy(enemy_index, true)
+		if enemy == null:
+			continue
+		var angle: float = TAU * float(idx) / float(maxi(1, clamped))
+		var dist: float = 280.0 + float(idx % 3) * 48.0
+		var desired: Vector2 = (hero.position + Vector2.from_angle(angle) * dist).clamp(
+			Vector2.ONE * -960.0, Vector2.ONE * 960.0)
+		_place_enemy(enemy, desired)
+		spawned_count += 1
+		if is_boss_kind and (boss == null or not boss.alive):
+			boss = enemy
+			boss_max = boss.maximum_hp
+			boss_hp = boss.hp
+			boss_name = str(boss.data.name)
+			AudioManager.play_bgm(&"boss")
+	return spawned_count
 
 
 func spawn_enemy(index: int, required: bool = false) -> ShadowEnemy:
@@ -1339,7 +1396,7 @@ func _plant_beacon(pos: Vector2, damage: float, evolved: bool) -> void:
 	beacons.append({"position": pos, "left": session.beacon_duration(),
 		"damage": damage, "evolved": evolved})
 	AudioManager.play_sfx(&"wpn_beacon_stake", 0.05)
-	burst(pos, 46.0, Color(1.0, 0.88, 0.45, 0.75))
+	burst(pos, 58.0, Color(1.0, 0.88, 0.44, 0.95), PackedVector2Array(), "beacon")
 	if evolved:
 		area_damage(pos, 68.0, damage * 0.45, "beacon")
 	var art_rank: int = session.arts.get("beacon", 1)
@@ -1599,7 +1656,8 @@ func _tick_shots(delta: float) -> void:
 				destroy_enemy_bolts_in_radius(end_pos, blast_r)
 				area_damage(end_pos, blast_r, end_dmg, "dandelion")
 				AudioManager.play_sfx(&"wpn_dandelion", 0.06)
-				burst(end_pos, blast_r, Color(0.55, 1.0, 0.85))
+				burst(end_pos, blast_r, Color(0.76, 1.0, 0.68, 0.95), PackedVector2Array(),
+					"dandelion")
 				if end_evolved:
 					_spawn_glimmer(end_pos + Vector2(-10, 4), 6, true)
 					_spawn_glimmer(end_pos + Vector2(10, -4), 6, true)
@@ -1825,10 +1883,11 @@ func _remove_enemy(enemy: ShadowEnemy) -> void:
 
 
 func burst(pos: Vector2, radius: float, color: Color,
-		polygon: PackedVector2Array = PackedVector2Array()) -> void:
+		polygon: PackedVector2Array = PackedVector2Array(), mode: String = "wave",
+		arc_angle: float = 0.0, arc_span: float = TAU) -> void:
 	var effect: BloomBurst = _burst_pool.acquire() as BloomBurst
 	if effect != null:
-		effect.setup(pos, radius, color, _burst_pool, polygon)
+		effect.setup(pos, radius, color, _burst_pool, polygon, mode, arc_angle, arc_span)
 
 
 func _on_loop_closed(polygon: PackedVector2Array) -> void:
@@ -1965,7 +2024,8 @@ func use_active() -> void:
 			for enemy: ShadowEnemy in enemies:
 				if enemy.alive and enemy.position.distance_squared_to(hero.position) <= radius * radius:
 					enemy.interrupt_cast()
-			burst(hero.position, radius, Color(1, 0.8, 0.35))
+			burst(hero.position, radius * 1.08, Color(1.0, 0.80, 0.34, 0.98),
+				PackedVector2Array(), "nova")
 	_shake = 0.5
 	match id:
 		"hua_ling":
@@ -1999,7 +2059,7 @@ func use_ultimate() -> void:
 			_meteor_tick = 0.0
 		_:
 			area_damage(hero.position, 320.0, 100.0 * session.brightness(), "ultimate")
-	burst(hero.position, 350.0, Color(1, 0.9, 0.65))
+	burst(hero.position, 360.0, Color(1.0, 0.86, 0.42, 0.98), PackedVector2Array(), "nova")
 	_shake = 0.8
 	AudioManager.play_sfx(&"awaken", 0.02)
 	AudioManager.play_sfx(&"flare", 0.0)
@@ -2018,50 +2078,97 @@ func revive() -> bool:
 	return true
 
 
-func _draw() -> void:
+func _sync_world_vfx() -> void:
 	if session == null:
 		return
-	for h: Dictionary in hazards:
-		var h_pos: Vector2 = h["position"]
-		var h_rad: float = float(h["radius"])
-		var alpha: float = clampf(float(h["left"]) / CONTENT.hazard_duration, 0.25, 1.0)
-		draw_circle(h_pos, h_rad, Color(0.38, 0.14, 0.58, 0.28 * alpha))
-		draw_arc(h_pos, h_rad, 0.0, TAU, 40, Color(0.75, 0.36, 0.98, 0.62 * alpha), 2.5, true)
-	for ley: Dictionary in leylines:
-		var poly: PackedVector2Array = ley["polygon"]
-		var fade: float = clampf(float(ley["left"]) / CONTENT.beacon_leyline_seconds, 0.0, 1.0)
-		for i: int in range(poly.size()):
-			draw_line(poly[i], poly[(i + 1) % poly.size()],
-				Color(1.0, 0.86, 0.38, 0.78 * fade), 5.0, true)
-	if beacons.size() >= 2:
-		for i: int in range(beacons.size() - 1):
-			draw_line(beacons[i]["position"], beacons[i + 1]["position"],
-				Color(1.0, 0.85, 0.42, 0.42), 2.5, true)
-	for b: Dictionary in beacons:
-		var b_pos: Vector2 = b["position"]
-		draw_circle(b_pos, 22.0, Color(1.0, 0.82, 0.32, 0.18))
-		draw_arc(b_pos, 18.0, 0.0, TAU, 24, Color(1.0, 0.9, 0.52, 0.72), 2.0, true)
-		draw_texture_rect(BEACON_ICON, Rect2(b_pos - Vector2(18, 22), Vector2(36, 36)), false)
+	var shield_active: bool = total_shield() > 0.0
+	var rad_mix: float = 1.0 if (_radiant_shield > 0.0 and _hero_shield <= 0.0) \
+		else (0.55 if _radiant_shield > 0.0 else 0.0)
+	var fill_r: float = clampf(_radiant_shield / maxf(1.0, session.max_health() * 0.85), 0.15, 1.0) \
+		if _radiant_shield > 0.0 else 1.0
+	hero.set_shield_visual(shield_active, rad_mix, fill_r)
+	hero.set_sun_aura(ultimate_left > 0.0 or _flare_boost_left > 0.0)
+	if _world_vfx == null:
+		return
+	_world_vfx.sync_hazards(hazards, CONTENT.hazard_duration)
+	_world_vfx.sync_rifts(_star_rifts)
+	_pending_telegraphs.clear()
 	for enemy: ShadowEnemy in enemies:
 		if not enemy.alive:
 			continue
 		if enemy.boss_windup_left > 0.0:
 			_draw_boss_warning(enemy)
 		if enemy.cast_windup_left > 0.0:
-			_draw_enemy_cast_warning(enemy)
+			var c_prog: float = 1.0 - enemy.cast_windup_left / maxf(0.05, enemy.cast_duration)
+			match enemy.cast_kind:
+				"hazard":
+					var rad: float = CONTENT.hazard_radius \
+						* (1.15 if str(enemy.data.id) == "mist" else 0.92)
+					_draw_warning_circle(enemy.cast_target, rad, c_prog,
+						Color(0.82, 0.38, 1.0, 0.95))
+				"cleave":
+					_pending_telegraphs.append({"position": enemy.position, "radius": 96.0,
+						"progress": c_prog, "tint": Color(0.92, 0.36, 1.0, 0.95), "mode": 1,
+						"angle": enemy.dash_dir.angle(), "half_span": 0.95})
+				"dark_pulse":
+					_draw_warning_circle(enemy.position, CONTENT.elite_pulse_radius, c_prog,
+						Color(0.72, 0.30, 1.0, 0.95))
+	_world_vfx.sync_telegraphs(_pending_telegraphs)
+
+
+func _draw_boss_warning(enemy: ShadowEnemy) -> void:
+	var progress: float = 1.0 - enemy.boss_windup_left / CONTENT.boss_windup_seconds
+	if str(enemy.data.id) == "witch":
+		_draw_warning_circle(enemy.boss_target, CONTENT.boss_fog_radius, progress,
+			Color(0.84, 0.56, 1.0, 0.95))
+		if enemy.boss_has_secondary:
+			_draw_warning_circle(enemy.boss_secondary_target, CONTENT.boss_fog_radius,
+				progress, Color(0.84, 0.56, 1.0, 0.95))
+	else:
+		_draw_warning_circle(enemy.position, float(enemy.data.size) * 0.65,
+			progress, Color(1.0, 0.72, 0.30, 0.95))
+	for index: int in range(enemy.boss_ring_positions.size()):
+		var worm_slot: bool = enemy.boss_ring_kinds[index] == 3
+		_draw_warning_circle(enemy.boss_ring_positions[index], 28.0, progress,
+			Color(0.76, 1.0, 0.45, 0.95) if worm_slot else Color(1.0, 0.72, 0.30, 0.95))
+
+
+func _draw_warning_circle(center: Vector2, radius: float, progress: float, tint: Color) -> void:
+	_pending_telegraphs.append({"position": center, "radius": radius,
+		"progress": progress, "tint": tint, "mode": 0})
+
+
+func _draw() -> void:
+	if session == null:
+		return
+	var elapsed: float = session.elapsed
+	for ley: Dictionary in leylines:
+		var poly: PackedVector2Array = ley["polygon"]
+		var fade: float = clampf(float(ley["left"]) / CONTENT.beacon_leyline_seconds, 0.0, 1.0)
+		for i: int in range(poly.size()):
+			_draw_energy_ribbon(poly[i], poly[(i + 1) % poly.size()],
+				Color(1.0, 0.86, 0.38, 0.88 * fade), 8.0, elapsed * 2.2 + float(i) * 0.35)
+	if beacons.size() >= 2:
+		for i: int in range(beacons.size() - 1):
+			_draw_energy_ribbon(beacons[i]["position"], beacons[i + 1]["position"],
+				Color(1.0, 0.82, 0.38, 0.56), 4.5, elapsed * 1.4 + float(i) * 0.4)
+	for b: Dictionary in beacons:
+		var b_pos: Vector2 = b["position"]
+		var pulse: float = 0.88 + sin(elapsed * 5.0 + b_pos.x * 0.05) * 0.14
+		_draw_soft_glow(b_pos, 42.0 * pulse, Color(1.0, 0.78, 0.30, 0.42))
+		_draw_rune_diamond(b_pos, 18.0 * pulse, Color(1.0, 0.94, 0.62, 0.82))
+		draw_texture_rect(BEACON_ICON, Rect2(b_pos - Vector2(18, 22), Vector2(36, 36)), false)
+	for enemy: ShadowEnemy in enemies:
+		if not enemy.alive:
+			continue
+		if enemy.cast_windup_left > 0.0 and enemy.cast_kind == "moth_dash":
+			_draw_moth_dash_lance(enemy)
 		if str(enemy.data.id) == "shield" and not enemy.shield_broken:
 			var facing_hero: float = enemy.position.direction_to(hero.position).angle()
-			draw_arc(enemy.position, 34.0, facing_hero - 1.05, facing_hero + 1.05,
-				20, Color(0.78, 0.38, 1.0, 0.85), 5.0, true)
-	if total_shield() > 0.0:
-		var shield_col: Color = Color(1.0, 0.82, 0.42, 0.55) if _hero_shield > 0.0 \
-			else Color(0.55, 0.95, 0.92, 0.55)
-		draw_arc(hero.position + Vector2(0, -18), 34.0, 0.0, TAU, 32, shield_col, 3.0, true)
-	if _radiant_shield > 0.0:
-		var rad_ratio: float = clampf(_radiant_shield / maxf(1.0, session.max_health() * 0.85),
-			0.15, 1.0)
-		draw_arc(hero.position + Vector2(0, -18), 42.0, -PI * 0.5, -PI * 0.5 + TAU * rad_ratio,
-			36, Color(0.76, 1.0, 0.96, 0.78), 3.5, true)
+			draw_arc(enemy.position, 35.0, facing_hero - 1.08, facing_hero + 1.08,
+				24, Color(0.68, 0.28, 1.0, 0.38), 11.0, true)
+			draw_arc(enemy.position, 35.0, facing_hero - 1.05, facing_hero + 1.05,
+				24, Color(0.92, 0.72, 1.0, 0.92), 3.0, true)
 	for arc: Dictionary in _slash_arcs:
 		var a_pos: Vector2 = arc["position"]
 		var a_ang: float = float(arc["angle"])
@@ -2070,15 +2177,8 @@ func _draw() -> void:
 		var a_fade: float = clampf(float(arc["left"]) / maxf(0.05, float(arc["max_left"])),
 			0.0, 1.0)
 		var a_col: Color = arc["color"]
-		draw_arc(a_pos, a_rad * (1.0 - 0.12 * (1.0 - a_fade)), a_ang - a_span * 0.5,
-			a_ang + a_span * 0.5, 32, Color(a_col.r, a_col.g, a_col.b, a_col.a * a_fade),
-			10.0 * a_fade + 2.0, true)
-	for rift: Dictionary in _star_rifts:
-		var r_pos: Vector2 = rift["position"]
-		var r_rad: float = float(rift["radius"])
-		var r_prog: float = 1.0 - clampf(float(rift["left"]) / 0.42, 0.0, 1.0)
-		draw_circle(r_pos, r_rad * r_prog, Color(0.55, 0.90, 1.0, 0.18))
-		draw_arc(r_pos, r_rad, 0.0, TAU, 36, Color(0.75, 0.96, 1.0, 0.75), 2.5, true)
+		var cur_r: float = a_rad * (1.0 - 0.12 * (1.0 - a_fade))
+		_draw_crescent_slash(a_pos, cur_r, a_ang, a_span, a_col, a_fade)
 	var draw_radius: float = -1.0
 	if session.arts.has("orbit"):
 		draw_radius = effective_radius()
@@ -2088,97 +2188,122 @@ func _draw() -> void:
 			var inner_n: int = 4
 			var outer_n: int = 6 + session.extra_projectiles()
 			for idx_in: int in range(inner_n):
-				var ang_in: float = -session.elapsed * 3.4 + TAU * idx_in / float(inner_n)
-				var pos_in: Vector2 = hero.position + Vector2.from_angle(ang_in) * (orbit_r * 0.68)
-				draw_circle(pos_in, 12.0, Color(1.0, 0.72, 0.28, 0.35))
-				_draw_ability(pos_in, 1, 34.0)
+				var ang_in: float = -elapsed * 3.4 + TAU * idx_in / float(inner_n)
+				_draw_orbit_comet(hero.position, orbit_r * 0.68, ang_in, -1.0, 34.0, true)
 			for idx_out: int in range(outer_n):
-				var ang_out: float = session.elapsed * 3.2 + TAU * idx_out / float(outer_n)
-				var pos_out: Vector2 = hero.position + Vector2.from_angle(ang_out) * (orbit_r * 1.18)
-				draw_circle(pos_out, 15.0, Color(1.0, 0.82, 0.32, 0.42))
-				_draw_ability(pos_out, 1, 42.0)
+				var ang_out: float = elapsed * 3.2 + TAU * idx_out / float(outer_n)
+				_draw_orbit_comet(hero.position, orbit_r * 1.18, ang_out, 1.0, 42.0, true)
 		else:
 			var count: int = 2 + session.arts["orbit"] + session.extra_projectiles()
 			for index: int in range(count):
-				var angle: float = session.elapsed * 2.5 + TAU * index / float(count)
-				var pos: Vector2 = hero.position + Vector2.from_angle(angle) * orbit_r
-				draw_circle(pos, 10.0, Color(1, 0.65, 0.25, 0.3))
-				_draw_ability(pos, 1, 32.0)
+				var angle: float = elapsed * 2.5 + TAU * index / float(count)
+				_draw_orbit_comet(hero.position, orbit_r, angle, 1.0, 32.0, false)
 	for chest: CatalystChest in catalysts:
 		var rel: Vector2 = chest.position - hero.position
 		if absf(rel.x) > 560.0 or absf(rel.y) > 290.0:
 			var c_dir: Vector2 = rel.normalized()
 			var tip: Vector2 = hero.position + Vector2(
 				clampf(rel.x, -565.0, 565.0), clampf(rel.y, -285.0, 285.0))
-			var ortho: Vector2 = c_dir.orthogonal() * 8.0
+			var ortho: Vector2 = c_dir.orthogonal() * 8.5
+			_draw_soft_glow(tip - c_dir * 12.0, 22.0, Color(1.0, 0.85, 0.35, 0.55))
 			draw_colored_polygon(PackedVector2Array([
-				tip, tip - c_dir * 16.0 + ortho, tip - c_dir * 16.0 - ortho
-			]), Color(1.0, 0.88, 0.38, 0.92))
-			draw_circle(tip - c_dir * 22.0, 5.0, Color(1.0, 0.96, 0.68, 0.85))
+				tip, tip - c_dir * 18.0 + ortho, tip - c_dir * 13.0, tip - c_dir * 18.0 - ortho
+			]), Color(1.0, 0.92, 0.48, 0.96))
 	for index: int in range(summons.size()):
 		var summon: Dictionary = summons[index]
-		draw_circle(summon.position, 30.0, Color(1, 0.75, 0.35, 0.08))
-		_draw_ability(summon.position + Vector2(0, -12.0 + sin(session.elapsed * 3.0)),
+		var s_pos: Vector2 = summon.position
+		var s_pulse: float = 0.9 + sin(elapsed * 4.5 + float(index)) * 0.12
+		_draw_soft_glow(s_pos, 52.0 * s_pulse, Color(1.0, 0.76, 0.32, 0.34))
+		_draw_ability(s_pos + Vector2(0, -12.0 + sin(elapsed * 3.0)),
 			6, 90.0 if bool(summon.get("tower", false)) else 48.0)
 		if bool(summon.get("linked", false)) and index > 0:
-			draw_line(summons[index - 1].position, summon.position,
-				Color(1, 0.82, 0.4, 0.6), 3.0, true)
+			_draw_energy_ribbon(summons[index - 1].position, s_pos,
+				Color(1.0, 0.82, 0.38, 0.78), 5.5, elapsed * 1.8 + float(index) * 0.3)
 	if field.cave:
 		if draw_radius < 0.0:
 			draw_radius = effective_radius()
 		for crystal: Node2D in crystals:
 			if crystal.position.distance_to(hero.position) < draw_radius:
-				draw_line(crystal.position, crystal.position + Vector2.RIGHT * 288.0,
-					Color(0.55, 0.85, 1.0, 0.4), 8.0, true)
+				_draw_energy_ribbon(crystal.position, crystal.position + Vector2.RIGHT * 288.0,
+					Color(0.55, 0.88, 1.0, 0.78), 9.0, elapsed * 2.5)
 
 
-func _draw_enemy_cast_warning(enemy: ShadowEnemy) -> void:
+func _draw_soft_glow(center: Vector2, radius: float, tint: Color) -> void:
+	draw_texture_rect(GLOW_TEX, Rect2(center - Vector2.ONE * radius,
+		Vector2.ONE * (radius * 2.0)), false, tint)
+
+
+func _draw_rune_diamond(center: Vector2, rad: float, tint: Color) -> void:
+	var pts: PackedVector2Array = PackedVector2Array([
+		center + Vector2(0, -rad), center + Vector2(rad, 0),
+		center + Vector2(0, rad), center + Vector2(-rad, 0), center + Vector2(0, -rad)
+	])
+	draw_polyline(pts, Color(tint.r, tint.g, tint.b, tint.a * 0.38), 5.0, true)
+	draw_polyline(pts, tint, 1.8, true)
+
+
+func _draw_energy_ribbon(a: Vector2, b: Vector2, tint: Color, width: float, phase: float) -> void:
+	draw_line(a, b, Color(tint.r, tint.g, tint.b, tint.a * 0.28), width * 2.2, true)
+	draw_line(a, b, Color(tint.r, tint.g, tint.b, tint.a * 0.72), width * 0.9, true)
+	draw_line(a, b, Color(1.0, 0.98, 0.86, tint.a * 0.92), maxf(1.5, width * 0.28), true)
+	for k: int in range(3):
+		var frac: float = fposmod(phase + float(k) / 3.0, 1.0)
+		var bead: Vector2 = a.lerp(b, frac)
+		_draw_soft_glow(bead, width * 1.45, Color(1.0, 0.95, 0.68, tint.a * 0.85))
+
+
+func _draw_orbit_comet(center: Vector2, orbit_r: float, angle: float, dir_sign: float,
+		size: float, evolved: bool) -> void:
+	var tail_span: float = 0.72 if evolved else 0.56
+	var steps: int = 8
+	var prev: Vector2 = center + Vector2.from_angle(angle - dir_sign * tail_span) * orbit_r
+	for s: int in range(1, steps + 1):
+		var frac: float = float(s) / float(steps)
+		var cur_ang: float = angle - dir_sign * tail_span * (1.0 - frac)
+		var cur: Vector2 = center + Vector2.from_angle(cur_ang) * orbit_r
+		var outer_w: float = lerpf(2.0, 14.0 if evolved else 10.0, frac)
+		var col_out: Color = Color(1.0, lerpf(0.45, 0.82, frac), lerpf(0.12, 0.32, frac),
+			frac * frac * (0.68 if evolved else 0.52))
+		draw_line(prev, cur, col_out, outer_w, true)
+		var col_in: Color = Color(1.0, 0.97, 0.78, frac * frac * 0.82)
+		draw_line(prev, cur, col_in, outer_w * 0.32, true)
+		prev = cur
+	var head: Vector2 = center + Vector2.from_angle(angle) * orbit_r
+	_draw_soft_glow(head, size * (0.95 if evolved else 0.78),
+		Color(1.0, 0.74, 0.26, 0.62 if evolved else 0.48))
+	_draw_ability(head, 1, size)
+
+
+func _draw_crescent_slash(center: Vector2, rad: float, angle: float, span: float,
+		tint: Color, fade: float) -> void:
+	var steps: int = 18
+	var start_a: float = angle - span * 0.5
+	var prev: Vector2 = center + Vector2.from_angle(start_a) * rad
+	for i: int in range(1, steps + 1):
+		var frac: float = float(i) / float(steps)
+		var cur: Vector2 = center + Vector2.from_angle(start_a + span * frac) * rad
+		var bell: float = sin(frac * PI)
+		draw_line(prev, cur, Color(tint.r, tint.g, tint.b, tint.a * fade * 0.45 * bell),
+			(20.0 * fade + 4.0) * bell, true)
+		draw_line(prev, cur, Color(1.0, 0.98, 0.94, tint.a * fade * 0.95 * bell),
+			(5.5 * fade + 1.5) * bell, true)
+		prev = cur
+
+
+func _draw_moth_dash_lance(enemy: ShadowEnemy) -> void:
 	var progress: float = 1.0 - enemy.cast_windup_left / maxf(0.05, enemy.cast_duration)
-	match enemy.cast_kind:
-		"moth_dash":
-			var end: Vector2 = enemy.position + enemy.dash_dir * 170.0
-			var col: Color = Color(1.0, 0.45, 0.18, 0.85)
-			draw_line(enemy.position, end, Color(1.0, 0.35, 0.15, 0.28), 10.0, true)
-			draw_line(enemy.position, enemy.position.lerp(end, progress), col, 4.0, true)
-			var side: Vector2 = enemy.dash_dir.orthogonal() * 9.0
-			draw_colored_polygon(PackedVector2Array([
-				end, end - enemy.dash_dir * 16.0 + side, end - enemy.dash_dir * 16.0 - side]), col)
-		"hazard":
-			var rad: float = CONTENT.hazard_radius \
-				* (1.15 if str(enemy.data.id) == "mist" else 0.92)
-			_draw_warning_circle(enemy.cast_target, rad, progress, Color(0.8, 0.38, 1.0))
-		"cleave":
-			var center_ang: float = enemy.dash_dir.angle()
-			draw_arc(enemy.position, 92.0, center_ang - 0.95, center_ang + 0.95,
-				24, Color(0.86, 0.38, 1.0, 0.35 + 0.5 * progress), 8.0, true)
-		"dark_pulse":
-			_draw_warning_circle(enemy.position, CONTENT.elite_pulse_radius, progress,
-				Color(0.68, 0.32, 0.98))
-
-
-func _draw_boss_warning(enemy: ShadowEnemy) -> void:
-	var progress: float = 1.0 - enemy.boss_windup_left / CONTENT.boss_windup_seconds
-	if str(enemy.data.id) == "witch":
-		_draw_warning_circle(enemy.boss_target, CONTENT.boss_fog_radius, progress,
-			Color(0.83, 0.65, 1.0))
-		if enemy.boss_has_secondary:
-			_draw_warning_circle(enemy.boss_secondary_target, CONTENT.boss_fog_radius,
-				progress, Color(0.83, 0.65, 1.0))
-	else:
-		_draw_warning_circle(enemy.position, float(enemy.data.size) * 0.65,
-			progress, Color(1.0, 0.78, 0.34))
-	for index: int in range(enemy.boss_ring_positions.size()):
-		var worm_slot: bool = enemy.boss_ring_kinds[index] == 3
-		_draw_warning_circle(enemy.boss_ring_positions[index], 24.0, progress,
-			Color(0.78, 1.0, 0.48) if worm_slot else Color(1.0, 0.78, 0.34))
-
-
-func _draw_warning_circle(center: Vector2, radius: float, progress: float, tint: Color) -> void:
-	draw_circle(center, radius, Color(tint, 0.07))
-	draw_arc(center, radius, 0.0, TAU, 64, Color(tint, 0.25), 9.0, true)
-	draw_arc(center, radius, 0.0, TAU, 64, Color(tint, 0.8), 2.0, true)
-	draw_arc(center, radius + 5.0, -PI * 0.5, -PI * 0.5 + TAU * progress,
-		64, tint, 3.0, true)
+	var end: Vector2 = enemy.position + enemy.dash_dir * 170.0
+	var col: Color = Color(1.0, 0.45, 0.18, 0.92)
+	draw_line(enemy.position, end, Color(1.0, 0.30, 0.12, 0.24), 14.0, true)
+	draw_line(enemy.position, enemy.position.lerp(end, progress), col, 5.0, true)
+	draw_line(enemy.position, enemy.position.lerp(end, progress),
+		Color(1.0, 0.92, 0.68, 0.92), 2.0, true)
+	var side: Vector2 = enemy.dash_dir.orthogonal() * 10.0
+	for c_i: int in range(2):
+		var tip: Vector2 = enemy.position.lerp(end, clampf(0.45 + float(c_i) * 0.55, 0.0, 1.0))
+		draw_polyline(PackedVector2Array([
+			tip - enemy.dash_dir * 14.0 + side, tip, tip - enemy.dash_dir * 14.0 - side
+		]), col, 2.8, true)
 
 
 func _draw_ability(pos: Vector2, frame: int, size: float) -> void:

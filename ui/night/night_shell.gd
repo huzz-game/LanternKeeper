@@ -3,6 +3,7 @@ extends Control
 ## 无状态界面：展示控制器传入的数据，按钮仅发出意图，Hover 弹出统一边框富内容浮层。
 
 signal command_requested(action: String, value: String)
+signal debug_command_requested(action: String, payload: Dictionary)
 
 const CARD: PackedScene = preload("res://ui/night/night_card.tscn")
 const UPGRADE_CARD: PackedScene = preload("res://ui/night/upgrade_card.tscn")
@@ -52,6 +53,7 @@ var codex: RichTextLabel
 @onready var touch_controls: Control = $HUD/NightTouchControls
 @onready var touch_actions: Node2D = $HUD/ReferenceLayout/TouchActions
 @onready var rich_tooltip: RichTooltipPanel = $HUD/ReferenceLayout/RichTooltip
+@onready var debug_dock: NightDebugDock = $HUD/DebugDock
 
 
 func _ready() -> void:
@@ -140,6 +142,10 @@ func present_choices(cards: Array[Dictionary], rerolls: int,
 
 func _on_page_command_requested(action: String, value: String) -> void:
 	command_requested.emit(action, value)
+
+
+func _on_debug_command(action: String, payload: Dictionary) -> void:
+	debug_command_requested.emit(action, payload)
 
 
 func populate(container: Container, cards: Array[Dictionary], action: String) -> void:

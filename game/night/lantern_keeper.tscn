@@ -52,4 +52,5 @@ script = ExtResource("8_xflma")
 [connection signal="notice_posted" from="NightWorld" to="UI/NightShell" method="post_notice"]
 [connection signal="player_fell" from="NightWorld" to="." method="_on_player_fell"]
 [connection signal="command_requested" from="UI/NightShell" to="." method="_on_command_requested"]
+[connection signal="debug_command_requested" from="UI/NightShell" to="." method="_on_debug_command_requested"]
 [connection signal="closed" from="UI/InputSettings" to="." method="_on_input_settings_closed"]

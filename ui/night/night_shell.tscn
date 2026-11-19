@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/tag_link.tres" id="27_tag"]
 [ext_resource type="PackedScene" path="res://ui/menus/reference_village/reference_village.tscn" id="28_village"]
 [ext_resource type="PackedScene" path="res://ui/menus/reference_codex/reference_codex.tscn" id="29_codex"]
+[ext_resource type="PackedScene" path="res://ui/debug/debug_dock.tscn" id="30_debug"]
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -572,6 +573,14 @@ offset_bottom = -200.0
 force_show = false
 gameplay_enabled = false
 
+[node name="DebugDock" parent="HUD" instance=ExtResource("30_debug")]
+z_index = 18
+layout_mode = 0
+offset_left = 14.0
+offset_top = 138.0
+offset_right = 204.0
+offset_bottom = 468.0
+
 [node name="Shop" parent="." instance=ExtResource("28_village")]
 visible = false
 layout_mode = 1
@@ -712,6 +721,7 @@ stretch_mode = 5
 [connection signal="mouse_exited" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_hud_hover" binds= [false, "ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/UltimateButton" to="." method="_on_pressed" binds= ["ultimate"]]
 [connection signal="pressed" from="HUD/ReferenceLayout/PauseButton" to="." method="_on_pressed" binds= ["pause"]]
+[connection signal="debug_command" from="HUD/DebugDock" to="." method="_on_debug_command"]
 [connection signal="command_requested" from="Shop" to="." method="_on_page_command_requested"]
 [connection signal="command_requested" from="Book" to="." method="_on_page_command_requested"]
 [connection signal="command_requested" from="Options" to="." method="_on_page_command_requested"]
