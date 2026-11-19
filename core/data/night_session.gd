@@ -87,21 +87,7 @@ func signature_cooldown(sig_rank: int, evolved: bool) -> float:
 
 
 func can_awaken_signature() -> bool:
-	if signature_rank < 5 or signature_awakened:
-		return false
-	var sig: Dictionary = signature_entry()
-	if sig.is_empty():
-		return false
-	var paired_wick: String = str(sig.get("wick", ""))
-	if not paired_wick.is_empty() and rank(paired_wick) > 0:
-		return true
-	var owned_tags: Array[String] = active_synergy_tags()
-	var sig_tags: Variant = sig.get("tags", [])
-	if sig_tags is Array:
-		for item: Variant in sig_tags:
-			if owned_tags.has(str(item)):
-				return true
-	return false
+	return signature_rank >= 5 and not signature_awakened and not signature_entry().is_empty()
 
 
 func building(id: String) -> int:
@@ -306,18 +292,7 @@ func active_synergy_tags() -> Array[String]:
 
 func can_awaken_art(art: Dictionary) -> bool:
 	var id: String = str(art.get("id", ""))
-	if arts.get(id, 0) < 5 or awakened.has(id):
-		return false
-	var paired_wick: String = str(art.get("wick", ""))
-	if not paired_wick.is_empty() and rank(paired_wick) > 0:
-		return true
-	var owned_tags: Array[String] = active_synergy_tags()
-	var art_tags: Variant = art.get("tags", [])
-	if art_tags is Array:
-		for item: Variant in art_tags:
-			if owned_tags.has(str(item)):
-				return true
-	return false
+	return arts.get(id, 0) >= 5 and not awakened.has(id)
 
 
 static func xp_required(for_level: int) -> int:

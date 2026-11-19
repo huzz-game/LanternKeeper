@@ -434,7 +434,7 @@ func _show_codex() -> void:
 			% [art.awaken, "✦ 已觉醒" if discovered else "待点亮"]
 	text += "\n[color=#ffd27a]守夜要诀[/color]\n左上角显示黎明进度（80% 夜魇降临，100% 迎来黎明）。"
 	text += "\n《灯桩结界》投射定位桩，落满上限后自动连线成圈，引爆残核并震碎护盾。"
-	text += "\n主动灯术满五级且持有匹配流派印记后，拾取阶段首领遗落的【觉醒契机】即可觉醒。"
+	text += "\n本命灯技或主动灯术升至五级后，拾取阶段首领遗落的【觉醒契机】即可直接觉醒。"
 	ui.present_codex({
 		"wins": NightProfile.wins,
 		"total_loops": NightProfile.total_loops,

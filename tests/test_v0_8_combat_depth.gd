@@ -189,3 +189,61 @@ func test_destructible_shadow_bolts_vs_indestructible_abyss_orbs() -> void:
 			orb_count += 1
 	assert_eq(orb_count, 4, "1 existing + 3 newly fired elite abyss_orbs")
 	world.stop()
+
+
+func test_lv5_skill_and_signature_awaken_from_catalyst_with_zero_passives() -> void:
+	var world: NightWorld = _world("ah_ying")
+	assert_true(world.session.wicks.is_empty(), "Player owns zero passives")
+	world.session.signature_rank = 5
+	world.session.arts["beacon"] = 5
+	assert_true(world.session.can_awaken_signature(), "Lv.5 signature awakens without passive lock")
+	var beacon_entry: Dictionary = CONTENT.find_entry(CONTENT.arts, "beacon")
+	assert_true(world.session.can_awaken_art(beacon_entry), "Lv.5 art awakens without passive lock")
+	var cards: Array[Dictionary] = world.session.catalyst_choices()
+	assert_eq(str(cards[0].kind), "sig_awaken")
+	assert_eq(str(cards[1].kind), "awaken")
+	assert_eq(str(cards[1].id), "beacon")
+	world.stop()
+
+
+func test_four_property_driven_character_synergy_engines() -> void:
+	# 1. Ah Ying: every 4 skill casts trigger Golden Spark Cascade (auto-vacuum glimmers + 3 sparks)
+	var w_ying: NightWorld = _world("ah_ying")
+	w_ying._spawn_glimmer(Vector2(210.0, 0.0), 5, false)
+	var mob_y: ShadowEnemy = w_ying.spawn_enemy(0, true)
+	mob_y.position = Vector2(180.0, 0.0)
+	mob_y.hp = 500.0
+	for c_idx: int in range(4):
+		w_ying._on_skill_cast()
+	assert_true(w_ying.glimmers[0].magnetized, "4 casts trigger Ah Ying ember vacuum")
+	assert_lt(mob_y.hp, 500.0, "4 casts fire Ah Ying resonance sparks")
+	w_ying.stop()
+
+	# 2. Hua Ling: slicing bullets / multi-hit charges step wave + double cast without moving
+	var w_hua: NightWorld = _world("hua_ling")
+	for b_i: int in range(5):
+		w_hua._fire_enemy_shot(Vector2(80.0, 0.0), Vector2.LEFT, 6.0, 200.0, "shadow_bolt")
+	w_hua.destroy_enemy_bolts_in_radius(Vector2(80.0, 0.0), 40.0)
+	assert_true(w_hua._double_cast_ready, "Slicing bullets feeds Hua Ling double-cast charge")
+	assert_gt(w_hua._hua_ling_haste_left, 0.0, "Slicing bullets grants Hua Ling haste")
+	w_hua.stop()
+
+	# 3. Xing Chuan: 6 outer-ring crits call down a free starlight meteor
+	var w_xing: NightWorld = _world("xing_chuan")
+	var mob_x: ShadowEnemy = w_xing.spawn_enemy(5, true)
+	mob_x.position = Vector2(150.0, 0.0)
+	mob_x.hp = 1000.0
+	for k_i: int in range(6):
+		w_xing._on_xing_chuan_crit(mob_x.position)
+	assert_lt(mob_x.hp, 1000.0, "6 crit marks call down Xing Chuan starlight meteor")
+	w_xing.stop()
+
+	# 4. Tong Hu: casting skills refills steam shield and overflows into pressurized radiant shield
+	var w_tong: NightWorld = _world("tong_hu")
+	w_tong._hero_shield = 10.0
+	w_tong._on_skill_cast()
+	assert_almost_eq(w_tong._hero_shield, 14.5, 0.01, "Skill cast pumps Tong Hu steam shield")
+	w_tong._hero_shield = w_tong.session.tong_hu_max_shield()
+	w_tong._on_skill_cast()
+	assert_gt(w_tong._radiant_shield, 0.0, "Full steam shield overflows into pressurized blast charge")
+	w_tong.stop()

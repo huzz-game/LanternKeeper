@@ -100,10 +100,12 @@ func test_recipes_are_available_before_first_discovery() -> void:
 	assert_true(app.ui.codex.text.contains("灯桩结界"))
 	app.start_run(5138)
 	var firefly: Dictionary = CONTENT.find_entry(CONTENT.arts, "firefly")
-	app.session.arts["firefly"] = 5
+	app.session.arts["firefly"] = 4
 	assert_false(app.session.can_awaken_art(firefly))
-	app.session.wicks["burn"] = 1
+	app.session.arts["firefly"] = 5
 	assert_true(app.session.can_awaken_art(firefly))
+	app.session.awakened["firefly"] = true
+	assert_false(app.session.can_awaken_art(firefly))
 
 
 func test_guidance_only_counts_successful_casts_and_can_be_disabled() -> void:

@@ -77,6 +77,9 @@ var _radiant_nova_cd: float = 0.0
 var _star_rifts: Array[Dictionary] = []
 var _slash_arcs: Array[Dictionary] = []
 var _iterating_shots: bool = false
+var _ah_ying_cast_stacks: int = 0
+var _xing_chuan_crit_stacks: int = 0
+var _hua_ling_haste_left: float = 0.0
 
 @onready var field: BloomField = $BloomField
 @onready var trail: TrailRecorder = $TrailRecorder
@@ -161,6 +164,9 @@ func start(model: NightSession) -> void:
 	_star_rifts.clear()
 	_slash_arcs.clear()
 	_iterating_shots = false
+	_ah_ying_cast_stacks = 0
+	_xing_chuan_crit_stacks = 0
+	_hua_ling_haste_left = 0.0
 	_shake = 0.0
 	_spawn_left = 0.8
 	_grid_left = 0.0
@@ -201,6 +207,9 @@ func stop() -> void:
 	_radiant_shield = 0.0
 	_radiant_nova_cd = 0.0
 	_iterating_shots = false
+	_ah_ying_cast_stacks = 0
+	_xing_chuan_crit_stacks = 0
+	_hua_ling_haste_left = 0.0
 	visible = false
 	_impact_left = 0.0
 	_fog_left = 0.0
@@ -223,8 +232,9 @@ func passive_hud_state() -> Dictionary:
 	var summary: String = ""
 	match hero_id:
 		"ah_ying":
-			summary = "爆核概率 %d%%  ·  火花伤害 %.0f" \
-				% [roundi(session.ah_ying_proc_chance() * 100.0), session.ah_ying_spark_damage()]
+			charge_ratio = float(_ah_ying_cast_stacks) / 4.0
+			summary = "共鸣 %d/4  ·  火花伤害 %.0f" \
+				% [_ah_ying_cast_stacks, session.ah_ying_spark_damage()]
 		"hua_ling":
 			charge_ratio = clampf(_hua_ling_steps / maxf(1.0, CONTENT.hua_ling_step_distance),
 				0.0, 1.0)
@@ -233,9 +243,9 @@ func passive_hud_state() -> Dictionary:
 			summary = "流光蓄力 %d%%  ·  波纹伤害 %.0f" \
 				% [roundi(charge_ratio * 100.0), session.hua_ling_wave_damage()]
 		"xing_chuan":
-			summary = "外圈暴击 %d%%  ·  暴击倍率 %d%%" \
-				% [roundi(session.xing_chuan_crit_chance() * 100.0),
-					roundi(session.xing_chuan_crit_multiplier() * 100.0)]
+			charge_ratio = float(_xing_chuan_crit_stacks) / 6.0
+			summary = "星印 %d/6  ·  暴击倍率 %d%%" \
+				% [_xing_chuan_crit_stacks, roundi(session.xing_chuan_crit_multiplier() * 100.0)]
 		"tong_hu":
 			cd_left = _tong_hu_cd_left
 			cd_max = CONTENT.tong_hu_shield_cooldown
@@ -288,11 +298,13 @@ func _physics_process(delta: float) -> void:
 	eclipse_left = maxf(0.0, eclipse_left - delta)
 	_invulnerable_left = maxf(0.0, _invulnerable_left - delta)
 	_guard_speed_left = maxf(0.0, _guard_speed_left - delta)
+	_hua_ling_haste_left = maxf(0.0, _hua_ling_haste_left - delta)
 	_passive_pulse_left = maxf(0.0, _passive_pulse_left - delta)
 	_leech_cd_left = maxf(0.0, _leech_cd_left - delta)
 	_tick_innate_passives_pre_move(delta)
 	var radius: float = effective_radius()
-	var move_speed: float = session.speed() * (1.25 if _guard_speed_left > 0.0 else 1.0)
+	var move_speed: float = session.speed() * (1.25 if _guard_speed_left > 0.0 else 1.0) \
+		* (1.18 if _hua_ling_haste_left > 0.0 else 1.0)
 	if _is_in_hazard(hero.position):
 		move_speed *= 0.72
 	hero.step(delta, move_speed, CONTENT.arena_size * 0.5 - 24.0, radius)
@@ -420,28 +432,92 @@ func _refund_all_active_cooldowns(seconds: float) -> void:
 		cooldowns[aid] = maxf(0.0, cooldowns[aid] - seconds)
 
 
+func _on_skill_cast() -> void:
+	if session == null:
+		return
+	match str(session.character.id):
+		"ah_ying":
+			_ah_ying_cast_stacks += 1
+			if _ah_ying_cast_stacks >= 4:
+				_ah_ying_cast_stacks = 0
+				_passive_pulse_left = 0.5
+				for glimmer: Glimmer in glimmers:
+					if glimmer.position.distance_squared_to(hero.position) <= 102400.0:
+						glimmer.magnetized = true
+				var excluded: Array[ShadowEnemy] = []
+				var spark_dmg: float = session.ah_ying_spark_damage()
+				for s_i: int in range(3):
+					var tgt: ShadowEnemy = nearest_enemy(hero.position, 380.0, excluded)
+					if tgt == null:
+						break
+					excluded.append(tgt)
+					burst(Vector2.ZERO, 0.0, Color(1.0, 0.90, 0.48),
+						PackedVector2Array([hero.position, tgt.position]))
+					deal_damage(tgt, spark_dmg, "ah_ying_spark", false)
+				burst(hero.position, 145.0, Color(1.0, 0.88, 0.45, 0.7))
+		"tong_hu":
+			if _tong_hu_cd_left <= 0.0:
+				var max_sh: float = session.tong_hu_max_shield()
+				if _hero_shield + 4.5 >= max_sh:
+					var overflow: float = _hero_shield + 4.5 - max_sh
+					_hero_shield = max_sh
+					_grant_radiant_shield(maxf(4.0, overflow + 4.0))
+				else:
+					_hero_shield += 4.5
+
+
+func _on_xing_chuan_crit(impact_pos: Vector2) -> void:
+	if session == null or str(session.character.id) != "xing_chuan":
+		return
+	_xing_chuan_crit_stacks += 1
+	if _xing_chuan_crit_stacks >= 6:
+		_xing_chuan_crit_stacks = 0
+		_passive_pulse_left = 0.55
+		var area_m: float = session.skill_area_multiplier(false, _radiant_shield > 0.0)
+		var star_r: float = 115.0 * area_m
+		var star_dmg: float = (38.0 + 6.0 * session.level) * session.brightness() \
+			* session.power_multiplier()
+		destroy_enemy_bolts_in_radius(impact_pos, star_r + 8.0)
+		area_damage(impact_pos, star_r, star_dmg, "xing_meteor")
+		burst(Vector2.ZERO, 0.0, Color(0.68, 0.94, 1.0),
+			PackedVector2Array([impact_pos + Vector2(-90.0, -180.0), impact_pos]))
+		burst(impact_pos, star_r, Color(0.68, 0.94, 1.0, 0.85))
+		AudioManager.play_sfx(&"wpn_prism", 0.06, -2.0)
+
+
+func _add_hua_ling_charge(amount: float) -> void:
+	if session == null or str(session.character.id) != "hua_ling" or amount <= 0.0:
+		return
+	_hua_ling_steps += amount
+	_trigger_hua_ling_wave_if_ready()
+
+
+func _trigger_hua_ling_wave_if_ready() -> void:
+	if _hua_ling_steps < CONTENT.hua_ling_step_distance:
+		return
+	_hua_ling_steps = 0.0
+	_double_cast_ready = true
+	_passive_pulse_left = 0.6
+	var wave_r: float = 140.0 * session.skill_area_multiplier(false, _radiant_shield > 0.0)
+	var dmg: float = session.hua_ling_wave_damage()
+	destroy_enemy_bolts_in_radius(hero.position, wave_r)
+	for i: int in range(enemies.size() - 1, -1, -1):
+		if i >= enemies.size():
+			continue
+		var enemy: ShadowEnemy = enemies[i]
+		if enemy.alive and enemy.position.distance_squared_to(hero.position) <= wave_r * wave_r:
+			enemy.slow_factor = minf(enemy.slow_factor, 0.58)
+			enemy.knockback += hero.position.direction_to(enemy.position) * 180.0
+			deal_damage(enemy, dmg, "passive_wave")
+	burst(hero.position, wave_r, Color(0.62, 1.0, 0.88, 0.7))
+
+
 func _tick_hua_ling_steps() -> void:
 	var moved: float = hero.position.distance_to(_last_hero_pos)
 	_last_hero_pos = hero.position
 	if str(session.character.id) != "hua_ling" or moved <= 0.01:
 		return
-	_hua_ling_steps += moved
-	if _hua_ling_steps >= CONTENT.hua_ling_step_distance:
-		_hua_ling_steps = 0.0
-		_double_cast_ready = true
-		_passive_pulse_left = 0.6
-		var wave_r: float = 140.0 * session.skill_area_multiplier(false, _radiant_shield > 0.0)
-		var dmg: float = session.hua_ling_wave_damage()
-		destroy_enemy_bolts_in_radius(hero.position, wave_r)
-		for i: int in range(enemies.size() - 1, -1, -1):
-			if i >= enemies.size():
-				continue
-			var enemy: ShadowEnemy = enemies[i]
-			if enemy.alive and enemy.position.distance_squared_to(hero.position) <= wave_r * wave_r:
-				enemy.slow_factor = minf(enemy.slow_factor, 0.58)
-				enemy.knockback += hero.position.direction_to(enemy.position) * 180.0
-				deal_damage(enemy, dmg, "passive_wave")
-		burst(hero.position, wave_r, Color(0.62, 1.0, 0.88, 0.7))
+	_add_hua_ling_charge(moved)
 
 
 func _tick_lamps() -> void:
@@ -948,6 +1024,7 @@ func _tick_weapons(delta: float, radius: float) -> void:
 		_double_cast_ready = false
 		for cast_idx: int in range(casts):
 			_cast_weapon(id, art, rank, evolved, damage, radius, area_mult, cast_idx)
+			_on_skill_cast()
 	for index: int in range(summons.size() - 1, -1, -1):
 		summons[index].left -= delta
 		summons[index].pulse -= delta
@@ -1003,6 +1080,7 @@ func _tick_signature_weapon(delta: float, radius: float, area_mult: float) -> vo
 				if y_shot != null and evolved:
 					y_shot.evolved = true
 					y_shot.apply_evolved_visual()
+			_on_skill_cast()
 		"sig_hua":
 			var fan_r: float = (185.0 if evolved else (128.0 + 8.0 * rank)) * area_mult
 			var h_target: ShadowEnemy = nearest_enemy(hero.position, fan_r * 1.15)
@@ -1035,6 +1113,7 @@ func _tick_signature_weapon(delta: float, radius: float, area_mult: float) -> vo
 				_slash_arcs.append({"position": hero.position, "angle": h_dir.angle(),
 					"span": acos(clampf(min_dot, -1.0, 1.0)) * 2.0, "radius": fan_r,
 					"left": 0.18, "max_left": 0.18, "color": Color(0.68, 1.0, 0.90, 0.85)})
+			_on_skill_cast()
 		"sig_xing":
 			var x_target: ShadowEnemy = nearest_enemy(hero.position, radius * 1.65)
 			if x_target == null:
@@ -1056,6 +1135,7 @@ func _tick_signature_weapon(delta: float, radius: float, area_mult: float) -> vo
 			if evolved:
 				_star_rifts.append({"position": x_target.position, "left": 0.42,
 					"radius": 105.0 * area_mult, "damage": dmg * 0.85})
+			_on_skill_cast()
 		"sig_tong":
 			var slam_r: float = (195.0 if evolved else (132.0 + 9.0 * rank)) * area_mult
 			var t_target: ShadowEnemy = nearest_enemy(hero.position, slam_r * 1.15)
@@ -1085,6 +1165,7 @@ func _tick_signature_weapon(delta: float, radius: float, area_mult: float) -> vo
 				_slash_arcs.append({"position": hero.position, "angle": t_dir.angle(),
 					"span": acos(0.28) * 2.0, "radius": slam_r,
 					"left": 0.20, "max_left": 0.20, "color": Color(1.0, 0.76, 0.35, 0.88)})
+			_on_skill_cast()
 
 
 func _cast_weapon(id: String, art: Dictionary, rank: int, evolved: bool, damage: float,
@@ -1382,6 +1463,9 @@ func _shatter_enemy_bolt(idx: int) -> void:
 	if not _iterating_shots:
 		shots.remove_at(idx)
 		_shot_pool.release(shot)
+	if session != null and str(session.character.id) == "hua_ling":
+		_hua_ling_haste_left = 1.6
+		_add_hua_ling_charge(55.0)
 
 
 func _cone_damage(origin: Vector2, dir: Vector2, rad: float, min_dot: float,
@@ -1401,6 +1485,8 @@ func _cone_damage(origin: Vector2, dir: Vector2, rad: float, min_dot: float,
 			if push > 0.0 and not enemy.is_boss():
 				enemy.knockback += origin.direction_to(enemy.position) * push
 			deal_damage(enemy, amount, source)
+	if hits >= 4 and source != "passive_wave":
+		_add_hua_ling_charge(65.0)
 	return hits
 
 
@@ -1609,6 +1695,8 @@ func area_damage(pos: Vector2, radius: float, amount: float, source: String = ""
 		if enemy.position.distance_squared_to(pos) <= radius * radius:
 			hits += 1
 			deal_damage(enemy, amount, source)
+	if hits >= 4 and source != "passive_wave":
+		_add_hua_ling_charge(65.0)
 	return hits
 
 
@@ -1658,6 +1746,7 @@ func deal_damage(enemy: ShadowEnemy, amount: float, source: String = "",
 			burst(Vector2.ZERO, 0.0, Color(0.62, 0.92, 1.0),
 				PackedVector2Array([enemy.position, bounce.position]))
 			deal_damage(bounce, final_damage * 0.55, "xing_refract", false)
+		_on_xing_chuan_crit(enemy.position)
 	if died:
 		_kill_enemy(enemy, source)
 

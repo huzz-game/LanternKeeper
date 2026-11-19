@@ -284,7 +284,7 @@ func _on_tag_pin_hover(hovered: bool, pin_index: int) -> void:
 		"icon": NightIcons.tag_texture(tag),
 		"title": "流派印记 · " + NightIcons.tag_label(tag),
 		"tags": [tag],
-		"row1": {"key": "觉醒条件", "value": "匹配五级主动武器即可觉醒"},
+		"row1": {"key": "流派协同", "value": "强化同属性被动与技能构筑倍率"},
 	})
 
 
