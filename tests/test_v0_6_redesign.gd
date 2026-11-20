@@ -127,7 +127,7 @@ func test_hud_dawn_gauge_radial_cd_rich_tooltip_and_flower_free_ground() -> void
 	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
 	app.start_run(9090)
 	assert_false(app.world.field.flowers_enabled, "Combat ground disables flower clutter")
-	assert_false(app.ui.bloom_badge.visible, "Old flower percentage badge is hidden")
+	assert_false(app.ui.has_node("HUD/ReferenceLayout/BloomBadge"), "Old flower percentage badge is removed")
 	app.session.dawn = 0.68
 	app.session.arts["firefly"] = 1
 	app.session.wicks["pull"] = 1

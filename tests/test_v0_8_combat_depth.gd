@@ -133,6 +133,7 @@ func test_three_cross_awakening_synergy_engines_and_tighter_xp_curve() -> void:
 	world._grant_radiant_shield(500.0)
 	assert_lt(mob.hp, hp_before_nova, "Radiant shield overflow triggers Counter-Nova damage")
 	assert_lt(world.cooldowns["beacon"], 2.4, "Counter-Nova refunds active cooldowns")
+	world._remove_enemy(mob)
 
 	# Engine 2: Friendly projectile crossing a golden leyline empowers damage (1.45x) and speed (1.35x)
 	world.leylines.append({
@@ -178,7 +179,7 @@ func test_destructible_shadow_bolts_vs_indestructible_abyss_orbs() -> void:
 	assert_eq(world.shots.size(), 1, "Destructible shadow_bolt is sliced out of the air")
 	assert_eq(world.shots[0].kind, "abyss_orb", "Elite/Boss abyss_orb cannot be destroyed by skills")
 
-	# Verify Elite dark_pulse spawns 3 indestructible abyss_orbs
+	# Verify Elite dark_pulse spawns 5 indestructible abyss_orbs
 	var elite: ShadowEnemy = world.spawn_enemy(5, true)
 	elite.position = Vector2(200.0, 0.0)
 	elite.cast_kind = "dark_pulse"
@@ -187,7 +188,7 @@ func test_destructible_shadow_bolts_vs_indestructible_abyss_orbs() -> void:
 	for s: GlimmerShot in world.shots:
 		if s.kind == "abyss_orb" and not s.destructible:
 			orb_count += 1
-	assert_eq(orb_count, 4, "1 existing + 3 newly fired elite abyss_orbs")
+	assert_eq(orb_count, 6, "1 existing + 5 newly fired elite abyss_orbs")
 	world.stop()
 
 
@@ -247,3 +248,202 @@ func test_four_property_driven_character_synergy_engines() -> void:
 	w_tong._on_skill_cast()
 	assert_gt(w_tong._radiant_shield, 0.0, "Full steam shield overflows into pressurized blast charge")
 	w_tong.stop()
+
+
+func test_awakened_beacon_star_does_not_freeze_player_movement() -> void:
+	var world: NightWorld = _world("ah_ying")
+	var poly: PackedVector2Array = PackedVector2Array([
+		Vector2(-120.0, -90.0), Vector2(120.0, -90.0), Vector2(140.0, 80.0),
+		Vector2(0.0, 130.0), Vector2(-140.0, 80.0)
+	])
+	world._resolve_polygon_purification(poly, 80.0, true)
+	assert_almost_eq(world._impact_left, 0.0, 0.001,
+		"Awakened beacon star skips global hit-stop to avoid repeated stutters")
+
+	# Even when non-evolved hit-stop is active, player movement is never frozen
+	world._resolve_polygon_purification(poly, 80.0, false)
+	assert_gt(world._impact_left, 0.0)
+	world.hero.position = Vector2.ZERO
+	Input.action_press(&"move_right")
+	world._physics_process(0.05)
+	Input.action_release(&"move_right")
+	assert_gt(world.hero.position.x, 1.0, "Player continues moving smoothly during enemy hit-stop")
+	world.stop()
+
+
+func test_enemy_hit_triggers_sparks_damage_numbers_recoil_and_hp_bar() -> void:
+	var prev_dmg_setting: bool = Settings.show_damage_numbers
+	Settings.show_damage_numbers = true
+	var world: NightWorld = _world("ah_ying")
+	var mob: ShadowEnemy = world.spawn_enemy(5, true)
+	mob.position = Vector2(110.0, 0.0)
+	mob.hp = 500.0
+	mob.maximum_hp = 500.0
+	world._frame_hit_vfx = 0
+	world.deal_damage(mob, 48.0, "sig_tong")
+	assert_gt(mob.flash_left, 0.1, "Heavy hit applies immediate bright white flash")
+	assert_gt(mob.knockback.length(), 120.0, "Knockback-capable heavy skill imparts directional knockback (with elite resistance)")
+	assert_gt(absf(mob._hit_tilt), 0.15, "Hit applies directional sprite tilt recoil")
+	assert_gt(mob._hp_bar_left, 1.0, "Damaged non-boss enemy reveals overhead HP bar")
+	assert_gt(world._spark_pool.in_use_count(), 0, "Hit spawns pooled HitSpark burst")
+	assert_gt(world._damage_number_pool.in_use_count(), 0, "Hit spawns pooled DamageNumber pop")
+	assert_gt(world._shake, 0.1, "Heavy hit adds subtle camera trauma micro-shake")
+	world.stop()
+	Settings.show_damage_numbers = prev_dmg_setting
+
+
+func test_distinct_monster_death_styles_and_moth_volatile_explosion_damage() -> void:
+	var world: NightWorld = _world("ah_ying")
+	world._invulnerable_left = 0.0
+
+	# Verify every monster uses its own dedicated PixelLab SpriteFrames death animation (tiered frame counts)
+	var expected_death_frames: Dictionary[int, int] = {
+		0: 8,   # 团团 (小怪极简)
+		1: 8,   # 墨蝠 (小怪极简)
+		2: 8,   # 扑灯蛾 (蓄燃爆开)
+		3: 8,   # 蚀影虫 (小怪极简)
+		4: 12,  # 大雾团 (两段)
+		5: 12,  # 熄灯精 (两段)
+		6: 20,  # 夜魇·大眼睛 (Boss 三段)
+		7: 20,  # 夜魇·织雾婆 (Boss 三段)
+		8: 16,  # 罩灯骑士 (两段)
+		9: 12,  # 剪影匠 (两段)
+	}
+	for e_idx: int in expected_death_frames:
+		var m: ShadowEnemy = world.spawn_enemy(e_idx, true)
+		var eid: String = str(m.data.id)
+		var lib: SpriteFrames = ShadowEnemy.ANIMATIONS[eid] as SpriteFrames
+		assert_true(lib.has_animation(&"death"), "Monster %s has PixelLab death SpriteFrames" % eid)
+		assert_eq(lib.get_frame_count(&"death"), expected_death_frames[e_idx],
+			"Monster %s has tiered death frame count" % eid)
+		if eid in ["mist", "elite", "shield", "scissors", "eye", "witch"]:
+			assert_true(lib.has_animation(&"cast"), "Elite/Boss %s has PixelLab cast SpriteFrames" % eid)
+		if e_idx in [0, 1, 3, 4, 8, 9]:
+			m.position = Vector2(180.0 + float(e_idx) * 20.0, 0.0)
+			world.deal_damage(m, 99999.0, "beacon_loop")
+			var active_fx: EnemyDeathFx = world._death_fx_pool._in_use.back() as EnemyDeathFx
+			assert_not_null(active_fx)
+			assert_eq(active_fx._enemy_id, eid)
+			assert_eq(active_fx._frame_count, expected_death_frames[e_idx])
+		else:
+			world._remove_enemy(m)
+
+	# Moth volatile explosion: hurts BOTH nearby enemies and point-blank player after 0.18s fuse
+	var moth: ShadowEnemy = world.spawn_enemy(2, true)
+	moth.position = Vector2(45.0, 0.0)
+	var bystander: ShadowEnemy = world.spawn_enemy(5, true)
+	bystander.position = Vector2(95.0, 0.0)
+	bystander.hp = 400.0
+	var hp_hero_before: float = world.session.health
+	world.deal_damage(moth, 999.0, "firefly")
+	assert_eq(world._pending_explosions.size(), 1, "Dying moth schedules volatile phosphor blast")
+	world._tick_pending_explosions(EnemyDeathFx.VOLATILE_FUSE + 0.02)
+	assert_eq(world._pending_explosions.size(), 0)
+	assert_lt(bystander.hp, 400.0, "Moth explosion chains AoE damage onto nearby enemies")
+	assert_lt(world.session.health, hp_hero_before, "Moth explosion damages point-blank player")
+	world.stop()
+
+
+func test_dual_collider_hero_hurtbox_and_distinct_hurt_feedback() -> void:
+	var world: NightWorld = _world("ah_ying")
+	world._invulnerable_left = 0.0
+	var hp_before: float = world.session.health
+	# Spawn enemy projectile right at Ah Ying's visible torso (~42px above feet position!)
+	var torso_pos: Vector2 = world.hero.get_hurtbox_center_world()
+	assert_lt(torso_pos.y, world.hero.position.y - 25.0,
+		"Combat hurtbox is above feet movement collider")
+	world._fire_enemy_shot(torso_pos + Vector2(6.0, 0.0), Vector2.LEFT, 14.0, 120.0, "shadow_bolt")
+	world._tick_shots(0.02)
+	assert_lt(world.session.health, hp_before,
+		"Enemy shot hitting visible torso registers damage instead of passing through")
+	assert_gt(world.hurt_vignette, 0.5,
+		"Real HP hit triggers distinct crimson screen-edge hurt vignette")
+	assert_almost_eq(world.shield_vignette, 0.0, 0.01)
+
+	# Shield-absorbed hit triggers silver-cyan shield vignette instead of crimson HP hurt
+	world._invulnerable_left = 0.0
+	world.hurt_vignette = 0.0
+	world._radiant_shield = 40.0
+	var hp_mid: float = world.session.health
+	world._fire_enemy_shot(torso_pos + Vector2(6.0, 0.0), Vector2.LEFT, 12.0, 120.0, "shadow_bolt")
+	world._tick_shots(0.02)
+	assert_almost_eq(world.session.health, hp_mid, 0.01, "Shield fully absorbs hit")
+	assert_gt(world.shield_vignette, 0.5, "Shield absorb triggers distinct silver-cyan vignette")
+	assert_almost_eq(world.hurt_vignette, 0.0, 0.01)
+	world.stop()
+
+
+func test_orbit_continuous_per_frame_pierce_and_weapon_anchor_launch() -> void:
+	var world: NightWorld = _world("ah_ying")
+	# 1. Verify weapon anchor sits at Ah Ying's lantern (offset from feet) and mirrors on flip_h
+	world.hero.visual.flip_h = false
+	var anchor_r: Vector2 = world.hero.get_weapon_anchor_world()
+	assert_gt(anchor_r.x, world.hero.position.x + 8.0, "Ah Ying lantern anchor is to her right")
+	assert_lt(anchor_r.y, world.hero.position.y - 20.0, "Ah Ying lantern anchor is above her feet")
+	world.hero.visual.flip_h = true
+	var anchor_l: Vector2 = world.hero.get_weapon_anchor_world()
+	assert_lt(anchor_l.x, world.hero.position.x - 8.0, "Weapon anchor mirrors cleanly on flip_h")
+
+	# 2. Verify Boss cast anchors align accurately to Eye pupil & Witch staff tip
+	var eye_b: ShadowEnemy = world.spawn_enemy(6, true)
+	var eye_anchor: Vector2 = eye_b.get_cast_anchor_local()
+	assert_lt(eye_anchor.y, -75.0, "Eye Boss cast anchor aligns upward to exact pupil center")
+	var witch_b: ShadowEnemy = world.spawn_enemy(7, true)
+	witch_b.sprite.flip_h = false
+	var witch_tip_r: Vector2 = witch_b.get_cast_anchor_local()
+	assert_gt(witch_tip_r.x, 40.0, "Witch Boss cast anchor aligns to right-hand crescent staff tip")
+	witch_b.sprite.flip_h = true
+	var witch_tip_l: Vector2 = witch_b.get_cast_anchor_local()
+	assert_lt(witch_tip_l.x, -40.0, "Witch staff tip anchor mirrors cleanly on flip_h")
+	world._remove_enemy(eye_b)
+	world._remove_enemy(witch_b)
+
+	# 3. Verify orbit (环火 / 日轮) hits immediately per frame with permanent pierce + ICD
+	world.session.arts["orbit"] = 5
+	world.session.awakened["orbit"] = true
+	var rad: float = world.effective_radius()
+	var area_m: float = world.session.skill_area_multiplier(false, false)
+	var orbit_r: float = world._orbit_radius(rad) * area_m
+	var comet_pos: Vector2 = world.hero.get_body_center_world() \
+		+ Vector2.from_angle(world.session.elapsed * 3.2) * (orbit_r * 1.18)
+	var target: ShadowEnemy = world.spawn_enemy(5, true)
+	target.position = comet_pos
+	target.hp = 500.0
+	world._tick_orbit_blades(0.016, rad)
+	assert_lt(target.hp, 500.0, "Orbit comet hits enemy immediately on visual contact")
+	var hp_after_first: float = target.hp
+	world._tick_orbit_blades(0.016, rad)
+	assert_almost_eq(target.hp, hp_after_first, 0.01, "Per-target ICD prevents same-frame multi-hit spam")
+	world._tick_orbit_blades(0.32, rad)
+	assert_lt(target.hp, hp_after_first, "Permanent-pierce orbit comet re-hits after ICD expires")
+	world.stop()
+
+
+func test_enemy_full_body_hurtbox_and_shield_knight_block_feedback() -> void:
+	var world: NightWorld = _world("ah_ying")
+	# 1. Player projectile hitting the UPPER SHOULDER/HEAD of a tall elite registers immediately
+	var elite: ShadowEnemy = world.spawn_enemy(5, true)
+	elite.position = Vector2(180.0, 0.0)
+	elite.hp = 400.0
+	var head_pos: Vector2 = elite.position + Vector2(0.0, -78.0)
+	world.fire(head_pos + Vector2(-8.0, 0.0), Vector2.RIGHT, 45.0, 480.0, "star")
+	world._tick_shots(0.02)
+	assert_lt(elite.hp, 400.0, "Projectile hitting upper body/head of tall elite registers damage")
+	assert_gt(elite.flash_left, 0.0, "Hit triggers flash reaction on enemy")
+	assert_gt(world._spark_pool._in_use.size(), 0, "Hit spawns impact spark")
+
+	# 2. Shield Knight outside inner light blocks damage BUT gives unmistakable block feedback (spark + flash + 格挡 tag)
+	var knight: ShadowEnemy = world.spawn_enemy(8, true)
+	knight.position = Vector2(160.0, 0.0) # > radius * 0.5
+	knight.hp = 500.0
+	knight.shield_broken = false
+	var sparks_before: int = world._spark_pool._in_use.size()
+	var tags_before: int = world._damage_number_pool._in_use.size()
+	var knight_shoulder: Vector2 = knight.position + Vector2(12.0, -72.0)
+	world.fire(knight_shoulder + Vector2(-6.0, 0.0), Vector2.RIGHT, 45.0, 480.0, "star")
+	world._tick_shots(0.02)
+	assert_almost_eq(knight.hp, 500.0, 0.01, "Intact shield outside inner light still blocks HP loss")
+	assert_gt(knight.flash_left, 0.0, "Blocked hit triggers visible metallic flash & brace recoil")
+	assert_gt(world._spark_pool._in_use.size(), sparks_before, "Blocked hit spawns shield spark")
+	assert_gt(world._damage_number_pool._in_use.size(), tags_before, "Blocked hit spawns floating 格挡 tag")
+	world.stop()

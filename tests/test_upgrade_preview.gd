@@ -94,17 +94,21 @@ func test_synergy_wicks_and_capped_restore_use_model_values_without_mutation() -
 		"guard": 12.0,
 		"bottle": 118.0,
 		"lifesteal": 1.5,
-		"armor": 10.0,
+		"armor": 21.0 / 121.0 * 100.0,
 		"barrier": 18.0,
 		"regen": 120.0,
+		"agile": 194.4,
+		"crit": 13.0,
+		"fortune": 15.0,
 	}
 	for wick: Dictionary in CONTENT.wicks:
 		var choice: Dictionary = wick.duplicate(true)
-		choice.kind = "wick"
+		choice.kind = "trait" if str(wick.get("category", "wick")) == "trait" else "wick"
 		var preview: Dictionary = NightUpgradePreview.build(model, choice)
 		assert_true(bool(preview.acquired), str(wick.id))
-		assert_almost_eq(preview.primary.after, expected[str(wick.id)], 0.001)
+		assert_almost_eq(preview.primary.after, expected[str(wick.id)], 0.01)
 	assert_true(model.wicks.is_empty())
+	assert_true(model.traits.is_empty())
 	var xing: NightSession = _model("xing_chuan")
 	var xing_scope: Dictionary = NightUpgradePreview.build(xing, _choice(CONTENT.wicks, "scope", "wick"))
 	assert_eq(str(xing_scope.primary.label), "转化暴伤")

@@ -27,6 +27,9 @@ const ARTS: Dictionary[String, Texture2D] = {
 	"armor": preload("res://assets/vfx/icons/thorn.tres"),
 	"barrier": preload("res://assets/vfx/icons/wind.tres"),
 	"regen": preload("res://assets/vfx/icons/chart.tres"),
+	"agile": preload("res://assets/vfx/icons/wind.tres"),
+	"crit": preload("res://assets/vfx/icons/star.tres"),
+	"fortune": preload("res://assets/vfx/icons/dandelion.tres"),
 	"boon_power": preload("res://assets/vfx/icons/firefly.tres"),
 	"boon_haste": preload("res://assets/vfx/icons/bell.tres"),
 	"boon_dust": preload("res://assets/vfx/icons/star.tres"),
@@ -74,6 +77,16 @@ const FALLBACKS: Dictionary[String, String] = {
 	"heal": "hearth",
 }
 
+const RANK_BADGES: Array[Texture2D] = [
+	preload("res://assets/vfx/badges/rank_1.svg"),
+	preload("res://assets/vfx/badges/rank_2.svg"),
+	preload("res://assets/vfx/badges/rank_3.svg"),
+	preload("res://assets/vfx/badges/rank_4.svg"),
+	preload("res://assets/vfx/badges/rank_5.svg"),
+]
+
+const AWAKENED_CREST: Texture2D = preload("res://assets/vfx/badges/crest_awakened.svg")
+
 
 static func texture_for(id: String) -> Texture2D:
 	if ARTS.has(id):
@@ -95,3 +108,14 @@ static func tag_label(tag: String) -> String:
 
 static func hero_passive_texture(hero_id: String) -> Texture2D:
 	return HERO_PASSIVES.get(hero_id, ARTS["firefly"])
+
+
+static func rank_badge_texture(rank: int) -> Texture2D:
+	if rank <= 0:
+		return null
+	var idx: int = clampi(rank - 1, 0, RANK_BADGES.size() - 1)
+	return RANK_BADGES[idx]
+
+
+static func awakened_crest_texture() -> Texture2D:
+	return AWAKENED_CREST

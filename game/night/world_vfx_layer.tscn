@@ -1,0 +1,431 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/night/world_vfx_layer.gd" id="1_script"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx_dark_hazard.gdshader" id="2_hazard_sh"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx_telegraph.gdshader" id="3_tele_sh"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx_shockwave.gdshader" id="4_rift_sh"]
+[ext_resource type="Texture2D" path="res://assets/shaders/vfx_quad_tex.tres" id="5_quad"]
+[ext_resource type="Texture2D" path="res://assets/vfx/dark_hazard_pool.png" id="6_hazard_tex"]
+[ext_resource type="Texture2D" path="res://assets/vfx/telegraph_sigil.png" id="7_tele_tex"]
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_0"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_1"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 1.7
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_2"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 3.4
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_3"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 5.1
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_4"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 6.8
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_5"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 8.5
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_6"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 10.2
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_7"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 11.9
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_8"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 13.6
+
+[sub_resource type="ShaderMaterial" id="SM_hazard_9"]
+resource_local_to_scene = true
+shader = ExtResource("2_hazard_sh")
+shader_parameter/alpha_fade = 1.0
+shader_parameter/seed_offset = 15.3
+
+[sub_resource type="ShaderMaterial" id="SM_tele_0"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_1"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_2"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_3"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_4"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_5"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_6"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_7"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_8"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_9"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_10"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_11"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_12"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_13"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_14"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_tele_15"]
+resource_local_to_scene = true
+shader = ExtResource("3_tele_sh")
+shader_parameter/progress = 0.0
+shader_parameter/tint_color = Color(0.95, 0.14, 0.2, 0.96)
+shader_parameter/telegraph_mode = 0
+shader_parameter/cone_angle = 0.0
+shader_parameter/cone_half_span = 0.95
+
+[sub_resource type="ShaderMaterial" id="SM_rift_0"]
+resource_local_to_scene = true
+shader = ExtResource("4_rift_sh")
+shader_parameter/progress = 0.0
+shader_parameter/effect_mode = 4
+shader_parameter/primary_color = Color(0.45, 0.9, 1, 0.92)
+shader_parameter/core_color = Color(0.92, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="SM_rift_1"]
+resource_local_to_scene = true
+shader = ExtResource("4_rift_sh")
+shader_parameter/progress = 0.0
+shader_parameter/effect_mode = 4
+shader_parameter/primary_color = Color(0.45, 0.9, 1, 0.92)
+shader_parameter/core_color = Color(0.92, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="SM_rift_2"]
+resource_local_to_scene = true
+shader = ExtResource("4_rift_sh")
+shader_parameter/progress = 0.0
+shader_parameter/effect_mode = 4
+shader_parameter/primary_color = Color(0.45, 0.9, 1, 0.92)
+shader_parameter/core_color = Color(0.92, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="SM_rift_3"]
+resource_local_to_scene = true
+shader = ExtResource("4_rift_sh")
+shader_parameter/progress = 0.0
+shader_parameter/effect_mode = 4
+shader_parameter/primary_color = Color(0.45, 0.9, 1, 0.92)
+shader_parameter/core_color = Color(0.92, 1, 1, 1)
+
+[node name="WorldVfxLayer" type="Node2D"]
+z_index = -1
+script = ExtResource("1_script")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Hazard0" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_0")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard1" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_1")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard2" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_2")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard3" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_3")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard4" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_4")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard5" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_5")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard6" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_6")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard7" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_7")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard8" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_8")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Hazard9" type="Sprite2D" parent="Hazards"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_hazard_9")
+texture = ExtResource("6_hazard_tex")
+
+[node name="Telegraphs" type="Node2D" parent="."]
+
+[node name="Telegraph0" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_0")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph1" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_1")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph2" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_2")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph3" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_3")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph4" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_4")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph5" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_5")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph6" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_6")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph7" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_7")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph8" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_8")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph9" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_9")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph10" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_10")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph11" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_11")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph12" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_12")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph13" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_13")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph14" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_14")
+texture = ExtResource("7_tele_tex")
+
+[node name="Telegraph15" type="Sprite2D" parent="Telegraphs"]
+visible = false
+texture_filter = 1
+material = SubResource("SM_tele_15")
+texture = ExtResource("7_tele_tex")
+
+[node name="Rifts" type="Node2D" parent="."]
+
+[node name="Rift0" type="Sprite2D" parent="Rifts"]
+visible = false
+material = SubResource("SM_rift_0")
+texture = ExtResource("5_quad")
+
+[node name="Rift1" type="Sprite2D" parent="Rifts"]
+visible = false
+material = SubResource("SM_rift_1")
+texture = ExtResource("5_quad")
+
+[node name="Rift2" type="Sprite2D" parent="Rifts"]
+visible = false
+material = SubResource("SM_rift_2")
+texture = ExtResource("5_quad")
+
+[node name="Rift3" type="Sprite2D" parent="Rifts"]
+visible = false
+material = SubResource("SM_rift_3")
+texture = ExtResource("5_quad")

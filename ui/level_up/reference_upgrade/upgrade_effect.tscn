@@ -7,9 +7,9 @@
 [sub_resource type="StyleBoxEmpty" id="Tag"]
 
 [node name="UpgradeEffect" type="PanelContainer" unique_id=1562729185]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 18)
 offset_right = 216.0
-offset_bottom = 40.0
+offset_bottom = 26.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Tag")
 script = ExtResource("1")
@@ -40,9 +40,9 @@ stretch_mode = 5
 [node name="Value" type="Label" parent="Margin/Row" unique_id=1973750068]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.11, 0.03, 1)
-theme_override_constants/line_spacing = 2
+theme_override_constants/line_spacing = -2
 theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 13
 text = "威力 13→17.6"
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -3,60 +3,72 @@
 [ext_resource type="Script" path="res://ui/common/equipment_slot/equipment_slot.gd" id="Script"]
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/firefly.tres" id="Icon"]
 [ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/vfx/badges/rank_3.svg" id="RankBadge"]
+[ext_resource type="Texture2D" path="res://assets/vfx/badges/crest_awakened.svg" id="CrownBadge"]
 
 [sub_resource type="StyleBoxEmpty" id="EmptyStyle"]
 
 [sub_resource type="StyleBoxFlat" id="FrameStyle"]
-bg_color = Color(0.105, 0.085, 0.16, 0.96)
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.105, 0.082, 0.165, 0.96)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.65, 0.43, 0.24, 1)
-corner_radius_top_left = 13
-corner_radius_top_right = 13
-corner_radius_bottom_left = 13
-corner_radius_bottom_right = 13
+border_color = Color(0.65, 0.44, 0.24, 0.95)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
 shadow_color = Color(0.01, 0.005, 0.025, 0.5)
-shadow_size = 4
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="AwakenedStyle"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.86, 0.36, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxFlat" id="FocusStyle"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.82, 0.3, 1)
-corner_radius_top_left = 13
-corner_radius_top_right = 13
-corner_radius_bottom_left = 13
-corner_radius_bottom_right = 13
-shadow_color = Color(0, 0, 0, 0)
-shadow_size = 0
-
-[sub_resource type="StyleBoxFlat" id="BadgeStyle"]
-bg_color = Color(0.2, 0.11, 0.055, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.8, 0.35, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.94, 0.56, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="Theme" id="SlotTheme"]
 default_font = ExtResource("Font")
-default_font_size = 17
+default_font_size = 16
 Label/colors/font_color = Color(1, 0.83, 0.39, 1)
 Label/colors/font_shadow_color = Color(0.05, 0.025, 0.025, 1)
 Label/constants/shadow_offset_y = 1
 
 [node name="EquipmentSlot" type="Button"]
-custom_minimum_size = Vector2(96, 112)
-offset_right = 96.0
-offset_bottom = 112.0
+custom_minimum_size = Vector2(76, 76)
+offset_right = 76.0
+offset_bottom = 76.0
 theme = SubResource("SlotTheme")
 theme_override_styles/normal = SubResource("EmptyStyle")
 theme_override_styles/hover = SubResource("EmptyStyle")
@@ -66,10 +78,12 @@ mouse_default_cursor_shape = 2
 script = ExtResource("Script")
 
 [node name="Visual" type="PanelContainer" parent="."]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("FrameStyle")
 
@@ -84,52 +98,64 @@ stretch_mode = 5
 visible = false
 layout_mode = 2
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.4, 0.32, 0.3, 0.7)
+theme_override_colors/font_color = Color(0.4, 0.32, 0.3, 0.55)
 text = "—"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WickRank" type="Label" parent="Visual"]
+[node name="AwakenedGlow" type="Panel" parent="."]
 visible = false
-layout_mode = 2
-custom_minimum_size = Vector2(26, 26)
-size_flags_horizontal = 8
-size_flags_vertical = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/normal = SubResource("BadgeStyle")
-text = "1"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_styles/panel = SubResource("AwakenedStyle")
 
-[node name="Awakened" type="Label" parent="Visual"]
+[node name="Highlight" type="Panel" parent="."]
 visible = false
-layout_mode = 2
-custom_minimum_size = Vector2(72, 22)
-size_flags_horizontal = 4
-size_flags_vertical = 8
-mouse_filter = 2
-theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("BadgeStyle")
-text = "觉醒"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Highlight" type="Panel" parent="Visual"]
-visible = false
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("FocusStyle")
 
-[node name="Points" type="Label" parent="."]
-layout_mode = 0
-anchor_top = 1.0
+[node name="RankCrest" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -20.0
+offset_left = -18.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 18.0
+grow_horizontal = 0
 mouse_filter = 2
-theme_override_font_sizes/font_size = 17
-text = "●●●○○"
-horizontal_alignment = 1
+texture = ExtResource("RankBadge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AwakenedCrest" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -13.0
+offset_top = -10.0
+offset_right = 13.0
+offset_bottom = 10.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("CrownBadge")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/vfx_trail_flame.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/core_color = Color(1, 0.99, 0.94, 1)
+shader_parameter/outer_color = Color(0.96, 0.86, 0.56, 0.88)
+shader_parameter/flow_speed = 4.6
+shader_parameter/turbulence = 0.34
+shader_parameter/intensity = 1.2
+shader_parameter/noise_scale = 3.6

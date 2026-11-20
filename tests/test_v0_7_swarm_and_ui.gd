@@ -34,7 +34,7 @@ func test_xp_gain_card_and_new_vs_upgrade_a_to_b_formatting() -> void:
 	}]
 	view.fill(new_cards, 1)
 	assert_true(view.get_node("Cards/First/NewBadge").visible, "New card displays NEW seal")
-	assert_eq(view.get_node("Cards/First/NewBadge/Label").text, "新被动")
+	assert_eq(view.get_node("Cards/First/NewBadge/Label").text, "新灯芯")
 	assert_false(view.get_node("Cards/First/Details/RankStep").visible)
 	assert_eq(view.get_node("Cards/First/Details/Effect/Margin/Row/Value").text,
 		"经验获取 118%\n拾取范围 112%")
@@ -87,8 +87,10 @@ func test_finite_deck_zero_probability_at_max_and_no_useless_full_hp_restore() -
 			if str(c.kind) == "wick":
 				assert_true(model.wicks.has(str(c.id)), "Full 6 passive slots block unowned passives")
 
-	# Max all 6 passives to Lv.5 as well while at full HP & Fuel
-	model.wicks = {"bottle": 5, "armor": 5, "lifesteal": 5, "barrier": 5, "regen": 5, "haste": 5}
+	# Max all 6 mechanism wicks AND all trait cards to Lv.5 while at full HP & Fuel
+	model.wicks = {"split": 5, "burn": 5, "pull": 5, "scope": 5, "haste": 5, "guard": 5}
+	model.traits = {"bottle": 5, "lifesteal": 5, "armor": 5, "barrier": 5, "regen": 5,
+		"agile": 5, "crit": 5, "fortune": 5}
 	model.health = model.max_health()
 	model.fuel = model.max_fuel()
 	var pinnacle: Array[Dictionary] = model.choices()
@@ -96,6 +98,7 @@ func test_finite_deck_zero_probability_at_max_and_no_useless_full_hp_restore() -
 	for p_card: Dictionary in pinnacle:
 		assert_ne(str(p_card.kind), "art")
 		assert_ne(str(p_card.kind), "wick")
+		assert_ne(str(p_card.kind), "trait")
 		assert_ne(str(p_card.kind), "restore", "Full HP/Fuel never offers 100→100 restore card")
 		assert_eq(str(p_card.kind), "boon")
 		var prev: Dictionary = NightUpgradePreview.build(model, p_card)
@@ -108,14 +111,15 @@ func test_timeline_elites_drop_catalysts_and_catalyst_fallback_rules() -> void:
 	var model: NightSession = _session()
 	world.start(model)
 
-	# Simulate advancing through all 10 pre-boss timeline milestones (0.06 .. 0.74)
+	# Simulate advancing through all 4 spaced pre-boss timeline milestones (0.22 .. 0.74)
 	var spawned_elites: int = 0
 	for step_dawn: float in NightWorld.ELITE_DAWN_STEPS:
 		model.dawn = step_dawn + 0.005
 		var before_cnt: int = world.enemies.size()
 		world._tick_spawning(0.01)
 		spawned_elites += world.enemies.size() - before_cnt
-	assert_true(spawned_elites >= 12, "Timeline spawns 12 stage elites before Final Boss")
+	assert_eq(spawned_elites, NightWorld.ELITE_DAWN_STEPS.size(),
+		"Timeline spawns 4 well-spaced stage elites before Final Boss")
 
 	# Killing an elite drops a pooled CatalystChest on the ground
 	var elite_enemy: ShadowEnemy = null

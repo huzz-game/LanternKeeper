@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c1f4a"/>
+      <stop offset="100%" stop-color="#140d26"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe799"/>
+      <stop offset="50%" stop-color="#d4963a"/>
+      <stop offset="100%" stop-color="#8c541a"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7d6"/>
+      <stop offset="55%" stop-color="#f7cf6a"/>
+      <stop offset="100%" stop-color="#c48228"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3 L43 10 L41 31 Q37 41 24 45 Q11 41 7 31 L5 10 Z" fill="url(#bg)" stroke="url(#rim)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 7 L39 12.5 L37.5 30 Q34 37.5 24 41 Q14 37.5 10.5 30 L9 12.5 Z" fill="none" stroke="#ffe799" stroke-opacity="0.28" stroke-width="1"/>
+  <g fill="url(#glyph)" stroke="#3d1e08" stroke-width="0.8">
+    <path d="M10.5 14 H37.5 V17 H34.5 V31 H37.5 V34 H10.5 V31 H13.5 V17 H10.5 Z M17.2 17 V31 H21.6 V17 Z M26.4 17 V31 H30.8 V17 Z" fill-rule="evenodd"/>
+  </g>
+</svg>

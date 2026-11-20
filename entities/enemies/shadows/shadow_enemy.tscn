@@ -6,6 +6,16 @@
 [ext_resource type="PackedScene" path="res://components/sprite_frame_animator/sprite_frame_animator.tscn" id="4_h15jf"]
 [ext_resource type="SpriteFrames" path="res://entities/enemies/shadow/animations/frames.tres" id="6_tufvf"]
 [ext_resource type="PackedScene" path="res://components/world_mover/world_mover.tscn" id="7_gfhi0"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx_charge_halo.gdshader" id="8_halo_sh"]
+[ext_resource type="Texture2D" path="res://assets/shaders/vfx_quad_tex.tres" id="9_quad"]
+
+[sub_resource type="ShaderMaterial" id="Mat_ChargeHalo"]
+resource_local_to_scene = true
+shader = ExtResource("8_halo_sh")
+shader_parameter/progress = 0.0
+shader_parameter/ring_color = Color(0.92, 0.28, 1, 1)
+shader_parameter/core_color = Color(1, 0.94, 0.72, 1)
+shader_parameter/intensity = 1.15
 
 [node name="ShadowEnemy" type="Node2D" unique_id=1316668466]
 texture_filter = 2
@@ -30,3 +40,9 @@ z_index = -1
 z_as_relative = false
 color = Color(0.025, 0.02, 0.07, 0.5)
 polygon = PackedVector2Array(-17, 0, -12, -4, 0, -6, 12, -4, 17, 0, 12, 4, 0, 6, -12, 4)
+
+[node name="ChargeHalo" type="Sprite2D" parent="."]
+visible = false
+z_index = 2
+material = SubResource("Mat_ChargeHalo")
+texture = ExtResource("9_quad")

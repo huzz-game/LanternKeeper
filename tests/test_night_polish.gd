@@ -61,9 +61,10 @@ func test_meteor_night_schedules_twenty_four_impacts_over_eight_seconds() -> voi
 func test_character_costs_dash_and_flare_expiry() -> void:
 	var model: NightSession = _model("tong_hu")
 	var world: NightWorld = _world(model)
+	model.fuel = model.max_fuel()
 	var fuel: float = model.fuel
 	world.use_active()
-	assert_almost_eq(model.fuel, fuel - 15.0)
+	assert_almost_eq(model.fuel, fuel - model.energy_bar_cost(), 0.01)
 	assert_almost_eq(world.active_left, 6.0)
 	assert_almost_eq(world.hero.position.x, 0.0)
 	world._tick_character_effects(0.15)
@@ -88,13 +89,15 @@ func test_morning_bell_requires_five_hits_and_star_has_four_directions() -> void
 		var enemy: ShadowEnemy = world.spawn_enemy(0)
 		enemy.position = Vector2(i * 10, 0)
 	world._tick_weapons(0.01, 200.0)
-	assert_almost_eq(model.fuel, 30.0)
+	# 4 杀仅获得击杀蓄能（4 * 1.2 = 4.8），未触发晨钟 5 命中额外回能
+	assert_almost_eq(model.fuel, 34.8, 0.01)
 	world.cooldowns.clear()
 	for i: int in range(5):
 		var enemy: ShadowEnemy = world.spawn_enemy(0)
 		enemy.position = Vector2(i * 10, 0)
 	world._tick_weapons(0.01, 200.0)
-	assert_almost_eq(model.fuel, 35.0)
+	# 5 杀获得击杀蓄能（5 * 1.2 = 6.0）+ 晨钟 5 命中回能（5.0）= +11.0
+	assert_almost_eq(model.fuel, 45.8, 0.01)
 	model.arts = {"star": 5}
 	model.awakened = {"star": true}
 	world.shots.clear()

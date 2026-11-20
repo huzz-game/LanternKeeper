@@ -9,7 +9,6 @@ var _submitted: bool = false
 @onready var _cards: Array[Button] = [$Cards/First, $Cards/Second, $Cards/Third]
 @onready var _reroll: Button = $Footer/Reroll
 @onready var _count: Label = $Footer/Reroll/Count
-@onready var _build_dock: CombatBuildDock = $BuildDock
 
 
 func _ready() -> void:
@@ -28,7 +27,6 @@ func fill(cards: Array[Dictionary], rerolls: int, build_state: Dictionary = {}) 
 	_reroll.disabled = rerolls <= 0
 	_count.text = str(maxi(0, rerolls))
 	_reroll.tooltip_text = "重抽 · 剩余 %d 次" % maxi(0, rerolls)
-	_build_dock.present_build(build_state)
 	focus_default(true)
 
 

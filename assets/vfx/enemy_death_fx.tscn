@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/vfx/enemy_death_fx.gd" id="1_fx"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx_ink_puddle.gdshader" id="2_puddle_sh"]
+[ext_resource type="Texture2D" path="res://assets/shaders/vfx_quad_tex.tres" id="3_quad"]
+[ext_resource type="Texture2D" path="res://assets/shaders/vfx_soft_glow.tres" id="4_glow"]
+[ext_resource type="Material" path="res://assets/shaders/trail_additive.tres" id="5_add"]
+[ext_resource type="Texture2D" path="res://entities/enemies/shadow/animations/rest_pose.tres" id="6_preview"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Puddle"]
+resource_local_to_scene = true
+shader = ExtResource("2_puddle_sh")
+shader_parameter/progress = 0.0
+shader_parameter/seed_offset = 0.0
+shader_parameter/puddle_color = Color(0.18, 0.09, 0.3, 0.72)
+shader_parameter/rim_color = Color(0.58, 0.34, 0.88, 0.65)
+
+[sub_resource type="Curve" id="Curve_part"]
+_data = [Vector2(0, 0.9), 0.0, 0.5, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.8, 0.0, 0, 0]
+point_count = 3
+
+[node name="EnemyDeathFx" type="Node2D"]
+z_index = 6
+script = ExtResource("1_fx")
+
+[node name="Puddle" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+material = SubResource("Mat_Puddle")
+texture = ExtResource("3_quad")
+
+[node name="BodySprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 2
+texture = ExtResource("6_preview")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+material = ExtResource("5_add")
+emitting = false
+amount = 14
+texture = ExtResource("4_glow")
+lifetime = 0.52
+one_shot = true
+explosiveness = 0.88
+spread = 180.0
+gravity = Vector2(0, -45)
+initial_velocity_min = 45.0
+initial_velocity_max = 140.0
+damping_min = 90.0
+damping_max = 150.0
+scale_amount_min = 0.1
+scale_amount_max = 0.24
+scale_amount_curve = SubResource("Curve_part")
+color = Color(1, 0.86, 0.45, 0.9)

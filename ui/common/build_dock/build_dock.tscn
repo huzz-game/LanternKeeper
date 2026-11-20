@@ -1,72 +1,117 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/common/build_dock/build_dock.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://ui/common/build_dock/art/build_dock_panel.png" id="2_dock"]
 [ext_resource type="PackedScene" path="res://ui/night/passive_slot.tscn" id="3_pass"]
 [ext_resource type="PackedScene" path="res://ui/night/ability_slot.tscn" id="4_slot"]
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/tag_link.tres" id="5_tag"]
 
+[sub_resource type="StyleBoxFlat" id="SB_bottom_dock"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.21, 0.125, 0.085, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.54, 0.24, 0.98)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.02, 0.01, 0.03, 0.72)
+shadow_size = 7
+
 [node name="BuildDock" type="Control"]
-custom_minimum_size = Vector2(564, 138)
-offset_right = 564.0
-offset_bottom = 138.0
+custom_minimum_size = Vector2(388, 72)
+offset_right = 388.0
+offset_bottom = 72.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Backdrop" type="TextureRect" parent="."]
-layout_mode = 0
-offset_right = 564.0
-offset_bottom = 138.0
+[node name="DockPlank" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_dock")
-expand_mode = 1
+theme_override_styles/panel = SubResource("SB_bottom_dock")
+
+[node name="Row" type="HBoxContainer" parent="DockPlank"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PassiveSpacer" type="Control" parent="DockPlank/Row"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Divider" type="ColorRect" parent="DockPlank/Row"]
+custom_minimum_size = Vector2(2, 44)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.86, 0.65, 0.3, 0.82)
+
+[node name="Slots" type="HBoxContainer" parent="DockPlank/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Slot1" parent="DockPlank/Row/Slots" instance=ExtResource("4_slot")]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot2" parent="DockPlank/Row/Slots" instance=ExtResource("4_slot")]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot3" parent="DockPlank/Row/Slots" instance=ExtResource("4_slot")]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot4" parent="DockPlank/Row/Slots" instance=ExtResource("4_slot")]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
 
 [node name="PassiveSlot" parent="." instance=ExtResource("3_pass")]
 layout_mode = 0
-offset_left = 34.0
-offset_top = 23.0
-offset_right = 118.0
-offset_bottom = 107.0
-mouse_filter = 2
-
-[node name="Slots" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 200.0
-offset_top = 33.0
-offset_right = 530.0
-offset_bottom = 117.0
-mouse_filter = 2
-theme_override_constants/separation = 26
-
-[node name="Slot1" parent="Slots" instance=ExtResource("4_slot")]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Slot2" parent="Slots" instance=ExtResource("4_slot")]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Slot3" parent="Slots" instance=ExtResource("4_slot")]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Slot4" parent="Slots" instance=ExtResource("4_slot")]
-layout_mode = 2
+offset_left = 0.0
+offset_top = -10.0
+offset_right = 86.0
+offset_bottom = 76.0
 mouse_filter = 2
 
 [node name="SynergyPins" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 340.0
-offset_top = -14.0
-offset_right = 552.0
-offset_bottom = 12.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_top = -24.0
+offset_right = -6.0
+offset_bottom = -2.0
+grow_horizontal = 0
 mouse_filter = 2
 theme_override_constants/separation = 4
 alignment = 2
 
 [node name="Pin1" type="TextureRect" parent="SynergyPins"]
 visible = false
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("5_tag")
@@ -75,7 +120,7 @@ stretch_mode = 5
 
 [node name="Pin2" type="TextureRect" parent="SynergyPins"]
 visible = false
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("5_tag")
@@ -84,7 +129,7 @@ stretch_mode = 5
 
 [node name="Pin3" type="TextureRect" parent="SynergyPins"]
 visible = false
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("5_tag")
@@ -93,7 +138,7 @@ stretch_mode = 5
 
 [node name="Pin4" type="TextureRect" parent="SynergyPins"]
 visible = false
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("5_tag")
@@ -102,7 +147,7 @@ stretch_mode = 5
 
 [node name="Pin5" type="TextureRect" parent="SynergyPins"]
 visible = false
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("5_tag")
@@ -111,7 +156,7 @@ stretch_mode = 5
 
 [node name="Pin6" type="TextureRect" parent="SynergyPins"]
 visible = false
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("5_tag")

@@ -10,6 +10,7 @@ const UPGRADE_CARD: PackedScene = preload("res://ui/night/upgrade_card.tscn")
 
 var _pages: Dictionary[String, Control] = {}
 var _notice_left: float = 0.0
+var _notice_is_danger: bool = false
 var _slots: Array[NightAbilitySlot] = []
 var _tag_pins: Array[TextureRect] = []
 var _active_tags: Array[String] = []
@@ -35,32 +36,42 @@ var codex: RichTextLabel
 @onready var boss_bar: ProgressBar = %BossBar
 @onready var boss_label: Label = %BossLabel
 @onready var notice: Label = %Notice
-@onready var pause_info: Label = %PauseInfo
+@onready var notice_neutral_banner: PanelContainer = %NoticeNeutralBanner
+@onready var notice_danger_banner: PanelContainer = %NoticeDangerBanner
+@onready var notice_danger_label: Label = %NoticeDangerLabel
+@onready var run_timer: PanelContainer = %RunTimer
+@onready var timer_label: Label = %TimerLabel
+@onready var dawn_wash: ColorRect = %DawnWash
+@onready var hurt_vignette: ColorRect = %HurtVignette
+@onready var pause_view: Control = $Pause
 @onready var result_view: Control = $Result
 @onready var options_view: Control = $Options
 @onready var card_flight: TextureRect = $CardFlight
-@onready var reference_hud: TextureRect = $HUD/ReferenceLayout/Artwork
-@onready var dawn_percent: Label = $HUD/ReferenceLayout/DawnPercent
-@onready var dawn_hover: Control = $HUD/ReferenceLayout/DawnHover
-@onready var passive_slot: NightPassiveSlot = $HUD/ReferenceLayout/PassiveSlot
-@onready var health_hover: Control = $HUD/ReferenceLayout/HealthHover
-@onready var fuel_hover: Control = $HUD/ReferenceLayout/FuelHover
-@onready var level_badge: Label = $HUD/ReferenceLayout/LevelBadge
-@onready var bloom_badge: Label = $HUD/ReferenceLayout/BloomBadge
-@onready var active_key: Label = $HUD/ReferenceLayout/ActiveKey
-@onready var ultimate_key: Label = $HUD/ReferenceLayout/UltimateKey
-@onready var active_cooldown: Label = $HUD/ReferenceLayout/ActiveCooldown
+@onready var dawn_art: TextureRect = %DawnArt
+@onready var energy_gauge: CharacterEnergyGauge = %EnergyGauge
+@onready var dawn_percent: Label = %DawnPercent
+@onready var dawn_hover: Control = %DawnHover
+@onready var passive_slot: NightPassiveSlot = %PassiveSlot
+@onready var active_key: Label = %ActiveKey
+@onready var ultimate_key: Label = %UltimateKey
+@onready var active_cooldown: Label = %ActiveCooldown
 @onready var touch_controls: Control = $HUD/NightTouchControls
 @onready var touch_actions: Node2D = $HUD/ReferenceLayout/TouchActions
 @onready var rich_tooltip: RichTooltipPanel = $HUD/ReferenceLayout/RichTooltip
 @onready var debug_dock: NightDebugDock = $HUD/DebugDock
+@onready var threat_pointers_root: Control = $HUD/ThreatPointers
+
+var _threat_pointers: Array[ThreatPointer] = []
 
 
 func _ready() -> void:
-	for child: Node in $HUD/ReferenceLayout/BuildSlots.get_children():
+	for child: Node in %BuildSlots.get_children():
 		_slots.append(child as NightAbilitySlot)
-	for pin: Node in $HUD/ReferenceLayout/SynergyPins.get_children():
+	for pin: Node in %SynergyPins.get_children():
 		_tag_pins.append(pin as TextureRect)
+	for ptr: Node in threat_pointers_root.get_children():
+		if ptr is ThreatPointer:
+			_threat_pointers.append(ptr as ThreatPointer)
 	codex = codex_view.get_summary_node()
 	_pages = {"menu": $Menu, "prepare": $Prepare, "shop": $Shop,
 		"codex": $Book, "settings": $Options, "hud": $HUD,
@@ -71,8 +82,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	touch_actions.visible = touch_controls.is_visible_in_tree()
 	_notice_left = maxf(0.0, _notice_left - delta)
-	notice.visible = _notice_left > 0.0 and _active_page not in [
+	var show_notice: bool = _notice_left > 0.0 and _active_page not in [
 		"upgrade", "pause", "result", "settings", "shop", "codex"]
+	notice_danger_banner.visible = show_notice and _notice_is_danger
+	notice_neutral_banner.visible = show_notice and not _notice_is_danger
 	var hovered_ctrl: Control = get_viewport().gui_get_hovered_control()
 	if hovered_ctrl != _last_hovered_control:
 		_last_hovered_control = hovered_ctrl
@@ -87,10 +100,20 @@ func show_page(page: String, keep_world: bool = false) -> void:
 	if rich_tooltip != null:
 		rich_tooltip.dismiss()
 	touch_controls.call("set_gameplay_enabled", page == "hud")
+	if debug_dock != null:
+		debug_dock.visible = (page == "hud") and OS.is_debug_build()
+	if run_timer != null:
+		run_timer.visible = page == "hud"
 	if page in ["upgrade", "pause", "result", "settings", "shop", "codex"]:
-		notice.hide()
+		notice_neutral_banner.hide()
+		notice_danger_banner.hide()
+	if page != "hud":
+		dawn_wash.visible = false
+		dawn_wash.color.a = 0.0
+		update_threat_indicators([], 0.0)
 	for key: String in _pages:
-		_pages[key].visible = key == page or (keep_world and key == "hud" and page != "upgrade")
+		_pages[key].visible = key == page or (
+			keep_world and key == "hud" and page != "result")
 	backdrop.visible = not keep_world and page not in [
 		"hud", "menu", "prepare", "shop", "codex", "settings", "result"]
 	currency.visible = backdrop.visible
@@ -101,7 +124,7 @@ func show_page(page: String, keep_world: bool = false) -> void:
 		"prepare":
 			$Prepare.call("focus_default")
 		"pause":
-			%ResumeButton.grab_focus()
+			pause_view.call("focus_default")
 		"result":
 			result_view.call("focus_default")
 		"settings":
@@ -112,10 +135,32 @@ func show_page(page: String, keep_world: bool = false) -> void:
 			shop_view.focus_default()
 
 
-func post_notice(text: String) -> void:
-	notice.text = text
-	_notice_left = 5.0
-	notice.visible = true
+func post_notice(text: String, kind: String = "") -> void:
+	var clean: String = text.strip_edges()
+	if clean.is_empty():
+		return
+	var is_danger: bool = kind == "danger"
+	if kind.is_empty():
+		is_danger = _is_danger_notice(clean)
+	_notice_is_danger = is_danger
+	var prefix: String = "⚠ " if is_danger else "✦ "
+	var formatted: String = clean if (clean.begins_with("⚠") or clean.begins_with("✦")) \
+		else prefix + clean
+	notice.text = formatted
+	notice_danger_label.text = formatted
+	_notice_left = 4.6 if is_danger else 4.2
+	var can_show: bool = _active_page not in [
+		"upgrade", "pause", "result", "settings", "shop", "codex"]
+	notice_danger_banner.visible = can_show and is_danger
+	notice_neutral_banner.visible = can_show and not is_danger
+
+
+func _is_danger_notice(text: String) -> bool:
+	for token: String in ["夜魇", "暗潮", "暗夜加深", "凝视", "迷雾", "裂隙", "坍缩",
+			"降临", "现身", "狂潮", "首领", "精英"]:
+		if text.contains(token) and not text.contains("伏诛") and not text.contains("遗落"):
+			return true
+	return false
 
 
 func present_profile(stardust: int, shards: int) -> void:
@@ -165,6 +210,44 @@ func populate(container: Container, cards: Array[Dictionary], action: String) ->
 		(container.get_child(0) as Control).grab_focus()
 
 
+func update_threat_indicators(markers: Array[Dictionary], delta: float) -> void:
+	if _threat_pointers.is_empty():
+		return
+	if _active_page != "hud" or markers.is_empty():
+		for ptr: ThreatPointer in _threat_pointers:
+			ptr.dismiss()
+		return
+	var vp_size: Vector2 = size
+	if vp_size.x <= 1.0 or vp_size.y <= 1.0:
+		vp_size = get_viewport_rect().size
+	if vp_size.x <= 1.0 or vp_size.y <= 1.0:
+		vp_size = Vector2(1280.0, 720.0)
+	var pad_x: float = 54.0
+	var pad_top: float = 112.0
+	var pad_bottom: float = 118.0
+	var box_center: Vector2 = Vector2(vp_size.x * 0.5, (pad_top + vp_size.y - pad_bottom) * 0.5)
+	var half_x: float = maxf(60.0, vp_size.x * 0.5 - pad_x)
+	var half_y: float = maxf(60.0, (vp_size.y - pad_top - pad_bottom) * 0.5)
+	var shown: int = mini(markers.size(), _threat_pointers.size())
+	for idx: int in range(_threat_pointers.size()):
+		var ptr: ThreatPointer = _threat_pointers[idx]
+		if idx >= shown:
+			ptr.dismiss()
+			continue
+		var marker: Dictionary = markers[idx]
+		var target_pos: Vector2 = marker.get("screen_pos", box_center)
+		var dir: Vector2 = target_pos - box_center
+		if dir.length_squared() < 1.0:
+			dir = marker.get("world_offset", Vector2.RIGHT)
+		if dir.length_squared() < 0.001:
+			dir = Vector2.RIGHT
+		dir = dir.normalized()
+		var tx: float = half_x / absf(dir.x) if absf(dir.x) > 0.0001 else INF
+		var ty: float = half_y / absf(dir.y) if absf(dir.y) > 0.0001 else INF
+		var edge_pos: Vector2 = box_center + dir * minf(tx, ty)
+		ptr.present(marker, edge_pos, dir.angle(), delta)
+
+
 func update_hud(data: Dictionary) -> void:
 	_last_hud = data
 	health_bar.max_value = float(data.max_health)
@@ -184,24 +267,42 @@ func update_hud(data: Dictionary) -> void:
 	boss_bar.max_value = maxf(1.0, float(data.boss_max))
 	boss_bar.value = float(data.boss_hp)
 	boss_label.text = str(data.boss_name)
-	var skin: ShaderMaterial = reference_hud.material as ShaderMaterial
-	skin.set_shader_parameter("health", float(data.health) / maxf(1.0, float(data.max_health)))
-	skin.set_shader_parameter("fuel", float(data.fuel) / maxf(1.0, float(data.max_fuel)))
-	skin.set_shader_parameter("experience", float(data.xp) / maxf(1.0, float(data.xp_required)))
-	skin.set_shader_parameter("dawn", dawn_val)
+	var dawn_skin: ShaderMaterial = dawn_art.material as ShaderMaterial
+	if dawn_skin != null:
+		dawn_skin.set_shader_parameter("dawn", dawn_val)
 	var cooldown_left: float = float(data.get("active_left", 0.0))
 	var cooldown_total: float = maxf(1.0, float(data.get("active_cooldown", 8.0)))
-	skin.set_shader_parameter("active_ready", 1.0 - cooldown_left / cooldown_total)
-	skin.set_shader_parameter("ultimate_charge", float(data.get("charge_fraction", 0.0)))
-	level_badge.text = str(data.get("level", 1))
+	var energy_ratio: float = clampf(float(data.fuel) / maxf(1.0, float(data.max_fuel)), 0.0, 1.0)
+	var has_one_bar: bool = energy_ratio + 0.002 >= (1.0 / 3.0)
+	if energy_gauge != null:
+		energy_gauge.set_character(str(data.get("character_id", "ah_ying")))
+		energy_gauge.set_values(
+			energy_ratio,
+			(1.0 - cooldown_left / cooldown_total) if has_one_bar else clampf(energy_ratio * 3.0, 0.0, 0.99),
+			energy_ratio
+		)
+	var hurt_v: float = clampf(float(data.get("hurt_vignette", 0.0)), 0.0, 1.0)
+	var sh_v: float = clampf(float(data.get("shield_vignette", 0.0)), 0.0, 1.0)
+	if hurt_vignette != null:
+		hurt_vignette.visible = (hurt_v > 0.01 or sh_v > 0.01) and _active_page == "hud"
+		var h_mat: ShaderMaterial = hurt_vignette.material as ShaderMaterial
+		if h_mat != null:
+			h_mat.set_shader_parameter(&"hurt_intensity", hurt_v)
+			h_mat.set_shader_parameter(&"shield_intensity", sh_v)
+	var xp_ratio: float = clampf(float(data.xp) / maxf(1.0, float(data.xp_required)), 0.0, 1.0)
+	var hero_lv: int = int(data.get("level", 1))
+	timer_label.text = str(data.get("elapsed_text", "00:00"))
+	var wash_alpha: float = clampf(float(data.get("dawn_wash", 0.0)), 0.0, 0.96)
+	dawn_wash.visible = wash_alpha > 0.005 and _active_page == "hud"
+	dawn_wash.color.a = wash_alpha
 	dawn_percent.text = "%d%%" % roundi(dawn_val * 100.0)
-	bloom_badge.text = "%d%%" % roundi(dawn_val * 100.0)
 	active_key.text = Settings.key_label(&"flare").split("/")[0].strip_edges()
 	ultimate_key.text = Settings.key_label(&"ultimate").split("/")[0].strip_edges()
 	active_cooldown.text = "%.1f" % cooldown_left if cooldown_left > 0.0 else ""
 	%PauseButton.tooltip_text = Settings.key_label(&"pause")
 	if data.has("passive_state"):
 		passive_slot.present(data["passive_state"] as Dictionary)
+	passive_slot.set_xp_progress(xp_ratio, hero_lv)
 	var arts: Dictionary = data.get("arts", {})
 	var awakened: Dictionary = data.get("awakened", {})
 	var cd_left_map: Dictionary = data.get("weapon_cd_left", {})
@@ -299,13 +400,14 @@ func _on_hud_hover(hovered: bool, zone: String) -> void:
 		rich_tooltip.dismiss()
 		return
 	AudioManager.play_sfx(&"ui_hover", 0.05)
+	var layout_origin: Vector2 = $HUD/ReferenceLayout.global_position
 	match zone:
 		"dawn":
 			var dawn_v: float = clampf(float(_last_hud.get("dawn", 0.0)), 0.0, 1.0)
 			var boss_alive: bool = float(_last_hud.get("boss_hp", 0.0)) > 0.0
 			var stage_note: String = "击败夜魇推进黎明" if boss_alive \
 				else ("80% 夜魇降临" if dawn_v < 0.8 else "即将迎来黎明")
-			rich_tooltip.present_card(Rect2(dawn_hover.position, dawn_hover.size), {
+			rich_tooltip.present_card(Rect2(dawn_hover.global_position - layout_origin, dawn_hover.size), {
 				"icon": NightIcons.texture_for("star"),
 				"title": "黎明进度",
 				"meter_label": "天亮",
@@ -314,52 +416,44 @@ func _on_hud_hover(hovered: bool, zone: String) -> void:
 				"row1": {"key": "首领节点", "value": stage_note},
 				"row2": {"key": "守夜用时", "value": str(_last_hud.get("elapsed_text", "00:00"))},
 			})
-		"health":
-			var hp: float = float(_last_hud.get("health", 100.0))
-			var max_hp: float = maxf(1.0, float(_last_hud.get("max_health", 100.0)))
-			rich_tooltip.present_card(Rect2(health_hover.position, health_hover.size), {
-				"icon": NightIcons.texture_for("hearth"),
-				"title": "生命状态",
-				"meter_label": "生命",
-				"meter_ratio": hp / max_hp,
-				"meter_text": "%d / %d" % [roundi(hp), roundi(max_hp)],
-				"row1": {"key": "护盾余量", "value": "%d" % roundi(float(_last_hud.get("shield", 0.0)))},
-			})
-		"fuel":
-			var fl: float = float(_last_hud.get("fuel", 100.0))
-			var max_fl: float = maxf(1.0, float(_last_hud.get("max_fuel", 100.0)))
-			rich_tooltip.present_card(Rect2(fuel_hover.position, fuel_hover.size), {
-				"icon": NightIcons.texture_for("lantern"),
-				"title": "提灯能量",
-				"meter_label": "灯火",
-				"meter_ratio": fl / max_fl,
-				"meter_text": "%d / %d" % [roundi(fl), roundi(max_fl)],
-				"row1": {"key": "当前光域", "value": "%.0f" % float(_last_hud.get("radius", 200.0))},
-			})
 		"skill":
 			var cd_l: float = float(_last_hud.get("active_left", 0.0))
 			var cd_t: float = maxf(1.0, float(_last_hud.get("active_cooldown", 8.0)))
-			rich_tooltip.present_card(Rect2(skill_button.position, skill_button.size), {
+			var bars: int = int(_last_hud.get("energy_bars", 0))
+			var ready_str: String = "就绪" if (cd_l <= 0.05 and bars >= 1) \
+				else ("%.1fs" % cd_l if cd_l > 0.05 else "蓄能中")
+			rich_tooltip.present_card(Rect2(skill_button.global_position - layout_origin, skill_button.size), {
 				"icon": NightIcons.texture_for("lantern"),
 				"title": str(_last_hud.get("active_name", "主动灯术")),
-				"meter_label": "就绪",
-				"meter_ratio": 1.0 - cd_l / cd_t,
-				"meter_text": "就绪" if cd_l <= 0.05 else "%.1fs" % cd_l,
-				"row1": {"key": "灯火消耗", "value": "%.0f" % float(_last_hud.get("active_cost", 20.0))},
+				"meter_label": "状态",
+				"meter_ratio": (1.0 - cd_l / cd_t) if bars >= 1 else 0.0,
+				"meter_text": ready_str,
+				"row1": {"key": "当前蓄能", "value": "%d / 3 格" % bars},
+				"row2": {"key": "释放消耗", "value": "1 格能量"},
 			})
 		"ultimate":
 			var chg: float = clampf(float(_last_hud.get("charge_fraction", 0.0)), 0.0, 1.0)
-			rich_tooltip.present_card(Rect2(ultimate_button.position, ultimate_button.size), {
+			var bars_u: int = int(_last_hud.get("energy_bars", 0))
+			rich_tooltip.present_card(Rect2(ultimate_button.global_position - layout_origin, ultimate_button.size), {
 				"icon": NightIcons.texture_for("pulse"),
 				"title": str(_last_hud.get("ultimate_name", "终极灯术")),
-				"meter_label": "充能",
+				"meter_label": "蓄能",
 				"meter_ratio": chg,
-				"meter_text": "%d%%" % roundi(chg * 100.0),
+				"meter_text": "已蓄满" if bars_u >= 3 else "%d / 3 格" % bars_u,
+				"row1": {"key": "释放消耗", "value": "全部 3 格能量"},
 			})
 
 
 func fill_settings(data: Dictionary) -> void:
 	options_view.call("fill", data)
+
+
+func present_pause(data: Dictionary) -> void:
+	pause_view.call("fill_pause", data)
+
+
+func pause_action_control(action: String) -> Button:
+	return pause_view.call("get_action_control", action) as Button
 
 
 func present_result(data: Dictionary) -> void:

@@ -16,7 +16,8 @@ func test_real_data_and_intent_are_bound_to_visible_card_index() -> void:
 	]
 	view.fill(cards, 2)
 	assert_eq(view.get_node("Cards/First/Name").text, "灯桩结界")
-	assert_false(view.get_node("Cards/First/Details/Description").visible)
+	assert_true(view.get_node("Cards/First/Details/Description").visible)
+	assert_eq(view.get_node("Cards/First/Details/Description").text, "极简说明")
 	assert_false(view.get_node("Cards/First/Details/Recipe").visible)
 	assert_false(view.get_node("Cards/First/Details/RecipeBadge").visible)
 	assert_true(view.get_node("Cards/First/TopTags").visible)

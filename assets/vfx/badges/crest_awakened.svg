@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="44" viewBox="0 0 56 44">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff9d6"/>
+      <stop offset="40%" stop-color="#ffd55c"/>
+      <stop offset="85%" stop-color="#d9871c"/>
+      <stop offset="100%" stop-color="#8c480a"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#8cf4ff"/>
+      <stop offset="100%" stop-color="#2299c8"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 34 L3 15 L15 22 L28 5 L41 22 L53 15 L50 34 Q39 39 28 39 Q17 39 6 34 Z" fill="url(#gold)" stroke="#4a2206" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M10 31 L9 20 L17 25 L28 11 L39 25 L47 20 L46 31 Q37 35 28 35 Q19 35 10 31 Z" fill="none" stroke="#fff7cc" stroke-opacity="0.65" stroke-width="1.2"/>
+  <polygon points="28,16 32.5,24.5 28,31.5 23.5,24.5" fill="url(#gem)" stroke="#4a2206" stroke-width="1.4"/>
+  <circle cx="14.5" cy="28.5" r="2.6" fill="#fff3b0" stroke="#5a2b08" stroke-width="1.1"/>
+  <circle cx="41.5" cy="28.5" r="2.6" fill="#fff3b0" stroke="#5a2b08" stroke-width="1.1"/>
+  <circle cx="28" cy="4.5" r="2.8" fill="#fffbe0" stroke="#7c420b" stroke-width="1.1"/>
+</svg>

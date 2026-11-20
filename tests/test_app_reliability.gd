@@ -246,7 +246,7 @@ func test_cancel_closes_one_layer_and_restores_the_opening_control() -> void:
 	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
 	app.start_run(4176)
 	app._pause()
-	var settings_button: Button = app.ui.get_node("Pause/VBox/SettingsButton") as Button
+	var settings_button: Button = app.ui.pause_action_control("settings")
 	settings_button.grab_focus()
 	settings_button.pressed.emit()
 	assert_eq(app.page, "settings")
@@ -328,15 +328,15 @@ func test_menu_children_restore_focus_and_upgrade_cancel_cannot_skip_choice() ->
 	assert_true(get_tree().paused)
 
 
-func test_upgrade_hides_battle_hud_and_restores_it_after_choice() -> void:
+func test_upgrade_keeps_battle_hud_stationary_and_resumes_after_choice() -> void:
 	var app: Node = add_scene("res://game/night/lantern_keeper.tscn")
 	app.start_run(4178)
 	app.session.pending_levels = 1
 	app._on_choices_requested()
 	assert_eq(app.page, "upgrade")
 	assert_true(get_tree().paused)
-	assert_false(app.ui.get_node("HUD").is_visible_in_tree())
-	assert_false(app.ui.skill_button.is_visible_in_tree())
+	assert_true(app.ui.get_node("HUD").is_visible_in_tree())
+	assert_true(app.ui.skill_button.is_visible_in_tree())
 	var elapsed: float = app.session.elapsed
 	await get_tree().process_frame
 	await get_tree().process_frame

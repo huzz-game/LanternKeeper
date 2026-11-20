@@ -24,17 +24,23 @@ func _spawn_tick(world: NightWorld) -> void:
 func test_worm_starts_at_sixty_seconds_only_from_depth_six() -> void:
 	var world: NightWorld = _world(6, 59.99)
 	_spawn_tick(world)
-	assert_eq(str(world.enemies.back().data.id), "round")
+	var first_wave_size: int = world.enemies.size()
+	assert_true(first_wave_size >= CONTENT.wave_min_count and first_wave_size <= CONTENT.wave_max_count)
+	for enemy: ShadowEnemy in world.enemies:
+		assert_eq(str(enemy.data.id), "round")
 	assert_false(world._early_worm_spawned)
 	world.session.elapsed = 60.0
 	_spawn_tick(world)
-	assert_eq(str(world.enemies.back().data.id), "worm")
+	assert_eq(str(world.enemies[first_wave_size].data.id), "worm")
 	assert_true(world._early_worm_spawned)
-	assert_eq(world.enemies.size(), 2, "The guaranteed worm replaces a slot; it adds no wave")
+	var second_wave_size: int = world.enemies.size() - first_wave_size
+	assert_true(second_wave_size >= CONTENT.wave_min_count and second_wave_size <= CONTENT.wave_max_count,
+		"The guaranteed worm replaces a slot inside the wave without adding an extra wave")
 	world = _world(5, 90.0)
-	for index: int in range(30):
+	for index: int in range(6):
 		_spawn_tick(world)
-		assert_eq(str(world.enemies.back().data.id), "round")
+	for enemy: ShadowEnemy in world.enemies:
+		assert_eq(str(enemy.data.id), "round")
 	assert_false(world._early_worm_spawned)
 
 

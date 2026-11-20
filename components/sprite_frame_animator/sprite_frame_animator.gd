@@ -10,6 +10,7 @@ var _animation: StringName = &""
 var _frame_index: int = 0
 var _elapsed: float = 0.0
 var _locked: bool = false
+var _speed_scale: float = 1.0
 
 @onready var target: Sprite2D = get_node_or_null(target_path) as Sprite2D
 
@@ -39,10 +40,11 @@ func set_locomotion(animation: StringName) -> void:
 		_play(animation)
 
 
-func trigger(animation: StringName) -> bool:
+func trigger(animation: StringName, speed_scale: float = 1.0) -> bool:
 	if library == null or not library.has_animation(animation):
 		return false
 	_locked = true
+	_speed_scale = maxf(0.1, speed_scale)
 	_animation = &""
 	_play(animation)
 	return true
@@ -54,7 +56,7 @@ func advance(delta: float) -> void:
 	var count: int = library.get_frame_count(_animation)
 	if count == 0:
 		return
-	var speed: float = maxf(0.01, library.get_animation_speed(_animation))
+	var speed: float = maxf(0.01, library.get_animation_speed(_animation) * _speed_scale)
 	_elapsed += maxf(0.0, delta)
 	var duration: float = maxf(0.001, library.get_frame_duration(_animation, _frame_index) / speed)
 	while _elapsed >= duration:
@@ -65,6 +67,7 @@ func advance(delta: float) -> void:
 				_frame_index = 0
 			else:
 				_locked = false
+				_speed_scale = 1.0
 				_animation = &""
 				_play(fallback_animation)
 				return
@@ -75,6 +78,7 @@ func advance(delta: float) -> void:
 func reset() -> void:
 	_animation = &""
 	_locked = false
+	_speed_scale = 1.0
 	_play(fallback_animation)
 
 

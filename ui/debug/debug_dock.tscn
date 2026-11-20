@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/debug/debug_dock.gd" id="1_dock"]
 [ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="2_font"]
+[ext_resource type="Shader" path="res://assets/shaders/ui_disable_mask.gdshader" id="3_mask_shader"]
 
 [sub_resource type="StyleBoxFlat" id="SB_Panel"]
 bg_color = Color(0.11, 0.08, 0.06, 0.86)
@@ -64,6 +65,73 @@ content_margin_left = 6.0
 content_margin_top = 4.0
 content_margin_right = 6.0
 content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="SB_BtnSlotNormal"]
+bg_color = Color(0.24, 0.16, 0.1, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.63, 0.32, 0.9)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 2.0
+content_margin_top = 3.0
+content_margin_right = 2.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="SB_BtnSlotHover"]
+bg_color = Color(0.36, 0.24, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.45, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 2.0
+content_margin_top = 3.0
+content_margin_right = 2.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="SB_BtnDisabledOn"]
+bg_color = Color(0.19, 0.09, 0.09, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.34, 0.28, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 2.0
+content_margin_top = 3.0
+content_margin_right = 2.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="SB_BtnDisabledOnHover"]
+bg_color = Color(0.28, 0.12, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.48, 0.38, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 2.0
+content_margin_top = 3.0
+content_margin_right = 2.0
+content_margin_bottom = 3.0
+
+[sub_resource type="ShaderMaterial" id="Mat_DisableMask"]
+shader = ExtResource("3_mask_shader")
 
 [sub_resource type="Theme" id="DebugTheme"]
 default_font = ExtResource("2_font")
@@ -133,7 +201,7 @@ text = "+1 级（立即升级）"
 [node name="ChestButton" type="Button" parent="Margin/VBox/Body"]
 layout_mode = 2
 focus_mode = 0
-text = "掉落觉醒宝箱"
+text = "掉落遗落古灯"
 
 [node name="SepSpawn" type="HSeparator" parent="Margin/VBox/Body"]
 layout_mode = 2
@@ -212,6 +280,140 @@ size_flags_horizontal = 3
 focus_mode = 0
 text = "满状态"
 
+[node name="DisableRow" type="HBoxContainer" parent="Margin/VBox/Body"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DisableSlot0" type="Button" parent="Margin/VBox/Body/DisableRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "普攻（点击禁用）"
+theme_override_colors/font_pressed_color = Color(0.86, 0.72, 0.66, 0.85)
+theme_override_colors/font_hover_pressed_color = Color(0.96, 0.86, 0.78, 0.95)
+theme_override_styles/normal = SubResource("SB_BtnSlotNormal")
+theme_override_styles/hover = SubResource("SB_BtnSlotHover")
+theme_override_styles/pressed = SubResource("SB_BtnDisabledOn")
+theme_override_styles/hover_pressed = SubResource("SB_BtnDisabledOnHover")
+toggle_mode = true
+text = "普"
+
+[node name="DisableMask" type="ColorRect" parent="Margin/VBox/Body/DisableRow/DisableSlot0"]
+visible = false
+material = SubResource("Mat_DisableMask")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DisableSlot1" type="Button" parent="Margin/VBox/Body/DisableRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "1号位（点击禁用）"
+theme_override_colors/font_pressed_color = Color(0.86, 0.72, 0.66, 0.85)
+theme_override_colors/font_hover_pressed_color = Color(0.96, 0.86, 0.78, 0.95)
+theme_override_styles/normal = SubResource("SB_BtnSlotNormal")
+theme_override_styles/hover = SubResource("SB_BtnSlotHover")
+theme_override_styles/pressed = SubResource("SB_BtnDisabledOn")
+theme_override_styles/hover_pressed = SubResource("SB_BtnDisabledOnHover")
+toggle_mode = true
+text = "1"
+
+[node name="DisableMask" type="ColorRect" parent="Margin/VBox/Body/DisableRow/DisableSlot1"]
+visible = false
+material = SubResource("Mat_DisableMask")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DisableSlot2" type="Button" parent="Margin/VBox/Body/DisableRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "2号位（点击禁用）"
+theme_override_colors/font_pressed_color = Color(0.86, 0.72, 0.66, 0.85)
+theme_override_colors/font_hover_pressed_color = Color(0.96, 0.86, 0.78, 0.95)
+theme_override_styles/normal = SubResource("SB_BtnSlotNormal")
+theme_override_styles/hover = SubResource("SB_BtnSlotHover")
+theme_override_styles/pressed = SubResource("SB_BtnDisabledOn")
+theme_override_styles/hover_pressed = SubResource("SB_BtnDisabledOnHover")
+toggle_mode = true
+text = "2"
+
+[node name="DisableMask" type="ColorRect" parent="Margin/VBox/Body/DisableRow/DisableSlot2"]
+visible = false
+material = SubResource("Mat_DisableMask")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DisableSlot3" type="Button" parent="Margin/VBox/Body/DisableRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "3号位（点击禁用）"
+theme_override_colors/font_pressed_color = Color(0.86, 0.72, 0.66, 0.85)
+theme_override_colors/font_hover_pressed_color = Color(0.96, 0.86, 0.78, 0.95)
+theme_override_styles/normal = SubResource("SB_BtnSlotNormal")
+theme_override_styles/hover = SubResource("SB_BtnSlotHover")
+theme_override_styles/pressed = SubResource("SB_BtnDisabledOn")
+theme_override_styles/hover_pressed = SubResource("SB_BtnDisabledOnHover")
+toggle_mode = true
+text = "3"
+
+[node name="DisableMask" type="ColorRect" parent="Margin/VBox/Body/DisableRow/DisableSlot3"]
+visible = false
+material = SubResource("Mat_DisableMask")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DisableSlot4" type="Button" parent="Margin/VBox/Body/DisableRow"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "4号位（点击禁用）"
+theme_override_colors/font_pressed_color = Color(0.86, 0.72, 0.66, 0.85)
+theme_override_colors/font_hover_pressed_color = Color(0.96, 0.86, 0.78, 0.95)
+theme_override_styles/normal = SubResource("SB_BtnSlotNormal")
+theme_override_styles/hover = SubResource("SB_BtnSlotHover")
+theme_override_styles/pressed = SubResource("SB_BtnDisabledOn")
+theme_override_styles/hover_pressed = SubResource("SB_BtnDisabledOnHover")
+toggle_mode = true
+text = "4"
+
+[node name="DisableMask" type="ColorRect" parent="Margin/VBox/Body/DisableRow/DisableSlot4"]
+visible = false
+material = SubResource("Mat_DisableMask")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [connection signal="pressed" from="Margin/VBox/Header/SpeedButton" to="." method="_on_speed_pressed"]
 [connection signal="pressed" from="Margin/VBox/Header/ToggleButton" to="." method="_on_toggle_pressed"]
 [connection signal="pressed" from="Margin/VBox/Body/LevelUpButton" to="." method="_on_level_up_pressed"]
@@ -221,3 +423,8 @@ text = "满状态"
 [connection signal="pressed" from="Margin/VBox/Body/SkillRow/MaxButton" to="." method="_on_max_skill_pressed"]
 [connection signal="pressed" from="Margin/VBox/Body/QuickRow/DawnJumpButton" to="." method="_on_dawn_jump_pressed"]
 [connection signal="pressed" from="Margin/VBox/Body/QuickRow/HealButton" to="." method="_on_heal_pressed"]
+[connection signal="pressed" from="Margin/VBox/Body/DisableRow/DisableSlot0" to="." method="_on_disable_slot_pressed" binds= [0]]
+[connection signal="pressed" from="Margin/VBox/Body/DisableRow/DisableSlot1" to="." method="_on_disable_slot_pressed" binds= [1]]
+[connection signal="pressed" from="Margin/VBox/Body/DisableRow/DisableSlot2" to="." method="_on_disable_slot_pressed" binds= [2]]
+[connection signal="pressed" from="Margin/VBox/Body/DisableRow/DisableSlot3" to="." method="_on_disable_slot_pressed" binds= [3]]
+[connection signal="pressed" from="Margin/VBox/Body/DisableRow/DisableSlot4" to="." method="_on_disable_slot_pressed" binds= [4]]

@@ -4,10 +4,10 @@ extends Control
 
 @onready var passive_slot: NightPassiveSlot = $PassiveSlot
 @onready var _slots: Array[NightAbilitySlot] = [
-	$Slots/Slot1,
-	$Slots/Slot2,
-	$Slots/Slot3,
-	$Slots/Slot4,
+	$DockPlank/Row/Slots/Slot1,
+	$DockPlank/Row/Slots/Slot2,
+	$DockPlank/Row/Slots/Slot3,
+	$DockPlank/Row/Slots/Slot4,
 ]
 @onready var _pins: Array[TextureRect] = [
 	$SynergyPins/Pin1,
@@ -26,6 +26,9 @@ func present_build(build_state: Dictionary) -> void:
 	var pstate: Dictionary = build_state.get("passive_state", {}) \
 		if build_state.get("passive_state") is Dictionary else {}
 	passive_slot.present(pstate)
+	if pstate.has("level") or pstate.has("xp_ratio"):
+		passive_slot.set_xp_progress(
+			float(pstate.get("xp_ratio", 0.0)), int(pstate.get("level", 1)))
 	var arts: Dictionary = build_state.get("arts", {}) \
 		if build_state.get("arts") is Dictionary else {}
 	var awakened: Dictionary = build_state.get("awakened", {}) \

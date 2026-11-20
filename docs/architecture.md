@@ -67,3 +67,28 @@
   "selected_stage_id": "graveyard"
 }
 ```
+
+---
+
+## 7. 通用战斗锚点、双碰撞体、弹道穿透与 UI 同源对齐架构
+
+### 7.1 双碰撞体严格分离（脚底移动碰撞 vs 躯干受击碰撞）
+- **移动碰撞体（`WorldMover`）**：锚定在角色脚底 `position`，采用小半径地面圆形，只负责与岩石、树干、边界平滑滑动。
+- **受击碰撞体（`HurtboxCenter` / 躯干胶囊）**：位于 `LanternHero.get_hurtbox_center_world()`（覆盖脚踝至胸口/头部可视身躯），所有敌方弹幕与近战命中必须与该受击胶囊检测，杜绝 2.5D 透视下“子弹视觉穿胸却漏判”的问题。
+
+### 7.2 实体与武器关键帧锚点（`WeaponAnchor` / `CastAnchor` / `BodyCenter`）
+- **玩家武器锚点**：`LanternHero` 内置静态 `WeaponAnchor` / `BodyCenter` / `HurtboxCenter` 节点，按角色与当前动画帧关键帧坐标实时同步，并自动随 `visual.flip_h` 镜像。
+  - 发射型/回收型技能（流萤点星、萤弹、光棱、灯桩、星絮、回旋星去程与返程）统一走 `get_weapon_anchor_world()`（阿萤即手提灯笼中心）；
+  - 环绕/护身型技能（环火/日轮、光脉、护盾）统一走 `get_body_center_world()`。
+- **怪物施法锚点**：`ShadowEnemy.get_cast_anchor_world()` 按 `256×256` 精灵像素坐标精确换算并随翻转镜像（如《夜魇·大眼睛》对齐正瞳孔中心、《夜魇·织雾婆》对齐星月织雾法杖顶端星晶），用于施法光环与敌方弹幕起手位置。
+
+### 7.3 弹道三类命中与穿透契约
+1. **非穿透弹道（`pierce_left == 0`）**：命中首个敌人立刻销毁并触发受击火花与反馈。
+2. **有限穿透弹道（`pierce_left > 0`）**：每穿透一名敌人递减次数，次数耗尽立刻销毁。
+3. **永久穿透/环绕/回旋型技能（如 `orbit` 环火/日轮、`star` 回旋星）**：每帧做连续真实碰撞检测 + 单目标独立受击冷却（ICD），绝不绑定在技能冷却周期上做一次性假判定。
+
+### 7.4 玩家独立受击反馈与 UI 同源零偏移组件
+- **玩家受击反馈（区别于怪物纯白闪白）**：真实扣血触发全屏边缘红晕脉冲（`HurtVignette` / `hud_hurt_vignette.gdshader`）+ 角色暖红闪痛与柔和无敌闪烁；护盾全额吸收触发冷银蓝边缘脉冲。
+- **头顶血条（`vfx_overhead_hp.gdshader`）**：取消突兀黑线刻度，同一根圆角柱内按 `max(max_hp, hp + shield)` 显示「左侧红血 + 右侧灰白护盾」。
+- **右下角角色能量槽（`ui/hud/energy_gauge/character_energy_gauge.tscn`）**：底槽、分割刻度、充能液体、主动/终结技徽章由同一套参数化 SDF（`vfx_character_energy_gauge.gdshader`）同源绘制，物理保证 0 像素偏移，并按角色 ID 自动切换不同槽型（阿萤 3 格暖金、花铃 4 瓣青玉、星川 3 晶冰蓝、铜壶连续熔炉）。
+- **场景圣物与道具（`entities/pickups/catalyst/catalyst_chest.tscn`）**：使用 PixelLab 逐帧浮空圣物动画（【遗落古灯】）+ 柔光加法光晕与上升星尘粒子，禁止裸 `Polygon2D` 光柱与 `draw_arc` 防御弧线。

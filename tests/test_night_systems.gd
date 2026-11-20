@@ -83,8 +83,9 @@ func test_seeded_cards_and_low_fuel_radius() -> void:
 	var first: NightSession = _session()
 	var second: NightSession = _session()
 	assert_eq(first.choices(), second.choices())
+	# 方案 A：灯火蓄能改为 3 格战斗技能能量，不再导致基础光域缩水
 	first.fuel = 0.0
-	assert_almost_eq(first.radius(), 80.0)
+	assert_almost_eq(first.radius(), 200.0)
 	first.fuel = 100.0
 	assert_almost_eq(first.radius(), 200.0)
 	first.add_xp(200)
@@ -152,7 +153,7 @@ func test_world_revive_and_boss_gate() -> void:
 	assert_not_null(world.boss)
 	assert_true(model.boss_spawned)
 	world.boss.position = world.hero.position
-	world.deal_damage(world.boss, 100000.0)
+	world.deal_damage(world.boss, world.boss.maximum_hp * 2.0)
 	assert_true(model.boss_defeated)
 	assert_almost_eq(world.boss_hp, 0.0)
 	world.stop()
@@ -196,7 +197,7 @@ func test_long_night_requires_two_bosses() -> void:
 	assert_almost_eq(model.dawn, 0.4)
 	world._tick_spawning(0.0)
 	assert_not_null(world.boss)
-	world.deal_damage(world.boss, 100000.0)
+	world.deal_damage(world.boss, world.boss.maximum_hp * 2.0)
 	assert_eq(model.bosses_defeated, 1)
 	assert_false(model.boss_defeated)
 	assert_false(model.boss_spawned)
@@ -204,7 +205,7 @@ func test_long_night_requires_two_bosses() -> void:
 	assert_almost_eq(model.dawn, 0.8)
 	world._tick_spawning(0.0)
 	assert_not_null(world.boss)
-	world.deal_damage(world.boss, 100000.0)
+	world.deal_damage(world.boss, world.boss.maximum_hp * 2.0)
 	assert_eq(model.bosses_defeated, 2)
 	assert_true(model.boss_defeated)
 	model.advance_dawn(10000.0, 1.0)

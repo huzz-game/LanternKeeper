@@ -100,7 +100,7 @@ func test_timer_pool_release_and_reuse_reset_independent_probe() -> void:
 	var scissors: ShadowEnemy = world.spawn_enemy(9)
 	assert_eq(scissors, worm)
 	assert_almost_eq(scissors.crystal_probe_left, 2.0)
-	assert_almost_eq(scissors.behavior_left, 2.0)
+	assert_almost_eq(scissors.behavior_left, 0.85)
 	world.stop()
 	assert_almost_eq(scissors.crystal_probe_left, 0.0)
 

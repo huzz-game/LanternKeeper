@@ -5,16 +5,16 @@
 [ext_resource type="Texture2D" path="res://ui/level_up/reference_upgrade/art/rank_empty.tres" id="3"]
 
 [node name="RankPips" type="HBoxContainer" unique_id=2056320033]
-custom_minimum_size = Vector2(174, 30)
-offset_right = 174.0
-offset_bottom = 34.0
+custom_minimum_size = Vector2(118, 18)
+offset_right = 118.0
+offset_bottom = 18.0
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 alignment = 1
 script = ExtResource("1")
 
 [node name="One" type="TextureRect" parent="." unique_id=843162555]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("2")
@@ -22,7 +22,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Two" type="TextureRect" parent="." unique_id=1485024667]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("2")
@@ -30,7 +30,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Three" type="TextureRect" parent="." unique_id=1308589707]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3")
@@ -38,7 +38,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Four" type="TextureRect" parent="." unique_id=281504393]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3")
@@ -46,7 +46,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Five" type="TextureRect" parent="." unique_id=830885892]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3")

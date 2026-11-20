@@ -66,6 +66,8 @@ func _process(delta: float) -> void:
 	if session == null:
 		return
 	_update_guide(delta)
+	if page == "hud" and world.running:
+		ui.update_threat_indicators(world.threat_indicators(), delta)
 	_hud_left -= delta
 	if _hud_left > 0.0:
 		return
@@ -83,6 +85,9 @@ func _push_hud() -> void:
 	var hero_id: String = str(session.character.id)
 	var full_active_cd: float = CONTENT.active_cooldowns[hero_id] * session.cooldown_multiplier()
 	ui.update_hud({
+		"character_id": hero_id,
+		"hurt_vignette": world.hurt_vignette,
+		"shield_vignette": world.shield_vignette,
 		"health": session.health,
 		"max_health": session.max_health(),
 		"shield": world.total_shield(),
@@ -93,9 +98,10 @@ func _push_hud() -> void:
 		"active_left": world.active_left,
 		"active_cooldown": full_active_cd,
 		"active_name": str(session.character.active),
-		"active_cost": CONTENT.active_costs[hero_id],
+		"active_cost": session.energy_bar_cost(),
 		"ultimate_name": str(session.character.ultimate),
-		"charge_fraction": session.charge / CONTENT.ultimate_charge,
+		"charge_fraction": session.energy_ratio(),
+		"energy_bars": session.energy_bars(),
 		"fuel": session.fuel,
 		"max_fuel": session.max_fuel(),
 		"xp": session.xp,
@@ -115,15 +121,18 @@ func _push_hud() -> void:
 			Settings.key_label(&"flare") + " / X" if world.active_left <= 0.0 \
 			else "%.1fs" % world.active_left],
 		"skill_ready": page == "hud" and world.active_left <= 0.0 \
-			and session.fuel >= CONTENT.active_costs[hero_id],
+			and session.can_use_active(),
 		"ultimate": "%s  %s" % [str(session.character.ultimate),
-			Settings.key_label(&"ultimate") + " / Y" if session.charge >= CONTENT.ultimate_charge \
-			else "%d%%" % roundi(session.charge / CONTENT.ultimate_charge * 100)],
-		"ultimate_ready": page == "hud" and session.charge >= CONTENT.ultimate_charge,
+			Settings.key_label(&"ultimate") + " / Y" if session.is_ultimate_ready() \
+			else "%d%%" % roundi(session.energy_ratio() * 100.0)],
+		"ultimate_ready": page == "hud" and session.is_ultimate_ready(),
 		"boss_hp": world.boss_hp,
 		"boss_max": world.boss_max,
 		"boss_name": world.boss_name,
+		"dawn_wash": world.dawn_wash_alpha(),
 	})
+	if OS.is_debug_build() and ui.debug_dock != null:
+		ui.debug_dock.set_slot_names(_debug_slot_names())
 
 
 func _build_art_tooltips() -> Dictionary:
@@ -181,6 +190,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 			elif key_ev.keycode == KEY_F3:
 				ui.debug_dock.toggle_collapsed()
+				get_viewport().set_input_as_handled()
+			elif key_ev.keycode == KEY_F4:
+				_on_debug_command_requested("toggle_all_skill_slots", {})
 				get_viewport().set_input_as_handled()
 
 
@@ -285,8 +297,6 @@ func _on_command_requested(action: String, value: String) -> void:
 				var picked_kind: String = str(_choices[index].kind)
 				session.apply_choice(_choices[index])
 				if picked_kind in ["awaken", "sig_awaken"]:
-					var prefix: String = "本命觉醒 · " if picked_kind == "sig_awaken" else "灯术觉醒 · "
-					ui.post_notice(prefix + str(_choices[index].awaken))
 					world.burst(world.hero.position, 260.0, Color(1.0, 0.85, 0.5))
 					world.hero.cast_feedback()
 					AudioManager.play_sfx(&"awaken", 0.02)
@@ -386,6 +396,40 @@ func _on_debug_command_requested(action: String, payload: Dictionary) -> void:
 			_hud_left = 0.0
 			_push_hud()
 			ui.post_notice("调试 · 已恢复满生命、灯火与大招充能")
+		"toggle_skill_slot":
+			var slot_index: int = clampi(int(payload.get("slot", 0)), 0, 4)
+			var next_disabled: bool = not world.is_debug_slot_disabled(slot_index)
+			world.set_debug_slot_disabled(slot_index, next_disabled)
+			ui.debug_dock.set_slot_disabled(slot_index, next_disabled)
+			var slot_names: Array[String] = _debug_slot_names()
+			var label_prefix: String = "普攻" if slot_index == 0 else ("%d号位" % slot_index)
+			var sname: String = slot_names[slot_index]
+			var detail: String = "%s（%s）" % [label_prefix, sname] if sname != "空" else label_prefix
+			ui.post_notice(("调试 · 已禁用 " if next_disabled else "调试 · 已恢复 ") + detail)
+		"toggle_all_skill_slots":
+			var next_all: bool = not world.are_all_debug_skill_slots_disabled()
+			world.set_all_debug_slots_disabled(next_all)
+			ui.debug_dock.set_disabled_slots(world.debug_disabled_slots)
+			ui.post_notice("调试 · 已禁用全部 5 个技能槽（含普攻）" if next_all \
+				else "调试 · 已恢复全部 5 个技能槽（含普攻）")
+
+
+func _debug_slot_names() -> Array[String]:
+	var names: Array[String] = ["普攻", "空", "空", "空", "空"]
+	if session == null:
+		return names
+	var sig_entry: Dictionary = session.signature_entry()
+	if not sig_entry.is_empty():
+		names[0] = str(sig_entry.awaken if session.signature_awakened else sig_entry.name)
+	var art_keys: Array = session.arts.keys()
+	for i: int in range(mini(4, art_keys.size())):
+		var aid: String = str(art_keys[i])
+		var art: Dictionary = CONTENT.find_entry(CONTENT.arts, aid)
+		if not art.is_empty():
+			names[i + 1] = str(art.awaken if session.awakened.has(aid) else art.name)
+		else:
+			names[i + 1] = aid
+	return names
 
 
 func _apply_debug_skill_grant(kind: String, id: String, to_max: bool) -> void:
@@ -447,18 +491,27 @@ func _apply_debug_skill_grant(kind: String, id: String, to_max: bool) -> void:
 			var wick: Dictionary = CONTENT.find_entry(CONTENT.wicks, id)
 			if wick.is_empty():
 				return
-			var replaced_w: String = ""
-			if not session.wicks.has(id) and session.wicks.size() >= NightSession.MAX_SYNERGY_WICKS:
-				var wkeys: Array = session.wicks.keys()
-				session.wicks.erase(str(wkeys.back()))
-				replaced_w = "（替换末槽）"
 			var cap: int = session.wick_max_rank(id)
 			var cur_w: int = session.rank(id)
-			session.wicks[id] = cap if to_max else mini(cap, cur_w + 1)
+			var next_w: int = cap if to_max else mini(cap, cur_w + 1)
+			var replaced_w: String = ""
+			if session.is_trait_id(id):
+				session.traits[id] = next_w
+				if id == "bottle":
+					session.fuel = minf(session.max_fuel(), session.fuel + 15.0)
+			else:
+				if not session.wicks.has(id) and session.wicks.size() >= NightSession.MAX_SYNERGY_WICKS:
+					var wkeys: Array = session.wicks.keys()
+					session.wicks.erase(str(wkeys.back()))
+					replaced_w = "（替换末槽）"
+				session.wicks[id] = next_w
 			if id in ["hearth", "regen"]:
+				var prev_hp: float = session.health
 				session.health = minf(session.max_health(), session.health + 20.0)
-			ui.post_notice("调试 · 被动【%s】Lv.%d%s" % [str(wick.name),
-				session.wicks[id], replaced_w])
+				session.record_heal(session.health - prev_hp)
+			ui.post_notice("调试 · %s【%s】Lv.%d%s" % [
+				"特质" if session.is_trait_id(id) else "灯芯",
+				str(wick.name), next_w, replaced_w])
 
 
 func _request_quit() -> void:
@@ -490,6 +543,8 @@ func start_run(seed_override: int = 0) -> void:
 	world.time_scale = run_scale
 	ui.debug_dock.configure_for_hero(selected_hero)
 	ui.debug_dock.set_speed_scale(run_scale)
+	ui.debug_dock.set_disabled_slots(world.debug_disabled_slots)
+	ui.debug_dock.set_slot_names(_debug_slot_names())
 	_start_guide()
 	_hud_left = 0.0
 
@@ -603,6 +658,46 @@ func _equipment_entries(owned: Dictionary, kind: String) -> Array[Dictionary]:
 	return result
 
 
+func _shared_modal_payload() -> Dictionary:
+	var minutes: int = floori(session.elapsed / 60.0)
+	var seconds: int = int(session.elapsed) % 60
+	var sig_entry: Dictionary = session.signature_entry()
+	var sig_payload: Dictionary = {}
+	if not sig_entry.is_empty():
+		var sig_awk: bool = session.signature_awakened
+		sig_payload = {
+			"id": session.signature_id,
+			"kind": "signature",
+			"rank": session.signature_rank,
+			"name": str(sig_entry.awaken) if sig_awk else str(sig_entry.name),
+			"description": str(sig_entry.get("awaken_description", sig_entry.description)) \
+				if sig_awk else str(sig_entry.description),
+			"awakened": sig_awk,
+			"recipe_id": "",
+			"recipe_name": "",
+			"recipe_description": "",
+		}
+	return {
+		"elapsed": session.elapsed,
+		"elapsed_text": "%02d:%02d" % [minutes, seconds],
+		"bloom_ratio": session.dawn,
+		"kills": session.kills,
+		"level": session.level,
+		"health": session.health,
+		"max_health": session.max_health(),
+		"total_damage": session.total_damage,
+		"damage_taken": session.damage_taken,
+		"total_healed": session.total_healed,
+		"shield_absorbed": session.shield_absorbed,
+		"damage_breakdown": session.damage_breakdown(),
+		"attributes": session.attribute_summary(),
+		"signature": sig_payload,
+		"arts": _equipment_entries(session.arts, "art"),
+		"wicks": _equipment_entries(session.wicks, "wick"),
+		"traits": _equipment_entries(session.traits, "trait"),
+	}
+
+
 func _pause() -> void:
 	if session == null:
 		return
@@ -613,9 +708,7 @@ func _pause() -> void:
 	get_tree().paused = true
 	page = "pause"
 	AudioManager.set_bgm_ducked(true)
-	ui.pause_info.text = "光域 %.0f   亮度 %d%%   结界成圈 %d\n\n%s\n\n流派 %s\n种子 %d" \
-		% [session.radius(), roundi(session.brightness() * 100), session.loops,
-			_build_description(), _wick_description(), session.seed_value]
+	ui.present_pause(_shared_modal_payload())
 	ui.show_page("pause", true)
 
 
@@ -648,7 +741,7 @@ func _on_choices_requested(from_reroll: bool = false) -> void:
 			label = str(choice.awaken)
 		elif kind == "signature":
 			next_rank = session.signature_rank + 1
-		elif kind == "art" or kind == "wick":
+		elif kind in ["art", "wick", "trait"]:
 			var rank: int = session.arts.get(str(choice.id), 0) if kind == "art" \
 				else session.rank(str(choice.id))
 			next_rank = rank + 1
@@ -657,15 +750,20 @@ func _on_choices_requested(from_reroll: bool = false) -> void:
 			"name": label,
 			"level": next_rank,
 			"description": str(choice.description),
+			"short_desc": str(choice.get("short_desc", "")),
 			"kind": kind,
 			"is_new": bool(choice.get("is_new", false)),
 			"tags": choice.get("tags", []),
 			"effect": NightUpgradePreview.build(session, choice),
 		})
+	var passive_state: Dictionary = world.passive_hud_state()
+	passive_state["level"] = session.level
+	passive_state["xp_ratio"] = clampf(
+		float(session.xp) / float(maxi(1, NightSession.xp_required(session.level))), 0.0, 1.0)
 	ui.show_page("upgrade", true)
 	ui.present_choices(cards, session.rerolls, {
 		"catalyst": is_catalyst,
-		"passive_state": world.passive_hud_state(),
+		"passive_state": passive_state,
 		"arts": session.arts,
 		"awakened": session.awakened,
 		"synergy_tags": session.active_synergy_tags(),
@@ -706,25 +804,14 @@ func _show_result(victory: bool, allow_revive: bool) -> void:
 
 
 func _present_result() -> void:
-	var result_arts: Array[Dictionary] = []
-	var sig_entry: Dictionary = session.signature_entry()
-	if not sig_entry.is_empty():
-		var sig_awk: bool = session.signature_awakened
-		result_arts.append({"id": session.signature_id, "kind": "signature",
-			"rank": session.signature_rank,
-			"name": str(sig_entry.awaken) if sig_awk else str(sig_entry.name),
-			"description": str(sig_entry.get("awaken_description", sig_entry.description)) \
-				if sig_awk else str(sig_entry.description),
-			"awakened": sig_awk, "recipe_id": "", "recipe_name": "", "recipe_description": ""})
-	result_arts.append_array(_equipment_entries(session.arts, "art"))
-	ui.present_result({"victory": _last_victory, "elapsed": session.elapsed,
-		"bloom_ratio": session.dawn, "kills": session.kills,
-		"reward": session.reward(_last_victory), "saved": session.settled,
-		"can_revive": _result_can_revive, "save_error": NightProfile.last_error,
-		"can_discard_unsaved": not _result_can_revive and not session.settled,
-		"progress": world.field.progress, "cave": world.field.cave,
-		"arts": result_arts,
-		"wicks": _equipment_entries(session.wicks, "wick")})
+	var payload: Dictionary = _shared_modal_payload()
+	payload["victory"] = _last_victory
+	payload["reward"] = session.reward(_last_victory)
+	payload["saved"] = session.settled
+	payload["can_revive"] = _result_can_revive
+	payload["save_error"] = NightProfile.last_error
+	payload["can_discard_unsaved"] = not _result_can_revive and not session.settled
+	ui.present_result(payload)
 
 
 func _on_input_settings_closed() -> void:

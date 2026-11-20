@@ -249,3 +249,18 @@ Steam 商店问卷与发行说明中统一纳入预生成 AI 音乐/音效披露
 | `res://assets/audio/sfx/{card_select,level_up,awaken}.wav` | `ec6f51ef-5f71-4333-acf3-a440c1789a5e` / `6348abfe-b73f-4125-afa8-4be7e9287d13` (`stinger_harp_1/2`) | 干声音乐会竖琴与钢片琴单音/琶音母带无损裁剪：选卡确认、角色与建筑升级、五级超武觉醒 |
 | `res://assets/audio/sfx/{pickup,wpn_firefly,wpn_beacon_loop,wpn_pulse,wpn_star,wpn_prism,wpn_dandelion}.wav` | `b3eb2576-8b75-4d32-80f0-da16d9725fe0` / `e7bece66-006a-4472-89c2-e531cb6a4cdf` (`stinger_crystal_1/2`) | 干声琉璃钟琴与水晶风铃单音母带无损裁剪：点亮地图路灯（注：经验微光拾取已完全静音）、萤弹、灯桩成圈、光脉、回旋星、光棱、星絮 |
 | `res://assets/audio/sfx/{boss_alert,flare}.wav` | `9c406a21-5672-4479-bd80-d8f70329bd9b` / `3e0a8938-ebce-4230-8671-cdcaaa4edf9b` (`stinger_horn_1/2`) | 干声交响圆号与低音提琴共鸣母带无损裁剪：夜魇降临预警号角、主动灯术/大招爆燃共鸣 |
+
+### 2026-11-19 战斗战曲与肉鸽技能音效重制（解决音乐切片 SFX 跑调打架与战曲中频拥挤）
+
+- `res://assets/audio/music/bgm_meadow.wav`：PixelLab MCP `create_music` (`51590ec6-de78-41c2-a4bb-ae641534b3e9`) + `make_music_loop` (`4509848b-d1bb-4dd6-9b93-92b5c5ec9081`) 生成，126 BPM D 小调暗夜奇幻律动（合成大提琴低音脉冲 + 轻刷鼓 + 稀疏木笛/钢片琴，无缝循环 `41.64s → 127.43s`），母带归档于 `assets/_source/pixellab/audio_2026_11_19/bgm_meadow_v2_loop.mp3`。
+- `res://assets/audio/music/bgm_boss.wav`：PixelLab MCP `create_music` (`4eca1197-3c70-45d1-b202-7f9bb907d3ab`) + `make_music_loop` (`c74b96ee-3477-4ac8-9664-d845e5303c30`) 生成，144 BPM D 小调夜魇首领战曲（战鼓 + 低音大提琴切分 + 圆号/独奏小提琴，无缝循环 `44.57s → 129.35s`），母带归档于 `assets/_source/pixellab/audio_2026_11_19/bgm_boss_v2_loop.mp3`。
+- `res://assets/audio/sfx/{wpn_firefly,hit,wpn_pulse,wpn_star,wpn_prism,wpn_dandelion,wpn_beacon_stake,wpn_beacon_loop,flare,awaken,player_hurt,shield_break,boss_alert,shoot,pickup,card_select,level_up}.wav`：由仓库自研脚本 `tools/audio/craft_roguelike_sfx.py`（扫频 Biquad 滤波噪声、低频下坠打击体、Karplus-Strong 物理拨弦与 D 小调五声锁音）生成，版权归本项目自有；原有胡桃木 UI 交互音 `ui_hover`/`ui_click`/`card_reroll` 沿用 PixelLab 录音棚木质单音。
+
+### 2026-11-20 敌我弹道阵营视觉重制（PixelLab Pro Flash 弹头精灵）
+
+- `res://entities/projectiles/glimmer_shot/art/shadow_bolt.png`：PixelLab MCP `create_image_pro_flash`（job `d7b08c15-c8b7-4880-8b15-c6c00e870784` / asset `ed091cdd-07c1-5f65-9ced-615962b4f7e3`），64×64 透明底暗蚀影刺（敌方可切碎轻弹），发行时如实披露 AI 生成。
+- `res://entities/projectiles/glimmer_shot/art/abyss_orb.png`：PixelLab MCP `create_image_pro_flash`（job `bc694fa4-4168-4293-a601-112ee66ca89f` / asset `717f9a60-8a2a-5f31-a2a2-6fab215a53ee`），64×64 透明底漆黑吞光核猩红尖刺重弹（敌方不可切碎重弹），发行时如实披露 AI 生成。
+- `res://entities/projectiles/glimmer_shot/art/star_lance.png`：PixelLab MCP `create_image_pro_flash`（job `762542be-a921-449f-af38-506844d8b446` / asset `f06c24b0-70d1-5c01-a304-f4e212e8bf51`），64×64 透明底暖月白香槟金星矢（友方观星贯矢弹头），发行时如实披露 AI 生成。
+- `res://assets/vfx/telegraph_sigil.png`：PixelLab MCP `create_image_pro_flash`（job `a21af306-d47b-44d5-8c90-35e228144944` / asset `828290d9-4d74-52f9-bbc0-cbf19a3470c5`），256×256 透明底手绘漆黑荆棘与绯红眼纹诅咒预警法阵贴图，发行时如实披露 AI 生成。
+- `res://assets/vfx/dark_hazard_pool.png`：PixelLab MCP `create_image_pro_flash`（job `20fad4d3-9b41-491d-bd77-f1d6a4776dd8` / asset `ad5e3349-0f49-53fb-ba7f-581a73e8eef1`），192×192 透明底非对称漆黑触手血纹瘴气池贴图，发行时如实披露 AI 生成。
+

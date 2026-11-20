@@ -1,21 +1,61 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://entities/pickups/catalyst/catalyst_chest.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://entities/pickups/chest/animations/rest_pose.tres" id="2_chest"]
+[ext_resource type="SpriteFrames" path="res://entities/pickups/catalyst/animations/frames.tres" id="2_frames"]
+[ext_resource type="PackedScene" path="res://components/sprite_frame_animator/sprite_frame_animator.tscn" id="3_anim"]
+[ext_resource type="Texture2D" path="res://assets/shaders/vfx_soft_glow.tres" id="4_glow"]
+[ext_resource type="Material" path="res://assets/shaders/trail_additive.tres" id="5_add"]
+[ext_resource type="Texture2D" path="res://entities/pickups/catalyst/animations/idle.png" id="6_preview"]
+
+[sub_resource type="AtlasTexture" id="Atlas_Preview"]
+atlas = ExtResource("6_preview")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="Curve" id="Curve_motes"]
+_data = [Vector2(0, 0.2), 0.0, 2.2, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.6, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Grad_motes"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.96, 0.78, 0.92, 1, 0.82, 0.36, 0.78, 1, 0.68, 0.22, 0)
 
 [node name="CatalystChest" type="Node2D"]
+z_index = 4
 script = ExtResource("1_script")
 
-[node name="Halo" type="Polygon2D" parent="."]
-color = Color(1, 0.86, 0.36, 0.34)
-polygon = PackedVector2Array(0, -14, 16, -10, 24, 0, 16, 10, 0, 14, -16, 10, -24, 0, -16, -10)
+[node name="GroundGlow" type="Sprite2D" parent="."]
+z_index = -1
+material = ExtResource("5_add")
+position = Vector2(0, -14)
+scale = Vector2(1.45, 1.45)
+modulate = Color(1, 0.84, 0.38, 0.48)
+texture = ExtResource("4_glow")
 
-[node name="Beam" type="Polygon2D" parent="."]
-color = Color(1, 0.9, 0.45, 0.22)
-polygon = PackedVector2Array(-12, 2, -17, -72, 17, -72, 12, 2)
+[node name="AuraMotes" type="CPUParticles2D" parent="."]
+material = ExtResource("5_add")
+position = Vector2(0, -16)
+amount = 10
+texture = ExtResource("4_glow")
+lifetime = 1.1
+emission_shape = 1
+emission_sphere_radius = 16.0
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.07
+scale_amount_max = 0.16
+scale_amount_curve = SubResource("Curve_motes")
+color_ramp = SubResource("Grad_motes")
 
-[node name="ChestSprite" type="Sprite2D" parent="."]
-position = Vector2(0, -8)
-scale = Vector2(0.18, 0.18)
+[node name="RelicSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(0.24, 0.24)
 texture_filter = 2
-texture = ExtResource("2_chest")
+texture = SubResource("Atlas_Preview")
+
+[node name="FrameAnimator" parent="." instance=ExtResource("3_anim")]
+target_path = NodePath("../RelicSprite")
+library = ExtResource("2_frames")
+fallback_animation = &"idle"

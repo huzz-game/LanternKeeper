@@ -1,0 +1,524 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/pause/night_pause_panel.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/reference_dialog/reference_dialog.tres" id="2_theme"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="3_font"]
+[ext_resource type="PackedScene" path="res://ui/common/window_close/window_close.tscn" id="4_close"]
+[ext_resource type="PackedScene" path="res://ui/common/equipment_slot/equipment_slot.tscn" id="5_slot"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/stat_icons.png" id="6_icons"]
+[ext_resource type="Texture2D" path="res://ui/night/art/hud_v0_6.png" id="7_hudart"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/section_divider_left.tres" id="8_divl"]
+[ext_resource type="Texture2D" path="res://ui/run_end/reference_result/art/section_divider_right.tres" id="9_divr"]
+
+[sub_resource type="AtlasTexture" id="ClockIcon"]
+atlas = ExtResource("6_icons")
+region = Rect2(108, 205, 324, 324)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="KillIcon"]
+atlas = ExtResource("6_icons")
+region = Rect2(1140, 148, 424, 424)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="StarIcon"]
+atlas = ExtResource("6_icons")
+region = Rect2(1698, 130, 412, 412)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="HeartIcon"]
+atlas = ExtResource("7_hudart")
+region = Rect2(624, 868, 62, 58)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="KpiCardStyle"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.085, 0.06, 0.175, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.43, 0.21, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.01, 0.005, 0.03, 0.45)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="RecessedWellStyle"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.065, 0.045, 0.145, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.56, 0.38, 0.19, 0.82)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.01, 0.005, 0.025, 0.55)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="SigCardStyle"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.11, 0.075, 0.21, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.64, 0.27, 0.92)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="DetailStripStyle"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.055, 0.038, 0.12, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.31, 0.16, 0.65)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="NightPausePanel" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.075, 0.56)
+
+[node name="Dialog" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -468.0
+offset_top = -312.0
+offset_right = 468.0
+offset_bottom = 312.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Dialog"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Dialog/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="LeftBalance" type="Control" parent="Dialog/VBox/Header"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+
+[node name="TitleCenter" type="HBoxContainer" parent="Dialog/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LeftLeaf" type="TextureRect" parent="Dialog/VBox/Header/TitleCenter"]
+custom_minimum_size = Vector2(46, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_divl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Dialog/VBox/Header/TitleCenter"]
+layout_mode = 2
+theme_type_variation = &"DialogTitle"
+theme_override_font_sizes/font_size = 32
+text = "歇一会儿"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightLeaf" type="TextureRect" parent="Dialog/VBox/Header/TitleCenter"]
+custom_minimum_size = Vector2(46, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("9_divr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Close" parent="Dialog/VBox/Header" instance=ExtResource("4_close")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "关闭暂停，继续这一夜"
+accessibility_name = "关闭暂停，继续这一夜"
+
+[node name="KpiRow" type="HBoxContainer" parent="Dialog/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimeCard" type="PanelContainer" parent="Dialog/VBox/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("KpiCardStyle")
+
+[node name="Row" type="HBoxContainer" parent="Dialog/VBox/KpiRow/TimeCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Dialog/VBox/KpiRow/TimeCard/Row"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("ClockIcon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Dialog/VBox/KpiRow/TimeCard/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TimeValue" type="Label" parent="Dialog/VBox/KpiRow/TimeCard/Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 21
+text = "00:00"
+
+[node name="Caption" type="Label" parent="Dialog/VBox/KpiRow/TimeCard/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "守夜时间"
+
+[node name="KillsCard" type="PanelContainer" parent="Dialog/VBox/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("KpiCardStyle")
+
+[node name="Row" type="HBoxContainer" parent="Dialog/VBox/KpiRow/KillsCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Dialog/VBox/KpiRow/KillsCard/Row"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("KillIcon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Dialog/VBox/KpiRow/KillsCard/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="KillsValue" type="Label" parent="Dialog/VBox/KpiRow/KillsCard/Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 21
+text = "0"
+
+[node name="Caption" type="Label" parent="Dialog/VBox/KpiRow/KillsCard/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "净化影团"
+
+[node name="LevelCard" type="PanelContainer" parent="Dialog/VBox/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("KpiCardStyle")
+
+[node name="Row" type="HBoxContainer" parent="Dialog/VBox/KpiRow/LevelCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Dialog/VBox/KpiRow/LevelCard/Row"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("StarIcon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Dialog/VBox/KpiRow/LevelCard/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="LevelValue" type="Label" parent="Dialog/VBox/KpiRow/LevelCard/Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 21
+text = "Lv.1"
+
+[node name="Caption" type="Label" parent="Dialog/VBox/KpiRow/LevelCard/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "当前等级"
+
+[node name="HealthCard" type="PanelContainer" parent="Dialog/VBox/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("KpiCardStyle")
+
+[node name="Row" type="HBoxContainer" parent="Dialog/VBox/KpiRow/HealthCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Dialog/VBox/KpiRow/HealthCard/Row"]
+custom_minimum_size = Vector2(38, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("HeartIcon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Dialog/VBox/KpiRow/HealthCard/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="HealthValue" type="Label" parent="Dialog/VBox/KpiRow/HealthCard/Row/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 21
+text = "100 / 100"
+
+[node name="Caption" type="Label" parent="Dialog/VBox/KpiRow/HealthCard/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "生命值"
+
+[node name="Body" type="HBoxContainer" parent="Dialog/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="StatsColumn" type="VBoxContainer" parent="Dialog/VBox/Body"]
+custom_minimum_size = Vector2(286, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatsTitle" type="Label" parent="Dialog/VBox/Body/StatsColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 16
+text = "角色属性"
+horizontal_alignment = 1
+
+[node name="StatsWell" type="PanelContainer" parent="Dialog/VBox/Body/StatsColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RecessedWellStyle")
+
+[node name="StatsScroll" type="ScrollContainer" parent="Dialog/VBox/Body/StatsColumn/StatsWell"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="StatList" type="VBoxContainer" parent="Dialog/VBox/Body/StatsColumn/StatsWell/StatsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="BuildColumn" type="VBoxContainer" parent="Dialog/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BuildHeader" type="HBoxContainer" parent="Dialog/VBox/Body/BuildColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="LeftLeaf" type="TextureRect" parent="Dialog/VBox/Body/BuildColumn/BuildHeader"]
+custom_minimum_size = Vector2(36, 14)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("8_divl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Dialog/VBox/Body/BuildColumn/BuildHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 16
+text = "当前构筑"
+horizontal_alignment = 1
+
+[node name="RightLeaf" type="TextureRect" parent="Dialog/VBox/Body/BuildColumn/BuildHeader"]
+custom_minimum_size = Vector2(36, 14)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("9_divr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArtsRow" type="HBoxContainer" parent="Dialog/VBox/Body/BuildColumn"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="SigCard" type="PanelContainer" parent="Dialog/VBox/Body/BuildColumn/ArtsRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("SigCardStyle")
+
+[node name="Row" type="HBoxContainer" parent="Dialog/VBox/Body/BuildColumn/ArtsRow/SigCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SigSlot" parent="Dialog/VBox/Body/BuildColumn/ArtsRow/SigCard/Row" instance=ExtResource("5_slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 88)
+layout_mode = 2
+
+[node name="SigMeta" type="VBoxContainer" parent="Dialog/VBox/Body/BuildColumn/ArtsRow/SigCard/Row"]
+custom_minimum_size = Vector2(106, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="SigTag" type="Label" parent="Dialog/VBox/Body/BuildColumn/ArtsRow/SigCard/Row/SigMeta"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.42, 1)
+theme_override_font_sizes/font_size = 12
+text = "✦ 本命主灯"
+
+[node name="SigName" type="Label" parent="Dialog/VBox/Body/BuildColumn/ArtsRow/SigCard/Row/SigMeta"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "[主灯] 流萤点星"
+autowrap_mode = 3
+
+[node name="ArtOne" parent="Dialog/VBox/Body/BuildColumn/ArtsRow" instance=ExtResource("5_slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 92)
+layout_mode = 2
+
+[node name="ArtTwo" parent="Dialog/VBox/Body/BuildColumn/ArtsRow" instance=ExtResource("5_slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 92)
+layout_mode = 2
+
+[node name="ArtThree" parent="Dialog/VBox/Body/BuildColumn/ArtsRow" instance=ExtResource("5_slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 92)
+layout_mode = 2
+
+[node name="ArtFour" parent="Dialog/VBox/Body/BuildColumn/ArtsRow" instance=ExtResource("5_slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 92)
+layout_mode = 2
+
+[node name="PassivesTitle" type="Label" parent="Dialog/VBox/Body/BuildColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.78, 0.56, 1)
+theme_override_font_sizes/font_size = 14
+text = "灯芯与特质"
+horizontal_alignment = 1
+
+[node name="PassivesWell" type="PanelContainer" parent="Dialog/VBox/Body/BuildColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RecessedWellStyle")
+
+[node name="PassivesScroll" type="ScrollContainer" parent="Dialog/VBox/Body/BuildColumn/PassivesWell"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PassiveGrid" type="GridContainer" parent="Dialog/VBox/Body/BuildColumn/PassivesWell/PassivesScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="DetailBox" type="PanelContainer" parent="Dialog/VBox/Body/BuildColumn"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("DetailStripStyle")
+
+[node name="BuildDetail" type="Label" parent="Dialog/VBox/Body/BuildColumn/DetailBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.86, 0.72, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 13
+text = "悬停或选中槽位查看灯术、灯芯与特质效果"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Footer" type="HBoxContainer" parent="Dialog/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="EndButton" type="Button" parent="Dialog/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(204, 52)
+layout_mode = 2
+text = "结束并结算"
+
+[node name="ResumeButton" type="Button" parent="Dialog/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(272, 56)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "继续这一夜"
+
+[node name="SettingsButton" type="Button" parent="Dialog/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(204, 52)
+layout_mode = 2
+text = "设置"
+
+[connection signal="pressed" from="Dialog/VBox/Header/Close" to="." method="_on_action" binds= ["resume"]]
+[connection signal="detail_requested" from="Dialog/VBox/Body/BuildColumn/ArtsRow/SigCard/Row/SigSlot" to="." method="_on_slot_detail"]
+[connection signal="detail_requested" from="Dialog/VBox/Body/BuildColumn/ArtsRow/ArtOne" to="." method="_on_slot_detail"]
+[connection signal="detail_requested" from="Dialog/VBox/Body/BuildColumn/ArtsRow/ArtTwo" to="." method="_on_slot_detail"]
+[connection signal="detail_requested" from="Dialog/VBox/Body/BuildColumn/ArtsRow/ArtThree" to="." method="_on_slot_detail"]
+[connection signal="detail_requested" from="Dialog/VBox/Body/BuildColumn/ArtsRow/ArtFour" to="." method="_on_slot_detail"]
+[connection signal="pressed" from="Dialog/VBox/Footer/EndButton" to="." method="_on_action" binds= ["abandon"]]
+[connection signal="pressed" from="Dialog/VBox/Footer/ResumeButton" to="." method="_on_action" binds= ["resume"]]
+[connection signal="pressed" from="Dialog/VBox/Footer/SettingsButton" to="." method="_on_action" binds= ["settings"]]

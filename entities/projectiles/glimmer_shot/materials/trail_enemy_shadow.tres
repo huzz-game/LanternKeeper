@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/vfx_trail_shadow.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/core_color = Color(0.05, 0.02, 0.08, 0.92)
+shader_parameter/rim_color = Color(0.58, 0.1, 0.32, 0.88)
+shader_parameter/flow_speed = 5.0
+shader_parameter/turbulence = 0.44
+shader_parameter/noise_scale = 4.2
+shader_parameter/rim_boost = 1.15

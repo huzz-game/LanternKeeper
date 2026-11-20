@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/energy_gauge/character_energy_gauge.gd" id="1_script"]
+[ext_resource type="Shader" path="res://assets/shaders/vfx_character_energy_gauge.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/shaders/vfx_quad_tex.tres" id="3_quad"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Gauge"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/character_style = 0
+shader_parameter/segment_count = 3
+shader_parameter/energy = 0.66
+shader_parameter/active_ready = 1.0
+shader_parameter/ultimate_charge = 0.66
+shader_parameter/fill_low = Color(0.92, 0.48, 0.08, 1)
+shader_parameter/fill_high = Color(1, 0.92, 0.42, 1)
+shader_parameter/rim_gold = Color(0.86, 0.68, 0.34, 1)
+
+[node name="CharacterEnergyGauge" type="Control"]
+custom_minimum_size = Vector2(232, 171)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 232.0
+offset_bottom = 171.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="GaugeArt" type="TextureRect" parent="."]
+material = SubResource("Mat_Gauge")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_quad")
+expand_mode = 1

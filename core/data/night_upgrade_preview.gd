@@ -8,6 +8,7 @@ static func build(source: NightSession, choice: Dictionary) -> Dictionary:
 	after.setup(source.content, str(source.character.id), source.buildings, source.seed_value)
 	after.arts = source.arts.duplicate()
 	after.wicks = source.wicks.duplicate()
+	after.traits = source.traits.duplicate()
 	after.awakened = source.awakened.duplicate()
 	after.signature_id = source.signature_id
 	after.signature_rank = source.signature_rank
@@ -28,7 +29,7 @@ static func build(source: NightSession, choice: Dictionary) -> Dictionary:
 	var secondary: Dictionary = {}
 	var scope: String = ""
 	var acquired: bool = (kind == "art" and not source.arts.has(id)) \
-		or (kind == "wick" and source.rank(id) <= 0)
+		or (kind in ["wick", "trait"] and source.rank(id) <= 0)
 	if kind == "signature" or kind == "sig_awaken":
 		var before_sig_r: int = source.signature_rank
 		var after_sig_r: int = after.signature_rank
@@ -74,7 +75,7 @@ static func build(source: NightSession, choice: Dictionary) -> Dictionary:
 			var after_orbs: float = float(after.content.sunwheel_count \
 				if after.awakened.has(id) else 2 + after_rank)
 			secondary = _metric("orbs", "环火数量", before_orbs, after_orbs)
-	elif kind == "wick":
+	elif kind in ["wick", "trait"]:
 		var stat: String = str(choice.get("stat", id))
 		match stat:
 			"split":
@@ -145,6 +146,19 @@ static func build(source: NightSession, choice: Dictionary) -> Dictionary:
 					after.max_health())
 				secondary = _metric("hp_regen", "每秒回血", source.health_regen(),
 					after.health_regen(), "/秒")
+			"agile":
+				primary = _metric("move_speed", "移动速度", source.speed(), after.speed())
+				secondary = _metric("dodge", "闪避率", source.dodge_chance() * 100.0,
+					after.dodge_chance() * 100.0, "%")
+			"crit":
+				primary = _metric("crit_chance", "暴击率", source.crit_chance() * 100.0,
+					after.crit_chance() * 100.0, "%")
+				secondary = _metric("crit_damage", "暴击伤害", source.crit_damage() * 100.0,
+					after.crit_damage() * 100.0, "%")
+			"fortune":
+				primary = _metric("luck", "幸运", source.luck_value(), after.luck_value())
+				secondary = _metric("core_drop", "残核掉落",
+					source.luck_value() * 0.4, after.luck_value() * 0.4, "%")
 			_:
 				var labels: Dictionary[String, String] = {"radius": "光域", "brightness": "亮度",
 					"fuel": "灯火", "xp": "经验", "cooldown": "常规冷却", "trail": "光迹",

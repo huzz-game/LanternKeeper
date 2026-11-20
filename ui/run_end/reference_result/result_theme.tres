@@ -128,10 +128,25 @@ shadow_color = Color(1, 0.7, 0.2, 0.4)
 shadow_size = 3
 
 [sub_resource type="StyleBoxFlat" id="Track"]
-bg_color = Color(0.07, 0.04, 0.12, 1)
+bg_color = Color(0.06, 0.04, 0.12, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.28, 0.14, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 3.0
+content_margin_right = 3.0
 
 [sub_resource type="StyleBoxFlat" id="Grabber"]
-bg_color = Color(0.75, 0.44, 0.17, 1)
+bg_color = Color(0.84, 0.56, 0.22, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [resource]
 default_font = ExtResource("Font")

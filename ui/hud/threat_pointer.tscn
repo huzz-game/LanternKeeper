@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/threat_pointer.gd" id="1_script"]
+[ext_resource type="Shader" path="res://assets/shaders/hud_threat_pointer.gdshader" id="2_shader"]
+[ext_resource type="FontVariation" path="res://ui/theme/night_font.tres" id="3_font"]
+
+[sub_resource type="ShaderMaterial" id="Mat_Pointer"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/pointer_angle = 0.0
+shader_parameter/is_boss = 0.0
+shader_parameter/casting = 0.0
+shader_parameter/pulse_time = 0.0
+
+[node name="ThreatPointer" type="Control"]
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 58.0
+offset_bottom = 58.0
+pivot_offset = Vector2(29, 29)
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="PointerBg" type="ColorRect" parent="."]
+material = SubResource("Mat_Pointer")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TagLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -4.0
+offset_right = 36.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.02, 0.04, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 11
+text = "精英"
+horizontal_alignment = 1
+vertical_alignment = 1

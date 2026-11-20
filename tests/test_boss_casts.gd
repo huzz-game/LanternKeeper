@@ -29,8 +29,10 @@ func test_eye_warning_precedes_eclipse_and_mixed_ring_stays_at_locked_center() -
 	world._tick_enemies(0.0, 200.0)
 	assert_eq(enemy.boss_phase, 3)
 	assert_almost_eq(enemy.boss_windup_left, 1.0)
-	assert_almost_eq(enemy.behavior_left, 6.0)
-	assert_eq(enemy.animator._animation, &"blink", "Preserve the imported blink animation")
+	assert_almost_eq(enemy.behavior_left, CONTENT.boss_cycle_seconds)
+	assert_true(enemy.animator.library.has_animation(&"blink"), "Preserve the imported blink animation")
+	assert_eq(enemy.animator._animation, &"cast", "Boss cast plays dedicated PixelLab cast animation")
+	assert_true(enemy.charge_halo.visible, "Boss cast activates clip-free multi-ring charge halo")
 	assert_eq(world.enemies.size(), 1)
 	world.hero.position = Vector2(400, 400)
 	world._tick_boss_cast(enemy, 0.99)
@@ -151,7 +153,7 @@ func test_boss_death_during_windup_cancels_effect_and_preserves_victory() -> voi
 	var enemy: ShadowEnemy = world.boss
 	enemy.behavior_left = 0.0
 	world._tick_boss_cast(enemy, 0.0)
-	world.deal_damage(enemy, 1000000.0)
+	world.deal_damage(enemy, enemy.maximum_hp * 2.0)
 	assert_true(world.session.boss_defeated)
 	assert_eq(world.session.bosses_defeated, 1)
 	assert_almost_eq(enemy.boss_windup_left, 0.0)
@@ -159,12 +161,13 @@ func test_boss_death_during_windup_cancels_effect_and_preserves_victory() -> voi
 	assert_almost_eq(world.eclipse_left, 0.0)
 
 
-func test_warning_start_interval_remains_six_seconds() -> void:
+func test_warning_start_interval_matches_authored_boss_cycle() -> void:
 	var world: NightWorld = _world()
 	_boss(world, 6, 0.8)
 	watch_signals(world)
 	world._tick_enemies(0.0, 0.0)
-	for index: int in range(59):
+	var pre_steps: int = floori(CONTENT.boss_cycle_seconds * 10.0) - 1
+	for index: int in range(pre_steps):
 		world._tick_enemies(0.1, 0.0)
 	assert_signal_emit_count(world, "notice_posted", 1)
 	world._tick_enemies(0.2, 0.0)

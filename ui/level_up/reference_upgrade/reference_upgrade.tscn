@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/orbit.tres" id="7"]
 [ext_resource type="Texture2D" path="res://assets/vfx/icons/oil.tres" id="8"]
 [ext_resource type="Texture2D" path="res://ui/level_up/reference_upgrade/art/counter_medallion.tres" id="10_flvt0"]
-[ext_resource type="PackedScene" path="res://ui/common/build_dock/build_dock.tscn" id="11_dock"]
 
 [sub_resource type="AtlasTexture" id="Ribbon"]
 atlas = ExtResource("3")
@@ -75,9 +74,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -220.0
-offset_top = -356.0
+offset_top = -346.0
 offset_right = 220.0
-offset_bottom = -268.0
+offset_bottom = -258.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -89,7 +88,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -4.0
+offset_top = 12.0
+offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.44, 1)
@@ -109,9 +109,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -450.0
-offset_top = -264.0
+offset_top = -254.0
 offset_right = 450.0
-offset_bottom = 126.0
+offset_bottom = 136.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 26
@@ -166,9 +166,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -80.0
-offset_top = 132.0
+offset_top = 148.0
 offset_right = 80.0
-offset_bottom = 188.0
+offset_bottom = 204.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
@@ -236,21 +236,6 @@ theme_override_styles/hover = SubResource("Empty")
 theme_override_styles/focus = SubResource("Empty")
 icon = SubResource("Skip")
 expand_icon = true
-
-[node name="BuildDock" parent="." instance=ExtResource("11_dock")]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -282.0
-offset_top = 204.0
-offset_right = 282.0
-offset_bottom = 342.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [connection signal="pressed" from="Cards/First" to="." method="_on_choice_pressed" binds= [0]]
 [connection signal="pressed" from="Cards/Second" to="." method="_on_choice_pressed" binds= [1]]
